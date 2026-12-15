@@ -732,5 +732,33 @@
     }
    ]
   }
- ]
+ ],
+ "_menu_ust_aciklama": "Menüde olmayan sayfa (alt, detay, düzenleme) → seçili görünecek menü maddesi. null: sol menüde karşılığı yok (hesap menüsü, yardım, hata, giriş akışı). Bağlantılardan ve sayfa başlığındaki geri düğmesinden türetildi; menu_yaz.py body'ye data-menu-ust yazar, --kontrol eksik/yanlış eşlemeyi sorun sayar.",
+ "menu_ust": {
+  "destek.talep": "destek.liste",
+  "isletme.banka-hesabi": "isletme.sirket",
+  "isletme.belge": "isletme.belgeler",
+  "kimlik-yetki.500": null,
+  "kimlik-yetki.baglanti-gecersiz": null,
+  "kimlik-yetki.bakim": null,
+  "kimlik-yetki.basarili": null,
+  "kimlik-yetki.basvuru-durumu": null,
+  "kimlik-yetki.bildirimler": "kimlik-yetki.bildirim-tercihleri",
+  "kimlik-yetki.bulunamadi": null,
+  "kimlik-yetki.cevrimdisi": null,
+  "kimlik-yetki.cikis": null,
+  "kimlik-yetki.dogrulama": null,
+  "kimlik-yetki.giris": null,
+  "kimlik-yetki.oturumlar": "kimlik-yetki.profil",
+  "kimlik-yetki.sifremi-unuttum": null,
+  "kimlik-yetki.yeni-sifre": null,
+  "kimlik-yetki.yetki-yok": null,
+  "mekan.degisiklik-talebi": "mekan.degisiklik-talepleri",
+  "mekan.ozel-gun": "mekan.ozel-gunler",
+  "mekan.sube": "mekan.subeler",
+  "menu.etkinlik": "menu.etkinlikler",
+  "menu.menu-kalemi": "menu.menu",
+  "talep.rezervasyon": "talep.rezervasyonlar",
+  "talep.yorum": "talep.yorumlar"
+ }
 }

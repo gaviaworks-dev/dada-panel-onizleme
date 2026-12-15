@@ -75,7 +75,8 @@
   }
 
   /* ---- etkin kalem ---- */
-  var etkin = document.body.dataset.sayfa || '';
+  /* alt, detay ve düzenleme sayfaları ait olduğu menü maddesini seçili gösterir (data-menu-ust: moduller.json menu_ust tablosu) */
+  var etkin = document.body.dataset.menuUst || document.body.dataset.sayfa || '';
   if(document.body.dataset.yakinda) etkin = q.get('s') || '';
   var etkinGrup = null;
   document.querySelectorAll('.sa-mlink[data-sayfa]').forEach(function(a){
