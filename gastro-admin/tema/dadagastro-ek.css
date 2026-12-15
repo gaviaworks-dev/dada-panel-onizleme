@@ -1,0 +1,315 @@
+/* =====================================================================
+   DadaGastro · köşe katmanı (cekirdek/css/fit-ek.css'ten SONRA bağlanır; çekirdeğe dokunulmaz)
+   Üç değer: etiket/chip/rozet/durum hapı/sayaç 6px · düğme, ikon düğmesi, sayfalama, sekme, menü,
+   form girdisi, anahtar izi 10px · kart/panel/kutu/modal/çekmece/açılır menü 14px.
+   Yuvarlak DÜĞME yok (50% ve 999px yalnız avatar, durum noktası, ilerleme çubuğu, kaydırıcı ve sayaç-halkada kalır).
+   Aşağıdaki liste cekirdek/css/*.css içindeki her border-radius bildiriminin sınıflandırmasından üretilmiştir.
+   ===================================================================== */
+:root{--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:14px;--radius-pill:10px}
+.chip{border-radius:6px}
+.chip .ch-cnt{border-radius:6px}
+.filter-bar .fb-search input{border-radius:10px}
+.kb-secim-btn{border-radius:10px}
+.kb-secim-ara input{border-radius:10px}
+.rcp-thumb{border-radius:6px}
+.ia-btn{border-radius:10px}
+.pg-btn{border-radius:10px}
+.pb-sec{border-radius:10px}
+.pb-btn{border-radius:10px}
+.kb-iskelet span{border-radius:6px}
+.kb-iskelet .ks-gorsel{border-radius:6px}
+.kb-pencere{border-radius:14px}
+.kb-kapat{border-radius:10px}
+.kb-ozet-gorsel{border-radius:14px}
+.kb-agac details{border-radius:6px}
+.kb-agac summary{border-radius:6px}
+.kb-agac li{border-radius:6px}
+.kb-agac .ka-btn{border-radius:10px}
+.kb-ai-etk{border-radius:6px}
+.kb-gorsel-kucuk{border-radius:14px}
+.sa-modal{border-radius:14px}
+.sa-modal-ico{border-radius:10px}
+.sa-toast{border-radius:14px}
+.frow .kb-secim-btn,.sc-field .kb-secim-btn{border-radius:10px}
+.finput,.ftext{border-radius:10px}
+.slug-wrap{border-radius:10px}
+.sa-diger-btn .sd-say{border-radius:6px}
+.kb-form-bas{border-radius:14px 14px 0 0}
+.kb-dil{border-radius:10px}
+.kb-dil button{border-radius:10px}
+.kb-dil button .kd-etk{border-radius:6px}
+.toggle-track{border-radius:10px}
+.toggle-thumb{border-radius:6px}
+.serp{border-radius:14px}
+.kb-cip-girdi{border-radius:10px}
+.kb-cip{border-radius:6px}
+.kb-cip button{border-radius:6px}
+.kb-tarih-btn{border-radius:10px}
+.pnl-menu .kt-hizli-ust button{border-radius:10px}
+.pnl-menu .kt-ay button{border-radius:10px}
+.pnl-menu .kt-gunler button{border-radius:10px}
+.kt-adim{border-radius:14px}
+.kg-bolum{border-radius:14px}
+.kg-bas .kg-oto{border-radius:6px}
+.kg-resim{border-radius:6px}
+.kg-resim .kg-etk{border-radius:6px}
+.kb-zengin{border-radius:14px}
+.kz-arac button{border-radius:10px}
+.km-satir{border-radius:14px}
+.kb-ekle-btn{border-radius:10px}
+.kb-kaydet{border-radius:14px}
+.kb-push{border-radius:14px}
+.kb-push .kp-ikon{border-radius:6px}
+.kb-push .kp-resim{border-radius:6px}
+.kb-onizle-sec{border-radius:10px}
+.kb-onizle-sec button{border-radius:10px}
+.kb-web-push{border-radius:14px}
+.kb-web-push .kp-ikon{border-radius:6px}
+.kb-web-push .kp-resim{border-radius:6px}
+.kb-secenek{border-radius:14px}
+.is-bolmeli{border-radius:10px}
+.is-bolmeli::before{border-radius:10px}
+.is-bolmeli>label{border-radius:10px}
+.kb-platform{border-radius:14px}
+.kb-hesap-kutu{border-radius:14px}
+.kb-oran{border-radius:14px}
+.kb-kirp-alan{border-radius:14px}
+.kb-sosyal-kutu{border-radius:14px}
+.kb-sosyal-kutu .ftext{border-radius:0 0 10px 10px}
+.kb-sosyal-arac{border-radius:14px 14px 0 0}
+.kb-sosyal-arac>button{border-radius:10px}
+.kb-emoji{border-radius:14px}
+.kb-emoji button{border-radius:10px}
+.kb-sosyal-kart{border-radius:14px}
+.ksk-gorsel{border-radius:14px}
+.ksk-kart-alt{border-radius:0 0 14px 14px}
+.kb-sosyal-kart.p-x .ksk-gorsel.kart-link{border-radius:14px 14px 0 0}
+.kb-sosyal-kart.p-telegram .ksk-tg{border-radius:14px}
+.kb-yukle{border-radius:14px}
+.kb-hata-not{border-radius:14px}
+.kb-profil-metin{border-radius:14px}
+.kb-pm-say{border-radius:6px}
+.kb-pm-cip{border-radius:14px}
+.kb-pm-kart{border-radius:14px}
+.kb-pm-bas>i{border-radius:6px}
+.kb-medya{border-radius:14px}
+.kb-medya-arac input{border-radius:10px}
+.kb-medya-oge{border-radius:14px}
+.kb-medya-oge .km-resim{border-radius:6px}
+.kb-kirp{border-radius:14px}
+.kp-kip{border-radius:10px}
+.kp-kip button{border-radius:10px}
+.kp-sahne{border-radius:14px}
+.kp-oran{border-radius:6px}
+.kp-mini{border-radius:6px}
+.kp-durum{border-radius:6px}
+.kp-onizle figure{border-radius:6px}
+.kpo-gorsel{border-radius:6px}
+.kpo-tel{border-radius:14px}
+.kb-ai-adim{border-radius:14px}
+.kaa-ikon{border-radius:10px}
+.kb-ai-oneri{border-radius:6px}
+.kb-kanal span{border-radius:6px}
+.kb-kod-kutular input{border-radius:10px}
+.kb-maske{border-radius:10px}
+.km-acik{border-radius:6px}
+.kb-birim span{border-radius:0 10px 10px 0}
+.kb-sira-satir{border-radius:6px}
+.kb-ozk-ikon{border-radius:10px}
+.kb-ozk-kapsam span{border-radius:6px}
+.kb-bant{border-radius:14px}
+.kb-ai-oneri button{border-radius:6px}
+.kk-durum .kk-ai{border-radius:6px}
+.krp-etiket span{border-radius:6px}
+.kb-medya-gez button{border-radius:10px}
+.ket-resim{border-radius:14px}
+.ket-kat span{border-radius:6px}
+.ket-cip{border-radius:6px}
+.kp-diger-bas{border-radius:6px}
+.kco-yonet{border-radius:6px}
+.kco-duzelt input{border-radius:10px}
+.kb-tasi-ara input{border-radius:10px}
+.kb-tasi-liste{border-radius:6px}
+.kb-tasi-liste button{border-radius:10px}
+.sa-logo{border-radius:14px}
+.sa-sosyal-ikon{border-radius:10px}
+.sa-bakim-durum{border-radius:14px}
+.sa-bakim-ikon{border-radius:10px}
+.kb-editor{border-radius:14px}
+.ke-arac{border-radius:14px 14px 0 0}
+.ke-arac>button{border-radius:10px}
+.ke-blok{border-radius:6px}
+.ke-blok button{border-radius:10px}
+.ke-link input{border-radius:10px}
+.ke-icerik blockquote{border-radius:0 6px 6px 0}
+.ka-hazir{border-radius:6px}
+.ka-hazir button{border-radius:10px}
+.kb-fark{border-radius:14px}
+.kb-matris-kap{border-radius:14px}
+.kb-saglik{border-radius:14px}
+.kb-entegre{border-radius:14px}
+.kb-entegre-ikon{border-radius:10px}
+.kb-log{border-radius:14px}
+.kb-giris-ikon{border-radius:10px}
+.kb-sifre [data-sifre-goster]{border-radius:10px}
+[data-kod-kutular] input{border-radius:10px}
+.frow.has-error [data-zorunlu].ket-kategori{border-radius:6px}
+.kfb-not.is-ipucu{border-radius:6px}
+.kfb-balon{border-radius:6px}
+.kb-kapi{border-radius:14px}
+.kb-eposta-onizleme{border-radius:14px}
+.kb-eposta-govde{border-radius:14px}
+.kb-eposta-dugme{border-radius:10px}
+.kb-eposta-kutu{border-radius:6px}
+.kb-teyit-durum{border-radius:6px}
+.kb-teyit-liste{border-radius:14px}
+.kb-dosya-bos{border-radius:14px}
+.kb-dosya-oge{border-radius:14px}
+.kb-dosya-ikon{border-radius:10px}
+.kb-takvim-ay{border-radius:14px}
+.kb-takvim-no{border-radius:6px}
+.kb-takvim-olay{border-radius:6px}
+.kb-takvim-hafta{border-radius:14px}
+.kb-takvim-sbas .kb-takvim-no b{border-radius:6px}
+.kb-takvim-liste{border-radius:14px}
+.kb-slayt{border-radius:14px}
+.kb-slayt-resim{border-radius:6px}
+.kb-slaytlar.is-bos .kb-slayt-liste{border-radius:14px}
+.kb-vitrin-oniz{border-radius:14px}
+.kvo-ana,.kvo-kart{border-radius:6px}
+.kvo-kart .kvo-g{border-radius:6px}
+[data-liste][data-gorunum="izgara"] tbody tr[data-satir]{border-radius:14px}
+[data-liste][data-gorunum="izgara"] td.kb-sec-hucre{border-radius:6px}
+.kb-gez-sayfa{border-radius:14px}
+.kmo-kutu{border-radius:14px}
+.kmo-logo{border-radius:6px}
+.kb-arac-diger-menu .chip{border-radius:6px}
+.kb-arac-etk{border-radius:6px}
+.kb-arac-etk button{border-radius:10px}
+.sa-form-tab .ch-cnt{border-radius:6px}
+.kb-konum-izgara{border-radius:14px}
+.kb-konum-izgara label{border-radius:10px}
+.kis-ara{border-radius:10px}
+.kis-liste{border-radius:14px}
+.kis-g{border-radius:6px}
+.kis-secili{border-radius:14px}
+.kb-isaret{border-radius:6px}
+.ket-yeni-kisi{border-radius:14px}
+.kb-tasi-ozet{border-radius:6px}
+.kb-sbag-satir{border-radius:14px}
+.ksb-ikon{border-radius:10px}
+.ksb-alan{border-radius:14px}
+[data-liste][data-kartli][data-gorunum="izgara"] tbody tr[data-satir]{border-radius:14px}
+.kb-platform-diger .kb-say{border-radius:6px}
+.kb-sv-kare{border-radius:14px}
+.ksp-ys .ksp-dk-dug{border-radius:10px}
+.kb-belge-onizleme{border-radius:14px}
+.form-sec section.pnl-card[data-liste]{border-radius:14px}
+.ft-pencere{border-radius:14px}
+.ft-izgara a{border-radius:14px}
+.fm-dolu{border-radius:14px}
+.fm-resim{border-radius:6px}
+.fm-kare{border-radius:14px}
+.fm-kapak{border-radius:6px}
+.fm-kare-bos{border-radius:14px}
+.fm-seg{border-radius:10px}
+.fm-seg button{border-radius:10px}
+.fm-havuz-oge{border-radius:14px}
+.ft-ceviri tr{border-radius:14px}
+.btn{border-radius:10px}
+.btn-sm{border-radius:10px}
+.sa-msec{border-radius:10px}
+.sa-mlink{border-radius:10px}
+.sa-mlink.is-active::before{border-radius:0 10px 10px 0}
+.sa-mlink .pl-cnt{border-radius:6px}
+.sa-sig{border-radius:10px}
+.sa-grip{border-radius:0 10px 10px 0}
+.kb-ipucu{border-radius:6px}
+@media(min-width:1025px){
+html[data-daraltma="ikon"].kb-dar .sa-mlink .pl-cnt{border-radius:6px}
+}
+.pnl-burger{border-radius:10px}
+.pnl-search input{border-radius:10px}
+.pnl-search kbd{border-radius:6px}
+.pnl-bell{border-radius:10px}
+.pnl-top-tools [data-tip]::after{border-radius:6px}
+.kb-rol-btn{border-radius:10px}
+.pnl-me{border-radius:10px}
+.pnl-menu{border-radius:14px}
+.pnl-menu a:not(.btn),.pnl-menu button:not(.btn){border-radius:10px}
+.kb-bld-say{border-radius:6px}
+.kb-bld-ico{border-radius:10px}
+.pnl-card{border-radius:14px}
+.kpi-card{border-radius:14px}
+.kpi-ico{border-radius:10px}
+.pstat{border-radius:6px}
+.etk{border-radius:6px}
+.act-ico{border-radius:10px}
+.pnl-empty .pe-ico{border-radius:10px}
+.pnl-empty .pe-tag{border-radius:6px}
+.skor{border-radius:6px}
+.kit-icindekiler{border-radius:14px}
+.kit-icindekiler a{border-radius:6px}
+.kit-renk span{border-radius:6px}
+.kit-skala-oge span{border-radius:6px}
+.kit-logo{border-radius:14px}
+.kit-logo-acik{border-radius:6px}
+.kit-okuma-metin{border-radius:14px}
+.kit-sok-kutu{border-radius:14px}
+.kit-sok pre{border-radius:6px}
+.kit-kap{border-radius:14px}
+
+/* ===== Mobil katman (390 px) — yalnız Gastro farkları ve dokunma alanı; yeni renk/radius/gölge yok ===== */
+.ptable-wrap{container-type:inline-size}
+@media(max-width:640px){
+  /* Boş durum: tablo geniş olsa da mesaj kaydırma alanının görünür genişliğinde sabit kalır */
+  .ptable-wrap .ptable tbody td:has(>.pnl-empty){padding:0;white-space:normal}
+  .ptable-wrap .pnl-empty{white-space:normal;position:sticky;left:0;box-sizing:border-box;width:100cqw;max-width:100cqw}
+  /* Dil çubuğu: beş dil 390 px'e sığsın diye satıra sarılır */
+  .kb-dil{flex-wrap:wrap;max-width:100%}
+  .kb-dil button{flex:1 1 auto;min-width:0;padding:0 10px}
+  /* Dokunma alanı */
+  .chip{min-height:32px}
+  .kb-onay-kutu{width:24px;height:24px}
+  .kb-tutamac{min-width:32px;min-height:32px}
+  .pe-tag{min-height:32px}
+  .kb-cip button{min-width:32px;min-height:32px}
+  .kb-cip-girdi input{min-height:36px}
+  .ke-blok button{min-height:32px}
+}
+
+/* ===== QA düzeltmeleri ===== */
+.kb-giris-dar-logo.kb-logo{background-image:url("dadagastro-koyu.svg")}
+.pnl-me .pm-ava{border-radius:10px}
+.pnl-menu.kb-arac-diger-menu button.chip{border-radius:6px}
+.sa-diger-menu .ch-cnt{border-radius:6px}
+@media(max-width:640px){
+  [data-liste][data-gorunum="izgara"] .ptable-wrap .pnl-empty{position:static;width:auto;max-width:100%}
+  [data-liste][data-gorunum="izgara"] tr.kb-bos-satir{min-width:0;max-width:100%}
+}
+@media(max-width:640px){
+  /* Süzgeç çubuğu: sağa yaslı nowrap satır sola taşıp kırpılıyordu; sarılır, soldan başlar */
+  /* Sabit alt kayıt çubuğu son kartı örtmesin: sayfa sonunda çubuk yüksekliği kadar pay */
+  .pnl-main:has(.kb-kaydet){padding-bottom:140px}
+  .filter-bar{flex-wrap:wrap}
+  .filter-bar.kb-arac{height:auto;min-height:60px;padding-top:10px;padding-bottom:10px}
+  .kb-arac-sag{flex-wrap:wrap;justify-content:flex-start;max-width:100%}
+  .kb-arac-sag .kb-secim{max-width:100%}
+}
+
+/* ---- logo boyu: "dada" harfleri Fit ile aynı görünür yükseklikte (Fit 32px / Gastro 27px → kutu 38px) ---- */
+.kb-logo{height:38px;width:calc(38px * var(--logo-oran,4.95))}
+
+/* ---- Dar form kartındaki tablolar: metin sütunu ≥ %55 (Fit revize.css kalıbının üstüne ince ayar) ---- */
+@container (min-width:641px){
+  .form-sec section.pnl-card[data-liste] .ptable.has-metin :is(th,td).kb-ana{min-width:0;width:1%}
+  .form-sec section.pnl-card[data-liste] .ptable.has-metin th.kb-ana{white-space:normal}
+  .form-sec section.pnl-card[data-liste] .ptable.has-metin :is(th,td).kb-dar{padding-left:12px;padding-right:12px}
+  .form-sec section.pnl-card[data-liste] .ptable.has-metin th.kb-dar{white-space:normal}
+}
+
+/* ---- tarih/saat seçici, telefonda: görünüm alanına sabit alt sayfa; Temizle/Uygula her zaman erişilebilir (bileşen JS'i yerleştirmeyi satır içi yazar, o yüzden !important) ---- */
+@media(max-width:640px){
+  .pnl-menu.kb-tarih-menu{position:fixed!important;left:12px!important;right:12px!important;top:auto!important;bottom:12px!important;width:auto!important;max-width:none!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto;overflow-x:hidden;z-index:160;overscroll-behavior:contain}
+  .kb-tarih-menu .kt-alt{position:sticky;bottom:0;z-index:1}
+}
