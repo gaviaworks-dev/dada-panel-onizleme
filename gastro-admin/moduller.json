@@ -539,7 +539,8 @@
           "ikon": "fa-wand-magic-sparkles",
           "dosya": "moduller/tarif/yemek-modu.html",
           "hazir": true,
-          "menude": false
+          "menude": false,
+          "menu_esle": "ne-pisirsem"
         },
         {
           "id": "yemek-modu-eksen",
@@ -547,7 +548,8 @@
           "ikon": "fa-sliders",
           "dosya": "moduller/tarif/yemek-modu-eksen.html",
           "hazir": true,
-          "menude": false
+          "menude": false,
+          "menu_esle": "ne-pisirsem"
         },
         {
           "id": "hazir-menuler",
@@ -644,7 +646,8 @@
           "ikon": "fa-seedling",
           "dosya": "moduller/mutfak/madde.html",
           "hazir": true,
-          "menude": false
+          "menude": false,
+          "menu_esle": "ansiklopedi"
         },
         {
           "id": "ansiklopedi-kategorisi",
@@ -668,7 +671,8 @@
           "ikon": "fa-book-open",
           "dosya": "moduller/mutfak/terim.html",
           "hazir": true,
-          "menude": false
+          "menude": false,
+          "menu_esle": "sozluk"
         },
         {
           "id": "sozluk-kategorileri",
@@ -1674,7 +1678,8 @@
           "ikon": "fa-file-lines",
           "dosya": "moduller/uye/metin-sablonu.html",
           "hazir": true,
-          "menude": false
+          "menude": false,
+          "menu_esle": "bildirim-sablonlari"
         },
         {
           "id": "duyurular",
@@ -1706,7 +1711,8 @@
           "ikon": "fa-bell-concierge",
           "dosya": "moduller/uye/sistem-bildirimleri.html",
           "hazir": true,
-          "menude": false
+          "menude": false,
+          "menu_esle": "iletisim-kayitlari"
         },
         {
           "id": "degerlendirmeler",
@@ -2457,7 +2463,8 @@
           "ikon": "fa-language",
           "dosya": "moduller/site/ceviri.html",
           "hazir": true,
-          "menude": false
+          "menude": false,
+          "menu_esle": "dil-ceviri"
         },
         {
           "id": "aktarim",

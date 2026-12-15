@@ -84,6 +84,8 @@
       var g = a.closest('.sa-mgrp'); if(g){ etkinGrup = g; g.classList.add('is-etkin'); }
     }
   });
+  /* Sapma (Gastro): menüde kendi kalemi olmayan alt sayfada menu_yaz kalemi işaretli basar; grubu açık tut */
+  if(!etkinGrup){ var st = document.querySelector('.sa-mlink.is-active'); if(st){ etkinGrup = st.closest('.sa-mgrp'); } }
 
   /* ---- gruplar: katlanır, etkin grup hep açık, durum hatırlanır (K3) ---- */
   var ayar = P.menu || {};
