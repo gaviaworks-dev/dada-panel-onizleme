@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Liste · Dada mobil kökler</title>
+<link rel="stylesheet" href="kok.css">
+<script src="kok-veri.js"></script><script src="kok.js"></script>
+</head>
+<body>
+<header class="ust"><div class="ust-ic"><a class="marka-baslik" href="index.html">Dada mobil kökler</a><nav><a href="index.html">Özet</a><a href="splash.html">Splash</a><a href="onboarding.html">Onboarding</a><a href="side-menu.html">Side menü</a><a href="ana-sayfa.html">Ana sayfa</a><a href="liste.html" aria-current="page">Liste</a><a href="detay.html">Detay</a><a href="turetme.html">Türetme tablosu</a></nav><div class="olcek">Ölçek <button data-o=".6">%60</button><button data-o=".74">%74</button><button data-o="1">%100</button></div></div></header>
+<main class="sayfa">
+<h1>Liste</h1>
+<p class="ozet">İki liste kökü var, ikisi de aynı iskeleti paylaşıyor: <b>kubbe (fotoğraf + başlık + sayaçlar) → bindirmeli panel → yapışkan araç çubuğu (arama, filtre, çipler) → eylem kartı → sonuç satırı (sayı, sıralama, görünüm) → kartlar</b>.<br>
+<b>L1 · Medya listesi</b>: kök Gourmet mekân listesi → Fit spor salonu listesi birebir bu yapıda; Gastro tarif listesi ve Diyet program listesi de aynı iskelette.<br>
+<b>L2 · Uzman listesi</b>: kök Diyet diyetisyen listesi → Fit antrenör listesi birebir bu yapıda; Gastro şef listesi ve Gourmet lezzet rehberleri de aynı kalıpta.</p>
+<div class="tablo-sar"><table class="tablo"><thead><tr><th>Bugün</th><th>Fit (web)</th><th>Gastro</th><th>Gourmet</th><th>Diyet</th></tr></thead><tbody><tr><td class="kok">Medya listesi</td><td>salonlar-v1.html: hero + branş çipleri + solda filtre paneli + kart (foto, Açık, branş, ad, konum·mesafe, puan)</td><td>/tarifler: kubbe + arama/filtre + segment + çipler + 2 sütun 4:5 ızgara + sayfalama</td><td>/mekanlar: kubbe 320 + 3 sayaç + yapışkan araç + Mekân Bul kartı + 2 sütun 4:5 ızgara + sonsuz kaydırma; harita yok</td><td>/programlar (ızgara)</td></tr><tr><td class="kok">Uzman listesi</td><td>antrenorler-v1.html: fotoğraflı coach-card + rozetler + puan + “Profili gör”</td><td>/sefler (şef kartı rayı)</td><td>—</td><td>/uzman/bul: kubbe + araç + segment Uzmanlık/Görüşme/Şehir + eşleşme kartı + uzman kartı (harf avatar, unvan·yıl, fiyat, 2 çip, ilk uygun saat, Profil + Paket seç)</td></tr></tbody></table></div>
+<section class="sira onerilen"><div class="sira-bas"><h2>L1 · A · Kubbe + iki sütunlu medya ızgarası (Gourmet kökü)</h2><span class="rozet oneri">Önerilen</span></div><p class="aciklama">Bugünkü Gourmet yapısı. Fit salon kartı Gourmet mekân kartıyla aynı anatomi: 4:5 görsel, sol üstte kategori etiketi, sağ üstte kaydet, ad, “puan · yer · fiyat” satırı, açık/kapalı + mesafe. Fit web prototipindeki sol filtre paneli mobilde filtre sayfasına (sheet) dönüşür.</p><p class="kaynak">Kaynak: <a href="https://news.airbnb.com/product-releases/airbnb-2025-summer-release/" target="_blank" rel="noopener">Airbnb 2025 yeniden tasarım</a> (görsel ağırlıklı keşif); <a href="https://www.touchlab.co/2016-2-designing-the-classpass-experience-for-android" target="_blank" rel="noopener">ClassPass liste/harita (Touchlab)</a>. Öneri: Gourmet ve Fit için sonuç satırına “Harita” görünümü eklenmesi (L1-C), ayrı bir kök değil, görünüm seçeneği olarak.</p>
+<div class="telefonlar" id="l1A" data-kok="liste1-A" data-alt="liste1.baslik"></div></section>
+<section class="sira"><div class="sira-bas"><h2>L1 · B · Tek sütun büyük kart + yüzen “Harita” düğmesi</h2><span class="rozet">Alternatif</span></div><p class="aciklama">Kartta 16:10 kaydırılabilir galeri, ad + puan, tek satır meta. Ekrana daha az öğe sığar ama görsel karar hızlanır.</p><p class="kaynak">Kaynak: Airbnb arama sonuçları (<a href="https://news.airbnb.com/product-releases/airbnb-2025-summer-release/" target="_blank" rel="noopener">Airbnb 2025 yeniden tasarım</a>).</p>
+<div class="telefonlar" id="l1B" data-kok="liste1-B" data-alt="liste1.baslik"></div></section>
+<section class="sira"><div class="sira-bas"><h2>L1 · C · Harita + sürüklenebilir liste sayfası</h2><span class="rozet">Alternatif</span></div><p class="aciklama">Konum odaklı arama: harita üstte, sonuçlar alttan çekilen sayfada. Gourmet ve Fit için A’ya ek bir görünüm olarak anlamlı; Gastro ve Diyet için anlamsız.</p><p class="kaynak">Kaynak: <a href="https://9to5google.com/2024/07/31/google-maps-bottom-bar-redesign-rolling-out/" target="_blank" rel="noopener">Google Maps alt çubuk + sheet</a>; <a href="https://www.touchlab.co/2016-2-designing-the-classpass-experience-for-android" target="_blank" rel="noopener">ClassPass liste/harita (Touchlab)</a>; <a href="https://www.marketingdive.com/news/opentable-updates-app-to-make-booking-faster/522494/" target="_blank" rel="noopener">OpenTable harita tabanlı rezervasyon</a>.</p>
+<div class="telefonlar" id="l1C" data-kok="liste1-C" data-alt="liste1.baslik"></div></section>
+<section class="sira onerilen"><div class="sira-bas"><h2>L2 · A · Uzman kartı listesi (Diyet kökü)</h2><span class="rozet oneri">Önerilen</span></div><p class="aciklama">Bugünkü Diyet yapısı. Fit antrenör kartı aynı anatomi: kare harf avatar, ad + doğrulandı, “unvan · yıl”, sağda fiyat/seans, en çok 2 etiket + “+N”, konum/görüşme satırı ve “ilk uygun saat” etiketi, Profil + Paket seç. Puan yalnız gerçek veri varsa gösterilir (Diyet’teki kural).</p><p class="kaynak">Kaynak: <a href="https://ixd.prattsi.org/2024/01/design-critique-zocdoc-ios-app/" target="_blank" rel="noopener">Zocdoc uzman listesi incelemesi</a> — uygunluk ve fiyat aynı kartta. Eşleşme kartı (“Sana uygun … bul”) Fit’in 6 soruluk antrenör bul akışının mobil karşılığı.</p>
+<div class="telefonlar" id="l2A" data-kok="liste2-A" data-alt="liste2.baslik"></div></section>
+<section class="sira"><div class="sira-bas"><h2>L2 · B · Kompakt satır + müsait saat düğmeleri</h2><span class="rozet">Alternatif</span></div><p class="aciklama">Her satırda en yakın üç saat doğrudan seçilir. Randevu dönüşümü yüksek; ama uzmanın kim olduğu daha az anlatılır.</p><p class="kaynak">Kaynak: <a href="https://ixd.prattsi.org/2024/01/design-critique-zocdoc-ios-app/" target="_blank" rel="noopener">Zocdoc uzman listesi incelemesi</a>; Doctolib (doğrulanmadı).</p>
+<div class="telefonlar" id="l2B" data-kok="liste2-B" data-alt="liste2.baslik"></div></section>
+<section class="sira"><div class="sira-bas"><h2>L2 · C · İki sütunlu profil kutuları</h2><span class="rozet">Alternatif</span></div><p class="aciklama">Ton bandı + binen avatar, ad, unvan, tek etiket, fiyat. Diyet’te ızgara görünümü olarak zaten var (DdDietitianTile); ayrı kök değil, görünüm seçeneği.</p>
+<div class="telefonlar" id="l2C" data-kok="liste2-C" data-alt="liste2.baslik"></div></section>
+
+</main>
+</body>
+</html>

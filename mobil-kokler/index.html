@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Özet · Dada mobil kökler</title>
+<link rel="stylesheet" href="kok.css">
+<script src="kok-veri.js"></script><script src="kok.js"></script>
+</head>
+<body>
+<header class="ust"><div class="ust-ic"><a class="marka-baslik" href="index.html">Dada mobil kökler</a><nav><a href="index.html" aria-current="page">Özet</a><a href="splash.html">Splash</a><a href="onboarding.html">Onboarding</a><a href="side-menu.html">Side menü</a><a href="ana-sayfa.html">Ana sayfa</a><a href="liste.html">Liste</a><a href="detay.html">Detay</a><a href="turetme.html">Türetme tablosu</a></nav><div class="olcek">Ölçek <button data-o=".6">%60</button><button data-o=".74">%74</button><button data-o="1">%100</button></div></div></header>
+<main class="sayfa">
+<h1>Dada mobil uygulamaları · ortak tasarım kökleri</h1>
+<p class="ozet">Fit, Gastro, Gourmet ve Diyet için splash, onboarding, ana sayfa, liste, detay ve side menü köklerinin statik önizlemesi. Her satırda aynı kökün dört marka sürümü yan yana duruyor. Butonlar yuvarlak değil: etiket 6px, buton 10px, kart 14px. Görseller uygulamaların kendi görselleri (Gastro, Gourmet, Diyet) ve Fit web prototipinin görselleri; kişi ve mekân adları örnektir. Canlı veri veya sunucu bağlantısı yok.</p>
+<div class="not-kutu"><b>Önemli bulgular:</b> (1) Gourmet ve Diyet kodu splash ile çekmeceyi zaten “Gastro’dan birebir” diye kuruyor; ortak kök büyük ölçüde var, Diyet’in karşılama ve sihirbazı dışarıda kalıyor. (2) Bugünkü splash’te logo sol çaprazdan gelmiyor: eğik kolaj + aşağıdan yükselen logo + soldan dolan çizgi. (3) Çekmece üç uygulamada da sağdan açılıyor. (4) Fit’in Flutter projesi yok; yalnız duyarlı web prototipi var. (5) Bugünkü radius değerleri 12 / 16 / 24; yeni kural 6 / 10 / 14.</div>
+<div class="tablo-sar"><table class="tablo"><thead><tr><th>Kök</th><th>Önerilen</th><th>Neden</th><th>Alternatifler</th></tr></thead><tbody><tr><td class="kok"><a href="splash.html">Splash</a></td><td>A · Bugünkü kolaj + sol çapraz giriş (ilk açılış ≈1,6 sn, sonrakiler ≤0,8 sn)</td><td>Kullanıcının alıştığı kolaj korunuyor, istenen “sol çapraz” hareketi ekleniyor; HIG ve Android kılavuzlarının kısa açılış önerisine yaklaşıyor.</td><td>B · Çapraz marka silmesi · C · Sistem splash + çapraz çıkış</td></tr><tr><td class="kok"><a href="onboarding.html">Onboarding</a></td><td>A · Karşılama vitrini → 4 tercih adımı → izin ön ekranı (Gastro/Gourmet kökü)</td><td>İki uygulamada zaten çalışıyor; atlanabilir; Diyet’in 12 adımı 4’e iniyor, kalan sorular ilk kullanıma erteleniyor (Duolingo verisi).</td><td>B · 3 kartlık tanıtım · C · Önce dene, sonra kaydol (A’ya alt sayfa olarak eklenebilir)</td></tr><tr><td class="kok"><a href="side-menu.html">Side menü</a></td><td>A · Bugünkü sağdan çekmece + “Dada ailesi” geçiş bloğu</td><td>Yapı ve yön korunuyor; dört uygulama tek ekosistem olarak görünüyor. Ana gezinme alt menüde olduğu için çekmece ikincil kalıyor (HIG / M3 ile uyumlu).</td><td>B · Soldan çekmece · C · Çekmece yok, Profil’de “daha fazla”</td></tr><tr><td class="kok"><a href="ana-sayfa.html">Ana sayfa</a></td><td>Markaya özel: Gastro A, Gourmet B, Diyet C, <b>Fit C (Bugün paneli)</b></td><td>Fit günlük takip uygulaması; Diyet ile aynı iskelet iki uygulamanın köprüsünü güçlendiriyor.</td><td>A · Kısa hero + raylar · B · Uzun hero + arama · C · Bugün paneli</td></tr><tr><td class="kok"><a href="liste.html">Liste</a></td><td>L1 · Gourmet mekân listesi (Fit salon) · L2 · Diyet uzman listesi (Fit antrenör)</td><td>Kullanıcının bildiği iki kart anatomisi; Gourmet ve Fit için “Harita” görünümü ek seçenek.</td><td>L1: tek sütun büyük kart, harita + liste · L2: saat düğmeli satır, iki sütun kutular</td></tr><tr><td class="kok"><a href="detay.html">Detay</a></td><td>D1 · Gourmet mekân detayı (Fit salon) · D2 · Diyet uzman profili (Fit antrenör)</td><td>Kapak + özet şeridi + yapışkan sekmeler + sabit alt eylem; dönüşüm eylemi her an görünür.</td><td>D1: galeri + çapalar, rezervasyon öncelikli · D2: saat öncelikli, sekmeli banner profil</td></tr></tbody></table></div>
+<p class="ozet" style="margin-top:18px">Diğer sayfalar: <a href="turetme.html">türetme tablosu</a> · <a href="https://github.com/gaviaworks-dev/dada-panel-onizleme/blob/main/mobil-kokler/docs/durum.md">docs/durum.md</a> (bulunan klasörler ve ekran listesi) · <a href="https://github.com/gaviaworks-dev/dada-panel-onizleme/blob/main/mobil-kokler/docs/kokler.md">docs/kokler.md</a> · <a href="https://github.com/gaviaworks-dev/dada-panel-onizleme/blob/main/mobil-kokler/docs/referanslar.md">docs/referanslar.md</a></p>
+<section class="sira"><div class="sira-bas"><h2>Örnek: önerilen splash, dört marka</h2><span class="rozet oneri">Önerilen</span><button class="tekrar" data-tekrar="ozSplash">Tekrar oynat</button></div>
+<div class="telefonlar" id="ozSplash" data-kok="splash-capraz" data-alt=""></div></section>
+<section class="sira"><div class="sira-bas"><h2>Örnek: ortak side menü, dört marka</h2><span class="rozet oneri">Önerilen</span></div>
+<div class="telefonlar" id="ozMenu" data-kok="menu-A" data-alt=""></div></section>
+
+</main>
+</body>
+</html>

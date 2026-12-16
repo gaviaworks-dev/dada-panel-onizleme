@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Splash · Dada mobil kökler</title>
+<link rel="stylesheet" href="kok.css">
+<script src="kok-veri.js"></script><script src="kok.js"></script>
+</head>
+<body>
+<header class="ust"><div class="ust-ic"><a class="marka-baslik" href="index.html">Dada mobil kökler</a><nav><a href="index.html">Özet</a><a href="splash.html" aria-current="page">Splash</a><a href="onboarding.html">Onboarding</a><a href="side-menu.html">Side menü</a><a href="ana-sayfa.html">Ana sayfa</a><a href="liste.html">Liste</a><a href="detay.html">Detay</a><a href="turetme.html">Türetme tablosu</a></nav><div class="olcek">Ölçek <button data-o=".6">%60</button><button data-o=".74">%74</button><button data-o="1">%100</button></div></div></header>
+<main class="sayfa">
+<h1>Splash · açılış</h1>
+<p class="ozet">Ortak kök: dört uygulamada aynı açılış. Yalnız logo, marka rengi ve kolajdaki görseller değişir. Gastro, Gourmet ve Diyet kodunda açılış zaten aynı bileşen (<code>DgSplashCollage</code> / <code>GmSplashCollage</code> / <code>DdSplash</code>, Diyet’te yorum satırı “Gastro’nun birebir kopyası” diyor). Fit’in mobil uygulaması yok; Fit bu kökten doğrudan türer.</p>
+<div class="not-kutu"><b>Bulgu:</b> Kodda logo “sol çaprazdan” gelmiyor. Bugünkü açılış −6° eğik, üç sütunlu, kayan fotoğraf kolajı; logo ortada 8px aşağıdan yükselerek beliriyor; soldan gelen tek öğe en alttaki 4px marka çizgisi (1,8 sn’de soldan sağa doluyor). Toplam 2,25 sn. Aşağıda bugünkü hâl ile “sol çapraz giriş” önerisi yan yana.</div>
+<div class="tablo-sar"><table class="tablo"><thead><tr><th>Bugün</th><th>Fit</th><th>Gastro</th><th>Gourmet</th><th>Diyet</th></tr></thead><tbody><tr><td class="kok">Açılış</td><td>Yok (web prototip)</td><td>Eğik kolaj + logo fade-up + alt çizgi · 2,25 sn<br><small>features/onboarding/screens/splash_screen.dart</small></td><td>Gastro ile aynı · hedef /kesfet<br><small>core/widgets/shell/gm_splash_collage.dart</small></td><td>Gastro ile aynı · üye 600 ms sonra /bugun<br><small>core/widgets/patterns/dd_splash.dart</small></td></tr><tr><td class="kok">Zemin / ışık</td><td>—</td><td>#211E16 + sol üstte marka ışığı</td><td>aynı</td><td>aynı</td></tr><tr><td class="kok">Hareketi azalt</td><td>—</td><td>var</td><td>var (450 ms, animasyonsuz)</td><td>var</td></tr></tbody></table></div>
+<section class="sira"><div class="sira-bas"><h2>Bugünkü açılış: eğik kolaj, logo aşağıdan</h2><span class="rozet mevcut">Bugün kodda</span><button class="tekrar" data-tekrar="sp0">Tekrar oynat</button></div><p class="aciklama">Kolaj −6° eğik, sütunlar 3,6 sn boyunca dikey kayıyor; logo 200 ms gecikmeyle yükseliyor; marka çizgisi alttan soldan sağa doluyor.</p>
+<div class="telefonlar" id="sp0" data-kok="splash-mevcut" data-alt=""></div></section>
+<section class="sira onerilen"><div class="sira-bas"><h2>A · Sol çapraz giriş: kolaj ve logo sol alttan, −6° ekseninde</h2><span class="rozet oneri">Önerilen</span><button class="tekrar" data-tekrar="spA">Tekrar oynat</button></div><p class="aciklama">Bugünkü kolaj aynen kalır; yalnız giriş hareketi değişir: kolaj ve logo sol alttan −6° eksenini izleyerek gelir, ince bir marka bandı aynı açıyla soldan geçer. İlk açılışta tam (≈1,6 sn), sonraki açılışlarda yalnız logo ve çizgi (≤0,8 sn). Mevcut bileşene en küçük değişiklik.</p><p class="kaynak">Kaynak: <a href="https://developer.apple.com/design/human-interface-guidelines/launching" target="_blank" rel="noopener">Apple HIG · Launching</a> — açılış hızlı olmalı, splash gerekiyorsa onboarding başında gösterilmeli; <a href="https://developer.android.com/develop/ui/views/launch/splash-screen" target="_blank" rel="noopener">Android SplashScreen API</a> — ikon animasyonu ≤1000 ms, çıkış animasyonu serbest. Ödüllü bir uygulamada belgelenmiş çapraz açılış örneği bulunamadı; bu hareket markaya özgü.</p>
+<div class="telefonlar" id="spA" data-kok="splash-capraz" data-alt=""></div></section>
+<section class="sira"><div class="sira-bas"><h2>B · Çapraz marka silmesi (wipe)</h2><span class="rozet">Alternatif</span><button class="tekrar" data-tekrar="spB">Tekrar oynat</button></div><p class="aciklama">Koyu zemin üzerinde marka rengi eğik bir panel soldan ekranı süpürür, logo ve slogan aynı yönden gelir. Fotoğraf yüklemesi gerektirmez, en hızlı açılır (≈1 sn). Kolaj kaybolur; marka anı daha sade.</p><p class="kaynak">Kaynak: <a href="https://developer.android.com/develop/ui/views/launch/splash-screen" target="_blank" rel="noopener">Android SplashScreen API</a> (çıkış animasyonu özelleştirmesi). Kolaj bağımlılığı olmadığı için çevrimdışı ilk açılışta da aynı görünür.</p>
+<div class="telefonlar" id="spB" data-kok="splash-silme" data-alt=""></div></section>
+<section class="sira"><div class="sira-bas"><h2>C · Sistem splash (düz renk + amblem) + çapraz çıkış</h2><span class="rozet">Alternatif</span><button class="tekrar" data-tekrar="spC">Tekrar oynat</button></div><p class="aciklama">iOS/Android’in yerel açılış ekranı: düz marka rengi ve amblem; uygulama hazır olunca panel sol üst köşeye doğru çapraz kapanır ve iskelet ana sayfa görünür. Platform kılavuzlarına en uygun; “alıştırdığımız” kolaj kaybolur.</p><p class="kaynak">Kaynak: <a href="https://developer.apple.com/design/human-interface-guidelines/launching" target="_blank" rel="noopener">Apple HIG · Launching</a> (“launch screen isn’t a branding opportunity”); <a href="https://developer.android.com/develop/ui/views/launch/splash-screen" target="_blank" rel="noopener">Android SplashScreen API</a>. Google Maps ve Gmail gibi araç uygulamaları bu yolu kullanıyor.</p>
+<div class="telefonlar" id="spC" data-kok="splash-sistem" data-alt=""></div></section>
+
+</main>
+</body>
+</html>
