@@ -2022,3 +2022,13 @@ body.kb-giris-sayfa{min-height:100vh;margin:0;display:grid;grid-template-columns
 .kb-kart-sec:not(.is-kutu):not(.is-alt-alta){grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 .kyc-ad i{margin-right:8px;width:1.1em;text-align:center}
 .kb-kart-sec:not(.is-kutu):not(.is-alt-alta):has(> label:nth-child(odd):last-child){grid-template-columns:minmax(0,1fr)} /* ölçülmeden önce tek sayıda kart: alt alta (yalnız kart kalmasın) */
+
+/* KURAL (2026-12-16) · sekmeler tek satır, yatay kaydırmalı: iki satıra kırılmaz, "Diğer" menüsüne saklanmaz (tema dosyaları da ezemez) */
+.sa-form-tabs,.chips[role=tablist],.kb-dil,[role=tablist]{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;max-width:100%}
+.sa-form-tabs::-webkit-scrollbar,.chips[role=tablist]::-webkit-scrollbar,.kb-dil::-webkit-scrollbar,[role=tablist]::-webkit-scrollbar{display:none}
+.sa-form-tabs>*,.chips[role=tablist]>*,.kb-dil>*,[role=tablist]>*{flex:0 0 auto!important;white-space:nowrap}
+/* satır düzenleme çekmecesi: dil şeridi yalnız düğmeler; görsel kutusu dar çekmecede telefondaki yerleşimle */
+.kb-kap-dil[data-sf-dil-bas]::after{content:none}
+/* sıralı tablo: tbody[data-siralanir] tablo gövdesi kalır (genel [data-siralanir]{display:flex} kuralı sütunları kaydırıyordu) */
+tbody[data-siralanir]{display:table-row-group}
+.kb-cekmece .fm-dolu{grid-template-columns:96px minmax(0,1fr)}.kb-cekmece .fm-dolu .kg-acts{grid-column:1/-1;justify-content:flex-start}

@@ -559,30 +559,14 @@
     document.addEventListener('kb-liste-suzuldu', yap, true);
     yap(); })();
 
-  /* KURAL · sekme taşması: sekmeler satıra sığmıyorsa kesilmez, kaymaz; sığmayanlar sondaki "Diğer" menüsüne girer (araç satırındaki
-     kuralın aynısı). Seçili sekme her zaman görünür kalır. Pencere boyu, yazı tipi ya da sekme değişince yeniden ölçülür. */
-  var sdNo = 0;
+  /* KURAL (2026-12-16) · sekmeler iki satıra kırılmaz ve "Diğer" menüsüne saklanmaz: tek satır, yatay kaydırmalı.
+     Seçili sekme görünür alana kaydırılır (telefonda da her sekme parmakla kaydırılarak bulunur). */
   function sekmeSigdir(T){
-    var tabs = Array.prototype.filter.call(T.children, function(x){ return x.classList.contains('sa-form-tab') && !x.classList.contains('sa-diger-btn'); });
-    var dig = T.querySelector(':scope > .sa-form-diger');
-    tabs.forEach(function(x){ x.classList.remove('is-tasan'); }); if(dig) dig.hidden = true;
-    if(!T.getClientRects().length) return;
-    function tasiyor(){ var r = T.getBoundingClientRect(), sag = r.right - parseFloat(getComputedStyle(T).paddingRight) + 1, son = null;
-      Array.prototype.forEach.call(T.children, function(x){ if(!x.hidden && x.offsetWidth && !x.classList.contains('is-tasan')) son = x; }); return son && son.getBoundingClientRect().right > sag; }
-    if(!tasiyor()) return;
-    if(!dig){
-      var id = 'kbSekDiger' + (++sdNo); dig = document.createElement('div'); dig.className = 'sa-form-diger';
-      dig.innerHTML = '<button type="button" class="sa-form-tab sa-diger-btn" data-acilir="' + id + '" aria-haspopup="menu" aria-expanded="false">Diğer<span class="sd-say"></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="pnl-menu sa-diger-menu" id="' + id + '" role="menu"></div>';
-      T.appendChild(dig);
-      dig.querySelector('.pnl-menu').addEventListener('click', function(e){ var b = e.target.closest('[data-sekme-hedef]'); if(!b) return; var h = T.querySelector('.sa-form-tab[data-panel="' + b.dataset.sekmeHedef + '"]'); if(h){ h.click(); setTimeout(function(){ sekmeSigdir(T); }, 0); } });
-    }
-    dig.hidden = false;
-    var gor = tabs.filter(function(x){ return !x.hidden && x.offsetWidth; });
-    for(var i = gor.length - 1; i >= 0 && tasiyor(); i--){ if(gor[i].classList.contains('is-on')) continue; gor[i].classList.add('is-tasan'); }
-    var tas = tabs.filter(function(x){ return x.classList.contains('is-tasan'); });
-    dig.querySelector('.sd-say').textContent = tas.length;
-    dig.querySelector('.pnl-menu').innerHTML = tas.map(function(x){ return '<button type="button" role="menuitem" data-sekme-hedef="' + x.dataset.panel + '">' + x.innerHTML + '</button>'; }).join('');
-    dig.querySelector('.sa-diger-btn').classList.toggle('has-error', tas.some(function(x){ return x.classList.contains('has-error'); }));
+    var dig = T.querySelector(':scope > .sa-form-diger'); if(dig) dig.remove();
+    Array.prototype.forEach.call(T.querySelectorAll('.is-tasan'), function(x){ x.classList.remove('is-tasan'); });
+    var on = T.querySelector(':scope > .sa-form-tab.is-on'); if(!on || T.scrollWidth <= T.clientWidth) return;
+    var r = T.getBoundingClientRect(), o = on.getBoundingClientRect();
+    if(o.left < r.left + 16) T.scrollLeft += o.left - r.left - 16; else if(o.right > r.right - 16) T.scrollLeft += o.right - r.right + 16;
   }
   window.kbSekmeSigdir = function(){ document.querySelectorAll('.sa-form-tabs').forEach(sekmeSigdir); };
   (function(){ var b_; function yap(){ clearTimeout(b_); b_ = setTimeout(window.kbSekmeSigdir, 40); }

@@ -8,11 +8,11 @@
 <title>Yasal metin düzenle · DadaGourmet Yönetim Paneli</title>
 <link rel="stylesheet" href="../../assets/vendor/fontawesome-6.5.2/css/all.min.css?v=c84e8169">
 <link rel="stylesheet" href="../../tema/dadagourmet.css?v=cb57b5a9" data-tema>
-<link rel="stylesheet" href="../../cekirdek/css/kabuk.css?v=8c2a8af7">
-<link rel="stylesheet" href="../../cekirdek/css/bilesen.css?v=6f3aa5ac">
+<link rel="stylesheet" href="../../cekirdek/css/kabuk.css?v=f5fb9eb7">
+<link rel="stylesheet" href="../../cekirdek/css/bilesen.css?v=7c016c61">
 <link rel="stylesheet" href="../../cekirdek/css/tarih-sec.css?v=a6ecda4a">
 <link rel="stylesheet" href="../../cekirdek/css/revize.css?v=df9a4387">
-<link rel="stylesheet" href="../../cekirdek/css/gourmet-olcu.css?v=a4fbdbdc">
+<link rel="stylesheet" href="../../cekirdek/css/gourmet-olcu.css?v=baa6bca4">
 <!--P:bas--><script src="../js/kayit.js?v=9fa7b2ca"></script><script src="../js/erken.js?v=2cbfb3f6"></script><!--/P:bas-->
 </head>
 <body data-sayfa="yasal-metinler.duzenle" data-menu-ust="yasal-metinler.liste">
@@ -37,13 +37,8 @@
   <div class="form-layout">
   <section class="pnl-card" id="ymForm" data-form data-sekmeli data-zorunlu-kayit="yasal-metinler.metin" aria-label="Yasal metin formu">
     <div class="kb-form-bas">
-      <div class="kb-dil" role="group" aria-label="İçerik dili">
-        <button type="button" class="is-on" aria-pressed="true">TR · Türkçe</button>
-        <button type="button" disabled title="Çeviri ekranları sonraki aşamada">EN<span class="kd-etk">Sonraki aşama</span></button>
-        <button type="button" disabled title="Çeviri ekranları sonraki aşamada">AR<span class="kd-etk">Sonraki aşama</span></button>
-        <button type="button" disabled title="Çeviri ekranları sonraki aşamada">DE<span class="kd-etk">Sonraki aşama</span></button>
-      </div>
-      <span class="kfb-not"><i class="fa-solid fa-language" aria-hidden="true"></i>Dil seçici ad, kısa açıklama, metin, değişiklik özeti ve SEO alanlarını birlikte değiştirir; sürüm numarası, yürürlük tarihi ve onay ayarı bütün dillerde ortaktır. Denetimsiz çeviri yayımlanmaz.</span>
+      <div class="kb-dil" role="group" aria-label="İçerik dili" data-ft-dil><button type="button" class="is-on" aria-pressed="true" data-dil="tr" data-ad="Türkçe">TR · Türkçe<span class="fd-nokta"></span></button><button type="button" aria-pressed="false" data-dil="en" data-ad="İngilizce">EN<span class="fd-nokta"></span></button><button type="button" aria-pressed="false" data-dil="de" data-ad="Almanca">DE<span class="fd-nokta"></span></button><button type="button" aria-pressed="false" data-dil="ru" data-ad="Rusça">RU<span class="fd-nokta"></span></button><button type="button" aria-pressed="false" data-dil="es" data-ad="İspanyolca">ES<span class="fd-nokta"></span></button></div>
+      <span class="kfb-not"><i class="fa-solid fa-language" aria-hidden="true"></i>Dil seçici ad, kısa açıklama, metin, değişiklik özeti ve SEO alanlarını birlikte değiştirir; sürüm numarası, yürürlük tarihi ve onay ayarı bütün dillerde ortaktır. Denetimsiz çeviri yayımlanmaz; noktalar dilin dolu/taslak durumunu gösterir.</span>
     </div>
 
     <div class="sa-form-tabs" role="tablist" aria-label="Düzenleme sekmeleri">
@@ -87,6 +82,7 @@
 
     <!-- ================= SÜRÜM VE ONAY ================= -->
     <div class="sa-form-panel" id="pSurum" role="tabpanel" hidden>
+      <div class="form-sec"><div class="form-sec-tt"><i class="fa-solid fa-id-card" aria-hidden="true"></i>Künye</div><div class="form-grid kb-iki-sutun"><div class="frow"><label for="fa501">Belge anahtarı <span class="req">*</span></label><input class="finput" id="fa501" type="text" data-alan-id="fa501" value="kvkk-aydinlatma" data-zorunlu data-zorunlu-metin="Belge anahtarı zorunlu."><span class="fhint">Küçük harf ve tire; yayından sonra değişmez</span><div class="ferr"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>Belge anahtarı zorunlu.</div></div><div class="frow"><span class="flabel">Tür</span><div class="kb-secim is-dolu" data-deger="aydinlatma" data-bos="Seçin"><button type="button" class="kb-secim-btn" data-acilir="ksfa503" aria-expanded="false" aria-haspopup="listbox" aria-label="Tür"><span class="ks-deger">Aydınlatma metni</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="pnl-menu kb-secim-menu" id="ksfa503"><div class="kb-secim-liste" role="listbox"><button type="button" data-deger="sozlesme" data-ad="Sözleşme">Sözleşme</button><button type="button" data-deger="politika" data-ad="Politika">Politika</button><button type="button" data-deger="aydinlatma" data-ad="Aydınlatma metni" class="is-sec">Aydınlatma metni</button><button type="button" data-deger="riza" data-ad="Açık rıza metni">Açık rıza metni</button><button type="button" data-deger="bilgi" data-ad="Bilgilendirme">Bilgilendirme</button></div></div></div></div><div class="frow"><label for="fa504">Sıra</label><input class="finput" id="fa504" type="number" data-alan-id="fa504" value="3"><span class="fhint">Yasal metinler listesindeki ve footer’daki sıra</span></div></div><div class="form-grid"><div class="frow kb-tam"><div class="toggle-row"><span>Kullanıcı kabulü gerekli<small>Açıksa üye bu sürümü onaylamadan devam edemez; onaylar Onay Kayıtları’na düşer</small></span><label class="toggle"><input type="checkbox" checked aria-label="Kullanıcı kabulü gerekli"><span class="toggle-track"></span><span class="toggle-thumb"></span></label></div></div></div></div>
       <div class="form-sec" data-yeni-gizle>
         <div class="form-sec-tt"><i class="fa-solid fa-code-branch" aria-hidden="true"></i>Değişiklik Türü<span class="fs-ek">Yayındaki sürüm 1.3</span></div>
         <div class="kb-kart-sec" role="radiogroup" aria-label="Değişiklik türü">
@@ -216,12 +212,12 @@
 </main>
 </div>
 <script src="../../cekirdek/js/kabuk.js?v=f0fd840f"></script>
-<script src="../../cekirdek/js/bilesen.js?v=49e503fb"></script>
+<script src="../../cekirdek/js/bilesen.js?v=862ac2c6"></script>
 <script src="../../cekirdek/js/tarih-sec.js?v=c3b8e0f0"></script>
-<script src="../../cekirdek/js/form.js?v=7e8bab39"></script>
-<script src="../../cekirdek/js/alan.js?v=ca395688"></script>
+<script src="../../cekirdek/js/form.js?v=cf292fa2"></script>
+<script src="../../cekirdek/js/alan.js?v=b840e6b5"></script>
 <script src="../../cekirdek/js/kirp.js?v=447f1307"></script>
 <script src="../../assets/vendor/tiptap-2.27.3/tiptap.min.js?v=cfbc905d"></script>
-<script src="../../cekirdek/js/editor.js?v=edec47e8"></script>
+<script src="../../cekirdek/js/editor.js?v=33aa3aa3"></script>
 </body>
 </html>

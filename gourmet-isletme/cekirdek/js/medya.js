@@ -8,6 +8,8 @@
   'use strict';
   var YENI = /[?&]yeni=1/.test(location.search), SAY = 0;
   function her(s, f, k){ Array.prototype.forEach.call((k || document).querySelectorAll(s), f); }
+  /* çekmece/pencere içinde de kurulsun: kbKurucu varsa ona kaydedilir (kbAc → kbKur) */
+  function kur(s, f){ if (window.kbKurucu) window.kbKurucu(s, f); else her(s, f); }
   function bildir(m){ if (window.kbBildir) window.kbBildir(m); }
   function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function boyut(b){ return b >= 1048576 ? (b / 1048576).toLocaleString('tr', { maximumFractionDigits: 1 }) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
@@ -55,7 +57,7 @@
   }
 
   /* ---------- tek görsel ---------- */
-  her('[data-ft-gorsel]', function(K){
+  kur('[data-ft-gorsel]', function(K){
     var ad = K.getAttribute('data-ad') || 'Görsel', havuz = K.hasAttribute('data-havuz'), olcu = K.getAttribute('data-olcu'), kim = 'fmG' + (++SAY);
     var hv = havuz ? '<button type="button" class="btn btn-ghost btn-sm" data-fm-havuz>' + ik('fa-photo-film') + 'Havuzdan Seç</button>' : '';
     K.innerHTML = '<div class="kb-yukle fm-bos">' + ik('fa-cloud-arrow-up') + '<b>' + esc(ad) + ' görselini sürükleyin ya da seçin</b><span>JPG, PNG ya da WEBP · en fazla ' + SINIR + ' MB' + (olcu ? ' · önerilen en az ' + esc(olcu) : '') + '</span><div class="kg-acts"><button type="button" class="btn btn-acc btn-sm" data-fm-yukle>' + ik('fa-upload') + 'Bilgisayardan Yükle</button>' + hv + '</div></div>'
@@ -76,7 +78,7 @@
   });
 
   /* ---------- galeri (kareler) ---------- */
-  her('[data-ft-kareler]', function(K){
+  kur('[data-ft-kareler]', function(K){
     var ad = K.getAttribute('data-ad') || 'Görseller', havuz = K.hasAttribute('data-havuz'), kapakli = !K.hasAttribute('data-kapaksiz');
     K.innerHTML = '<div class="fm-kare-liste"></div><p class="fm-kare-bos">' + ik('fa-images') + 'Henüz görsel yok. Sürükleyip bırakın ya da aşağıdan ekleyin.</p>'
       + '<div class="fm-kare-alt">' + (havuz ? '<button type="button" class="btn btn-ghost btn-sm" data-fm-havuz>' + ik('fa-photo-film') + 'Havuzdan Ekle</button>' : '') + '<button type="button" class="btn btn-ghost btn-sm" data-fm-yukle>' + ik('fa-upload') + 'Yükle</button><span class="fm-say" aria-live="polite"></span></div>'
@@ -116,7 +118,7 @@
   });
 
   /* ---------- video: kaynak seçimi ve bağlantı denetimi ---------- */
-  her('[data-ft-video]', function(K){
+  kur('[data-ft-video]', function(K){
     her('[data-fm-seg]', function(b){ b.addEventListener('click', function(){
       var h = b.getAttribute('data-fm-seg');
       her('[data-fm-seg]', function(x){ x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }, K);
@@ -137,7 +139,7 @@
   /* ---------- içerik dili ---------- */
   her('[data-ft-dil]', function(B){
     var form = B.closest('[data-form]') || document, akt = 'tr', D = {}, YAYIN = { tr: true }, kilit = false;
-    var CEV = /başlık|^ad$|adı$|^ad |açıklama|özet|metin|içerik|uyarı|ipucu|talimat|^not|soru|yanıt|slogan|tanıtım|hakkında|nasıl|alt yazı|altyazı|anahtar kelime/i;
+    var CEV = /başlı[kğ]|^ad$|adı$|^ad |açıklama|özet|metin|içerik|uyarı|ipucu|talimat|^not|soru|yanıt|slogan|tanıtım|hakkında|nasıl|alt yazı|altyazı|anahtar kelime/i;
     function etiket(el){ var r = el.closest('.frow'); var l = r && r.querySelector('label, .flabel'); return l ? l.textContent.replace(/\s+/g, ' ').trim() : ''; }
     var A = [];
     her('#pDetay input.finput[type=text], #pDetay textarea.ftext, #pDetay .ke-alan, #pSeo input.finput[type=text], #pSeo textarea.ftext', function(el){
