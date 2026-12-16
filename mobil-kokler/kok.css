@@ -276,7 +276,8 @@ table.tablo{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
 .uz-ust .fiyat{margin-left:auto;text-align:right;align-self:flex-start}
 .uz-ust .fiyat b{font-weight:800;font-size:16px;justify-content:flex-end}
 .uz-etiket{display:flex;gap:6px;margin:14px 0 10px;flex-wrap:wrap}
-.uz-meta{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--slate)}
+.uz-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:14px;color:var(--slate)}
+.uz-meta>span{white-space:nowrap}
 .uz-meta i{color:var(--m-derin);margin-right:4px}
 .uz-meta .musait{margin-left:auto;background:var(--m-tint);color:var(--m-derin);font-weight:800;font-size:12.5px;padding:5px 8px;border-radius:var(--r-etiket)}
 .uz-dugme{display:flex;gap:10px;margin-top:14px}
@@ -499,3 +500,5 @@ table.tablo{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
 .mz-giris small{display:block;font-size:12.5px;color:var(--slate);margin-top:2px}
 .vurgu-cerceve{outline:3px solid var(--sari);outline-offset:3px}
 .ekran i.fa-solid,.ekran i.fa-brands,.ekran i.fa-regular{flex-shrink:0}
+/* Dikey akışlı kâğıtlarda öğeler sıkışmasın (taşan kısım ekranın altından kesilir) */
+.ls-kagit>*,.dt-kagit>*,.eg-kagit>*,.mz-kagit>*,.ses-govde>*,.tr-kagit>*,.ck-nav>*,.iz-maddeler>*{flex-shrink:0}
