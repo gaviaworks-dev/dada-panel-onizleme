@@ -76,7 +76,7 @@ gastro:{
   adimlar:['Damak zevkin','Beslenme','Beceri seviyen','İlgi alanların'],
   menu:{
     misafir:'Tariflerini kaydetmek ve paylaşmak için giriş yap.',
-    profil:{ad:'Elif Demir',harf:'E',alt:'Kıdemli Yamak',altIk:'fa-fire-burner'},
+    profil:{ad:'Elif Demir',harf:'E',alt:'Mutfak Meraklısı',altIk:'fa-fire-burner'},uyeOl:'Kayıt Ol',
     kisayol:[['fa-book-open','Tariflerim',1],['fa-cart-shopping','Alışveriş Listem',1],['fa-boxes-stacked','Kilerim',1],['fa-bookmark','Kaydettiklerim',1]],
     bloklar:[[['fa-house','Ana Sayfa',{on:1}],['fa-book-open','Tarifler'],['fa-play','Gastro TV',{grup:1}],['fa-wand-magic-sparkles','Mutfak Asistanı',{grup:1}],['fa-lightbulb','Püf Noktaları'],['fa-mortar-pestle','Mutfak Sırları',{grup:1}]],
              [['fa-user','Hesabım',{grup:1}],['fa-comment-dots','Görüş Bildir']]],

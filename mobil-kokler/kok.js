@@ -48,7 +48,7 @@ function cekmece(m,uye){const c=m.menu,p=c.profil;
   const kul=uye
     ?`<div class="ck-profil"><span class="avatar">${p.harf}</span><div class="ad"><b>${p.ad}</b><span>${fa(p.altIk)} ${p.alt}</span></div><span class="git">Profilim ${fa('fa-chevron-right')}</span></div>
       <div class="ck-kisa">${c.kisayol.map(k=>`<div class="${k[2]?'kalin':''}">${fa(k[0])}${k[1]}</div>`).join('')}</div>`
-    :`<div class="ck-misafir"><b>Merhaba</b><p>${c.misafir}</p><div class="ikili"><div class="btn sm ana">Giriş Yap</div><div class="btn sm">Üye Ol</div></div></div>`;
+    :`<div class="ck-misafir"><b>Merhaba</b><p>${c.misafir}</p><div class="ikili"><div class="btn sm ana">Giriş Yap</div><div class="btn sm">${c.uyeOl||'Üye Ol'}</div></div></div>`;
   const satir=s=>{const o=s[2]||{};return `<div class="${o.grup?'ck-grup ':''}ck-satir ${o.on?'on':''}"><span class="ic">${fa(s[0])}</span>${s[1]}${o.pro?`<span class="pro">${fa('fa-crown')} Pro</span>`:''}${o.grup?`<span class="ok">${fa('fa-chevron-down')}</span>`:''}</div>`;};
   const bloklar=c.bloklar.map((b,i)=>`<div class="ck-blok">${b.filter(s=>uye||s[1]!=='Hesabım').map(satir).join('')}</div>`).join('');
   const vurgu=c.vurgu.length?`<div class="ck-vurgu">${c.vurgu.map(v=>`<div class="v"><span class="ik">${fa(v[0])}</span><div><b>${v[1]}</b><small>${v[2]}</small></div>${fa('fa-chevron-right')}</div>`).join('')}</div>`:'';

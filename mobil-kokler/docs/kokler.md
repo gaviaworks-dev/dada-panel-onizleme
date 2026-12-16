@@ -81,4 +81,8 @@ Marka başına kısayollar:
   - Kod (1.0.1): akordeon gruplar (Gastro TV, Mutfak Asistanı, Mutfak Sırları).
   - HTML V4: düz liste (Videolar, Ne Pişirsem?, Dolapta Ne Var?, Tabaktan Tarif).
   - Golden 41: eski kısayollar (Kaydettiklerim · Tariflerim · Bildirimler).
+- **Gastro simülatör:**
+  - Çekmece kodla birebir: Mutfak Meraklısı; misafirde Giriş Yap / Kayıt Ol.
+  - Karşılama ve bildirim izni aynı iskelette.
+  - İçerik ekranları (ana, tarifler, tarif, şefler, şef, tercihler) yerel API istediği için "Bağlantı yok" ya da "Bir şeyler ters gitti" verdi. Bu ekranlarda golden kullanıldı.
 - **Gourmet:** kod, simülatör ve HTML tutarlı (yalnız mock adlar farklı).

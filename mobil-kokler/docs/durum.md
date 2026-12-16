@@ -131,7 +131,9 @@ Yöntem:
 - Splash: `simctl` ekran kaydından kare alındı.
 - Gastro (dg-r3-yerlesim):
   - Geçici kopyada SwiftPM kapatılarak (`enable-swift-package-manager: false`, yalnız kopyada) CocoaPods ile derlendi.
-  - Sonucu `index.html` sayfasındaki kaynak tablosunda yazıyor.
+  - Derleme başarılı.
+  - Ekranlar `BASLANGIC` açılış rotasıyla, çekmece kopyaya eklenen geçici bir test dosyasıyla çekildi.
+  - İçerik ekranları yerel API'yi beklediği için hata ekranı verdi; API ve sunucular çalıştırılmadı.
   - Simülatörden alınamayan ekranlarda projedeki golden PNG'leri kullanıldı.
 - HTML prototipler (Gastro V4, Gourmet, Diyet) yerel sunucuda 390×844 açılıp çekildi.
 
