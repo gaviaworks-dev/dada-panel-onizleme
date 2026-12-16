@@ -49,7 +49,7 @@
   /* Klon kart (16 Ara, 2. tur; her sayfada native): listenin İLK organik kartı kopyalanır, görseli, başlığı, özeti ve bağları kreatifle
      değişir; kayıt kimliği, kaydet/beğen düğmeleri ve organik meta (etiket, puan, seviye, avatar) kopyadan çıkar. Böylece native kart
      hangi listede olursa olsun o listenin kartı gibi görünür (Gastro "native = organik kart anatomisi"). Organik kart yoksa konsept kartı. */
-  var ATIL = /(^|-)(save|kaydet|fav|favori|like|begen|badge|rozet|chip|tag|tags|pill|stat|stats|meta|rating|puan|avatar|pips|level|seviye|lv\d|ex-level|ex-tags|count|sayac|partner|brans|bilgi|status|durum|fiyat|foto|actions|dist)($|-)/;
+  var ATIL = /(^|-)(save|kaydet|fav|favori|like|begen|badge|rozet|chip|tag|tags|pill|stat|stats|meta|rating|puan|avatar|pips|level|seviye|lv\d|ex-level|ex-tags|count|sayac|partner|brans|status|durum|fiyat|actions|dist)($|-)/;
   function atilirMi(e) { return e.tagName === 'BUTTON' || [].some.call(e.classList, function (c) { return ATIL.test(c); }); }
   function klon(k, o) {
     var kap = o.liste;

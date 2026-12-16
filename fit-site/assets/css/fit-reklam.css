@@ -595,3 +595,5 @@ html[data-secki] #libGrid>[data-rk-birim]{display:none!important}
 [data-native-sponsor] .rk-native-wordmark .rk-wordmark{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px!important}
 /* Creative bloğu ile altındaki kart ızgarası arasında nefes (hareket rehberi "burası sıkışıyor", 16.12.2026) */
 [data-rk-birim="GN-KRE"]{margin-bottom:24px}
+/* Alt bant logo kutusu: uzun yazı-logo kutuya sığar (GARMIN kesiliyordu, 16.12.2026) */
+.rk-std-altbar .rk-std-logo .rk-wordmark{font-size:clamp(10px,calc(70px / var(--wm-n,6)),20px)!important;letter-spacing:-.02em;white-space:nowrap;max-width:100%;overflow:hidden}
