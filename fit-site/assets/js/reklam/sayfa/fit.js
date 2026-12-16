@@ -49,7 +49,7 @@
   /* Klon kart (16 Ara, 2. tur; her sayfada native): listenin İLK organik kartı kopyalanır, görseli, başlığı, özeti ve bağları kreatifle
      değişir; kayıt kimliği, kaydet/beğen düğmeleri ve organik meta (etiket, puan, seviye, avatar) kopyadan çıkar. Böylece native kart
      hangi listede olursa olsun o listenin kartı gibi görünür (Gastro "native = organik kart anatomisi"). Organik kart yoksa konsept kartı. */
-  var ATIL = /(^|-)(save|kaydet|fav|favori|like|begen|badge|rozet|chip|tag|tags|pill|stat|stats|meta|rating|puan|avatar|pips|level|seviye|lv\d|ex-level|ex-tags|count|sayac|partner|brans|status|durum|fiyat|actions|dist)($|-)/;
+  var ATIL = /(^|-)(save|kaydet|fav|favori|like|begen|badge|rozet|chip|tag|tags|pill|stat|stats|meta|rating|puan|avatar|pips|level|seviye|lv\d|ex-level|ex-tags|count|sayac|partner|brans|status|durum|fiyat|actions|dist|olcu|olcu2|yer|akt|km|motif-ik)($|-)/;  /* rota kartı: ölçü, konum, aktivite, km (16.12.2026) */
   function atilirMi(e) { return e.tagName === 'BUTTON' || [].some.call(e.classList, function (c) { return ATIL.test(c); }); }
   function klon(k, o) {
     var kap = o.liste;
@@ -64,7 +64,7 @@
     }
     /* Organik kartın görseli yer tutucuysa (ikonlu boş medya) kreatifin görseli medya alanına basılır: sponsorlu kartta yer tutucu kalmaz */
     if (!gorselOk && k.gorsel) {
-      var med = c.querySelector('[class*="media"],[class*="fig"],[class*="gorsel"],[class*="thumb"],.bg');
+      var med = c.querySelector('[class*="media"],[class*="fig"],[class*="gorsel"],[class*="thumb"],.bg,.rt-motif');
       if (med) { med.style.backgroundImage = 'url(\'' + url(k.gorsel) + '\')'; med.classList.add('rk-klon-gorsel'); gorselOk = true; }
     }
     cT.forEach(function (e) {
@@ -75,7 +75,12 @@
     if (bas) { var ba = bas.querySelector('a'); (ba || bas).textContent = k.baslik || ''; }
     var p = [].filter.call(c.querySelectorAll('p'), function (e) { return !bas || !bas.contains(e); })[0];
     if (p) { p.textContent = k.metin || ''; }
-    var cta = [].filter.call(c.querySelectorAll('[class*="go"],[class*="cta"],[class*="more"]'), function (e) { return e.children.length <= 1 && e.textContent.trim().length < 30; })[0];
+    /* CTA: sınıf ADI go/cta/more (alt dize değil: SVG'deki "mt-iz-golge" eşleşip yazı yola basılıyordu) */
+    var cta = [].filter.call(c.querySelectorAll('[class]'), function (e) {
+      return !e.closest('svg') && [].some.call(e.classList, function (x) { return /(^|-)(go|cta|more)($|-)/.test(x); }) && e.children.length <= 1 && e.textContent.trim().length < 30;
+    })[0];
+    /* Yedek: alt düğme (.btn; "Parkuru incele", "Detayı incele") organik metinle kalmasın */
+    if (!cta) { cta = [].filter.call(c.querySelectorAll('a.btn,span.btn'), function (e) { return e.textContent.trim().length < 30; }).pop(); }
     if (cta) { cta.innerHTML = kac(k.cta || 'İncele') + ' ' + ik('fa-arrow-right'); }
     /* Bağlar: hepsi kreatifin hedefine (B.bag: iç hedef aynı sekmede, dış hedef yeni sekmede, rel=sponsored) */
     var ornek = document.createElement('template'); ornek.innerHTML = '<a ' + B.bag(k) + '></a>';
@@ -93,11 +98,24 @@
     if (kim && govde) { govde.appendChild(kim); }
     return kart ? kart.outerHTML : '';
   }
+  /* Satır listesi native'i (16.12.2026 · Gastro/Diyet sözlüğündeki sponsorlu satır): sözlük terim satırı (.sz-item) ve soru-cevap
+     satırı (.qa) kalıbında; açılır/kapanır düğme yerine kreatifin hedefine giden bağlantı. "Sponsorlu · Demo" hapı ve marka kimliği. */
+  function satir(k, o) {
+    var sz = o.liste.classList.contains('sz-card');
+    var ic = '<span class="rk-satir-metin"><b>' + kac(k.baslik) + '</b><span>' + kac(k.metin || '') + '</span></span>' +
+      '<span class="rk-satir-cta">' + kac(k.cta || 'İncele') + ' ' + ik('fa-arrow-right') + '</span>';
+    var h = sz
+      ? '<div class="sz-item rk-satir"><a class="sz-row rk-satir-bag" ' + B.bag(k) + '><span class="sr-ltr" aria-hidden="true">' + ik('fa-bullhorn') + '</span>' + ic + '</a></div>'
+      : '<div class="qa rk-satir"><a class="qa-head rk-satir-bag" ' + B.bag(k) + '><span class="qa-ico">' + ik('fa-bullhorn') + '</span>' + ic + '</a></div>';
+    return B.susle(h, k, o);
+  }
   var KART = { egzersiz: egzersiz, program: program, challenge: challenge, klon: klon };
   /* Challenge ızgarası (.cc-card) klonlanmaz: organik kartın ilerleme çubuğu, "Katıldın" durumu ve "Devam et" eylemi sponsorlu
      karta taşınırdı (16.12.2026). Listede challenge kartı varsa her kreatif challenge kart kalıbıyla çizilir. */
   var native = function (k, o) {
-    var cc = o && o.liste && o.liste.querySelector && o.liste.querySelector(':scope > .cc-card:not([data-rk-birim])');
+    var L = o && o.liste && o.liste.classList ? o.liste : null;
+    if (L && (L.classList.contains('sz-card') || L.classList.contains('qa-list'))) { return satir(k, o); }
+    var cc = L && L.querySelector(':scope > .cc-card:not([data-rk-birim])');
     return (cc ? challenge : KART[k.kart] || B.native)(k, o);
   };
   window.dgFitNative = native; /* fit-baslat.js satır tamamlayıcı aynı kart çizicisini kullanır */

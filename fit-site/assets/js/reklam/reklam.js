@@ -61,9 +61,27 @@
     return !(m && m.yalnizYol) || new RegExp(m.yalnizYol).test(location.pathname);
   }
   window.dgReklamIzinli = sayfadaIzinli;
+  /* Modüle uygun marka (16.12.2026 · Beyar: "her modüle uygun marka, aynı marka her yere konmasın"): yerlesim.json
+     kurallar.sayfaMarka = [[yol deseni, [marka, …]], …]. Sayfa desene uyuyorsa havuzda bu markaların kreatifi varsa yalnız onlar
+     seçilir; akış (…-FEED) birimlerinde önce bu markalar gelir, sonra öteki markalar (satır dolsun). Eşleşme yoksa havuz aynen. */
+  function sayfaTercihi() {
+    var kural = (window.DG_REKLAM_VERI.kurallar || {}).sayfaMarka || [], ad = location.pathname.split('/').pop().replace(/\.html$/, '');
+    for (var i = 0; i < kural.length; i++) { if (new RegExp(kural[i][0]).test(ad)) { return kural[i][1]; } }
+    return null;
+  }
+  function tercihUygula(kod, k) {
+    var t = sayfaTercihi();
+    if (!t || !Array.isArray(k)) { return k; }
+    var a = k.filter(function (x) { return t.indexOf(x.marka) >= 0; });
+    if (!a.length) { return k; }
+    a.sort(function (x, y) { return t.indexOf(x.marka) - t.indexOf(y.marka); });
+    return /-FEED$/.test(kod) ? a.concat(k.filter(function (x) { return a.indexOf(x) < 0; })) : a;
+  }
+  window.dgReklamTercih = tercihUygula;
   function alan(kod, s) {
     var k = window.DG_REKLAM_VERI.alanlar[kod];
     if (k) { if (Array.isArray(k)) { k = k.filter(sayfadaIzinli); if (!k.length) { k = null; } } else if (!sayfadaIzinli(k)) { k = null; } }
+    if (k) { k = tercihUygula(kod, k); }
     if (!k || !s || !s.rakipRestoranYok) { return k || null; }
     if (!Array.isArray(k)) { return restoranMi(k) ? null : k; }
     var h = k.filter(function (x) { return !restoranMi(x); });
@@ -235,9 +253,17 @@
       var n = org.length, kolon = sonKolon = kolonSay(kap, sutun);
       if (!n) { yogunlukSonra(); return; }
       var adim = N * sutun, yer = [0];
+      /* Satır listesi (sözlük, soru-cevap; tek sütun) seyrek: kap `data-rk-adim` / `data-rk-ilk` / `data-rk-en-cok` taşır */
+      var lAdim = +kap.getAttribute('data-rk-adim') || 0;
+      if (lAdim) {
+        var ilk = Math.min(n, +kap.getAttribute('data-rk-ilk') || lAdim), enCok = +kap.getAttribute('data-rk-en-cok') || 2;
+        yer = [];
+        for (var li = ilk; li <= n && yer.length < enCok; li += lAdim) { yer.push(li); }
+      } else {
       for (var i = adim; i < n; i += adim) { yer.push(i); }
       if (n - yer[yer.length - 1] >= sutun) { yer.push(n); }
       if (ustSerit()) { yer[0] = Math.min(n, Math.max(1, kolon - 1)); }
+      }
       yer = yer.filter(function (y, j, d) { return d.indexOf(y) === j; }).sort(function (a, b) { return a - b; });
       var orgKayit = org.map(function (c) { return c.getAttribute('data-kayit') || c.getAttribute('data-slug'); }).filter(Boolean);
       var uygun = havuz.filter(function (x) { var k = kayitKimligi(x); return !k || orgKayit.indexOf(k) < 0; });

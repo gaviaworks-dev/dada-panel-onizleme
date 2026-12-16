@@ -202,13 +202,42 @@
   /* Ekipmana göre ürün seti (16.12.2026 · egzersiz detayı): kreatif `ekipmanSetleri` taşıyorsa sayfadaki hareketin ekipmanı
      (window.ED_VERI[body data-ex-slug].ekipman) anahtar olur; set başlığı/metni/ürünleri kreatifin üstüne yazılır. Eşleşme
      yoksa kreatifin kendi ürünleri kalır. */
+  /* Antrenman oluşturucu: seçilen ekipman düğmeleri (.wg-opt[data-k=ekipman][aria-pressed=true]) setin anahtarına çevrilir;
+     birden çok ekipmanda setlerden sırayla ürün alınır (en çok 4). "Tam ekipman (salon)" ya da seçim yoksa kreatifin kendi ürünleri. */
+  var OLUSTURUCU = { yok: 'Ekipmansız', dambil: 'Dambıl', kettlebell: 'Kettlebell', bant: 'Direnç bandı', barfiksbari: 'Barfiks barı' };
+  function olusturucuSeti(k) {
+    var v = [].map.call(document.querySelectorAll('.wg-opt[data-k="ekipman"][aria-pressed="true"]'), function (b) { return b.getAttribute('data-v'); });
+    var ad = v.map(function (x) { return OLUSTURUCU[x]; }).filter(function (x) { return x && k.ekipmanSetleri[x]; });
+    if (!ad.length) { return null; }
+    var not = 'Seçtiğin ekipmana göre. ' + String(k.metin || '').replace(/^.*?(Fiyatlar)/, '$1');
+    var sar = function (e, s) { return { e: e, set: { baslik: s.baslik, metin: not, urunler: s.urunler } }; };
+    if (ad.length === 1) { return sar(ad[0], k.ekipmanSetleri[ad[0]]); }
+    if (ad.length === 2 && ad.indexOf('Dambıl') >= 0 && ad.indexOf('Kettlebell') >= 0) { return sar('Dambıl / Kettlebell', k.ekipmanSetleri['Dambıl / Kettlebell']); }
+    var u = [], gor = {};
+    for (var i = 0; u.length < 4 && i < 4; i++) {
+      ad.forEach(function (x) { var p = (k.ekipmanSetleri[x].urunler || [])[i]; if (p && u.length < 4 && !gor[p.hedef]) { gor[p.hedef] = 1; u.push(p); } });
+    }
+    return { e: ad.join(' + '), set: { baslik: 'Seçtiğin ekipman', metin: not, urunler: u } };
+  }
   function ekipmanSeti(k) {
+    if (!k.ekipmanSetleri) { return k; }
     var V = window.ED_VERI, s = document.body && document.body.getAttribute('data-ex-slug');
-    var e = k.ekipmanSetleri && V && s && V[s] && V[s].ekipman, set = e && k.ekipmanSetleri[e];
+    var e = V && s && V[s] && V[s].ekipman, set = e && k.ekipmanSetleri[e];
+    if (!set && !V) { var o = olusturucuSeti(k); if (o) { e = o.e; set = o.set; } }
     if (!set) { return k; }
     var n = {}; Object.keys(k).forEach(function (a) { n[a] = k[a]; }); Object.keys(set).forEach(function (a) { n[a] = set[a]; });
     n.ekipman = e;
     return n;
+  }
+  function vtKartlar(k) {
+    return (k.urunler || []).map(function (u, i) {
+        var h = { hedef: u.hedef || k.hedef, marka: k.marka };
+        return '<li class="rk-vt-oge"><a class="hub-card rk-vt-kart" ' + B.bag(h) + ' data-rk-vt-urun="' + i + '">' +
+          '<span class="hub-media rk-vt-foto"><img src="' + url(u.gorsel) + '" alt="" loading="lazy" decoding="async">' +
+          (u.rozet ? '<span class="rk-vt-rozet">' + kac(u.rozet) + '</span>' : '') + '</span>' +
+          '<span class="hub-body rk-vt-govde"><h4>' + kac(u.ad) + '</h4>' + (u.alt ? '<p class="rk-vt-alt">' + kac(u.alt) + '</p>' : '') +
+          '<span class="hub-foot rk-vt-dip"><strong>' + kac(u.fiyat || '') + '</strong><span class="go">İncele ' + ik('fa-arrow-right') + '</span></span></span></a></li>';
+    }).join('');
   }
   A.vitrin = {
     ciz: function (k, o) {
@@ -216,14 +245,7 @@
       var m = B.marka(k);
       /* 16.12.2026 · Beyar: "bizim kart yapısına uygun değil … tarif olarak". Ürün kartı sitenin kart kalıbı (`.hub-card`: medya + gövde
          + alt satır); Gastro'dan kalan besin satırı ve "Ekle" düğmesi kalktı. Kart ürünün kendi sayfasına sponsorlu bağlantıdır. */
-      var kartlar = (k.urunler || []).map(function (u, i) {
-        var h = { hedef: u.hedef || k.hedef, marka: k.marka };
-        return '<li class="rk-vt-oge"><a class="hub-card rk-vt-kart" ' + B.bag(h) + ' data-rk-vt-urun="' + i + '">' +
-          '<span class="hub-media rk-vt-foto"><img src="' + url(u.gorsel) + '" alt="" loading="lazy" decoding="async">' +
-          (u.rozet ? '<span class="rk-vt-rozet">' + kac(u.rozet) + '</span>' : '') + '</span>' +
-          '<span class="hub-body rk-vt-govde"><h4>' + kac(u.ad) + '</h4>' + (u.alt ? '<p class="rk-vt-alt">' + kac(u.alt) + '</p>' : '') +
-          '<span class="hub-foot rk-vt-dip"><strong>' + kac(u.fiyat || '') + '</strong><span class="go">İncele ' + ik('fa-arrow-right') + '</span></span></span></a></li>';
-      }).join('');
+      var kartlar = vtKartlar(k);
       return '<div role="region" ' + kokAttr(o, k, 'rk-slot rk-vitrin') + ' aria-label="Sponsorlu ürün vitrini · ' + kac(m.ad) + '">' +
         '<div class="rk-vt-bas"><div class="rk-vt-ust"><span class="rk-vt-logo">' + B.logo(k) + '</span>' + etiket + '</div>' +
         (k.ust ? '<span class="rk-vt-ustbaslik">' + kac(k.ust) + '</span>' : '') + '<h3>' + kac(k.baslik) + '</h3>' + (k.metin ? '<p>' + kac(k.metin) + '</p>' : '') +
@@ -233,8 +255,24 @@
         '<a class="rk-vt-cta" ' + B.bag(k) + '>' + kac(k.cta || 'Tümü') + ' ' + ik('fa-arrow-right') + '</a></div></div>' +
         '<ul class="rk-vt-ray" tabindex="0" aria-label="Ürünler (yatay kaydırılır)">' + kartlar + '</ul></div>';
     },
-    kur: function (el, k) {
-      k = ekipmanSeti(k);
+    kur: function (el, k0) {
+      var k = ekipmanSeti(k0);
+      /* Oluşturucuda ekipman seçimi değişince ürünler yenilenir (istek gitmez; yalnız vitrin) */
+      if (k0.ekipmanSetleri && !window.ED_VERI) {
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest || !e.target.closest('.wg-opt[data-k="ekipman"]')) { return; }
+          setTimeout(function () {
+            var y = ekipmanSeti(k0), ray0 = el.querySelector('.rk-vt-ray'), h = el.querySelector('.rk-vt-bas h3'), p = el.querySelector('.rk-vt-bas > p:not(.rk-vt-teklif)');
+            if (!ray0 || y.ekipman === el.getAttribute('data-rk-ekipman')) { return; }
+            el.setAttribute('data-rk-ekipman', y.ekipman || '');
+            ray0.innerHTML = vtKartlar(y); ray0.scrollLeft = 0;
+            if (h) { h.textContent = y.baslik || ''; }
+            if (p && y.metin) { p.textContent = y.metin; }
+            olay(el, 'vitrin_ekipman', { ekipman: y.ekipman || '' });
+            ray0.dispatchEvent(new Event('scroll'));
+          }, 0);
+        });
+      }
       var ray = el.querySelector('.rk-vt-ray'), oklar = el.querySelectorAll('[data-rk-vt]');
       var durum = function () {
         var son = ray.scrollWidth - ray.clientWidth - 2;

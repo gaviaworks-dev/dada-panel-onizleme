@@ -625,3 +625,30 @@ html[data-secki] #libGrid>[data-rk-birim]{display:none!important}
 /* Kombin fiyat noktası etiket gibi okunur: hap değil 6px; nabız halkası da aynı köşeyle */
 .rk-nk-tip-fiyat .rk-nk-cekirdek{border-radius:6px!important}
 .rk-nk-tip-fiyat .rk-nk-halka{border-radius:8px!important}
+/* Vitrin düğmeleri = sitenin düğme yapısı (16.12.2026 · Beyar: "tüm ürünler bizim buton yapımıza uymuyor, o arrow buton da"):
+   CTA .btn ölçüsünde (48 px, 14px 26px dolgu, 14,5 px kalın) marka renginde; oklar .btn-ghost gibi beyaz zemin, ince çizgi, 48 px kare; köşe 10 px */
+.rk-vitrin .rk-vt-cta{min-height:48px;padding:14px 26px;gap:10px;font-size:14.5px;font-weight:700;line-height:1.2;border-radius:10px!important;transition:background-color .25s,transform .25s}
+.rk-vitrin .rk-vt-cta:hover{background:color-mix(in srgb,var(--rk-dugme) 86%,#000);transform:translateY(-2px)}
+.rk-vitrin .rk-vt-ok{width:48px;height:48px;border:1px solid var(--line,#ececec);background:var(--paper,#fff);color:var(--slate,#211E16);border-radius:10px!important;font-size:15px;transition:border-color .25s,transform .25s}
+.rk-vitrin .rk-vt-ok:not(:disabled):hover{border-color:var(--slate,#211E16);transform:translateY(-2px)}
+.rk-vitrin .rk-vt-oklar{gap:10px}
+
+/* Sözlük / soru-cevap sponsorlu satırı: organik satırın kalıbı, düğme yerine bağlantı */
+.rk-satir{position:relative}
+.rk-satir .rk-satir-bag{display:flex;align-items:center;gap:14px;width:100%;color:inherit;text-decoration:none}
+.rk-satir .rk-satir-metin{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.rk-satir .rk-satir-metin b{font-size:15px;line-height:1.3;color:var(--murekkep,#211E16)}
+.rk-satir .rk-satir-metin span{font-size:13px;color:var(--metin-ikincil,#6b6b6b);line-height:1.45}
+.rk-satir .rk-satir-cta{flex:none;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--rk-dugme)}
+.rk-satir .sr-ltr,.rk-satir .qa-ico{color:var(--rk-dugme)}
+.rk-satir>.rk-native-hap{position:absolute;top:10px;right:12px;z-index:1}
+.rk-satir .rk-satir-bag{padding-right:150px}
+.rk-satir>.rk-native-kimlik{display:flex;align-items:center;gap:8px;padding:0 0 12px 54px}
+@media (max-width:767px){
+  .rk-satir .rk-satir-bag{padding-right:0;padding-top:30px}
+  .rk-satir .rk-satir-cta{display:none}
+  .rk-satir>.rk-native-kimlik{padding-left:16px}
+}
+/* Rota kartı klonu: harita motifi yerine kreatifin görseli (organik iz/çizgi gizli) */
+.rt-motif.rk-klon-gorsel{background-size:cover;background-position:center}
+.rt-motif.rk-klon-gorsel svg{display:none}
