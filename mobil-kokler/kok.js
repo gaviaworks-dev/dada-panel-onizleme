@@ -146,7 +146,7 @@ K['ana-fit']=m=>{const b=m.bugun;return tel(m,`
 K['fit-egzersiz']=m=>tel(m,`
   <div class="eg-ust"><div class="foto" style="${bg('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=720&q=70&auto=format&fit=crop')}"></div><div class="kaplama"></div></div>
   <div class="ust-dugmeler"><span class="kare koyu">${fa('fa-chevron-down')}</span><span class="bosluk"></span><span class="atla-hap">${fa('fa-stopwatch')}&nbsp; 18:42</span><span class="kare koyu">${fa('fa-ellipsis')}</span></div>
-  <div class="eg-yazi"><span class="eyebrow">2 / 6 · ÜST VÜCUT KUVVET</span><h2>Dumbbell bench press</h2><div class="kas-cip"><span style="background:rgba(255,255,255,.18);color:#fff"><i style="background:#FF6B4A"></i>Göğüs</span><span style="background:rgba(255,255,255,.18);color:#fff"><i style="background:#FAC045"></i>Ön omuz</span><span style="background:rgba(255,255,255,.18);color:#fff"><i style="background:#FAC045"></i>Triceps</span></div></div>
+  <div class="eg-yazi"><span class="eyebrow">2 / 6 · ÜST VÜCUT KUVVET</span><h2>Dumbbell bench press</h2><div class="kas-cip"><span style="background:rgba(255,255,255,.18);color:#fff"><i class="y3"></i>Göğüs</span><span style="background:rgba(255,255,255,.18);color:#fff"><i class="y2"></i>Ön omuz</span><span style="background:rgba(255,255,255,.18);color:#fff"><i class="y2"></i>Triceps</span></div></div>
   <div class="sayfa-kagit eg-kagit">
     <div class="set-tablo">
       <div class="sr"><span>Set</span><span>Önceki</span><span>kg</span><span>Tekrar</span><span></span></div>
@@ -160,31 +160,36 @@ K['fit-egzersiz']=m=>tel(m,`
   </div>
   <div class="alt-cubuk"><div class="dt-alt-ik"><span>${fa('fa-circle-play')}</span><span>${fa('fa-person-rays')}</span></div><div class="btn ana">${fa('fa-check')} Seti bitir</div></div>`,{acik:1});
 
-function govde(on){ /* basit ön/arka gövde şeması; kas toparlanma renkleri */
-  const r={tam:'#BFE5C8',orta:'#FAC045',yorgun:'#FF6B4A',ten:'#E9E5DF'};
-  const c=on?{gogus:r.yorgun,omuz:r.orta,kol:r.orta,karin:r.tam,bacak:r.tam,baldir:r.tam}:{sirt:r.tam,omuz:r.orta,kol:r.orta,bel:r.tam,kalca:r.orta,bacak:r.tam,baldir:r.tam};
-  return `<svg viewBox="0 0 120 300" aria-hidden="true">
-   <circle cx="60" cy="22" r="15" fill="${r.ten}"/>
-   <rect x="52" y="36" width="16" height="10" rx="4" fill="${r.ten}"/>
-   <path d="M30 50 Q60 42 90 50 L92 64 Q60 60 28 64Z" fill="${c.omuz}"/>
-   ${on?`<path d="M34 64 Q60 60 86 64 L84 96 Q60 102 36 96Z" fill="${c.gogus}"/><rect x="42" y="100" width="36" height="52" rx="10" fill="${c.karin}"/>`
-       :`<path d="M34 64 Q60 60 86 64 L82 120 Q60 126 38 120Z" fill="${c.sirt}"/><rect x="42" y="122" width="36" height="30" rx="10" fill="${c.bel}"/><path d="M38 152 Q60 148 82 152 L84 176 Q60 182 36 176Z" fill="${c.kalca}"/>`}
-   <rect x="16" y="64" width="14" height="70" rx="7" fill="${c.kol}"/><rect x="90" y="64" width="14" height="70" rx="7" fill="${c.kol}"/>
-   <rect x="13" y="136" width="13" height="56" rx="6" fill="${r.ten}"/><rect x="94" y="136" width="13" height="56" rx="6" fill="${r.ten}"/>
-   <rect x="38" y="${on?156:178}" width="20" height="${on?80:58}" rx="9" fill="${c.bacak}"/><rect x="62" y="${on?156:178}" width="20" height="${on?80:58}" rx="9" fill="${c.bacak}"/>
-   <rect x="40" y="240" width="16" height="52" rx="8" fill="${c.baldir}"/><rect x="64" y="240" width="16" height="52" rx="8" fill="${c.baldir}"/>
-  </svg>`;}
+/* ANATOMİ — Fit web sitesinin kendi haritası (fit-site/anatomi-v1.html).
+   Gövde görseli + kas bölgeleri fit-site/assets/js/anatomi-govde.js'ten,
+   kas bilgisi anatomi-veri.js'ten gelir. Burada yeni çizim yok. */
+function harita(model,yon,o){o=o||{};const G=window.FIT_GOVDE||{};let s=G[model+'-'+yon]||'';
+  s=s.replace(/<\?xml[^>]*\?>/,'').replace(/<!--[\s\S]*?-->/g,'').replace(/<title[\s\S]*?<\/title>/g,'').replace(/<desc[\s\S]*?<\/desc>/g,'')
+     .replace(/\s(id|aria-labelledby|role|tabindex)="[^"]*"/g,'');
+  const yog=o.yogun||{};
+  s=s.replace(/<path class="an-bolge"([^>]*?)data-kas="([^"]+)"/g,(t,ara,k)=>{
+    const c=['an-bolge']; if(yog[k]) c.push('y'+yog[k]); if(o.secili===k) c.push('secili');
+    return `<path class="${c.join(' ')}"${ara}data-kas="${k}"`;});
+  return s.replace('<svg ',`<svg data-model="${model}" data-yon="${yon}" `);}
+function anPanel(k){const V=(window.ANATOMI_VERI||{}),m=(V.kaslar||{})[k];if(!m)return '';const H=V.hareketler||{};
+  const kart=(m.hareketler||[]).filter(h=>H[h]).slice(0,2).map(h=>{const x=H[h];return `<div class="ah-hk"><span class="ah-hik">${fa((x.ikon||'fa-solid fa-dumbbell').replace('fa-solid ',''))}</span><b>${x.ad}</b><small>${x.alt||''}</small><small class="ah-hm">${fa('fa-toolbox')}${x.ekipman||''} &nbsp;${fa('fa-stopwatch')}${x.sure||''}</small></div>`;}).join('');
+  const satir=(i,t)=>`<div class="ah-sat">${fa(i)}<span>${t}</span>${fa('fa-chevron-right')}</div>`;
+  return `<div class="tutamak"></div><h3>${m.ad}</h3><div class="ah-latin">${m.latin||''}</div>
+   <div class="ah-bas">${fa('fa-dumbbell')}<b>Kütüphaneden</b><span>Tüm hareketler ${fa('fa-arrow-right')}</span></div>
+   <div class="ah-hareket">${kart}</div>
+   ${satir('fa-bolt','Ne yapar')}${satir('fa-bone','Köken ve yapışma')}${satir('fa-share-nodes','Komşu ve birlikte çalışan kaslar')}`;}
 K['fit-anatomi']=m=>tel(m,`
-  <div class="ust-dugmeler" style="top:53px"><span class="kare" style="background:var(--bg)">${fa('fa-arrow-left')}</span><b style="font-size:18px;margin-left:6px">Kas toparlanma</b><span class="bosluk"></span><span class="kare" style="background:var(--bg)">${fa('fa-bars')}</span></div>
-  <div class="sayfa-kagit an-kagit"><div class="seg" style="margin-top:8px"><span class="on">Ön</span><span>Arka</span><span>Hafta</span></div>
-    <div class="an-ol"><span>Son antrenman: dün 19.30</span><span class="lj"><span><i style="background:#BFE5C8"></i>Hazır</span><span><i style="background:#FAC045"></i>Toparlanıyor</span><span><i style="background:#FF6B4A"></i>Yorgun</span></span></div>
-    <div class="an-govde">${govde(true)}${govde(false)}</div></div>
-  <div class="an-sheet"><div class="tutamak"></div><h3>${fa('fa-circle','style="color:#FF6B4A;font-size:12px"')} Göğüs <span class="yuzde">%35 toparlandı</span></h3>
-    <p>Tam toparlanmaya yaklaşık 2 gün. Bugün bacak ve sırt hazır.</p>
-    <div class="an-hareket"><div><div class="g" style="${bg('https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=400&q=70&auto=format&fit=crop')}"></div><b>Goblet squat</b><small>Bacak · hazır</small></div>
-      <div><div class="g" style="${bg('https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=400&q=70&auto=format&fit=crop')}"></div><b>Halat çekiş</b><small>Sırt · hazır</small></div></div></div>
-  ${altnav(m,[['fa-sun','Bugün'],['fa-person-running','Hareketler',1],['FAB','fa-play','Başla'],['fa-clipboard-list','Programlarım'],['fa-user','Profil']])}`);
-
+  <div class="ust-dugmeler" style="top:53px"><span class="kare" style="background:var(--bg)">${fa('fa-arrow-left')}</span><b style="font-size:18px;margin-left:6px">Anatomi Haritası</b><span class="bosluk"></span><span class="kare" style="background:var(--bg)">${fa('fa-bars')}</span></div>
+  <div class="sayfa-kagit ah-kagit" data-anatomi>
+    <div class="ah-anahtar"><div class="ah-seg"><span class="on" data-yon="on">${fa('fa-user')} Ön</span><span data-yon="arka">${fa('fa-user-large')} Arka</span></div>
+      <div class="ah-seg"><span class="on" data-model="erkek">${fa('fa-mars')} Erkek</span><span data-model="kadin">${fa('fa-venus')} Kadın</span></div></div>
+    <div class="ah-sahne">${harita('erkek','on',{secili:'gogus'})}</div>
+    <p class="ah-ipucu">Gövdede bir bölgeye dokun.</p></div>
+  <div class="ah-sheet">${anPanel('gogus')}</div>`);
+/* Kas haritası küçük hâli (fit-ortak.js kasHarita bileşeninin aynısı: yoğunluk 1–3) */
+function kasMini(yogun,yonler){return `<div class="ah-mini">${(yonler||['on','arka']).map(y=>`<figure>${harita('erkek',y,{yogun})}<figcaption>${y==='on'?'Ön':'Arka'}</figcaption></figure>`).join('')}</div>`;}
+const BENCH_KAS={gogus:3,'gogus-ust':3,'deltoid-on':2,triceps:2};
+const kasLejant=`<ul class="ah-lejant"><li><i class="y3"></i>Ana kas · Göğüs</li><li><i class="y2"></i>Yardımcı · Ön omuz, Triceps</li></ul>`;
 
 /* ═════════ FIT ÖZELLİKLER (yalnız tasarım; arka uç/API değişmez) ═════════ */
 const FU=id=>`https://images.unsplash.com/photo-${id}?w=720&q=70&auto=format&fit=crop`;
@@ -196,7 +201,7 @@ K['fx-egz-detay']=m=>tel(m,`
   <div class="dt-yazi"><span class="eyebrow">GÖĞÜS · DUMBBELL</span><h2>Dumbbell bench press</h2><div class="meta"><span>${fa('fa-signal')}Orta</span><span>${fa('fa-video')}Son kaydın var</span></div></div>
   <div class="sayfa-kagit dt-kagit"><span class="tutamak"></span>
     <div class="ozet-kart"><div><span>${fa('fa-layer-group')}Set</span><b>4</b></div><div><span>${fa('fa-repeat')}Tekrar</span><b>8–12</b></div><div><span>${fa('fa-stopwatch')}Dinlenme</span><b>90</b><small>sn</small></div></div>
-    <div class="oz-cip"><span>${fa('fa-circle')}Göğüs</span><span>${fa('fa-circle')}Ön omuz</span><span>${fa('fa-circle')}Triceps</span></div>
+    <div class="ah-kas-satir">${kasMini(BENCH_KAS)}${kasLejant}</div>
     <div class="bulucu" style="padding:12px 14px"><span class="ik" style="width:44px;height:44px;font-size:17px">${fa('fa-clock-rotate-left')}</span><div><b style="font-size:15.5px">1 ay önceki kaydın: 16 kg × 10</b><small>14 Kasım · videolu kayıt · yarışa hazır</small></div>${fa('fa-chevron-right')}</div>
     <div class="dt-sekme"><span class="on">Nasıl yapılır</span><span>Geçmişim</span><span>Benzerleri</span></div>
   </div>
@@ -283,6 +288,11 @@ function bas(el){
   if(kok==='splash'){el.querySelectorAll('.sp').forEach(s=>s.classList.add('oynat'));}
 }
 function hepsi(){document.querySelectorAll('[data-kok]').forEach(bas);}
+document.addEventListener('click',e=>{const k=e.target.closest('[data-anatomi]');if(!k)return;const tl=k.closest('.ekran');
+  const b=e.target.closest('.an-bolge');const sah=k.querySelector('.ah-sahne');
+  if(b){const kas=b.dataset.kas;k.querySelectorAll('.an-bolge.secili').forEach(x=>x.classList.remove('secili'));b.classList.add('secili');const sh=tl.querySelector('.ah-sheet');if(sh&&anPanel(kas))sh.innerHTML=anPanel(kas);return;}
+  const d=e.target.closest('.ah-seg span');if(!d)return;d.parentNode.querySelectorAll('span').forEach(x=>x.classList.toggle('on',x===d));
+  const sv=sah.querySelector('svg');const yon=d.dataset.yon||sv.dataset.yon, model=d.dataset.model||sv.dataset.model;sah.innerHTML=harita(model,yon);});
 document.addEventListener('DOMContentLoaded',()=>{
   hepsi();
   document.querySelectorAll('[data-tekrar]').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.tekrar);

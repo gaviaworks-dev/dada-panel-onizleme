@@ -384,23 +384,46 @@ table.tablo{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
 .kas-cip{display:flex;gap:6px;flex-wrap:wrap}
 .kas-cip span{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 9px;border-radius:var(--r-etiket);background:var(--bg);font-size:13.5px}
 .kas-cip span i{width:8px;height:8px;border-radius:2px;display:inline-block}
-.an-kagit{top:98px;bottom:0;padding:0 16px}
-.an-govde{position:relative;height:336px;display:flex;justify-content:center;gap:18px;margin-top:8px}
-.an-govde svg{height:100%;width:auto}
-.an-ol{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--slate);margin:6px 0 12px}
-.an-ol .lj{display:flex;gap:10px}
-.an-ol .lj span{display:inline-flex;align-items:center;gap:5px}
-.an-ol .lj i{width:12px;height:12px;border-radius:3px;display:inline-block}
-.an-sheet{position:absolute;left:0;right:0;bottom:0;height:300px;background:#fff;border-radius:var(--r-sayfa) var(--r-sayfa) 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.10);padding:10px 16px 0;z-index:20}
-.an-sheet .tutamak{width:44px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 14px}
-.an-sheet h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
-.an-sheet h3 .yuzde{margin-left:auto;font-size:15px;font-weight:800;color:var(--m-derin);background:var(--m-tint);padding:5px 8px;border-radius:var(--r-etiket)}
-.an-sheet p{margin:6px 0 12px;font-size:14px;color:var(--slate)}
-.an-hareket{display:flex;gap:10px}
-.an-hareket div{flex:1;border:1px solid var(--line);border-radius:var(--r-kart);overflow:hidden;font-size:14px}
-.an-hareket div .g{height:74px;background-size:cover;background-position:center}
-.an-hareket div b{display:block;padding:8px 10px 2px;font-size:14px}
-.an-hareket div small{display:block;padding:0 10px 10px;color:var(--slate);font-size:12.5px}
+/* Anatomi — fit-site haritası (görsel + kas bölgeleri); renkler fit-site/anatomi-v1 ve fit-ortak.css ile aynı */
+.ekran .an-govde{pointer-events:none}
+.ekran .an-bolge{fill:transparent;stroke:none;cursor:pointer;transition:fill .16s}
+.ekran [data-anatomi] .an-bolge:hover{fill:color-mix(in srgb,var(--m) 34%,transparent)}
+.ekran .an-bolge.secili,.ekran .an-bolge.secili:hover{fill:var(--m-koyu)}
+.ekran .an-bolge.y1{fill:color-mix(in srgb,var(--m) 30%,transparent)}
+.ekran .an-bolge.y2{fill:color-mix(in srgb,var(--m) 58%,transparent)}
+.ekran .an-bolge.y3{fill:color-mix(in srgb,var(--m-koyu) 86%,transparent)}
+.ah-kagit{top:98px;bottom:0;padding:10px 16px 0}
+.ah-anahtar{display:flex;gap:8px}
+.ah-seg{flex:1;display:flex;padding:4px;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-buton)}
+.ah-seg span{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:36px;border-radius:8px;font-size:14px;font-weight:600;color:var(--slate);cursor:pointer}
+.ah-seg span.on{background:var(--m);color:#fff}
+.ah-sahne{margin:10px auto 0;height:352px;width:fit-content;padding:6px 10px;background:var(--bg);border-radius:var(--r-kart)}
+.ah-sahne svg{display:block;height:100%;width:auto}
+.ah-ipucu{margin:6px 0 0;text-align:center;font-size:12.5px;color:var(--slate)}
+.ah-sheet{position:absolute;left:0;right:0;bottom:0;height:306px;background:#fff;border-radius:var(--r-sayfa) var(--r-sayfa) 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.12);padding:10px 16px 0;z-index:20;overflow:hidden}
+.ah-sheet .tutamak{width:44px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+.ah-sheet h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.ah-latin{font-size:13px;font-style:italic;color:var(--slate);margin-top:2px}
+.ah-bas{display:flex;align-items:center;gap:8px;margin:12px 0 8px;font-size:15px}.ah-bas>i{color:var(--m)}
+.ah-bas span{margin-left:auto;font-size:13px;font-weight:600;color:var(--m-koyu)}
+.ah-hareket{display:flex;gap:8px}
+.ah-hk{flex:1;min-width:0;border:1px solid var(--line);border-radius:var(--r-kart);padding:10px}
+.ah-hik{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--m-tint);color:var(--m-koyu);font-size:13px;margin-bottom:6px}
+.ah-hk b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ah-hk small{display:block;font-size:12px;color:var(--slate);margin-top:2px}
+.ah-hk .ah-hm{display:flex;align-items:center;gap:4px;white-space:nowrap}.ah-hm i{color:var(--m)}
+.ah-sat{display:flex;align-items:center;gap:10px;height:42px;border-bottom:1px solid var(--line);font-size:14.5px;font-weight:600}
+.ah-sat>i:first-child{color:var(--m);width:16px}.ah-sat>i:last-child{margin-left:auto;color:var(--slate);font-size:12px}
+.ah-kas-satir{display:flex;align-items:center;gap:12px;margin:12px 0}
+.ah-mini{display:flex;gap:6px;flex:0 0 auto}
+.ah-mini figure{margin:0;padding:4px;background:var(--bg);border-radius:10px;text-align:center}
+.ah-mini svg{display:block;height:104px;width:auto}
+.ah-mini figcaption{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--slate)}
+.ah-lejant{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--ink)}
+.ah-lejant li{display:flex;align-items:center;gap:8px}
+.ah-lejant i,.kas-cip span i.y2,.kas-cip span i.y3{width:12px;height:12px;border-radius:3px;display:inline-block;flex:0 0 auto}
+.ah-lejant i.y3,.kas-cip i.y3{background:color-mix(in srgb,var(--m-koyu) 86%,transparent)}
+.ah-lejant i.y2,.kas-cip i.y2{background:color-mix(in srgb,var(--m) 58%,#fff)}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -501,4 +524,4 @@ table.tablo{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
 .vurgu-cerceve{outline:3px solid var(--sari);outline-offset:3px}
 .ekran i.fa-solid,.ekran i.fa-brands,.ekran i.fa-regular{flex-shrink:0}
 /* Dikey akışlı kâğıtlarda öğeler sıkışmasın (taşan kısım ekranın altından kesilir) */
-.ls-kagit>*,.dt-kagit>*,.eg-kagit>*,.mz-kagit>*,.ses-govde>*,.tr-kagit>*,.ck-nav>*,.iz-maddeler>*{flex-shrink:0}
+.ls-kagit>*,.dt-kagit>*,.eg-kagit>*,.mz-kagit>*,.ses-govde>*,.tr-kagit>*,.ah-kagit>*,.ck-nav>*,.iz-maddeler>*{flex-shrink:0}

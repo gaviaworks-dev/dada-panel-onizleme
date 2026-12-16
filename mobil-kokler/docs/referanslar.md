@@ -47,14 +47,13 @@ Alternatifler kaldırıldı. Kökler artık gerçek uygulama ekranlarından geli
 | Son yılın ödüllüleri | The Outsiders: Athlete Tracker (ADA 2026 Interaction finalisti) | Tek sayılık hazırlık skoru | https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/ |
 | Son yılın ödüllüleri | Gentler Streak (ADA 2024) | Hazırlığa göre günlük öneri | https://developer.apple.com/design/awards/2024/ |
 | Fitness / salon trendi | Hevy | Set tablosunda "Önceki" sütunu, otomatik dinlenme sayacı | https://www.hevyapp.com/features/track-workouts/ · https://www.hevyapp.com/features/workout-rest-timer/ |
-| Fitness / salon trendi | Fitbod | Kas başına toparlanma yüzdesi, kademeli yüklenme önerisi | https://help.fitbod.me/hc/en-us/articles/360006269014-Muscle-Recovery |
-| Fitness / salon trendi | JEFIT | Ön/arka gövde haritası | https://www.jefit.com/features/bodymap |
+| Fitness / salon trendi | Fitbod | Kademeli yüklenme önerisi | https://help.fitbod.me/hc/en-us/articles/360006269014-Muscle-Recovery |
 
 | Fit ekranı | İskelet (Dada kökü) | Eklenen parçalar |
 |---|---|---|
 | Ana sayfa (Bugün) | Diyet Bugün (simülatör) | Hazırlık skoru (The Outsiders, Gentler Streak) · haftalık hedef (Strava) · seri (Duolingo) |
 | Egzersiz paneli | D1 detay | Önceki sütunu + dinlenme sayacı (Hevy) · ağırlık önerisi + kas çipleri (Fitbod) |
-| Anatomi | Sayfa + alt sheet | Toparlanma yüzdesi (Fitbod) · ön/arka harita (JEFIT) |
+| Anatomi | Sayfa + alt sheet | Gövde görseli, kas bölgeleri, Ön/Arka · Erkek/Kadın anahtarları ve kas paneli Fit web sitesinden birebir (fit-site/anatomi-v1.html, assets/js/anatomi-govde.js + anatomi-veri.js); yeni çizim yok. Egzersiz detayındaki küçük kas haritası da aynı dosyadan (fit-ortak.js kas haritası yoğunlukları). |
 
 ## İki özgün özellik önerisi
 
