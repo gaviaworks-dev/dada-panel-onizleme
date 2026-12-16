@@ -35,7 +35,8 @@ html.rk-acik .rk-anahtar input:not(:checked)+.anahtar-ray::after{transform:none}
 .rk-fit-bildirim.show{opacity:1;transform:translate(-50%,0)}
 
 /* Eski maket yer tutucusu (program listesi "MAKET · gerçek reklam değil"): gerçek reklam katmanı açıkken basılmaz */
-html.rk-acik .spons-slot{display:none}
+/* Eski "MAKET · gerçek reklam değil" yer tutucusu (program listesi): reklamlıda yerine gerçek birim gelir, reklamsızda boşluk bırakmadan kalkar (16.12.2026) */
+.spons-slot{display:none!important}
 
 /* ── 2 · Fit köşe sistemi: kanon değişkenleri reklam birimlerinin İÇİNDE Fit değerlerine iner (sayfanın kendi bileşenleri değişmez) ── */
 html :is(.rk-slot,.rk-std,.rk-sar,[data-rk-birim],[data-native-sponsor]).rk-slot,
