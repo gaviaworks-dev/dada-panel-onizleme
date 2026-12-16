@@ -296,7 +296,9 @@
      "ikon": "fa-code-branch",
      "dosya": "mekan/sube.html",
      "hazir": true,
-     "menude": false
+     "menude": false,
+     "acik": false,
+     "_not": "isletme2: şube düzenleme formu canlı işletme panelinde yok (şube CRUD yönetimde) — kural 4, sayfa kapatıldı"
     },
     {
      "id": "degisiklik-talepleri",
@@ -462,6 +464,22 @@
     "bos-durum"
    ],
    "sayfalar": [
+    {
+     "id": "basvurular",
+     "baslik": "Başvurular",
+     "ikon": "fa-file-signature",
+     "dosya": "isletme/basvurular.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "basvuru",
+     "baslik": "Başvuru",
+     "ikon": "fa-file-signature",
+     "dosya": "isletme/basvuru.html",
+     "hazir": true,
+     "menude": false
+    },
     {
      "id": "istatistik",
      "baslik": "Sayfa İstatistikleri",
@@ -759,6 +777,7 @@
   "menu.etkinlik": "menu.etkinlikler",
   "menu.menu-kalemi": "menu.menu",
   "talep.rezervasyon": "talep.rezervasyonlar",
-  "talep.yorum": "talep.yorumlar"
+  "talep.yorum": "talep.yorumlar",
+  "isletme.basvuru": "isletme.basvurular"
  }
 }

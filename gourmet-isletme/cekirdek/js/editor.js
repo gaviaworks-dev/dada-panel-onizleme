@@ -27,8 +27,80 @@
     addCommands: function(){ return {
       setTextAlign: function(yon){ return function(o){ return HIZA_TUR.map(function(t){ return o.commands.updateAttributes(t, { textAlign: yon }); }).some(Boolean); }; } }; }
   });
-
-  document.querySelectorAll('.kb-editor').forEach(function(K){
+/* EK10 (2026-12-16) · editör medya düğmeleri — yama_ek10.py yazar
+     Görsel ekle: medya havuzu penceresi (form.js kbMedyaSec: havuzdan seç ya da Bilgisayardan Yükle; tür/boyut denetimi) → imleç yerine
+     <figure class="ke-gorsel"><img src alt></figure>. Video ekle (YouTube, Vimeo) ve Gömülü içerik (X, Instagram, YouTube): bağlantı satırı
+     (.ke-link kalıbı), adres denetlenir, <figure class="ke-gomulu" data-tur data-url data-kimlik> kartı eklenir (yayında oynatıcı/gömme çizilir). */
+  var EK10_PLATFORM = { youtube: { ad: 'YouTube videosu', ikon: 'fa-brands fa-youtube' }, vimeo: { ad: 'Vimeo videosu', ikon: 'fa-brands fa-vimeo-v' }, x: { ad: 'X gönderisi', ikon: 'fa-brands fa-x-twitter' }, instagram: { ad: 'Instagram gönderisi', ikon: 'fa-brands fa-instagram' } };
+  function ek10Platform(v){
+    var m;
+    if((m = v.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/))) return { tur: 'youtube', kimlik: m[1] };
+    if((m = v.match(/^https?:\/\/(?:www\.|player\.)?vimeo\.com\/(?:video\/)?(\d+)/))) return { tur: 'vimeo', kimlik: m[1] };
+    if((m = v.match(/^https?:\/\/(?:www\.|mobile\.)?(?:twitter|x)\.com\/\w+\/status\/(\d+)/))) return { tur: 'x', kimlik: m[1] };
+    if((m = v.match(/^https?:\/\/(?:www\.)?instagram\.com\/(?:p|reel|tv)\/([\w-]+)/))) return { tur: 'instagram', kimlik: m[1] };
+    return null;
+  }
+  var EK10_DUGUMLER = (function(){
+    try {
+      var e0 = new T.Editor({ extensions: [T.StarterKit] }), n0 = e0.extensionManager.extensions.filter(function(x){ return x.type === 'node'; })[0], N = n0 && n0.constructor; e0.destroy();
+      if(!N || typeof N.create !== 'function') return [];
+      var img = function(el){ return el.matches('img') ? el : el.querySelector('img'); };
+      var gorsel = N.create({ name: 'kbGorsel', group: 'block', atom: true, draggable: true, selectable: true,
+        addAttributes: function(){ return { src: { default: null, parseHTML: function(el){ var i = img(el); return i && i.getAttribute('src'); } }, alt: { default: '', parseHTML: function(el){ var i = img(el); return (i && i.getAttribute('alt')) || ''; } } }; },
+        parseHTML: function(){ return [{ tag: 'figure.ke-gorsel' }, { tag: 'img[src]' }]; },
+        renderHTML: function(o){ var a = o.node.attrs; return ['figure', { class: 'ke-gorsel' }, ['img', { src: a.src, alt: a.alt || '' }]]; } });
+      var veri = function(ad){ return { default: '', parseHTML: function(el){ return el.getAttribute('data-' + ad) || ''; } }; };
+      var gomulu = N.create({ name: 'kbGomulu', group: 'block', atom: true, draggable: true, selectable: true,
+        addAttributes: function(){ return { url: veri('url'), tur: veri('tur'), kimlik: veri('kimlik') }; },
+        parseHTML: function(){ return [{ tag: 'figure.ke-gomulu' }]; },
+        renderHTML: function(o){ var a = o.node.attrs, p = EK10_PLATFORM[a.tur] || { ad: 'Gömülü içerik', ikon: 'fa-solid fa-code' };
+          return ['figure', { class: 'ke-gomulu', 'data-tur': a.tur, 'data-url': a.url, 'data-kimlik': a.kimlik }, ['span', { class: 'ke-gomulu-ikon', 'aria-hidden': 'true' }, ['i', { class: p.ikon }]], ['figcaption', {}, ['b', {}, p.ad + (a.kimlik ? ' · ' + a.kimlik : '')], ['span', {}, a.url]]]; } });
+      return [gorsel, gomulu];
+    } catch(x){ return []; }
+  })();
+  function ek10Medya(k, ed, K, b){
+    if(!EK10_DUGUMLER.length) return false;
+    if(k === 'gorsel'){
+      if(!window.kbMedyaSec){ window.kbBildir('Medya havuzu bu sayfada yüklü değil', null, 'uyari'); return true; }
+      window.kbMedyaSec(b, function(g){
+        var ad = String(g.bilgi || '').replace(/^(Havuzdan|Yüklendi):\s*/, '').split(' · ')[0];
+        ed.chain().focus().insertContent({ type: 'kbGorsel', attrs: { src: g.url, alt: ad } }).run();
+        window.kbBildir('Görsel metne eklendi' + (ad ? ': ' + ad : ''));
+      });
+      return true;
+    }
+    var bar = K.querySelector('.ke-medya-bag');
+    if(!bar){
+      bar = document.createElement('div'); bar.className = 'ke-link ke-medya-bag'; bar.hidden = true;
+      bar.innerHTML = '<i class="fa-solid fa-video" aria-hidden="true"></i><input type="url" inputmode="url" autocomplete="off"><button type="button" class="btn btn-acc btn-sm" data-ke-mb="ekle">Ekle</button><button type="button" class="kb-bag" data-ke-mb="vazgec">Vazgeç</button><p class="fhint ke-mb-durum" role="status" aria-live="polite"></p>';
+      var lk = K.querySelector('.ke-link:not(.ke-medya-bag)'); K.insertBefore(bar, lk ? lk.nextSibling : K.querySelector('.ke-alan'));
+      var inp = bar.querySelector('input'), dr = bar.querySelector('.ke-mb-durum');
+      var izin = function(){ return bar.dataset.mod === 'video' ? ['youtube', 'vimeo'] : ['x', 'instagram', 'youtube']; };
+      var yanlis = function(){ return bar.dataset.mod === 'video' ? 'Bağlantı tanınmadı. YouTube ya da Vimeo video adresi girin.' : 'Bağlantı tanınmadı. X, Instagram ya da YouTube gönderi adresi girin.'; };
+      var coz = function(){ var v = inp.value.trim(); if(v && !/^https?:\/\//i.test(v)) v = 'https://' + v.replace(/^\/+/, ''); var p = v && ek10Platform(v); return p && izin().indexOf(p.tur) > -1 ? { url: v, tur: p.tur, kimlik: p.kimlik } : null; };
+      var goster = function(zorla){ var v = inp.value.trim(), p = coz(); dr.className = 'fhint ke-mb-durum' + (!v ? '' : p ? ' is-ok' : zorla ? ' is-hata' : '');
+        dr.innerHTML = !v ? '' : p ? '<i class="fa-solid fa-circle-check" aria-hidden="true"></i>' + EK10_PLATFORM[p.tur].ad + ' tanındı · kimlik ' + p.kimlik.replace(/[<&"]/g, '') : zorla ? '<i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>' + yanlis() : '';
+        inp.setAttribute('aria-invalid', v && !p && zorla ? 'true' : 'false'); return p; };
+      var kapat = function(){ bar.hidden = true; ed.commands.focus(); };
+      var ekle = function(){ var p = goster(true); if(!p){ inp.focus(); return; }
+        ed.chain().focus().insertContent({ type: 'kbGomulu', attrs: p }).run(); bar.hidden = true; window.kbBildir(EK10_PLATFORM[p.tur].ad + ' metne eklendi'); };
+      inp.addEventListener('input', function(){ goster(false); });
+      inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); ekle(); } if(e.key === 'Escape'){ e.stopPropagation(); kapat(); } });
+      bar.addEventListener('click', function(e){ var x = e.target.closest('[data-ke-mb]'); if(!x) return; if(x.dataset.keMb === 'ekle') ekle(); else kapat(); });
+    }
+    var video = k === 'video', i = bar.querySelector('input');
+    var lk2 = K.querySelector('.ke-link:not(.ke-medya-bag)'); if(lk2) lk2.hidden = true;
+    bar.dataset.mod = video ? 'video' : 'gomulu';
+    bar.querySelector('i').className = 'fa-solid ' + (video ? 'fa-video' : 'fa-code');
+    i.placeholder = video ? 'https://www.youtube.com/watch?v=… ya da vimeo.com/…' : 'https://x.com/…/status/… · instagram.com/p/… · youtube.com/…';
+    i.setAttribute('aria-label', video ? 'Video bağlantısı' : 'Gömülü içerik bağlantısı');
+    i.value = ''; bar.querySelector('.ke-mb-durum').innerHTML = ''; bar.querySelector('.ke-mb-durum').className = 'fhint ke-mb-durum';
+    bar.hidden = false; i.focus();
+    return true;
+  }
+  /* EK10 SON */
+  /* çekmece/pencere içinde de kurulsun: kbKurucu varsa ona kaydedilir (kbAc → kbKur) */
+  (window.kbKurucu ? function(f){ window.kbKurucu('.kb-editor', f); } : function(f){ document.querySelectorAll('.kb-editor').forEach(f); })(function(K){
     var alan = K.querySelector('.ke-alan'); if(!alan || alan._kbEditor) return;
     var kisa = K.hasAttribute('data-editor-kisa'), medya = K.hasAttribute('data-editor-medya'), ad = K.getAttribute('data-editor-ad') || 'Metin';
     var ilk = alan.innerHTML.trim(); alan.innerHTML = '';
@@ -55,7 +127,7 @@
         T.Placeholder.configure({ placeholder: K.getAttribute('data-editor-yer') || (ad + ' yazın…') }),
         T.CharacterCount,
         kbHizala
-      ],
+      ].concat(typeof EK10_DUGUMLER !== 'undefined' ? EK10_DUGUMLER : []), /* EK10: görsel ve gömülü içerik düğümü */
       content: ilk || '<p></p>',
       editorProps: { attributes: { 'aria-label': ad, role: 'textbox', 'aria-multiline': 'true', class: 'ke-icerik' } },
       onUpdate: function(){ durum(); K.dispatchEvent(new Event('input', { bubbles:true })); },
@@ -90,6 +162,7 @@
       else if(HIZA[k]) c.setTextAlign(HIZA[k]).run();
       else if(k === 'undo') c.undo().run(); else if(k === 'redo') c.redo().run();
       else if(k === 'link') linkAc();
+      else if((k === 'gorsel' || k === 'video' || k === 'gomulu') && typeof ek10Medya === 'function' && ek10Medya(k, ed, K, b)){ /* EK10 */ }
       else if(k === 'gorsel' || k === 'video' || k === 'gomulu') window.kbBildir({ gorsel:'Metne görsel ekleme medya havuzundan açılacak (Multimedya modülüyle)', video:'Metne video ekleme Multimedya modülüyle gelecek', gomulu:'Gömülü içerik (X, Instagram, YouTube) Multimedya modülüyle gelecek' }[k]);
       durum();
     });

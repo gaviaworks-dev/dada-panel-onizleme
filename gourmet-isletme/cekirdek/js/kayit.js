@@ -128,7 +128,7 @@ window.PANEL = {
    "ikon": "fa-code-branch",
    "modul_ad": "Mekân Sayfası",
    "hazir": true,
-   "acik": true,
+   "acik": false,
    "roller": [
     "super"
    ]
@@ -247,6 +247,26 @@ window.PANEL = {
    "baslik": "Değerlendirme",
    "ikon": "fa-star",
    "modul_ad": "Rezervasyon ve Yorumlar",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super"
+   ]
+  },
+  "isletme.basvurular": {
+   "baslik": "Başvurular",
+   "ikon": "fa-file-signature",
+   "modul_ad": "İşletme",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super"
+   ]
+  },
+  "isletme.basvuru": {
+   "baslik": "Başvuru",
+   "ikon": "fa-file-signature",
+   "modul_ad": "İşletme",
    "hazir": true,
    "acik": true,
    "roller": [

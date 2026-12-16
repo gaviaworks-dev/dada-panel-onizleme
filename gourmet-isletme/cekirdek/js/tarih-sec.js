@@ -48,8 +48,8 @@
   var GUNLER = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
   var iki = function(n){ return (n < 10 ? '0' : '') + n; };
   var esc = function(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
-  /* prototipin "bugün"ü: form.js ve alan.js (tarih aralığı) ile aynı an */
-  var BUGUN = { y:2026, a:10, g:23, h:16, m:5 };
+  /* "bugün": gerçek İstanbul saati (EK9; erken.js kbSimdi) — form.js ve alan.js (tarih aralığı) ile aynı an; açılışta tazelenir */
+  var BUGUN = (window.kbSimdi ? window.kbSimdi() : (function(){ var n = new Date(); return { y:n.getFullYear(), a:n.getMonth(), g:n.getDate(), h:n.getHours(), m:n.getMinutes() }; })());
 
   function coz(v, kip){
     var d; v = String(v || '').trim();
@@ -65,7 +65,7 @@
   window.kbKurucu('.kb-tarih-sec:not([data-donem])', function(kt){
     var btn = kt.querySelector('.kb-tarih-btn'), menu = kt.querySelector('.kb-tarih-menu'), yazi = kt.querySelector('.kt-deger');
     if(!btn || !menu || !yazi) return;
-    document.body.appendChild(menu);  /* kökte açılır: hiçbir kapsayıcı konumunu ya da kırpmasını bozmaz */
+    (window.kbMenuTasi ? window.kbMenuTasi(menu, kt, btn) : document.body.appendChild(menu));  /* EK12 K3/15 sahibine bağlı · kökte açılır: hiçbir kapsayıcı konumunu ya da kırpmasını bozmaz */
     var kip = kt.hasAttribute('data-yalniz-saat') ? 'saat' : (kt.hasAttribute('data-saatsiz') ? 'tarih' : 'tarih-saat');
     var saatli = kip !== 'tarih', takvimli = kip !== 'saat';
     var adim = Math.max(1, Math.min(30, parseInt(kt.dataset.dakikaAdim, 10) || 5));
@@ -122,7 +122,7 @@
     function hizliHtml(){
       if(kt.dataset.hizli === '0' || kt.closest('.kb-aralik')) return '';  /* tarih aralığının kendi hazır seçimleri var */
       var l;
-      if(kip === 'tarih-saat') l = [['g', '0,16,5', 'Şimdi'], ['g', '0,19,0', 'Bu Akşam 19.00'], ['g', '1,8,0', 'Yarın 08.00'], ['g', '1,12,0', 'Yarın 12.00']];
+      if(kip === 'tarih-saat') l = [['g', '0,s,s', 'Şimdi'], ['g', '0,19,0', 'Bu Akşam 19.00'], ['g', '1,8,0', 'Yarın 08.00'], ['g', '1,12,0', 'Yarın 12.00']];
       else if(kip === 'tarih') l = [['t', '0', 'Bugün'], ['t', '1', 'Yarın'], ['t', '7', '1 Hafta Sonra'], ['a', '1', '1 Ay Sonra']];
       else l = (kt.dataset.hizliSaat || '08.00,12.00,17.00,21.00').split(',').map(function(x){ x = x.trim(); return ['s', x, x]; });
       return '<div class="kt-hizli-ust" role="group" aria-label="Hızlı seçim">' + l.map(function(x){
@@ -159,6 +159,7 @@
     window.addEventListener('scroll', function(e){ if(menu.classList.contains('open') && (!window.kbAcilirKaydir || window.kbAcilirKaydir(e, menu, btn))) kapat(); }, true); /* kaydırmada kapanmaz, düğmeyi izler */
     btn.addEventListener('click', function(){ setTimeout(function(){
       if(!menu.classList.contains('open')) return;
+      if(window.kbSimdi) BUGUN = window.kbSimdi(); /* açılışta tazele: sayfa uzun açık kaldıysa "bugün" ve "Şimdi" doğru kalsın */
       tas = sec ? { y:sec.y, a:sec.a, g:sec.g, h:sec.h, m:sec.m } : { y:BUGUN.y, a:BUGUN.a, g:BUGUN.g, h:BUGUN.h, m:(kip === 'saat' ? yuvarla(BUGUN.m) : BUGUN.m) };
       gor = { y:tas.y, a:tas.a }; ciz();
       /* her zaman ekranın içinde: önce düğmenin altı, sığmazsa üstü, o da sığmazsa ekrana sığacak en yakın yer */
@@ -185,7 +186,7 @@
       }
       else if(b.dataset.hizli){
         var tur = b.dataset.hizli.slice(0, 1), q = b.dataset.hizli.slice(2), dt;
-        if(tur === 'g'){ q = q.split(',').map(Number); dt = new Date(BUGUN.y, BUGUN.a, BUGUN.g + q[0]); tas = { y:dt.getFullYear(), a:dt.getMonth(), g:dt.getDate(), h:q[1], m:q[2] }; }
+        if(tur === 'g'){ q = q.split(',').map(Number); if(isNaN(q[1])){ q[1] = BUGUN.h; q[2] = BUGUN.m; } /* "Şimdi": gerçek saat */ dt = new Date(BUGUN.y, BUGUN.a, BUGUN.g + q[0]); tas = { y:dt.getFullYear(), a:dt.getMonth(), g:dt.getDate(), h:q[1], m:q[2] }; }
         else if(tur === 't'){ dt = new Date(BUGUN.y, BUGUN.a, BUGUN.g + (+q)); tas = { y:dt.getFullYear(), a:dt.getMonth(), g:dt.getDate(), h:0, m:0 }; }
         else if(tur === 'a'){ dt = new Date(BUGUN.y, BUGUN.a + (+q), BUGUN.g); tas = { y:dt.getFullYear(), a:dt.getMonth(), g:dt.getDate(), h:0, m:0 }; }
         else { var sm = coz(q, 'saat'); if(sm){ tas.h = sm.h; tas.m = sm.m; } }

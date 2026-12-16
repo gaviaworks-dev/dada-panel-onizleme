@@ -2,7 +2,7 @@
    Sunucu yok: değişiklikler sayfada kalır; gerçek sistemde her eylemin karşılığı bir API çağrısıdır (BENIOKU.md → "Yazılıma bağlama"). */
 (function(){
   'use strict';
-  function bildir(m){ if (window.kbBildir) window.kbBildir(m); }
+  function bildir(m, geri, tur){ if (window.kbBildir) window.kbBildir(m, geri, tur); } /* geri: Geri al işlevi, tur: uyari/hata */
   function saat(){ var d = new Date(); return ('0' + d.getHours()).slice(-2) + '.' + ('0' + d.getMinutes()).slice(-2); }
   function her(sec, fn, kok){ Array.prototype.forEach.call((kok || document).querySelectorAll(sec), fn); }
 
@@ -166,7 +166,8 @@
     var alanlar = {}; try { alanlar = JSON.parse(B.getAttribute('data-alanlar') || '{}'); } catch (e) {}
     function uygula(k, sessiz){
       var d = B.querySelector('[data-sube="' + k + '"]'); if (!d) return;
-      her('[data-sube]', function(c){ c.classList.toggle('is-on', c === d); c.setAttribute('aria-selected', c === d ? 'true' : 'false'); }, B);
+      her('[data-sube]', function(c){ c.classList.toggle('is-on', c === d); c.classList.toggle('is-sec', c === d); c.setAttribute('aria-selected', c === d ? 'true' : 'false'); }, B);
+      if (B.classList.contains('kb-secim')) { B.setAttribute('data-deger', k); B.classList.add('is-dolu'); } /* kayıtlı seçim kb-secim'de de işaretli */
       Object.keys(alanlar).forEach(function(id){ var e = document.querySelector('[data-alan-id="' + id + '"]'), v = alanlar[id][k]; if (e && v != null && 'value' in e) e.value = v; });
       her('[data-dp-sube-ad]', function(x){ x.textContent = d.getAttribute('data-ad'); });
       try { localStorage.setItem('dp_sube', k); } catch (e) {}
@@ -180,37 +181,78 @@
   her('[data-dp-havuz-kutu]', function(k){ k.addEventListener('change', function(){ try { localStorage.setItem('dp_havuz', k.checked ? '1' : '0'); } catch (e) {} bildir(k.checked ? 'Havuz eklendi; Çalışma Saatleri ekranında havuz saatleri açıldı' : 'Havuz kaldırıldı; havuz saatleri artık gösterilmeyecek'); }); try { if (localStorage.getItem('dp_havuz') === '0') k.checked = false; } catch (e) {} });
   her('[data-dp-havuz]', function(b){ try { if (localStorage.getItem('dp_havuz') === '0') b.hidden = true; } catch (e) {} });
 
-  /* ---- çalışma saatleri: gün başına aç/kapat, saat denetimi, hızlı işlemler, özet satırı ---- */
+  /* ---- çalışma saatleri: gün başına aç/kapat, iki aralık, saat denetimi, hızlı işlemler, özet satırı ----
+     Satır: .dp-saat > .toggle input + .ds-aralik [data-ds=ac|kapa] × 2 (ikinci aralık boş olabilir; .kb-tarih-sec el.value "HH:MM").
+     Saatleri diğer günlere uygula (canlı EK 13:13 m.1): [data-pencere] ile açılan pencerede [data-alan="kaynak"] (gün sırası 0–6),
+     input[data-dp-uygula-gun] (hedef günler) ve [data-dp-uygula] düğmesi; uygulama formda yapılır, kayıt "Saatleri Kaydet" ile. */
+  var GUN_AD = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+  function saatG(R){ return R.querySelectorAll('.ds-aralik [data-ds]'); }
   function saatSatir(R){
-    var k = R.querySelector('.toggle input'), y = R.querySelector('.dp-acik-yazi'), g = R.querySelectorAll('.ds-aralik [data-ds]'), h = R.querySelector('.ds-hata');
+    var k = R.querySelector('.toggle input'), y = R.querySelector('.dp-acik-yazi'), g = saatG(R), h = R.querySelector('.ds-hata');
     R.classList.toggle('is-kapali', !k.checked); if (y) y.textContent = k.checked ? 'Açık' : 'Kapalı';
-    var kotu = k.checked && g.length === 2 && g[0].value && g[1].value && g[1].value <= g[0].value;
+    var kotu = false;
+    for (var i = 0; i + 1 < g.length; i += 2) { var a = g[i].value, c = g[i + 1].value; if (k.checked && a && c && c <= a) kotu = true; }
     R.classList.toggle('is-hata', !!kotu); if (h) h.hidden = !kotu;
+  }
+  function saatYaz(r){
+    if (!r.querySelector('.toggle input').checked) return 'kapalı';
+    var g = saatG(r), p = [];
+    for (var i = 0; i + 1 < g.length; i += 2) if (g[i].value && g[i + 1].value) p.push(g[i].value.replace(':', '.') + '–' + g[i + 1].value.replace(':', '.'));
+    return p.length ? p.join(' ve ') : 'saat girilmedi';
   }
   function saatOzet(B){
     var R = B.querySelectorAll('.dp-saat'), o = B.querySelector('[data-dp-saat-ozet]'); if (!o || R.length < 7) return;
-    function yaz(r){ var g = r.querySelectorAll('.ds-aralik [data-ds]'); return r.querySelector('.toggle input').checked ? g[0].value.replace(':', '.') + '–' + g[1].value.replace(':', '.') : 'kapalı'; }
-    var hi = [0, 1, 2, 3, 4].map(function(n){ return yaz(R[n]); }), ayni = hi.every(function(x){ return x === hi[0]; });
-    o.textContent = 'Hafta içi ' + (ayni ? hi[0] : 'güne göre değişir') + ' · Cmt ' + yaz(R[5]) + ' · Paz ' + yaz(R[6]);
+    var hi = [0, 1, 2, 3, 4].map(function(n){ return saatYaz(R[n]); }), ayni = hi.every(function(x){ return x === hi[0]; });
+    var ct = saatYaz(R[5]), pz = saatYaz(R[6]);
+    o.textContent = 'Hafta içi ' + (ayni ? hi[0] : 'güne göre değişir') + ' · ' + (ct === pz ? 'Cmt–Paz ' + ct : 'Cmt ' + ct + ' · Paz ' + pz);
+  }
+  function saatAyarla(R, acik, degerler){
+    var t = R.querySelector('.toggle input'), g = saatG(R); t.checked = acik;
+    if (degerler) for (var i = 0; i < g.length; i++) g[i].value = degerler[i] || '';
+    saatSatir(R);
   }
   her('.dp-saat-blok', function(B){
     her('.dp-saat', function(R){
       saatSatir(R);
       R.addEventListener('change', function(){ saatSatir(R); saatOzet(B); });
+      R.addEventListener('input', function(){ saatSatir(R); saatOzet(B); });
     }, B);
-    function ayarla(R, acik, ac, kapa){ var t = R.querySelector('.toggle input'), g = R.querySelectorAll('.ds-aralik [data-ds]'); t.checked = acik; if (ac != null) { g[0].value = ac; g[1].value = kapa; } saatSatir(R); }
+    /* eski kısayol (Pazartesi → hafta içi) duruyorsa çalışmaya devam eder */
     her('[data-dp-kopyala]', function(b){ b.addEventListener('click', function(){
-      var ilk = B.querySelector('.dp-saat'), v = ilk.querySelectorAll('.ds-aralik [data-ds]'), acik = ilk.querySelector('.toggle input').checked;
-      her('.dp-saat[data-hafta-ici]', function(R){ ayarla(R, acik, v[0].value, v[1].value); }, B); saatOzet(B);
+      var ilk = B.querySelector('.dp-saat'), v = [].map.call(saatG(ilk), function(x){ return x.value; }), acik = ilk.querySelector('.toggle input').checked;
+      her('.dp-saat[data-hafta-ici]', function(R){ saatAyarla(R, acik, v); }, B); saatOzet(B);
       bildir('Pazartesi saatleri hafta içi günlerine uygulandı');
     }); }, B);
     her('[data-dp-saat-hizli]', function(b){ b.addEventListener('click', function(){
       var tur = b.getAttribute('data-dp-saat-hizli');
-      if (tur === 'hepsi') { her('.dp-saat', function(R){ ayarla(R, true); }, B); bildir('Bütün günler açık olarak işaretlendi'); }
-      else { her('.dp-saat[data-hafta-sonu]', function(R){ ayarla(R, false); }, B); bildir('Cumartesi ve pazar kapalı olarak işaretlendi'); }
+      if (tur === 'hepsi') { her('.dp-saat', function(R){ saatAyarla(R, true); }, B); bildir('Bütün günler açık olarak işaretlendi'); }
+      else { her('.dp-saat[data-hafta-sonu]', function(R){ saatAyarla(R, false); }, B); bildir('Cumartesi ve pazar kapalı olarak işaretlendi'); }
       saatOzet(B);
     }); }, B);
     saatOzet(B);
+  });
+  /* pencere: kaynak gün değişince o gün hedeflerde pasif olur */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.kb-pencere [data-dp-uygula]'); if (!b) return;
+    e.preventDefault();
+    var K = b.closest('.kb-pencere'), ks = K.querySelector('[data-alan="kaynak"]'), kn = ks ? +(ks.getAttribute('data-deger') || ks.value || 0) : 0;
+    var hedef = [].filter.call(K.querySelectorAll('input[data-dp-uygula-gun]'), function(x){ return x.checked && +x.value !== kn; }).map(function(x){ return +x.value; });
+    if (!hedef.length) { var fr = K.querySelector('[data-dp-uygula-gunler]'); if (fr) fr.classList.add('has-error'); bildir('Uygulanacak en az bir gün seçin', null, 'uyari'); return; }
+    var B = document.querySelector('.dp-saat-blok'); if (!B) return;
+    var R = B.querySelectorAll('.dp-saat'), src = R[kn]; if (!src) return;
+    var v = [].map.call(saatG(src), function(x){ return x.value; }), acik = src.querySelector('.toggle input').checked;
+    var eski = hedef.map(function(n){ return [R[n], R[n].querySelector('.toggle input').checked, [].map.call(saatG(R[n]), function(x){ return x.value; })]; });
+    hedef.forEach(function(n){ saatAyarla(R[n], acik, v); });
+    saatOzet(B);
+    var ds = R[hedef[0]].querySelector('.ds-aralik [data-ds]'); if (ds) ds.dispatchEvent(new Event('input', { bubbles: true })); /* form kirlenir (kaydet çubuğu) */
+    if (window.kbKapat) window.kbKapat();
+    bildir(GUN_AD[kn] + ' saatleri ' + hedef.map(function(n){ return GUN_AD[n]; }).join(', ') + ' günlerine uygulandı; kaydetmeyi unutmayın', function(){
+      eski.forEach(function(x){ saatAyarla(x[0], x[1], x[2]); }); saatOzet(B);
+    });
+  });
+  document.addEventListener('change', function(e){
+    var K = e.target.closest && e.target.closest('.kb-pencere'); if (!K || !e.target.matches('input[data-dp-uygula-gun]')) return;
+    var fr = K.querySelector('[data-dp-uygula-gunler]'); if (fr) fr.classList.remove('has-error');
   });
 
   /* ---- tek açık akordeon: biri açılınca diğerleri kapanır ---- */

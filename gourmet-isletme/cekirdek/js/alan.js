@@ -408,7 +408,7 @@
   /* ---------------- tarih aralığı ----------------
      .kb-aralik: hazır seçimler (Bugün, Son 7 gün, Son 30 gün, Bu ay) + iki saatsiz tarih seçici (başlangıç, bitiş).
      Elle tarih seçilince hazır seçim "Özel" olur. Değişince 'kb-aralik' olayı (detail: {bas, bit}). */
-  var BUGUN = { y:2026, a:10, g:23 };
+  var BUGUN = (window.kbSimdi ? window.kbSimdi() : (function(){ var n = new Date(); return { y:n.getFullYear(), a:n.getMonth(), g:n.getDate(), h:n.getHours(), m:n.getMinutes() }; })()); /* EK9: tarih aralığının "bugün"ü gerçek İstanbul tarihi */
   window.kbKurucu('.kb-aralik', function(A){
     var t2 = A.querySelectorAll('.kb-tarih-sec'), bas = t2[0], bit = t2[1];
     function gun(n){ var d = new Date(BUGUN.y, BUGUN.a, BUGUN.g - n); return { y:d.getFullYear(), a:d.getMonth(), g:d.getDate(), h:0, m:0 }; }
@@ -444,18 +444,39 @@
     var v = G.dataset.degerler.split(',').map(Number), et = (G.dataset.etiketler || '').split(','), W = 600, H = 160, p = 8;
     /* karşılaştırma serisi: data-karsi="…" data-karsi-ad="Önceki dönem" (kesikli, soluk) + küçük lejant */
     var k = G.dataset.karsi ? G.dataset.karsi.split(',').map(Number) : null, hepsi = k ? v.concat(k) : v;
-    var mx = Math.max.apply(null, hepsi) || 1, mn = Math.min(0, Math.min.apply(null, hepsi));
+    var pay = Math.max(1, parseFloat(G.dataset.ustPay) || 1); /* EK13 #33c: data-ust-pay → ölçek enBüyük × pay */
+    var mx = (Math.max.apply(null, hepsi) || 1) * pay, mn = Math.min(0, Math.min.apply(null, hepsi));
+    var YE = null; /* EK13 #33: data-y-eksen → yuvarlak adım (1/2/2,5/5/10 × 10ⁿ ≥ enBüyük/4), alt sınır 0 */
+    if(G.hasAttribute('data-y-eksen') && mn === 0){ var hm = Math.max.apply(null, hepsi) * pay, ad4 = hm > 0 ? hm / 4 : 1, u10 = Math.pow(10, Math.floor(Math.log(ad4) / Math.LN10));
+      var adim = [1, 2, 2.5, 5, 10].map(function(c){ return c * u10; }).filter(function(c){ return c >= ad4 * (1 - 1e-9); })[0], bol = Math.max(1, Math.ceil(hm / adim - 1e-9));
+      mx = +(bol * adim).toPrecision(12); YE = []; for(var q = 0; q <= bol; q++) YE.push(+(q * adim).toPrecision(12)); }
     var x = function(i){ return p + i * (W - 2 * p) / Math.max(1, v.length - 1); }, y = function(d){ return H - p - (d - mn) / (mx - mn) * (H - 2 * p); };
     var yol = v.map(function(d, i){ return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(d).toFixed(1); }).join(' ');
     var son = v.length - 1;
     G.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="' + (G.dataset.ad || 'Grafik') + ': ' + v.join(', ') + '">'
-      + [0.25, .5, .75].map(function(k){ return '<line x1="0" x2="' + W + '" y1="' + (p + k * (H - 2 * p)) + '" y2="' + (p + k * (H - 2 * p)) + '" class="kc-izgara"/>'; }).join('')
-      + '<path d="' + yol + ' L' + x(son) + ' ' + (H - p) + ' L' + x(0) + ' ' + (H - p) + ' Z" class="kc-alan"/>'
+      + (YE ? YE.slice(1).map(function(d){ return 1 - (d - mn) / (mx - mn); }) : [0.25, .5, .75]).map(function(k){ return '<line x1="0" x2="' + W + '" y1="' + (p + k * (H - 2 * p)) + '" y2="' + (p + k * (H - 2 * p)) + '" class="kc-izgara"/>'; }).join('')
+      + (G.dataset.dolgu === 'yok' ? '' : '<path d="' + yol + ' L' + x(son) + ' ' + (H - p) + ' L' + x(0) + ' ' + (H - p) + ' Z" class="kc-alan"/>') /* EK13 #33c: data-dolgu="yok" */
       + (k ? '<path d="' + k.map(function(d, i){ return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(d).toFixed(1); }).join(' ') + '" class="kc-karsi"/>' : '')
       + '<path d="' + yol + '" class="kc-cizgi"/>'
-      + '<circle cx="' + x(son) + '" cy="' + y(v[son]) + '" r="4" class="kc-nokta"/></svg>'
+      + '</svg>' /* EK13: son nokta SVG dışında, aşağıda */
       + (et.length > 1 ? '<div class="kc-etiketler">' + et.map(function(e){ return '<span>' + e + '</span>'; }).join('') + '</div>' : '')
       + (k ? '<div class="kc-lejant"><span class="kcl-bu">' + (G.dataset.ad || 'Bu dönem') + '</span><span class="kcl-karsi">' + (G.dataset.karsiAd || 'Önceki dönem') + '</span></div>' : '');
+    /* EK13 #33: Y etiketleri ayrı sütunda (SVG ölçeklenince yazı bozulmaz) · X etiketleri seyrek (her ⌈n/7⌉. + son) */
+    var svg0 = G.querySelector('svg'), cz = document.createElement('div'); cz.className = 'kc-cizim'; svg0.parentNode.insertBefore(cz, svg0); cz.appendChild(svg0); /* EK13: nokta ve seri adı SVG dışında */
+    var ucX = (x(son) / W * 100).toFixed(2) + '%', ucY = (y(v[son]) / H * 100).toFixed(2) + '%';
+    if(G.dataset.seriAd){ var sa2 = document.createElement('span'); sa2.className = 'kc-seri-ad'; sa2.setAttribute('aria-hidden', 'true'); sa2.textContent = G.dataset.seriAd; sa2.title = G.dataset.seriAd; sa2.style.left = ucX; sa2.style.top = ucY; cz.appendChild(sa2); /* EK13 #33c: ucun yanında, sağda ayrılan boşlukta */
+      var sagAyir = function(){ var ust = Math.max(40, G.clientWidth * 0.4); sa2.style.maxWidth = Math.floor(ust) + 'px'; var w = Math.min(sa2.scrollWidth, ust); G.style.setProperty('--kc-sag', Math.ceil(w + 10) + 'px'); }; /* üst sınır genişliğin %40'ı; ad yazı tipi yüklenince yeniden ölçülür */
+      sagAyir(); if(document.fonts){ if(document.fonts.ready) document.fonts.ready.then(sagAyir); if(document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', sagAyir); } if(window.ResizeObserver) new ResizeObserver(sagAyir).observe(G); }
+    if(G.dataset.ucNokta === 'yok') G.classList.add('kc-ucsuz'); /* EK13 #33c: data-uc-nokta="yok" → uç yuvarlağı yok */
+    var nk = document.createElement('span'); nk.className = 'kc-nokta'; nk.setAttribute('aria-hidden', 'true'); nk.style.left = (x(son) / W * 100).toFixed(2) + '%'; nk.style.top = (y(v[son]) / H * 100).toFixed(2) + '%'; if(G.dataset.ucNokta !== 'yok') cz.appendChild(nk);
+    /* seri adı yukarıda (EK13 #33c) */
+    G.classList.toggle('kc-eksenli', !!YE);
+    if(YE){ var yk = document.createElement('div'); yk.className = 'kc-y'; yk.setAttribute('aria-hidden', 'true'); var uz = '';
+      YE.forEach(function(d){ var s = document.createElement('span'), m = d.toLocaleString('tr-TR'); if(m.length > uz.length) uz = m; s.textContent = m; s.style.top = (y(d) / H * 100).toFixed(2) + '%'; yk.appendChild(s); });
+      var o = document.createElement('span'); o.className = 'kc-y-olcu'; o.textContent = uz; yk.appendChild(o); G.insertBefore(yk, G.firstChild); }
+    var ke = G.querySelector('.kc-etiketler');
+    if(ke && G.hasAttribute('data-x-seyrek')){ var sy = Math.max(1, Math.ceil(et.length / 7)), sonE = et.length - 1; ke.classList.add('kc-seyrek'); ke.innerHTML = '';
+      et.forEach(function(e, i){ if(i % sy && i !== sonE) return; var s = document.createElement('span'); s.textContent = e; s.style.left = (x(Math.min(i, v.length - 1)) / W * 100).toFixed(2) + '%'; if(i === 0) s.className = 'kc-ilk'; else if(i === sonE) s.className = 'kc-son'; ke.appendChild(s); }); }
   });
 
   /* ---------------- halka (pay) grafik ----------------
@@ -827,7 +848,7 @@
     var tur = DOSYA[D.dataset.tur] ? D.dataset.tur : 'belge', T = DOSYA[tur], coklu = D.hasAttribute('data-coklu');
     var sinir = +(D.dataset.sinir || T.sinir), kabul = D.dataset.kabul || T.kabul;
     var bos = document.createElement('label'); bos.className = 'kb-dosya-bos';
-    bos.innerHTML = '<input type="file" accept="' + kabul + '"' + (coklu ? ' multiple' : '') + '><i class="fa-solid ' + (tur === 'ses' ? 'fa-microphone-lines' : tur === 'video' ? 'fa-film' : 'fa-file-arrow-up') + '" aria-hidden="true"></i><b>' + (coklu ? 'Dosyaları' : 'Dosyayı') + ' sürükleyip bırakın</b><span>' + T.yazi + ' · en fazla ' + sayiTr(sinir) + ' MB</span><span class="btn btn-ghost btn-sm"><i class="fa-solid fa-upload" aria-hidden="true"></i>Dosya Seç</span>';
+    bos.innerHTML = '<input type="file" accept="' + kabul + '"' + (coklu ? ' multiple' : '') + '><i class="fa-solid ' + (tur === 'ses' ? 'fa-microphone-lines' : tur === 'video' ? 'fa-film' : 'fa-file-arrow-up') + '" aria-hidden="true"></i><b>' + (coklu ? 'Dosyaları' : 'Dosyayı') + ' sürükleyip bırakın</b><span>' + (D.dataset.kabul && window.kbKabulYazi ? window.kbKabulYazi(D.dataset.kabul) : T.yazi) + ' · en fazla ' /* EK12 #42 */ + sayiTr(sinir) + ' MB</span><span class="btn btn-ghost btn-sm"><i class="fa-solid fa-upload" aria-hidden="true"></i>Dosya Seç</span>';
     var inp = bos.querySelector('input'); inp.setAttribute('aria-label', (D.dataset.ad || 'Dosya') + ' yükle');
     var liste = D.querySelector('.kb-dosya-liste'); if(!liste){ liste = document.createElement('div'); liste.className = 'kb-dosya-liste'; Array.prototype.slice.call(D.querySelectorAll(':scope > .kb-dosya-oge')).forEach(function(x){ liste.appendChild(x); }); D.appendChild(liste); }
     D.insertBefore(bos, liste);
@@ -842,6 +863,7 @@
     function ekle(f){
       var hata = f.size > sinir * 1048576 ? f.name + ': ' + sayiTr(sinir) + ' MB sınırını aşıyor (' + boyutYaz(f.size) + ')' : null;
       if(!hata && tur !== 'belge' && f.type && f.type.indexOf(tur === 'ses' ? 'audio' : 'video') !== 0) hata = f.name + ': ' + T.yazi + ' bekleniyor';
+      if(!hata && (tur === 'belge' || D.dataset.kabul) && window.kbKabulUyar && !window.kbKabulUyar(f, kabul)) hata = f.name + ' yüklenmedi: ' + window.kbKabulYazi(kabul) + ' bekleniyor'; /* EK10: data-kabul (uzantı/MIME) */
       if(hata){ window.kbBildir(hata, null, 'hata'); return; }
       if(!coklu) liste.innerHTML = '';
       var s = satir(f.name, f.size, 0, false); liste.appendChild(s); durum();
@@ -1283,7 +1305,7 @@
      data-deger güncellenir ve kb-konum olayı (detail.deger) gelir. Seçili konumun adı yanında yazar. */
   var KONUM = [['sol-ust', 'Sol Üst'], ['ust-orta', 'Üst orta'], ['sag-ust', 'Sağ Üst'], ['sol-orta', 'Sol orta'], ['orta', 'Orta'], ['sag-orta', 'Sağ orta'], ['sol-alt', 'Sol Alt'], ['alt-orta', 'Alt orta'], ['sag-alt', 'Sağ Alt']];
   window.kbKonumAd = function(v){ for(var i = 0; i < KONUM.length; i++){ if(KONUM[i][0] === v) return KONUM[i][1]; } return v === 'yok' ? 'Yok' : v; };
-  window.kbKurucu('[data-konum]', function(K){
+  window.kbKurucu('[data-konum]:not(tr):not(td):not(th):not([data-satir])', function(K){ /* EK11: data-konum taşıyan tablo satırı/hücresi konum ızgarasına çevrilmez */
     var ad = K.getAttribute('data-ad') || ('kbKonum' + Math.random().toString(36).slice(2, 7)), d = K.getAttribute('data-deger') || 'sag-alt', yok = K.getAttribute('data-yok');
     K.classList.add('kb-konum-alan'); K.setAttribute('role', 'radiogroup'); K.setAttribute('aria-label', K.getAttribute('data-etiket') || 'Konum');
     K.innerHTML = '<div class="kb-konum-izgara">' + KONUM.map(function(k){ return '<label title="' + k[1] + '"><input type="radio" name="' + ad + '" value="' + k[0] + '"' + (k[0] === d ? ' checked' : '') + '><span class="sr-only">' + k[1] + '</span></label>'; }).join('') + '</div>'
