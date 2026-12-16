@@ -550,7 +550,7 @@ html[data-secki] #libGrid>[data-rk-birim]{display:none!important}
 @media (max-width:900px){.lib-top.sk-hero .wrap.sk-wrap{grid-template-columns:1fr;gap:20px}}
 
 /* Ana sayfa modül sponsoru şeridi (Gastro "… sponsorluğunda" bandı) ve Rotalar sponsorlu kutucuğu */
-.rk-modul-sp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:max-content;max-width:100%;margin:14px 0 4px;padding:8px 14px 8px 8px;border-radius:999px;background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 2px 10px rgba(0,0,0,.05);color:#2A2723;text-decoration:none;font-size:13px;line-height:1.2}
+.rk-modul-sp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:max-content;max-width:100%;margin:16px 0 24px;padding:8px 14px 8px 8px;border-radius:999px;background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 2px 10px rgba(0,0,0,.05);color:#2A2723;text-decoration:none;font-size:13px;line-height:1.2}
 .rk-modul-sp:hover{border-color:var(--sp-renk)}
 .rk-modul-sp:focus-visible{outline:3px solid var(--sp-renk);outline-offset:2px}
 .rk-modul-sp-ust{padding:6px 10px;border-radius:999px;background:color-mix(in srgb,var(--sp-renk) 10%,#fff);color:var(--sp-renk);font-weight:700}
@@ -597,3 +597,31 @@ html[data-secki] #libGrid>[data-rk-birim]{display:none!important}
 [data-rk-birim="GN-KRE"]{margin-bottom:24px}
 /* Alt bant logo kutusu: uzun yazı-logo kutuya sığar (GARMIN kesiliyordu, 16.12.2026) */
 .rk-std-altbar .rk-std-logo .rk-wordmark{font-size:clamp(10px,calc(70px / var(--wm-n,6)),20px)!important;letter-spacing:-.02em;white-space:nowrap;max-width:100%;overflow:hidden}
+/* Radius standardı (16.12.2026): reklam birimlerinde hap ve yuvarlak düğme yok — etiket 6, düğme 10 */
+.rk-modul-sp{border-radius:10px!important}
+.rk-modul-sp-ust{border-radius:6px!important}
+:is(.rk-vt-ok,.rk-vt-cta,.rk-sl-cta,.rk-sl-onceki,.rk-sl-sonraki,.rk-kombin-ok,.rk-std-kapat){border-radius:10px!important}
+[data-rk-side-pair] .rk-std-side .rk-std-kapat::before{border-radius:8px!important}
+/* Vitrin ürün kartı = sitenin kart kalıbı (.hub-card) · 16.12.2026. Ürün fotoğrafı beyaz zeminde kırpılmadan; karartma yok. */
+.rk-vt-ray>.rk-vt-oge{display:flex;min-width:0;scroll-snap-align:start}
+.rk-vt-ray .hub-card.rk-vt-kart{display:flex;flex-direction:column;width:100%;color:inherit;text-decoration:none;border:1px solid var(--cizgi,#ececec);border-radius:var(--rk-r-kart);background:#fff;overflow:hidden}
+.rk-vt-ray .hub-media.rk-vt-foto{height:auto;aspect-ratio:4/3;background:#fff;border-bottom:1px solid var(--cizgi,#ececec)}
+.rk-vt-ray .hub-media.rk-vt-foto::after{display:none}
+.rk-vt-ray .rk-vt-foto img{object-fit:contain;padding:12px;box-sizing:border-box}
+.rk-vt-ray .hub-body.rk-vt-govde{padding:16px;gap:0}
+.rk-vt-ray .rk-vt-govde h4{font-size:15.5px;line-height:1.3;margin:0 0 6px}
+.rk-vt-ray .rk-vt-govde p.rk-vt-alt{margin:0;font-size:13px}
+.rk-vt-ray .hub-foot.rk-vt-dip{margin-top:auto;padding-top:12px}
+.rk-vt-ray .rk-vt-dip>*{flex:none}
+.rk-vt-ray .rk-vt-govde .rk-vt-alt+.rk-vt-dip{margin-top:auto}
+.rk-vt-ray .rk-vt-govde{min-height:150px}
+.rk-vt-ray .rk-vt-dip strong{font-size:16px;color:var(--murekkep,#211E16)}
+.rk-vt-ray .rk-vt-dip .go{color:var(--rk-dugme)}
+/* Challenge kartı (fotoğraf zemin): üstte "Sponsorlu · Demo" hapı ve marka çipi var; koyu zeminde okunmayan "Sponsorlu · Marka →" satırı tekrar etmez */
+.cc-card.rk-cc .rk-native-kesfet{display:none}
+/* Decathlon ürün fotoğrafları açık gri stüdyo zeminli: medya alanı aynı tonda, ürün kırpılmaz */
+.rk-vitrin[data-rk-marka="decathlon"] .rk-vt-ray .hub-media.rk-vt-foto{background:#f5f4f5}
+.rk-vitrin[data-rk-marka="decathlon"] .rk-vt-ray .rk-vt-foto img{padding:0}
+/* Kombin fiyat noktası etiket gibi okunur: hap değil 6px; nabız halkası da aynı köşeyle */
+.rk-nk-tip-fiyat .rk-nk-cekirdek{border-radius:6px!important}
+.rk-nk-tip-fiyat .rk-nk-halka{border-radius:8px!important}

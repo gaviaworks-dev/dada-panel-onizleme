@@ -1088,3 +1088,26 @@ main section.zebra-dolgu{padding-top:var(--sec-pad,74px) !important}
 @media (prefers-reduced-motion:reduce){.hub-media.video.vd-gorsel::before,.yer-tutucu.video.vd-gorsel::before{animation:none}}
 /* Fotoğraflı kart medyası (16.12.2026 · yer tutucu ikon yerine gerçek görsel) */
 .hub-media.foto{background-color:var(--zemin-2);background-size:cover;background-position:center;background-repeat:no-repeat}
+
+/* ══ Radius standardı (16.12.2026 · Beyar: "yuvarlak piller olmayacak, tutarlı olacak radiusumuzla";
+   "bizde hiç böyle yuvarlak arrow button yok"). Etiket / rozet / çip 6 px · düğme / sekme / ikon düğmesi 10 px · kart 14 px.
+   Tam daire kalanlar: avatar ve fotoğraf, açma-kapama anahtarı, onay ve radyo işareti, ilerleme halkası, adım numarası,
+   harita / kombin noktası, bildirim sayacı. Bunlar düğme ya da etiket değil, işaret. ══ */
+/* Etiket ve çip (metinli hap → 6 px) */
+:is(.rt-motif-km,.st-eylem,.pg-tag,.basamak-sec,.yw-peek,.earn-tag,.fpx-ekip,.pgk-ozet-cip,.cnt,.pp-gun-oran,.day,.cc-state,.chl-live,.pct,.paket-rozet,.pb-q-no,.pp-simdi,.dc-tag,.free-pill,.pro-pill,.kl-satir,.salon-partner,.hub-tag,.hub-cat,.rt-zor,.rv-kart-rozet),
+.pp-cips>span,.pp-recete>span,ul.dayanaklar>li{border-radius:6px!important}
+/* Düğme, sekme, çip düğmesi, yuvarlak ikon düğmesi → 10 px */
+:is(.disc-save,.r-save,.cip.hap,.ik-chip,.kapak-duzenle,.pay-already,.pro-already,.rp-close,.ks-kisi,.ks-daralt,.fpx-kron,.ff-open,.rv-ana,.rv-ikinci,.rv-kart-git,.rv-kart-ik),
+.sd-kapak-eylem>button,.ss-kontrol>button,.rv-akt a,.rv-sehir button{border-radius:10px!important}
+.rv-akt a span{border-radius:6px!important}
+/* Kart → 14 px */
+.rv-kart{border-radius:14px!important}
+/* "Örnek veri" etiketi metnin içinde yazının hemen ardından geliyorsa bitişik kalmasın (hub "İlerlemen" · 16.12.2026) */
+:is(span,b,strong,label,a,em)>.ornek-veri,a+.ornek-veri{margin-left:8px}
+.dd-top{gap:12px}
+/* Alt çubuk (telefon): etkin sekmenin ikon zemini hap değil, düğme köşesi (kanon alt-cubuk.css --yuvarlak-hap'ı Fit'te ezilir) */
+.alt-cubuk .ac-kalem>i{border-radius:10px!important}
+/* Şehir ligi çubukları (26 px, içinde değer yazısı): hap değil 6px */
+.sl-cubuk2,.sl-cubuk2 i{border-radius:6px!important}
+/* Rota vitrini: etkin şehrin arkasında kayan gösterge de düğme köşesinde (16.12.2026, hap kalıyordu) */
+.rv-sehir .rv-gosterge{border-radius:10px!important}

@@ -199,15 +199,30 @@
   /* ── 4 · VİTRİN (kaydırmalı ürün vitrini) ─────────────────────────────────────────────────────────────────────────────────────
      Başlık sütunu + yatay kaydırılan ürün kartları (scroll-snap). Oklar kart genişliği kadar kaydırır, uçta pasifleşir; telefonda
      parmakla kaydırılır. "Sepete ekle" prototipte yalnız durumu değiştirir ve ölçüm olayı yazar (istek gitmez). */
+  /* Ekipmana göre ürün seti (16.12.2026 · egzersiz detayı): kreatif `ekipmanSetleri` taşıyorsa sayfadaki hareketin ekipmanı
+     (window.ED_VERI[body data-ex-slug].ekipman) anahtar olur; set başlığı/metni/ürünleri kreatifin üstüne yazılır. Eşleşme
+     yoksa kreatifin kendi ürünleri kalır. */
+  function ekipmanSeti(k) {
+    var V = window.ED_VERI, s = document.body && document.body.getAttribute('data-ex-slug');
+    var e = k.ekipmanSetleri && V && s && V[s] && V[s].ekipman, set = e && k.ekipmanSetleri[e];
+    if (!set) { return k; }
+    var n = {}; Object.keys(k).forEach(function (a) { n[a] = k[a]; }); Object.keys(set).forEach(function (a) { n[a] = set[a]; });
+    n.ekipman = e;
+    return n;
+  }
   A.vitrin = {
     ciz: function (k, o) {
+      k = ekipmanSeti(k);
       var m = B.marka(k);
+      /* 16.12.2026 · Beyar: "bizim kart yapısına uygun değil … tarif olarak". Ürün kartı sitenin kart kalıbı (`.hub-card`: medya + gövde
+         + alt satır); Gastro'dan kalan besin satırı ve "Ekle" düğmesi kalktı. Kart ürünün kendi sayfasına sponsorlu bağlantıdır. */
       var kartlar = (k.urunler || []).map(function (u, i) {
-        return '<li class="rk-vt-kart"><span class="rk-vt-foto"><img src="' + url(u.gorsel) + '" alt="" loading="lazy" decoding="async">' +
+        var h = { hedef: u.hedef || k.hedef, marka: k.marka };
+        return '<li class="rk-vt-oge"><a class="hub-card rk-vt-kart" ' + B.bag(h) + ' data-rk-vt-urun="' + i + '">' +
+          '<span class="hub-media rk-vt-foto"><img src="' + url(u.gorsel) + '" alt="" loading="lazy" decoding="async">' +
           (u.rozet ? '<span class="rk-vt-rozet">' + kac(u.rozet) + '</span>' : '') + '</span>' +
-          '<span class="rk-vt-govde"><b>' + kac(u.ad) + '</b><span class="rk-vt-alt">' + kac(u.alt || '') + '</span>' +
-          '<span class="rk-vt-besin">' + (u.protein ? '<span>' + ik('fa-dumbbell') + ' ' + kac(u.protein) + ' protein</span>' : '') + (u.kalori ? '<span>' + ik('fa-fire') + ' ' + kac(u.kalori) + '</span>' : '') + '</span>' +
-          '<span class="rk-vt-dip"><strong>' + kac(u.fiyat || '') + '</strong><button type="button" class="rk-vt-ekle" data-rk-vt-ekle="' + i + '" aria-label="' + kac(u.ad) + ' sepete ekle">' + ik('fa-plus') + '<span>Ekle</span></button></span></span></li>';
+          '<span class="hub-body rk-vt-govde"><h4>' + kac(u.ad) + '</h4>' + (u.alt ? '<p class="rk-vt-alt">' + kac(u.alt) + '</p>' : '') +
+          '<span class="hub-foot rk-vt-dip"><strong>' + kac(u.fiyat || '') + '</strong><span class="go">İncele ' + ik('fa-arrow-right') + '</span></span></span></a></li>';
       }).join('');
       return '<div role="region" ' + kokAttr(o, k, 'rk-slot rk-vitrin') + ' aria-label="Sponsorlu ürün vitrini · ' + kac(m.ad) + '">' +
         '<div class="rk-vt-bas"><div class="rk-vt-ust"><span class="rk-vt-logo">' + B.logo(k) + '</span>' + etiket + '</div>' +
@@ -219,6 +234,7 @@
         '<ul class="rk-vt-ray" tabindex="0" aria-label="Ürünler (yatay kaydırılır)">' + kartlar + '</ul></div>';
     },
     kur: function (el, k) {
+      k = ekipmanSeti(k);
       var ray = el.querySelector('.rk-vt-ray'), oklar = el.querySelectorAll('[data-rk-vt]');
       var durum = function () {
         var son = ray.scrollWidth - ray.clientWidth - 2;
@@ -226,19 +242,14 @@
       };
       oklar.forEach(function (b) {
         b.addEventListener('click', function () {
-          var kart = ray.querySelector('.rk-vt-kart'), adim = kart ? kart.getBoundingClientRect().width + 16 : 240;
+          var kart = ray.querySelector('.rk-vt-oge'), adim = kart ? kart.getBoundingClientRect().width + 16 : 240;
           ray.scrollBy({ left: +b.getAttribute('data-rk-vt') * adim, behavior: 'smooth' });
           olay(el, 'vitrin_kaydir', { yon: +b.getAttribute('data-rk-vt') });
         });
       });
       ray.addEventListener('scroll', function () { requestAnimationFrame(durum); }, { passive: true });
-      el.querySelectorAll('[data-rk-vt-ekle]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          var on = b.classList.toggle('rk-vt-eklendi'), u = (k.urunler || [])[+b.getAttribute('data-rk-vt-ekle')] || {};
-          b.innerHTML = on ? ik('fa-check') + '<span>Eklendi</span>' : ik('fa-plus') + '<span>Ekle</span>';
-          b.setAttribute('aria-label', (u.ad || '') + (on ? ' sepette' : ' sepete ekle'));
-          olay(el, on ? 'vitrin_sepete_ekle' : 'vitrin_sepetten_cikar', { urun: u.ad });
-        });
+      el.querySelectorAll('[data-rk-vt-urun]').forEach(function (a) {
+        a.addEventListener('click', function () { olay(el, 'vitrin_urun', { urun: ((k.urunler || [])[+a.getAttribute('data-rk-vt-urun')] || {}).ad }); });
       });
       requestAnimationFrame(durum);
     }

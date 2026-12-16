@@ -2027,3 +2027,8 @@ body.kb-giris-sayfa{min-height:100vh;margin:0;display:grid;grid-template-columns
 .kb-kart-sec:not(.is-kutu):not(.is-alt-alta){grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 .kyc-ad i{margin-right:8px;width:1.1em;text-align:center}
 .kb-kart-sec:not(.is-kutu):not(.is-alt-alta):has(> label:nth-child(odd):last-child){grid-template-columns:minmax(0,1fr)} /* ölçülmeden önce tek sayıda kart: alt alta (yalnız kart kalmasın) */
+
+/* Köşe standardı (16.12.2026 · Beyar: "yuvarlak piller olmayacak, tutarlı olacak radiusumuzla"): etiket/sayaç 6px, düğme 10px.
+   Tam daire kalanlar yalnız anahtar (toggle), puan halkası, odak/işaret noktası ve okunmamış sayısı noktası. */
+.ch-cnt{border-radius:6px!important}
+:is(.pe-tag,.kb-isaret){border-radius:10px!important}

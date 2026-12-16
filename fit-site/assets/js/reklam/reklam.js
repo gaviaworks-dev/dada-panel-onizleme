@@ -54,8 +54,16 @@
     var M = window.DG_REKLAM_VERI.markalar;
     return !!x.mekan || [x.marka].concat(x.markalar || []).some(function (m) { return !!(M[m] && M[m].restoran); });
   }
+  /* Marka sayfa kısıtı (16.12.2026 · Beyar: "her yerde Nike olmasın, Nike'ı ana sayfaya koyduk"): markalar.json `yalnizYol`
+     taşıyan markanın kreatifi yalnız yolu bu desene uyan sayfada seçilir. Panel kaydı ve kampanya aynen durur. */
+  function sayfadaIzinli(x) {
+    var m = x && window.DG_REKLAM_VERI.markalar[x.marka];
+    return !(m && m.yalnizYol) || new RegExp(m.yalnizYol).test(location.pathname);
+  }
+  window.dgReklamIzinli = sayfadaIzinli;
   function alan(kod, s) {
     var k = window.DG_REKLAM_VERI.alanlar[kod];
+    if (k) { if (Array.isArray(k)) { k = k.filter(sayfadaIzinli); if (!k.length) { k = null; } } else if (!sayfadaIzinli(k)) { k = null; } }
     if (!k || !s || !s.rakipRestoranYok) { return k || null; }
     if (!Array.isArray(k)) { return restoranMi(k) ? null : k; }
     var h = k.filter(function (x) { return !restoranMi(x); });

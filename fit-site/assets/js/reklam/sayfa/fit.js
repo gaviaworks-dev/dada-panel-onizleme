@@ -40,10 +40,10 @@
   /* Challenge kartı: .cc-card (fotoğraf zemin) > tip rozeti + içerik (ad, özet, ödül satırı, eylem) */
   function challenge(k, o) {
     var h = '<div class="cc-card rk-cc"' + (k.gorsel ? ' style="min-height:300px;background-image:url(\'' + url(k.gorsel) + '\')"' : '') + '>' +
-      '<span class="cm-len">' + ik(k.tipIkon || 'fa-bolt') + ' ' + kac(k.tipEtiket || '') + '</span>' +
+      (k.tipEtiket ? '<span class="cm-len">' + ik(k.tipIkon || 'fa-bolt') + ' ' + kac(k.tipEtiket) + '</span>' : '') +
       '<div class="rk-cc-ic"><b class="rk-cc-ad">' + kac(k.baslik) + '</b><p class="rk-cc-ozet">' + kac(k.metin) + '</p>' +
-      '<p class="rk-cc-odul">' + ik('fa-gift') + ' ' + kac(k.odul || '') + (k.gun ? ' · ' + kac(k.gun) : '') + '</p>' +
-      '<a class="btn btn-primary rk-cc-eylem" ' + B.bag(k) + '>' + ik('fa-plus') + ' ' + kac(k.cta || 'Katıl ve başla') + '</a></div></div>';
+      (k.odul ? '<p class="rk-cc-odul">' + ik('fa-gift') + ' ' + kac(k.odul) + (k.gun ? ' · ' + kac(k.gun) : '') + '</p>' : '') +
+      '<a class="btn btn-primary rk-cc-eylem" ' + B.bag(k) + '>' + ik(k.odul ? 'fa-plus' : 'fa-arrow-right') + ' ' + kac(k.cta || 'Katıl ve başla') + '</a></div></div>';
     return B.susle(h, k, o, '.rk-cc-eylem');
   }
   /* Klon kart (16 Ara, 2. tur; her sayfada native): listenin İLK organik kartı kopyalanır, görseli, başlığı, özeti ve bağları kreatifle
@@ -94,7 +94,12 @@
     return kart ? kart.outerHTML : '';
   }
   var KART = { egzersiz: egzersiz, program: program, challenge: challenge, klon: klon };
-  var native = function (k, o) { return (KART[k.kart] || B.native)(k, o); };
+  /* Challenge ızgarası (.cc-card) klonlanmaz: organik kartın ilerleme çubuğu, "Katıldın" durumu ve "Devam et" eylemi sponsorlu
+     karta taşınırdı (16.12.2026). Listede challenge kartı varsa her kreatif challenge kart kalıbıyla çizilir. */
+  var native = function (k, o) {
+    var cc = o && o.liste && o.liste.querySelector && o.liste.querySelector(':scope > .cc-card:not([data-rk-birim])');
+    return (cc ? challenge : KART[k.kart] || B.native)(k, o);
+  };
   window.dgFitNative = native; /* fit-baslat.js satır tamamlayıcı aynı kart çizicisini kullanır */
   ['EK-FEED', 'PL-FEED', 'CM-FEED', 'GN-FEED', 'AS-FEED', 'ED-FEED', 'SL-FEED', 'RT-FEED', 'AN-FEED', 'SB-FEED'].forEach(function (kod) { R.ciz(kod, native); });
 })();

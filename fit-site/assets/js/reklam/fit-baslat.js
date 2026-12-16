@@ -171,7 +171,7 @@
     [].forEach.call(d.querySelectorAll('[data-rk-tamamla]'), function (e) { e.remove(); });
     var R = window.dgReklam, V = window.DG_REKLAM_VERI, du = R && R.durum && R.durum();
     if (!R || !R.acik() || !V || !du || !du.sayfa || !window.dgFitNative) { return; }
-    var havuz = [].concat(V.alanlar['GN-FEED'] || []), mk = du.markalar || [];
+    var havuz = [].concat(V.alanlar['GN-FEED'] || []).filter(function (x) { return !window.dgReklamIzinli || window.dgReklamIzinli(x); }), mk = du.markalar || [];
     havuz.sort(function (a, b) { return (mk.indexOf(b.marka) >= 0) - (mk.indexOf(a.marka) >= 0); });
     var kok = d.getElementById('pageMain') || d.querySelector('main') || d.body;
     [].forEach.call(kok.querySelectorAll('*'), function (g) {
@@ -181,13 +181,17 @@
       var k = s.gridTemplateColumns.split(' ').filter(function (x) { return x && x !== 'none'; }).length;
       if (k < 2) { return; }
       var w = g.clientWidth, c = [].filter.call(g.children, function (e) { return e.tagName !== 'TEMPLATE' && e.getClientRects().length && e.offsetWidth < w * 0.9; });
-      var kart = c.filter(function (e) { return !e.hasAttribute('data-rk-birim') && e.offsetHeight > 100 && e.offsetWidth < w * 0.6 && e.querySelector('h2,h3,h4'); });
+      var kart = c.filter(function (e) { return !e.hasAttribute('data-rk-birim') && e.offsetHeight > 100 && e.offsetWidth < w * 0.6 && e.querySelector('h2,h3,h4,b,strong'); });  /* cc-card başlığı <b> (16.12.2026) */
       if (kart.length < 2 || kart.length < c.length - 2) { return; }
       var r = c.length % k, eksik = r ? k - r : 0;
       if (!eksik || eksik > 2) { return; }
       var kullan = [].map.call(d.querySelectorAll('[data-rk-kreatif]'), function (e) { return e.getAttribute('data-rk-kreatif'); });
       for (var i = 0; i < eksik; i++) {
-        var x = havuz.filter(function (h) { return kullan.indexOf(h.id) < 0; })[0];
+        /* Aynı ızgarada aynı marka iki kez çıkmaz; sayfada hiç görünmeyen marka önce gelir (16.12.2026) */
+        var gm = [].map.call(g.querySelectorAll('[data-rk-marka]'), function (e) { return e.getAttribute('data-rk-marka'); });
+        var sm = [].map.call(d.querySelectorAll('[data-rk-marka]'), function (e) { return e.getAttribute('data-rk-marka'); });
+        var aday = havuz.filter(function (h) { return kullan.indexOf(h.id) < 0 && gm.indexOf(h.marka) < 0; });
+        var x = aday.filter(function (h) { return sm.indexOf(h.marka) < 0; })[0] || aday[0];
         if (!x) { break; }
         kullan.push(x.id);
         var t = d.createElement('template');
@@ -195,6 +199,7 @@
         var el = t.content.firstElementChild;
         if (!el) { break; }
         el.setAttribute('data-rk-birim', 'GN-FEED'); el.setAttribute('data-rk-tamamla', '');
+        if ((V.markalar[x.marka] || {}).demo) { el.classList.add('rk-demo'); }  /* R.ciz sonrası eklenir: Demo etiketi burada konur */
         g.appendChild(el);
       }
     });
