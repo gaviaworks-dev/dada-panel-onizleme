@@ -1,89 +1,84 @@
-# Kökler: dört uygulamada yan yana
+# Dada mobil kökleri (2. tur, 16 Aralık 2026)
 
-**Ortak yapı kuralı:**
-- Splash, onboarding ve side menü dört uygulamada birebir ortak. Değişen yalnız logo, renk ve markaya uygun görsel.
-- Fit'te spor salonu listesi ve detayı Gourmet'in mekân listesi ve detayı yapısında.
-- Fit'te antrenör listesi ve profili Diyet'in diyetisyen yapısında.
-- Farklılık yalnız ana sayfa gibi markaya özel alanlarda.
+Bu turda alternatifler kaldırıldı. Her kök için yalnız seçilen sürüm var; dört marka yan yana (Fit, Gastro, Gourmet, Diyet).
+"Mevcut hâl" bölümleri gerçek görüntülerden oluşuyor: iOS Simulator çekimi, projedeki golden dosyası ya da HTML prototip.
+Köklerin ölçüleri simülatör görüntülerinden alındı (390×844).
 
-## 1. Splash
+Kurallar:
+- Köşeler: etiket 6, buton 10, kart 14, avatar 10 px. Sayfa kâğıdının üst köşesi 24 olarak kaldı.
+- Yazı Gilroy 500/800, ikonlar Font Awesome 6.5.2.
 
-| | Fit | Gastro | Gourmet | Diyet |
-|---|---|---|---|---|
-| Bugün | Yok | −6° eğik 3 sütun foto kolaj (3,6 sn kayar) · logo 8px aşağıdan fade-up · alt 4px marka çizgisi soldan dolar · 2,25 sn | Aynı bileşenin kopyası | Aynı ("Gastro'nun birebir kopyası") · üye 600 ms sonra /bugun |
-| Öneri (A) | Kolaj + sol çapraz giriş | aynı | aynı | aynı |
+## Kararlar
 
-Not: Kodda sol çaprazdan gelen bir logo yok.
+| Konu | Karar |
+|---|---|
+| Splash | Onaylı. Kolaj sol alttan çapraz giriyor. Görünüm simülatör karesine uyduruldu: koyu zemin, −4° üç sütunlu kolaj, %55 örtü, ortada küçük beyaz logo, altta 4 px marka çizgisi. |
+| Side menü | Sağdan açılıyor. Gerçek çekmece birebir uygulandı. Dörtlü kısayol kartı ve "Dada ailesi" bloğu kaldırıldı. |
+| Diyet onboarding | 4 adım: Hedef, Beslenme tarzı, Alerji ve uzak durdukların, Öğün ritmi; ardından bildirim. Kalan sorular silinmedi, ilk kullanımda soruluyor. Yalnız tasarım; mobil API'ye dokunulmadı. |
+| Gourmet "Lezzet Rehberleri" | Çıkarıldı (uygulamada yok: `sehirRehberleriAcik=false`). L2 ve D2'de Gourmet'in karşılığı yok. |
+| Avatar | 10 px köşeli kare |
+| Fit ana sayfa | "Bugün" paneli onaylı. Diyet'in Bugün iskeleti kullanıldı; halkada antrenman hazırlık skoru var. |
 
-## 2. Onboarding
+## Kökler
 
-| | Fit | Gastro | Gourmet | Diyet |
-|---|---|---|---|---|
-| Karşılama | Yok | Foto vitrin + 5 modül seçici (6 sn) · Atla / Tercihlerimi seç | Aynı kalıp, 4 modül | Foto kapak + Apple/Google/E-posta + misafir |
-| Sorular | Web'de 6 soruluk "Programını bul" | 4 adım | 4 adım | 12 adımlı sihirbaz |
-| İzin | — | Bildirim, kamera | Bildirim | Bildirim, sağlık |
-| Öneri (A) | Karşılama → 4 adım (hedef, seviye, ekipman, gün) → izin | aynı | aynı | Aynı köke taşınır: 4 adım (hedef, beslenme, alerjen, tempo); boy, kilo ve KVKK ilk kullanımda sorulur |
+| Kök | Kaynak (gerçek ekran) | Fit | Gastro | Gourmet | Diyet |
+|---|---|---|---|---|---|
+| Splash | Ortak kolaj (dört uygulamada aynı) | ortak | ortak | ortak | ortak |
+| Onboarding | Gourmet/Gastro: vitrin → 4 tercih adımı → bildirim izni | Hedefin · Seviyen · Ekipman ve ortam · Kısıtların | Damak zevkin · Beslenme · Beceri seviyen · İlgi alanların | Damak zevkin · Beslenme · Fiyat aralığın · Mekân tarzın | Hedefin · Beslenme tarzın · Alerji ve uzak durdukların · Öğün ritmin |
+| Side menü | Gastro 1.0.1 `app_drawer` kalıbı (`gm_drawer`, `dd_drawer` aynı) | fit-shell.js maddeleri | birebir | birebir | birebir |
+| Ana sayfa | Markaya özel | Bugün (Diyet iskeleti) | gerçek ekran | gerçek ekran | gerçek ekran |
+| L1 liste | Gourmet Mekânlar | Spor Salonları | Tarifler | Mekânlar | Programlar |
+| L2 liste | Diyet Diyetisyenler | Antrenörler | Şefler | — | Diyetisyenler |
+| D1 detay | Gourmet mekân detayı | Salon | Tarif | Mekân | Program |
+| D2 detay | Diyet uzman profili | Antrenör (Mesaj yok) | Şef | — | Diyetisyen |
 
-## 3. Side menü
+## Side menü blok sırası (dört markada aynı)
 
-| | Fit | Gastro | Gourmet | Diyet |
-|---|---|---|---|---|
-| Bugün | Web drawer: logo + X, 6 kalem, hesap grupları, Pro, dil | Sağdan, min(%86, 360), 250 ms · hesap kartı · gri bloklar · akordeon · dil + yasal | Aynı | Aynı |
-| Öneri (A) | Aynı çekmece, sağdan, **+ "Dada ailesi" geçiş bloğu** | aynı | aynı | aynı |
+1. Başlık: renkli logo ve kapat (44).
+2. Kullanıcı kartı (gri, margin 8, padding 16/12):
+   - Misafir: "Merhaba", marka metni, Giriş Yap / Üye Ol.
+   - Üye: avatar 40, ad, seviye/hedef satırı, "Profilim ›".
+3. Kısayol şeridi: tek satır, yatay kayıyor, son karo kesik. Her karoda ikon üstte, etiket altta.
+4. Gezinme bloğu 1: başlıksız gri blok, 1 px ayraç, satır 48.
+5. Gezinme bloğu 2: Hesabım▾ · Pro · Görüş Bildir.
+   - Diyet'te iOS'ta satın alma kapalı olduğu için Pro satırı yok.
+6. Vurgu bloğu (renk tonunda): Gourmet'te Mekân Öner / Etkinlik Öner / İşletmeni Ekle, Diyet'te Diyetisyen Ol. Gastro ve Fit'te yok.
+7. Alt bilgi: Dil, (yalnız Gastro'da) sosyal satır, yatay kayan yasal bağlantılar.
 
-## 4. Ana sayfa (markaya özel)
+Marka başına kısayollar:
 
-| | Fit | Gastro | Gourmet | Diyet |
-|---|---|---|---|---|
-| Bugün | Web hub: video hero, Bugün check-in, vitrin, salonlar… | A · Kısa hero + raylar | B · Uzun hero + "Nereye gidiyoruz?" arama paneli | C · Bugün paneli (metabolik halka) |
-| Öneri | **C · Bugün paneli** + salon ve antrenör rayları | A (korunur) | B (korunur) | C (korunur) |
+| Marka | Kısayollar |
+|---|---|
+| Fit | Programlarım · Challengelarım · İlerlemem · Enerji Defterim |
+| Gastro | Tariflerim · Alışveriş Listem · Kilerim · Kaydettiklerim |
+| Gourmet | Rotalarım · Rezervasyonlarım · Favorilerim · Dada Puan |
+| Diyet | Beslenme Planım · Sağlık Dosyam · Alışveriş Listem · Kaydettiklerim |
 
-## 5. Liste
+## Diyet: 13 adımdan 4 adıma
 
-**L1 · Medya listesi** (kök: Gourmet `/mekanlar`). İskelet:
-1. Kubbe 320
-2. −24 bindirmeli panel
-3. Yapışkan arama, filtre ve çipler
-4. Eylem kartı
-5. Sonuç satırı
-6. İki sütunlu 4:5 kartlar
+| Yeni yer | Adım | Mevcut adım |
+|---|---|---|
+| 1/4 | Hedefin | hedef |
+| 2/4 | Beslenme tarzın | beslenme |
+| 3/4 | Alerji ve uzak durdukların | alerjen (+ kvkk: açık rıza bu adımın altında kalır, hukuk kontrolü gerekir) |
+| 4/4 | Öğün ritmin | ritim |
+| Sonra | Bildirim izni | bildirim |
+| İlk kullanım | Cinsiyet, yaş, boy, kilo | Kalori halkası ilk hesaplanırken "Profilini tamamla" kartında |
+| İlk kullanım | Tempo, aktivite | İlk program seçiminde |
+| İlk kullanım | Sağlık | Sağlık Dosyam ilk açıldığında |
+| İlk kullanım | Sonuç | Bugün'deki ilk karşılama kartı |
 
-| Fit | Gastro | Gourmet | Diyet |
-|---|---|---|---|
-| **Spor salonları: birebir** | Tarifler (türev) | **Kök** | Programlar (türev) |
+## Kaynaklar arası farklar (Flutter kodu, simülatör ve HTML)
 
-**L2 · Uzman listesi** (kök: Diyet `/uzman/bul`). İskelet:
-1. Kubbe
-2. Araç çubuğu + segment
-3. Eşleşme kartı
-4. Uzman kartı: harf avatar, unvan·yıl, fiyat, 2 etiket, ilk uygun saat, Profil + Paket seç
-
-| Fit | Gastro | Gourmet | Diyet |
-|---|---|---|---|
-| **Antrenörler: birebir** | Şefler & Yazarlar (türev) | Lezzet rehberleri (öneri) | **Kök** |
-
-## 6. Detay
-
-**D1 · Medya detayı** (kök: Gourmet `/mekan/:slug`). İskelet:
-1. Kapak ~400
-2. Panel
-3. Özet şeridi (3 değer)
-4. Özellik çipleri
-5. Yapışkan sekmeler
-6. Sabit alt çubuk: ikon eylemler + ana eylem
-
-| Fit | Gastro | Gourmet | Diyet |
-|---|---|---|---|
-| **Salon detayı: birebir** · Puan / Üyelik / Bugün · "Deneme dersi al" | Tarif detayı · Süre / Zorluk / Porsiyon · "Pişirmeye başla" | **Kök** · Puan / Fiyat / Açık · "Rezervasyon" | Program detayı · Süre / Öğün / Kalori · "Programa başla" |
-
-**D2 · Uzman profili** (kök: Diyet `/uzman/profil/:slug`). İskelet:
-1. Kapak
-2. Uzman kartı
-3. Hakkında
-4. Paketler
-5. Görüşme türü + takvim + saat
-6. Yapışkan "Saat seç"
-
-| Fit | Gastro | Gourmet | Diyet |
-|---|---|---|---|
-| **Antrenör profili: birebir** | Şef profili (türev, atölye paketleri) | Rehber profili (öneri, tur paketleri) | **Kök** |
+- **Diyet karşılama:**
+  - HTML: "Dengeni birlikte kuralım" + Apple / Google / E-posta.
+  - Flutter: "Bugün" vitrini + Atla / Hesap oluştur.
+- **Diyet hedef seçenekleri:** HTML ve Flutter'da farklı.
+- **Diyet çekmece, "Diyetisyen Ol":** kodda ve simülatörde var; HTML'de ve 16 Kasım golden'ında yok.
+- **Diyet çekmece, "Dada Diet Pro":** HTML'de var; iOS simülatöründe yok, çünkü satın alma kapalı.
+- **Diyet açılış:** iOS yerel açılış ekranı yeşil zeminli ve iki satır logolu; HTML'de bu ekran yok.
+- **Gastro çekmece:**
+  - Kod (1.0.1): akordeon gruplar (Gastro TV, Mutfak Asistanı, Mutfak Sırları).
+  - HTML V4: düz liste (Videolar, Ne Pişirsem?, Dolapta Ne Var?, Tabaktan Tarif).
+  - Golden 41: eski kısayollar (Kaydettiklerim · Tariflerim · Bildirimler).
+- **Gourmet:** kod, simülatör ve HTML tutarlı (yalnız mock adlar farklı).

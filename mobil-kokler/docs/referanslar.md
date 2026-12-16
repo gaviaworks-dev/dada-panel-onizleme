@@ -34,15 +34,41 @@
 - NN/g, hamburger menüler: https://www.nngroup.com/articles/hamburger-menus/
 - NN/g, mobil tanıtım ekranları: https://www.nngroup.com/articles/mobile-tutorials/
 
-## Kök başına alternatifler
+## Seçilen kökler (2. tur)
 
-| Kök | A (önerilen) | B | C | Kaynaklar |
-|---|---|---|---|---|
-| Splash | Bugünkü kolaj + sol çapraz giriş | Çapraz marka silmesi | Sistem splash + çapraz çıkış | HIG Launching, Android SplashScreen. Ödüllü bir çapraz açılış örneği bulunamadı; hareket markaya özgü. |
-| Onboarding | Karşılama vitrini → 4 tercih adımı → izin ön ekranı | 3 kartlık carousel (Headspace) | Önce dene, sonra kaydol (Duolingo) | Duolingo: kaydı ertelemek DAU'yu ~%20 artırdı (https://review.firstround.com/the-tenets-of-a-b-testing-from-duolingos-master-growth-hacker) · Mobbin onboarding çalışması (https://mobbin.com/blog/the-long-onboarding-a-study-of-1-460-flows) · Noom (https://www.revenuecat.com/blog/growth/web-to-app-onboarding-funnel) · Fitbod (https://help.fitbod.me/hc/en-us/articles/30721771750039) |
-| Side menü | Sağdan çekmece + Dada ailesi bloğu | Soldan Material çekmece | Çekmece yok, Profil'de "daha fazla" (Strava, Uber, Google Maps) | HIG Tab bars, M3 Expressive, Gmail iOS (https://9to5google.com/2025/04/25/gmail-iphone-3-material-redesign/) |
-| Ana sayfa | Markaya özel: A raylar, B arama hero'su, C Bugün paneli | — | — | Airbnb (https://news.airbnb.com/product-releases/airbnb-2025-summer-release/) · Uber (https://www.uber.com/newsroom/were-redesigning-the-uber-app-just-for-you) · Gentler Streak, Any Distance (ADA) · Strava (https://www.bikeradar.com/news/strava-beta-test-layout/) |
-| Liste (medya) | Kubbe + iki sütunlu 4:5 ızgara | Tek sütun 16:10 kart + Harita düğmesi | Harita + liste sayfası | Google Maps (https://9to5google.com/2024/07/31/google-maps-bottom-bar-redesign-rolling-out/) · ClassPass (https://www.touchlab.co/2016-2-designing-the-classpass-experience-for-android) · OpenTable (https://www.marketingdive.com/news/opentable-updates-app-to-make-booking-faster/522494/) |
-| Liste (uzman) | Uzman kartı (Diyet) | Kompakt satır + saat düğmeleri | İki sütunlu profil kutuları | Zocdoc (https://ixd.prattsi.org/2024/01/design-critique-zocdoc-ios-app/) · Doctolib (doğrulanmadı) |
-| Detay (medya) | Kapak + özet şeridi + yapışkan sekmeler + alt eylem | Galeri + çapa çipleri | Rezervasyon öncelikli kompakt | Airbnb ilan sayfası (gözlem, doğrulanmadı) · OpenTable · ClassPass |
-| Detay (uzman) | Kapak + uzman kartı + paket + takvim | Saat öncelikli profil | Banner + sekmeli profil (Fit web) | Zocdoc |
+Alternatifler kaldırıldı. Kökler artık gerçek uygulama ekranlarından geliyor (bkz. `kokler.md`). Dış referanslar yalnız Fit'in kendine özgü ekranlarında kullanıldı.
+
+## Fit özgün ekranlar: üç katmanlı hibrit
+
+| Katman | Uygulama | Alınan parça | Kaynak |
+|---|---|---|---|
+| En çok kullanılan / trend | Strava | Haftalık hedef ("3/4 Bu hafta") | https://blog.google/products-and-platforms/platforms/google-play/best-of-play-awards-2026 |
+| En çok kullanılan / trend | Duolingo (ADA 2023) | Seri ("12 gün") | https://developer.apple.com/design/awards/2023/ |
+| Son yılın ödüllüleri | The Outsiders: Athlete Tracker (ADA 2026 Interaction finalisti) | Tek sayılık hazırlık skoru | https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/ |
+| Son yılın ödüllüleri | Gentler Streak (ADA 2024) | Hazırlığa göre günlük öneri | https://developer.apple.com/design/awards/2024/ |
+| Fitness / salon trendi | Hevy | Set tablosunda "Önceki" sütunu, otomatik dinlenme sayacı | https://www.hevyapp.com/features/track-workouts/ · https://www.hevyapp.com/features/workout-rest-timer/ |
+| Fitness / salon trendi | Fitbod | Kas başına toparlanma yüzdesi, kademeli yüklenme önerisi | https://help.fitbod.me/hc/en-us/articles/360006269014-Muscle-Recovery |
+| Fitness / salon trendi | JEFIT | Ön/arka gövde haritası | https://www.jefit.com/features/bodymap |
+
+| Fit ekranı | İskelet (Dada kökü) | Eklenen parçalar |
+|---|---|---|
+| Ana sayfa (Bugün) | Diyet Bugün (simülatör) | Hazırlık skoru (The Outsiders, Gentler Streak) · haftalık hedef (Strava) · seri (Duolingo) |
+| Egzersiz paneli | D1 detay | Önceki sütunu + dinlenme sayacı (Hevy) · ağırlık önerisi + kas çipleri (Fitbod) |
+| Anatomi | Sayfa + alt sheet | Toparlanma yüzdesi (Fitbod) · ön/arka harita (JEFIT) |
+
+## İki özgün özellik önerisi
+
+1. **Toparlanma Sofrası:**
+   - Antrenman bitince Fit, çalışan kasları ve harcanan kaloriyi Diyet'e ve Gastro'ya gönderir.
+   - Bunlara uyan bir öğün ya da tarif önerir; öneri tek dokunuşla Diyet'teki Bugün halkasına eklenir.
+   - Rakiplerde mutfak/diyet tarafı yok; dört uygulamalı Dada ailesinde tek hesapla mümkün.
+2. **Salon Uyarlayıcı:**
+   - Spor Salonları listesinde "Bu salondayım" denince günün programı o salonun ekipmanına göre değişir.
+   - Hevy ve Fitbod ekipmanı kullanıcıya soruyor; Fit bunu salon kaydından biliyor.
+
+## Antrenör sohbeti (çizilmedi)
+
+- `fit-site/assets/js/fit-shell.js:542`: "Antrenörüm" maddesinin açıklaması: "Randevuların, seansların, mesajların ve programların".
+- `fit-site/assets/js/fit-shell.js:543`: "Mesajlar" → `mesajlarim-v1.html`: "Antrenörünle yazışmaların".
+- `fit-site/assets/js/fit-shell.js:173, 176, 527–533`: profil eşlemesi ve menüye eklenme notu.
+- Sayfalar: `fit-site/mesajlarim-v1.html`, `fit-site/fit-antrenorum.html`.

@@ -121,3 +121,18 @@ Splash ve onboarding yok.
 ## Bu çalışmanın çıktıları
 - Önizleme: `mobil-kokler/index.html` ve kök sayfaları: splash, onboarding, side-menu, ana-sayfa, liste, detay, turetme.
 - Belgeler: `docs/kokler.md` (kökler yan yana), `docs/referanslar.md` (dış örnekler ve kaynaklar).
+
+## 2. tur (16 Aralık 2026): gerçek görüntüler
+
+Yöntem:
+- Projeler `/private/tmp` altındaki geçici kopyalarda iOS Simulator'da (iPhone 14, iOS 27, 390×844) çalıştırıldı.
+- Veri kaynağı: `config/dev.json` (mock veri). Kullanıcının projelerinde kod değişmedi, commit atılmadı.
+- Gourmet ve Diyet: projelerin kendi `integration_test/parite_test.dart` (ekranlar) ve `dil_test.dart` (çekmece) akışlarıyla çekildi.
+- Splash: `simctl` ekran kaydından kare alındı.
+- Gastro (dg-r3-yerlesim):
+  - Geçici kopyada SwiftPM kapatılarak (`enable-swift-package-manager: false`, yalnız kopyada) CocoaPods ile derlendi.
+  - Sonucu `index.html` sayfasındaki kaynak tablosunda yazıyor.
+  - Simülatörden alınamayan ekranlarda projedeki golden PNG'leri kullanıldı.
+- HTML prototipler (Gastro V4, Gourmet, Diyet) yerel sunucuda 390×844 açılıp çekildi.
+
+Görüntüler: `mobil-kokler/img/gercek/{gastro,gourmet,diyet}/*.webp`. Hangi ekranın nereden alındığı `index.html` sayfasındaki tabloda.
