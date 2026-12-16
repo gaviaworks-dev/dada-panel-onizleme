@@ -508,10 +508,10 @@ body.rk-altbar-gorunur .fit-mentor{translate:0 calc(-1 * var(--rk-altbar-kalk,0p
 .rk-wordmark{white-space:nowrap}
 :is(.rk-kombin-logo,.rk-vt-logo,.rk-std-logo,.rk-nk-logo,.rk-t1-logo,.rk-pano-logo,.rk-sl-logo) .rk-wordmark.rk-wm-uzun{font-size:16px;letter-spacing:-.02em}
 .rk-sl-logo .rk-wordmark{font-size:20px;font-weight:900;font-style:italic;letter-spacing:-.03em;text-transform:uppercase;color:#111}
-.rk-t1-728x90 .rk-t1-sahne.rk-t1-urun{width:220px;right:150px;background:#fff}
+.rk-t1-728x90 .rk-t1-sahne.rk-t1-urun{width:220px;right:150px;background:var(--rk-urun-zemin,#fff)}
 .rk-t1-sahne.rk-t1-urun .rk-t1-foto{object-fit:contain;padding:8px;box-sizing:border-box}
 .rk-t1-sahne.rk-t1-urun::after{background:linear-gradient(90deg,var(--rk-marka) 0%,transparent 28%)}
-.rk-t1-728x90 .rk-t1-bag:has(.rk-t1-urun){background:linear-gradient(90deg,var(--rk-marka) 0 calc(100% - 370px),#fff calc(100% - 370px))}
+.rk-t1-728x90 .rk-t1-bag:has(.rk-t1-urun){background:linear-gradient(90deg,var(--rk-marka) 0 calc(100% - 370px),var(--rk-urun-zemin,#fff) calc(100% - 370px))}
 @media (max-width:640px){.rk-t1-728x90 .rk-t1-sahne.rk-t1-urun{display:none}.rk-t1-728x90 .rk-t1-bag:has(.rk-t1-urun){background:var(--rk-marka)}}
 .rk-salon-premium .rk-sl-ad{color:#fff!important}
 .rk-salon-premium .rk-sl-metin{color:rgba(255,255,255,.78)!important}
@@ -652,3 +652,16 @@ html[data-secki] #libGrid>[data-rk-birim]{display:none!important}
 /* Rota kartı klonu: harita motifi yerine kreatifin görseli (organik iz/çizgi gizli) */
 .rt-motif.rk-klon-gorsel{background-size:cover;background-position:center}
 .rt-motif.rk-klon-gorsel svg{display:none}
+/* 16.12.2026 · antrenman oluşturucu reklam tasarımı ("reklam tasarımını unutma")
+   Ürün fotoğrafı kendi gri zeminiyle gelen markalarda şerit ürün alanı aynı zeminde: beyaz üstünde gri kare kalmaz */
+.rk-t1[data-rk-marka="decathlon"]{--rk-urun-zemin:#f5f4f5}
+/* Vitrin panosu (native_showcase): fotoğraf metnin arkasında değil sağdaki dairede. Metin arkası bulanık katman gereksiz
+   ve logonun altına taşıyordu; karartma katmanı daireyi soldurmasın */
+.rk-pano.rk-format-native_showcase .rk-pano-metin::before{display:none}
+.rk-pano.rk-format-native_showcase .rk-pano-bag .rk-pano-gorsel{position:relative;z-index:1}
+.rk-pano.rk-format-native_showcase .rk-pano-logo{z-index:1}
+@media (max-width:640px){
+  /* Vitrin panosu telefonda: logo kutusu yazı markasını taşırmasın (RED BULL), görsel oval değil daire */
+  .rk-pano.rk-format-native_showcase .rk-pano-logo{width:auto;min-width:72px;height:40px;padding:0 10px;justify-self:start}
+  .rk-pano.rk-format-native_showcase .rk-pano-bag .rk-pano-gorsel{width:104px;height:104px;align-self:center}
+}

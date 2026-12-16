@@ -58,6 +58,8 @@
      taşıyan markanın kreatifi yalnız yolu bu desene uyan sayfada seçilir. Panel kaydı ve kampanya aynen durur. */
   function sayfadaIzinli(x) {
     var m = x && window.DG_REKLAM_VERI.markalar[x.marka];
+    /* Marka ya da kreatif düzeyinde yol kısıtı (kreatif: ör. decathlon-pano yalnız antrenman oluşturucuda) */
+    if (x && x.yalnizYol && !new RegExp(x.yalnizYol).test(location.pathname)) return false;
     return !(m && m.yalnizYol) || new RegExp(m.yalnizYol).test(location.pathname);
   }
   window.dgReklamIzinli = sayfadaIzinli;
