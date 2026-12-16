@@ -87,7 +87,7 @@ function yok(m,ne){return tel(m,`<div class="gm-yok"><span class="ik">${fa('fa-b
 K['liste2']=m=>{const l=m.liste2;if(l.yok)return yok(m,'Gourmet’te kişi/uzman listesi yok. Önceki turdaki “Lezzet Rehberleri” uygulamada olmadığı için kaldırıldı (karar: yeni özellik eklenmez).');
   const k=l.kisi;return tel(m,`
   <div class="ust-dugmeler"><span class="kare koyu">${fa('fa-arrow-left')}</span><span class="bosluk"></span><span class="kare koyu">${fa('fa-bars')}</span></div>
-  <div class="ls-hero tint"><div class="foto" style="${bg(l.img)}"></div><div class="kaplama"></div><div class="ls-yazi"><h2>${l.baslik}</h2><div class="ls-sayac sola">${l.sayac.map((s,i)=>`<span${i?' style="border-left:1px solid rgba(255,255,255,.55)"':''}><b>${s[0]}</b> ${s[1]}</span>`).join('')}</div></div></div>
+  <div class="ls-hero tint"><div class="foto" style="${bg(l.img)}"></div><div class="kaplama"></div><div class="ls-yazi"><h2>${l.baslik}</h2><div class="ls-sayac sola">${l.sayac.map((s,i)=>`<span><b>${s[0]}</b> ${s[1]}</span>`).join('')}</div></div></div>
   <div class="sayfa-kagit ls-kagit">
     <div class="ara">${fa('fa-magnifying-glass')} ${l.araYer} ${fa('fa-sliders')}</div>
     <div class="seg">${l.seg.map((s,i)=>`<span class="${i===0?'on':''}">${s}</span>`).join('')}</div>
@@ -96,7 +96,7 @@ K['liste2']=m=>{const l=m.liste2;if(l.yok)return yok(m,'Gourmet’te kişi/uzman
     <div class="arac"><span class="say"><b>${l.sayi.split(' ')[0]} ${l.sayi.split(' ').slice(1).join(' ')}</b> bulundu</span><span class="bosluk"></span><span class="kare">${fa('fa-arrow-down-wide-short')}</span><span class="seg2"><span>${fa('fa-table-cells-large')}</span><span class="on">${fa('fa-list')}</span></span></div>
     <div class="uz-kart"><div class="uz-ust"><span class="avatar">${k.harf}</span><div><b>${k.ad} ${fa('fa-circle-check')}</b><small>${k.unvan}</small></div></div>
       <div class="uz-etiket">${k.etiket.map(e=>`<span class="etiket">${e}</span>`).join('')}</div>
-      <div class="uz-meta"><span>${fa('fa-location-dot')}${k.konum}</span><span>${fa('fa-video')}${k.gorusme}</span><span class="musait">${fa('fa-calendar')} ${k.musait}</span></div></div>
+      <div class="uz-meta"><span>${fa('fa-location-dot')}${k.konum}</span><span>${fa('fa-video')}${k.gorusme}</span></div><div class="uz-musait"><span class="musait">${fa('fa-calendar')} ${k.musait}</span></div></div>
   </div>`,{acik:1});};
 
 /* ═════════ DETAY ═════════ */

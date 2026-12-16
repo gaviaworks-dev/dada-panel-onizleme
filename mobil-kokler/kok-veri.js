@@ -53,7 +53,7 @@ fit:{
     metin:'Moda sahiline yürüme mesafesindeki Kuvvet Atölyesi, serbest ağırlık alanı ve grup derslerini aynı katta topluyor.',
     sekme:['Genel Bakış','Dersler','Yorumlar','Adres'],altIk:[['fa-heart',''],['fa-comment-dots','0'],['fa-map','']],eylem:['fa-diamond-turn-right','Yol tarifi']},
   liste2:{img:fi.p3,baslik:'Antrenörler',sayac:[['184','Antrenör'],['22','Uzmanlık'],['14','Şehir']],araYer:'Antrenör ara',seg:['Uzmanlık','Ders','Şehir'],
-    cip:[['fa-user','Tümü','184'],['fa-dumbbell','Kuvvet','64'],['fa-person-running','Koşu','']],bulucu:['fa-wand-magic-sparkles','Sana uygun antrenörü bul','Altı soruda en yakın eşleşme'],sayi:'184 antrenör',
+    cip:[['fa-user','Tümü','184'],['fa-dumbbell','Kuvvet','64'],['fa-person-running','Koşu','38']],bulucu:['fa-wand-magic-sparkles','Sana uygun antrenörü bul','Altı soruda en yakın eşleşme'],sayi:'184 antrenör',
     kisi:{harf:'E',ad:'Emre Yalçın',unvan:'Kuvvet Antrenörü · 9 yıl',fiyat:'900 TL',fiyatAlt:'seans',etiket:['Kuvvet & Kilo','Mobilite'],konum:'İstanbul',gorusme:'Salon, online',musait:'Bugün 18.00'}},
   detay2:{img:fi.p3,eyebrow:'ANTRENÖRÜN',baslik:'Kuvvet & Kilo Yönetimi',alt:'Kuvvet',hakkinda:'<b>Emre Yalçın</b>, kuvvet ve kilo yönetimi alanlarında çalışıyor. İstanbul’da salonda ve online ders veriyor.',deneyim:'9 yıl',kalanEt:'Kalan ders',kalan:'8',eylem:['fa-calendar-days','Saat seç'],dugme:['Deneme dersi planla']},
   bugun:{img:fi.p5,selam:'İyi akşamlar, Deniz',tarih:'Cuma 6 Kasım · Programın 12. günü',halkaUst:'Hazırlık',deger:'78',halkaAlt:'/ 100',oran:.78,
