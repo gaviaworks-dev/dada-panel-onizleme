@@ -1,0 +1,3839 @@
+{
+ "_aciklama": "Modül kaydı (tek kaynak). Yan menü, üst bar ve rol görünürlüğü buradan üretilir: python3 -I araclar/menu_yaz.py",
+ "surum": 1,
+ "proje": "dadadiet",
+ "proje_adi": "Dada Diet",
+ "tema": "tema/dadadiet.css",
+ "site_adresi": "https://dadadiet.com/",
+ "yakinda_sayfasi": "cekirdek/yakinda.html",
+ "menu": {
+  "katlanir": true,
+  "etkin_grup_acik": true,
+  "durumu_hatirla": true,
+  "daraltma": "ikon"
+ },
+ "roller": [
+  {
+   "id": "super",
+   "ad": "Yönetici",
+   "seviye": 100,
+   "izin_gruplari": [
+    "*"
+   ]
+  },
+  {
+   "id": "gyy",
+   "ad": "İçerik Editörü",
+   "seviye": 80,
+   "izin_gruplari": [
+    "icerik",
+    "saglik",
+    "program",
+    "yorum",
+    "rapor",
+    "sosyal",
+    "bulten-push",
+    "uye",
+    "site"
+   ]
+  },
+  {
+   "id": "editor",
+   "ad": "Editör",
+   "seviye": 60,
+   "izin_gruplari": [
+    "icerik",
+    "saglik",
+    "program",
+    "yorum"
+   ]
+  },
+  {
+   "id": "kat-ed",
+   "ad": "Klinik Editör",
+   "seviye": 55,
+   "izin_gruplari": [
+    "icerik",
+    "saglik"
+   ]
+  },
+  {
+   "id": "sosyal",
+   "ad": "Sosyal Medya Uzmanı",
+   "seviye": 50,
+   "izin_gruplari": [
+    "sosyal",
+    "bulten-push"
+   ]
+  },
+  {
+   "id": "satis",
+   "ad": "Diyetisyen Sorumlusu",
+   "seviye": 60,
+   "izin_gruplari": [
+    "diyetisyen",
+    "satis",
+    "rapor"
+   ]
+  },
+  {
+   "id": "destek",
+   "ad": "Destek",
+   "seviye": 50,
+   "izin_gruplari": [
+    "uye",
+    "destek"
+   ]
+  },
+  {
+   "id": "finans",
+   "ad": "Finans",
+   "seviye": 50,
+   "izin_gruplari": [
+    "satis",
+    "finans",
+    "rapor"
+   ]
+  },
+  {
+   "id": "analist",
+   "ad": "Salt Okur",
+   "seviye": 40,
+   "izin_gruplari": [
+    "rapor"
+   ]
+  }
+ ],
+ "rol_degistirici": [
+  "super",
+  "editor",
+  "destek"
+ ],
+ "etkilesim": {
+  "satir": "sayfa",
+  "kucuk_tanim": "cekmece",
+  "onay": "pencere"
+ },
+ "izin_gruplari": [
+  {
+   "id": "ai-maliyet",
+   "ad": "Maliyet ve Token",
+   "aciklama": "AI ve kaynak maliyeti, token sayıları"
+  },
+  {
+   "id": "cron-saglik",
+   "ad": "Cron ve Sistem Sağlığı",
+   "aciklama": "Cron, kuyruk, entegrasyon hataları"
+  },
+  {
+   "id": "icerik",
+   "ad": "Beslenme İçeriği",
+   "aciklama": "Rehber, besin kütüphanesi, kaç kalori, ipuçları, püf noktaları, makro, barkod, katkı sözlüğü ve taksonomi"
+  },
+  {
+   "id": "saglik",
+   "ad": "Sağlık Araçları",
+   "aciklama": "Hesaplayıcılar, testler, akıllı tabak, durum önerileri, tahlil sözlüğü, menü planlayıcı ve öğün şablonları"
+  },
+  {
+   "id": "program",
+   "ad": "Program",
+   "aciklama": "Beslenme programları, Programını Bul, meydan okumalar ve rozetler"
+  },
+  {
+   "id": "diyetisyen",
+   "ad": "Diyetisyen",
+   "aciklama": "Diyetisyen profilleri, başvurular, hizmet paketleri ve randevular"
+  },
+  {
+   "id": "satis",
+   "ad": "Satış",
+   "aciklama": "Paketler, paket alımları ve Pro kademeleri"
+  },
+  {
+   "id": "finans",
+   "ad": "Ödeme ve Fatura",
+   "aciklama": "Ödemeler, faturalar, hakediş defteri ve ödeme talepleri"
+  },
+  {
+   "id": "uye",
+   "ad": "Üye",
+   "aciklama": "Üye hesapları, içerik onayları, moderasyon, destek grupları ve bildirim şablonları"
+  },
+  {
+   "id": "destek",
+   "ad": "Destek",
+   "aciklama": "Destek talepleri ve geri bildirimler"
+  },
+  {
+   "id": "yorum",
+   "ad": "İçerik Denetimi",
+   "aciklama": "İçerik onayları ve moderasyon kararları"
+  },
+  {
+   "id": "sosyal",
+   "ad": "Sosyal Medya",
+   "aciklama": "Gönderi, takvim, hesaplar"
+  },
+  {
+   "id": "bulten-push",
+   "ad": "Bülten ve Push",
+   "aciklama": "Anlık bildirim gönderimi"
+  },
+  {
+   "id": "site",
+   "ad": "Site Yönetimi",
+   "aciklama": "Menü, SSS, reklam ve sponsorluk, arama, çeviri"
+  },
+  {
+   "id": "rapor",
+   "ad": "Rapor",
+   "aciklama": "Raporlar, site istatistikleri ve dışa aktarım"
+  },
+  {
+   "id": "sistem",
+   "ad": "Sistem",
+   "aciklama": "Kullanıcılar, roller, ayarlar, entegrasyonlar, denetim izi ve sistem sağlığı"
+  }
+ ],
+ "dogrulama": {
+  "yontem": "eposta-kodu",
+  "giriste_sorulmayan_roller": [
+   "super"
+  ],
+  "hassas_islemler": [
+   "rol-degistir",
+   "api-anahtari",
+   "toplu-silme",
+   "bakim-modu-ac",
+   "sifre-degistir"
+  ]
+ },
+ "gruplar": [
+  {
+   "id": "panel",
+   "ad": null,
+   "sira": 1
+  },
+  {
+   "id": "saglik",
+   "ad": "Sağlık Araçları",
+   "sira": 2
+  },
+  {
+   "id": "beslenme",
+   "ad": "Beslenme",
+   "sira": 3
+  },
+  {
+   "id": "program",
+   "ad": "Programlar",
+   "sira": 4
+  },
+  {
+   "id": "diyetisyen",
+   "ad": "Diyetisyen ve Satış",
+   "sira": 5
+  },
+  {
+   "id": "uye",
+   "ad": "Üyeler ve Etkileşim",
+   "sira": 6
+  },
+  {
+   "id": "sosyal",
+   "ad": "Sosyal Medya",
+   "sira": 7
+  },
+  {
+   "id": "site",
+   "ad": "Site Yönetimi",
+   "sira": 8
+  },
+  {
+   "id": "sistem",
+   "ad": "Sistem",
+   "sira": 9
+  }
+ ],
+ "sosyal_baglantilar": {
+  "platformlar": []
+ },
+ "moduller": [
+  {
+   "id": "kontrol-paneli",
+   "ad": "Genel Bakış",
+   "cekirdek": false,
+   "acik": true,
+   "grup": "panel",
+   "sira": 1,
+   "klasor": "moduller/kontrol-paneli/",
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed",
+    "sosyal",
+    "satis",
+    "destek",
+    "finans",
+    "analist"
+   ],
+   "bagimli": [],
+   "bilesenler": [
+    "veri-tablosu",
+    "kart",
+    "kpi",
+    "durum-rozeti",
+    "bos-durum"
+   ],
+   "sayfalar": [
+    {
+     "id": "ana",
+     "baslik": "Genel Bakış",
+     "ikon": "fa-gauge-high",
+     "dosya": "moduller/kontrol-paneli/index.html",
+     "hazir": true,
+     "menude": true
+    }
+   ]
+  },
+  {
+   "id": "saglik",
+   "ad": "Sağlık Araçları",
+   "cekirdek": false,
+   "acik": true,
+   "grup": "saglik",
+   "sira": 2,
+   "klasor": "moduller/saglik/",
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ],
+   "bagimli": [],
+   "bilesenler": [
+    "veri-tablosu",
+    "kart",
+    "kpi",
+    "durum-rozeti",
+    "bos-durum"
+   ],
+   "sayfalar": [
+    {
+     "id": "hesaplayicilar",
+     "baslik": "Hesaplayıcılar",
+     "ikon": "fa-calculator",
+     "dosya": "moduller/saglik/index.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "hesaplayicilar-n-duzenle",
+     "baslik": "Hesaplayıcılar · Düzenle",
+     "ikon": "fa-calculator",
+     "dosya": "moduller/saglik/hesaplayicilar-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "hesaplayicilar-yeni",
+     "baslik": "Hesaplayıcılar · Yeni Kayıt",
+     "ikon": "fa-calculator",
+     "dosya": "moduller/saglik/hesaplayicilar-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "testler",
+     "baslik": "Beslenme Testleri",
+     "ikon": "fa-clipboard-question",
+     "dosya": "moduller/saglik/testler.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "testler-n-duzenle",
+     "baslik": "Beslenme Testleri · Düzenle",
+     "ikon": "fa-clipboard-question",
+     "dosya": "moduller/saglik/testler-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "testler-yeni",
+     "baslik": "Beslenme Testleri · Yeni Kayıt",
+     "ikon": "fa-clipboard-question",
+     "dosya": "moduller/saglik/testler-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "akilli-tabak",
+     "baslik": "Akıllı Tabak",
+     "ikon": "fa-plate-wheat",
+     "dosya": "moduller/saglik/akilli-tabak.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "akilli-tabak-n-duzenle",
+     "baslik": "Akıllı Tabak · Düzenle",
+     "ikon": "fa-plate-wheat",
+     "dosya": "moduller/saglik/akilli-tabak-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "akilli-tabak-muadil",
+     "baslik": "Muadil kuralları",
+     "ikon": "fa-plate-wheat",
+     "dosya": "moduller/saglik/akilli-tabak-muadil.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "akilli-tabak-muadil-n-duzenle",
+     "baslik": "Kuralı düzenle",
+     "ikon": "fa-plate-wheat",
+     "dosya": "moduller/saglik/akilli-tabak-muadil-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "akilli-tabak-muadil-yeni",
+     "baslik": "Yeni kural",
+     "ikon": "fa-plate-wheat",
+     "dosya": "moduller/saglik/akilli-tabak-muadil-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "akilli-tabak-yeni",
+     "baslik": "Akıllı Tabak · Yeni Kayıt",
+     "ikon": "fa-plate-wheat",
+     "dosya": "moduller/saglik/akilli-tabak-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "durum-onerileri",
+     "baslik": "Durum Önerileri",
+     "ikon": "fa-notes-medical",
+     "dosya": "moduller/saglik/durum-onerileri.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "durum-onerileri-n-duzenle",
+     "baslik": "Durum Önerileri · Düzenle",
+     "ikon": "fa-notes-medical",
+     "dosya": "moduller/saglik/durum-onerileri-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "durum-onerileri-durumlar",
+     "baslik": "Durumlar",
+     "ikon": "fa-notes-medical",
+     "dosya": "moduller/saglik/durum-onerileri-durumlar.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "durum-onerileri-durumlar-n-duzenle",
+     "baslik": "Durumu düzenle",
+     "ikon": "fa-notes-medical",
+     "dosya": "moduller/saglik/durum-onerileri-durumlar-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "durum-onerileri-durumlar-yeni",
+     "baslik": "Yeni durum",
+     "ikon": "fa-notes-medical",
+     "dosya": "moduller/saglik/durum-onerileri-durumlar-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "durum-onerileri-yeni",
+     "baslik": "Durum Önerileri · Yeni Kayıt",
+     "ikon": "fa-notes-medical",
+     "dosya": "moduller/saglik/durum-onerileri-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "tahlil-sozlugu",
+     "baslik": "Tahlil Sözlüğü",
+     "ikon": "fa-vial",
+     "dosya": "moduller/saglik/tahlil-sozlugu.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "tahlil-sozlugu-n-duzenle",
+     "baslik": "Tahlil Sözlüğü · Düzenle",
+     "ikon": "fa-vial",
+     "dosya": "moduller/saglik/tahlil-sozlugu-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "tahlil-sozlugu-yeni",
+     "baslik": "Tahlil Sözlüğü · Yeni Kayıt",
+     "ikon": "fa-vial",
+     "dosya": "moduller/saglik/tahlil-sozlugu-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "menu-planlayici",
+     "baslik": "Menü Planlayıcı",
+     "ikon": "fa-calendar-week",
+     "dosya": "moduller/saglik/menu-planlayici.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "menu-planlayici-fiyat-siniflari",
+     "baslik": "Fiyat sınıfları",
+     "ikon": "fa-calendar-week",
+     "dosya": "moduller/saglik/menu-planlayici-fiyat-siniflari.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "ogun-sablonlari",
+     "baslik": "Öğün Şablonları",
+     "ikon": "fa-utensils",
+     "dosya": "moduller/saglik/ogun-sablonlari.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "ogun-sablonlari-n-duzenle",
+     "baslik": "Öğün Şablonları · Düzenle",
+     "ikon": "fa-utensils",
+     "dosya": "moduller/saglik/ogun-sablonlari-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "ogun-sablonlari-yeni",
+     "baslik": "Öğün Şablonları · Yeni Kayıt",
+     "ikon": "fa-utensils",
+     "dosya": "moduller/saglik/ogun-sablonlari-yeni.html",
+     "hazir": true,
+     "menude": false
+    }
+   ]
+  },
+  {
+   "id": "beslenme",
+   "ad": "Beslenme",
+   "cekirdek": false,
+   "acik": true,
+   "grup": "beslenme",
+   "sira": 3,
+   "klasor": "moduller/beslenme/",
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ],
+   "bagimli": [],
+   "bilesenler": [
+    "veri-tablosu",
+    "kart",
+    "kpi",
+    "durum-rozeti",
+    "bos-durum"
+   ],
+   "sayfalar": [
+    {
+     "id": "rehberler",
+     "baslik": "Beslenme Rehberi",
+     "ikon": "fa-book-open",
+     "dosya": "moduller/beslenme/index.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "rehberler-n-duzenle",
+     "baslik": "Beslenme Rehberi · Düzenle",
+     "ikon": "fa-book-open",
+     "dosya": "moduller/beslenme/rehberler-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "rehberler-yeni",
+     "baslik": "Beslenme Rehberi · Yeni Kayıt",
+     "ikon": "fa-book-open",
+     "dosya": "moduller/beslenme/rehberler-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "besinler",
+     "baslik": "Besin Kütüphanesi",
+     "ikon": "fa-apple-whole",
+     "dosya": "moduller/beslenme/besinler.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "besinler-n-duzenle",
+     "baslik": "Besin Kütüphanesi · Düzenle",
+     "ikon": "fa-apple-whole",
+     "dosya": "moduller/beslenme/besinler-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "besinler-kaynaklar",
+     "baslik": "Kaynaklar",
+     "ikon": "fa-apple-whole",
+     "dosya": "moduller/beslenme/besinler-kaynaklar.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "besinler-kaynaklar-n-duzenle",
+     "baslik": "Kaynağı düzenle",
+     "ikon": "fa-apple-whole",
+     "dosya": "moduller/beslenme/besinler-kaynaklar-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "besinler-kaynaklar-yeni",
+     "baslik": "Yeni kaynak",
+     "ikon": "fa-apple-whole",
+     "dosya": "moduller/beslenme/besinler-kaynaklar-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "besinler-yeni",
+     "baslik": "Besin Kütüphanesi · Yeni Kayıt",
+     "ikon": "fa-apple-whole",
+     "dosya": "moduller/beslenme/besinler-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "kac-kalori",
+     "baslik": "Kaç Kalori",
+     "ikon": "fa-fire",
+     "dosya": "moduller/beslenme/kac-kalori.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "kac-kalori-n-duzenle",
+     "baslik": "Kaç Kalori · Düzenle",
+     "ikon": "fa-fire",
+     "dosya": "moduller/beslenme/kac-kalori-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "kac-kalori-yeni",
+     "baslik": "Kaç Kalori · Yeni Kayıt",
+     "ikon": "fa-fire",
+     "dosya": "moduller/beslenme/kac-kalori-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "ipuclari",
+     "baslik": "Beslenme İpuçları",
+     "ikon": "fa-lightbulb",
+     "dosya": "moduller/beslenme/ipuclari.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "ipuclari-n-duzenle",
+     "baslik": "Beslenme İpuçları · Düzenle",
+     "ikon": "fa-lightbulb",
+     "dosya": "moduller/beslenme/ipuclari-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "ipuclari-yeni",
+     "baslik": "Beslenme İpuçları · Yeni Kayıt",
+     "ikon": "fa-lightbulb",
+     "dosya": "moduller/beslenme/ipuclari-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "gurme",
+     "baslik": "Dışarıda Ne Yesem",
+     "ikon": "fa-shop",
+     "dosya": "moduller/beslenme/gurme.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "gurme-n-duzenle",
+     "baslik": "Dışarıda Ne Yesem · Düzenle",
+     "ikon": "fa-shop",
+     "dosya": "moduller/beslenme/gurme-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "gurme-yeni",
+     "baslik": "Dışarıda Ne Yesem · Yeni Kayıt",
+     "ikon": "fa-shop",
+     "dosya": "moduller/beslenme/gurme-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "puf-noktalari",
+     "baslik": "Püf Noktaları",
+     "ikon": "fa-mortar-pestle",
+     "dosya": "moduller/beslenme/puf-noktalari.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "puf-noktalari-n-duzenle",
+     "baslik": "Püf Noktaları · Düzenle",
+     "ikon": "fa-mortar-pestle",
+     "dosya": "moduller/beslenme/puf-noktalari-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "puf-noktalari-yeni",
+     "baslik": "Püf Noktaları · Yeni Kayıt",
+     "ikon": "fa-mortar-pestle",
+     "dosya": "moduller/beslenme/puf-noktalari-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "besin-karsilastir",
+     "baslik": "Besin Karşılaştır",
+     "ikon": "fa-scale-balanced",
+     "dosya": "moduller/beslenme/besin-karsilastir.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "besin-karsilastir-n-duzenle",
+     "baslik": "Besin Karşılaştır · Düzenle",
+     "ikon": "fa-scale-balanced",
+     "dosya": "moduller/beslenme/besin-karsilastir-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "besin-karsilastir-yeni",
+     "baslik": "Besin Karşılaştır · Yeni Kayıt",
+     "ikon": "fa-scale-balanced",
+     "dosya": "moduller/beslenme/besin-karsilastir-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "disarida-konseptleri",
+     "baslik": "Dışarıda Konseptleri",
+     "ikon": "fa-bowl-food",
+     "dosya": "moduller/beslenme/disarida-konseptleri.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "disarida-konseptleri-n-duzenle",
+     "baslik": "Dışarıda Konseptleri · Düzenle",
+     "ikon": "fa-bowl-food",
+     "dosya": "moduller/beslenme/disarida-konseptleri-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "disarida-konseptleri-konsept-deniz-urunleri-gorsel",
+     "baslik": "Deniz Ürünleri görseli",
+     "ikon": "fa-bowl-food",
+     "dosya": "moduller/beslenme/disarida-konseptleri-konsept-deniz-urunleri-gorsel.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "disarida-konseptleri-konsept-ev-yemegi-gorsel",
+     "baslik": "Ev Yemeği görseli",
+     "ikon": "fa-bowl-food",
+     "dosya": "moduller/beslenme/disarida-konseptleri-konsept-ev-yemegi-gorsel.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "disarida-konseptleri-konsept-glutensiz-gorsel",
+     "baslik": "Glütensiz görseli",
+     "ikon": "fa-bowl-food",
+     "dosya": "moduller/beslenme/disarida-konseptleri-konsept-glutensiz-gorsel.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "disarida-konseptleri-konsept-hafif-fit-gorsel",
+     "baslik": "Hafif & Fit görseli",
+     "ikon": "fa-bowl-food",
+     "dosya": "moduller/beslenme/disarida-konseptleri-konsept-hafif-fit-gorsel.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "disarida-konseptleri-konsept-protein-agirlikli-gorsel",
+     "baslik": "Protein Ağırlıklı görseli",
+     "ikon": "fa-bowl-food",
+     "dosya": "moduller/beslenme/disarida-konseptleri-konsept-protein-agirlikli-gorsel.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "disarida-konseptleri-konsept-salata-bar-gorsel",
+     "baslik": "Salata Bar görseli",
+     "ikon": "fa-bowl-food",
+     "dosya": "moduller/beslenme/disarida-konseptleri-konsept-salata-bar-gorsel.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "disarida-konseptleri-konsept-vegan-vejetaryen-gorsel",
+     "baslik": "Vegan & Vejetaryen görseli",
+     "ikon": "fa-bowl-food",
+     "dosya": "moduller/beslenme/disarida-konseptleri-konsept-vegan-vejetaryen-gorsel.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "disarida-konseptleri-sozluk-n-duzenle",
+     "baslik": "Konsepti düzenle",
+     "ikon": "fa-bowl-food",
+     "dosya": "moduller/beslenme/disarida-konseptleri-sozluk-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "disarida-konseptleri-sozluk-yeni",
+     "baslik": "Yeni konsept",
+     "ikon": "fa-bowl-food",
+     "dosya": "moduller/beslenme/disarida-konseptleri-sozluk-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "makro",
+     "baslik": "Makro Rehberi",
+     "ikon": "fa-chart-pie",
+     "dosya": "moduller/beslenme/makro.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "makro-n-duzenle",
+     "baslik": "Makro Rehberi · Düzenle",
+     "ikon": "fa-chart-pie",
+     "dosya": "moduller/beslenme/makro-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "makro-yeni",
+     "baslik": "Makro Rehberi · Yeni Kayıt",
+     "ikon": "fa-chart-pie",
+     "dosya": "moduller/beslenme/makro-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "barkod-urunleri",
+     "baslik": "Barkod Kataloğu",
+     "ikon": "fa-barcode",
+     "dosya": "moduller/beslenme/barkod-urunleri.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "barkod-urunleri-n-duzenle",
+     "baslik": "Barkod Kataloğu · Düzenle",
+     "ikon": "fa-barcode",
+     "dosya": "moduller/beslenme/barkod-urunleri-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "barkod-urunleri-yeni",
+     "baslik": "Barkod Kataloğu · Yeni Kayıt",
+     "ikon": "fa-barcode",
+     "dosya": "moduller/beslenme/barkod-urunleri-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "katki-sozlugu",
+     "baslik": "Katkı ve Etiket Sözlüğü",
+     "ikon": "fa-flask",
+     "dosya": "moduller/beslenme/katki-sozlugu.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "katki-sozlugu-n-duzenle",
+     "baslik": "Katkı ve Etiket Sözlüğü · Düzenle",
+     "ikon": "fa-flask",
+     "dosya": "moduller/beslenme/katki-sozlugu-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "katki-sozlugu-kurallar",
+     "baslik": "Puan ve eşik kuralları",
+     "ikon": "fa-flask",
+     "dosya": "moduller/beslenme/katki-sozlugu-kurallar.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "katki-sozlugu-terimler",
+     "baslik": "Etiket terimleri",
+     "ikon": "fa-flask",
+     "dosya": "moduller/beslenme/katki-sozlugu-terimler.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "katki-sozlugu-terimler-n-duzenle",
+     "baslik": "Terimi düzenle",
+     "ikon": "fa-flask",
+     "dosya": "moduller/beslenme/katki-sozlugu-terimler-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "katki-sozlugu-terimler-yeni",
+     "baslik": "Yeni terim",
+     "ikon": "fa-flask",
+     "dosya": "moduller/beslenme/katki-sozlugu-terimler-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "katki-sozlugu-yeni",
+     "baslik": "Katkı ve Etiket Sözlüğü · Yeni Kayıt",
+     "ikon": "fa-flask",
+     "dosya": "moduller/beslenme/katki-sozlugu-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "taksonomi",
+     "baslik": "Taksonomi",
+     "ikon": "fa-tags",
+     "dosya": "moduller/beslenme/taksonomi.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "taksonomi-n-duzenle",
+     "baslik": "Taksonomi · Düzenle",
+     "ikon": "fa-tags",
+     "dosya": "moduller/beslenme/taksonomi-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "taksonomi-yeni",
+     "baslik": "Taksonomi · Yeni Kayıt",
+     "ikon": "fa-tags",
+     "dosya": "moduller/beslenme/taksonomi-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "tarifler",
+     "baslik": "Sağlıklı Tarifler",
+     "ikon": "fa-kitchen-set",
+     "dosya": "moduller/beslenme/tarifler.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "tarif-form",
+     "baslik": "Balık Çorbası",
+     "ikon": "fa-kitchen-set",
+     "dosya": "moduller/beslenme/tarif-form.html",
+     "hazir": true,
+     "menude": false
+    }
+   ]
+  },
+  {
+   "id": "program",
+   "ad": "Programlar",
+   "cekirdek": false,
+   "acik": true,
+   "grup": "program",
+   "sira": 4,
+   "klasor": "moduller/program/",
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ],
+   "bagimli": [],
+   "bilesenler": [
+    "veri-tablosu",
+    "kart",
+    "kpi",
+    "durum-rozeti",
+    "bos-durum"
+   ],
+   "sayfalar": [
+    {
+     "id": "programlar",
+     "baslik": "Beslenme Programları",
+     "ikon": "fa-clipboard-list",
+     "dosya": "moduller/program/index.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "programlar-n-duzenle",
+     "baslik": "Beslenme Programları · Düzenle",
+     "ikon": "fa-clipboard-list",
+     "dosya": "moduller/program/programlar-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "programlar-n-kurgu",
+     "baslik": "Hafif Başlangıç — kurgu",
+     "ikon": "fa-clipboard-list",
+     "dosya": "moduller/program/programlar-n-kurgu.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "programlar-yeni",
+     "baslik": "Beslenme Programları · Yeni Kayıt",
+     "ikon": "fa-clipboard-list",
+     "dosya": "moduller/program/programlar-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "program-bul",
+     "baslik": "Programını Bul",
+     "ikon": "fa-wand-magic-sparkles",
+     "dosya": "moduller/program/program-bul.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "program-bul-adimlar-n-duzenle",
+     "baslik": "Adım 3 · Tercih",
+     "ikon": "fa-wand-magic-sparkles",
+     "dosya": "moduller/program/program-bul-adimlar-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "program-bul-oneriler-duzenle",
+     "baslik": "Bana Uygun Olanı Bul · Öneri kartları",
+     "ikon": "fa-wand-magic-sparkles",
+     "dosya": "moduller/program/program-bul-oneriler-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "meydan-okumalar",
+     "baslik": "Meydan Okumalar",
+     "ikon": "fa-flag-checkered",
+     "dosya": "moduller/program/meydan-okumalar.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "meydan-okumalar-n-duzenle",
+     "baslik": "Meydan Okumalar · Düzenle",
+     "ikon": "fa-flag-checkered",
+     "dosya": "moduller/program/meydan-okumalar-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "meydan-okumalar-yeni",
+     "baslik": "Meydan Okumalar · Yeni Kayıt",
+     "ikon": "fa-flag-checkered",
+     "dosya": "moduller/program/meydan-okumalar-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "rozetler",
+     "baslik": "Rozetler ve Kademeler",
+     "ikon": "fa-award",
+     "dosya": "moduller/program/rozetler.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "rozetler-n-duzenle",
+     "baslik": "Rozetler ve Kademeler · Düzenle",
+     "ikon": "fa-award",
+     "dosya": "moduller/program/rozetler-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "rozetler-yeni",
+     "baslik": "Rozetler ve Kademeler · Yeni Kayıt",
+     "ikon": "fa-award",
+     "dosya": "moduller/program/rozetler-yeni.html",
+     "hazir": true,
+     "menude": false
+    }
+   ]
+  },
+  {
+   "id": "diyetisyen",
+   "ad": "Diyetisyen ve Satış",
+   "cekirdek": false,
+   "acik": true,
+   "grup": "diyetisyen",
+   "sira": 5,
+   "klasor": "moduller/diyetisyen/",
+   "roller": [
+    "super",
+    "satis",
+    "finans"
+   ],
+   "bagimli": [],
+   "bilesenler": [
+    "veri-tablosu",
+    "kart",
+    "kpi",
+    "durum-rozeti",
+    "bos-durum"
+   ],
+   "sayfalar": [
+    {
+     "id": "diyetisyenler",
+     "baslik": "Diyetisyenler",
+     "ikon": "fa-user-doctor",
+     "dosya": "moduller/diyetisyen/index.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "diyetisyenler-basvurular-n",
+     "baslik": "Nihan Bozkurt",
+     "ikon": "fa-user-doctor",
+     "dosya": "moduller/diyetisyen/diyetisyenler-basvurular-n.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyetisyenler-pro-talepleri",
+     "baslik": "Pro Talepleri",
+     "ikon": "fa-user-doctor",
+     "dosya": "moduller/diyetisyen/diyetisyenler-pro-talepleri.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "hizmet-paketleri",
+     "baslik": "Hizmet Paketleri",
+     "ikon": "fa-box-open",
+     "dosya": "moduller/diyetisyen/hizmet-paketleri.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "hizmet-paketleri-n",
+     "baslik": "Hizmet Paketleri · Detay",
+     "ikon": "fa-box-open",
+     "dosya": "moduller/diyetisyen/hizmet-paketleri-n.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "randevular",
+     "baslik": "Randevular",
+     "ikon": "fa-calendar-check",
+     "dosya": "moduller/diyetisyen/randevular.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "randevular-n",
+     "baslik": "Randevular · Detay",
+     "ikon": "fa-calendar-check",
+     "dosya": "moduller/diyetisyen/randevular-n.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "siparisler",
+     "baslik": "Paket Alımları",
+     "ikon": "fa-cart-shopping",
+     "dosya": "moduller/diyetisyen/siparisler.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "siparisler-n",
+     "baslik": "Paket Alımları · Detay",
+     "ikon": "fa-cart-shopping",
+     "dosya": "moduller/diyetisyen/siparisler-n.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "odemeler",
+     "baslik": "Ödemeler",
+     "ikon": "fa-credit-card",
+     "dosya": "moduller/diyetisyen/odemeler.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "faturalar",
+     "baslik": "Faturalar",
+     "ikon": "fa-file-invoice",
+     "dosya": "moduller/diyetisyen/faturalar.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "faturalar-n",
+     "baslik": "Faturalar · Detay",
+     "ikon": "fa-file-invoice",
+     "dosya": "moduller/diyetisyen/faturalar-n.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "hakedisler",
+     "baslik": "Hakediş Defteri",
+     "ikon": "fa-wallet",
+     "dosya": "moduller/diyetisyen/hakedisler.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "hakedisler-n",
+     "baslik": "Hakediş Defteri · Detay",
+     "ikon": "fa-wallet",
+     "dosya": "moduller/diyetisyen/hakedisler-n.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "hakedisler-odeme-talepleri",
+     "baslik": "Ödeme Talepleri",
+     "ikon": "fa-wallet",
+     "dosya": "moduller/diyetisyen/hakedisler-odeme-talepleri.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "hakedisler-odeme-talepleri-n",
+     "baslik": "₺2.970,00 · Diyetisyen Melis Karaca",
+     "ikon": "fa-wallet",
+     "dosya": "moduller/diyetisyen/hakedisler-odeme-talepleri-n.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "paketler",
+     "baslik": "Paketler ve Özellikler",
+     "ikon": "fa-crown",
+     "dosya": "moduller/diyetisyen/paketler.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "paketler-n-duzenle",
+     "baslik": "Paketler ve Özellikler · Düzenle",
+     "ikon": "fa-crown",
+     "dosya": "moduller/diyetisyen/paketler-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "paketler-pro-kademeleri",
+     "baslik": "Pro kademeleri",
+     "ikon": "fa-crown",
+     "dosya": "moduller/diyetisyen/paketler-pro-kademeleri.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "paketler-pro-kademeleri-pro-duzenle",
+     "baslik": "Dada Diet Pro kademesini düzenle",
+     "ikon": "fa-crown",
+     "dosya": "moduller/diyetisyen/paketler-pro-kademeleri-pro-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "paketler-pro-kademeleri-pro-max-duzenle",
+     "baslik": "Dada Diet Pro Max kademesini düzenle",
+     "ikon": "fa-crown",
+     "dosya": "moduller/diyetisyen/paketler-pro-kademeleri-pro-max-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "paketler-pro-kademeleri-ucretsiz-duzenle",
+     "baslik": "Ücretsiz kademesini düzenle",
+     "ikon": "fa-crown",
+     "dosya": "moduller/diyetisyen/paketler-pro-kademeleri-ucretsiz-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "paketler-yeni",
+     "baslik": "Paketler ve Özellikler · Yeni Kayıt",
+     "ikon": "fa-crown",
+     "dosya": "moduller/diyetisyen/paketler-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyetisyen-form",
+     "baslik": "Pınar Ulus",
+     "ikon": "fa-user-doctor",
+     "dosya": "moduller/diyetisyen/diyetisyen-form.html",
+     "hazir": true,
+     "menude": false
+    }
+   ]
+  },
+  {
+   "id": "uye",
+   "ad": "Üyeler ve Etkileşim",
+   "cekirdek": false,
+   "acik": true,
+   "grup": "uye",
+   "sira": 6,
+   "klasor": "moduller/uye/",
+   "roller": [
+    "super",
+    "gyy",
+    "destek",
+    "sosyal"
+   ],
+   "bagimli": [],
+   "bilesenler": [
+    "veri-tablosu",
+    "kart",
+    "kpi",
+    "durum-rozeti",
+    "bos-durum"
+   ],
+   "sayfalar": [
+    {
+     "id": "uyeler",
+     "baslik": "Üyeler",
+     "ikon": "fa-users",
+     "dosya": "moduller/uye/index.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "uyeler-n",
+     "baslik": "Üyeler · Detay",
+     "ikon": "fa-users",
+     "dosya": "moduller/uye/uyeler-n.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "uyeler-gruplar-destek-duzenle",
+     "baslik": "Destek",
+     "ikon": "fa-users",
+     "dosya": "moduller/uye/uyeler-gruplar-destek-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "uyeler-gruplar-diyetisyen-sorumlulari-duzenle",
+     "baslik": "Diyetisyen sorumluları",
+     "ikon": "fa-users",
+     "dosya": "moduller/uye/uyeler-gruplar-diyetisyen-sorumlulari-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "uyeler-gruplar-editor-duzenle",
+     "baslik": "Editör",
+     "ikon": "fa-users",
+     "dosya": "moduller/uye/uyeler-gruplar-editor-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "uyeler-gruplar-finans-duzenle",
+     "baslik": "Finans",
+     "ikon": "fa-users",
+     "dosya": "moduller/uye/uyeler-gruplar-finans-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "uyeler-gruplar-icerik-editoru-duzenle",
+     "baslik": "İçerik editörü",
+     "ikon": "fa-users",
+     "dosya": "moduller/uye/uyeler-gruplar-icerik-editoru-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "uyeler-gruplar-icerik-yukleyici-duzenle",
+     "baslik": "İçerik yükleyici",
+     "ikon": "fa-users",
+     "dosya": "moduller/uye/uyeler-gruplar-icerik-yukleyici-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "uyeler-gruplar-klinik-editor-duzenle",
+     "baslik": "Klinik editör",
+     "ikon": "fa-users",
+     "dosya": "moduller/uye/uyeler-gruplar-klinik-editor-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "uyeler-gruplar-reklam-kullanicisi-duzenle",
+     "baslik": "Reklam kullanıcısı",
+     "ikon": "fa-users",
+     "dosya": "moduller/uye/uyeler-gruplar-reklam-kullanicisi-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "uyeler-gruplar-salt-okur-duzenle",
+     "baslik": "Salt okur",
+     "ikon": "fa-users",
+     "dosya": "moduller/uye/uyeler-gruplar-salt-okur-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "uyeler-gruplar-sponsorluk-reklam-duzenle",
+     "baslik": "Sponsorluk / Reklam",
+     "ikon": "fa-users",
+     "dosya": "moduller/uye/uyeler-gruplar-sponsorluk-reklam-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "uyeler-gruplar-yeni",
+     "baslik": "Yeni grup",
+     "ikon": "fa-users",
+     "dosya": "moduller/uye/uyeler-gruplar-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "uyeler-gruplar-yonetici-duzenle",
+     "baslik": "Yönetici",
+     "ikon": "fa-users",
+     "dosya": "moduller/uye/uyeler-gruplar-yonetici-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "uyeler-yeni",
+     "baslik": "Üyeler · Yeni Kayıt",
+     "ikon": "fa-users",
+     "dosya": "moduller/uye/uyeler-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "destek",
+     "baslik": "Destek Talepleri",
+     "ikon": "fa-life-ring",
+     "dosya": "moduller/uye/destek.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "destek-n",
+     "baslik": "Destek Talepleri · Detay",
+     "ikon": "fa-life-ring",
+     "dosya": "moduller/uye/destek-n.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "geri-bildirimler",
+     "baslik": "Geri Bildirimler",
+     "ikon": "fa-comment-dots",
+     "dosya": "moduller/uye/geri-bildirimler.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "geri-bildirimler-n",
+     "baslik": "Geri Bildirimler · Detay",
+     "ikon": "fa-comment-dots",
+     "dosya": "moduller/uye/geri-bildirimler-n.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "icerik-onaylari",
+     "baslik": "İçerik Onayları",
+     "ikon": "fa-clipboard-check",
+     "dosya": "moduller/uye/icerik-onaylari.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "icerik-onaylari-degerlendirme",
+     "baslik": "İçerik Onayları",
+     "ikon": "fa-clipboard-check",
+     "dosya": "moduller/uye/icerik-onaylari-degerlendirme.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "icerik-onaylari-degerlendirme-n",
+     "baslik": "Melis Karaca",
+     "ikon": "fa-clipboard-check",
+     "dosya": "moduller/uye/icerik-onaylari-degerlendirme-n.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "icerik-onaylari-diyetisyen",
+     "baslik": "İçerik Onayları",
+     "ikon": "fa-clipboard-check",
+     "dosya": "moduller/uye/icerik-onaylari-diyetisyen.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "icerik-onaylari-ornek-menu",
+     "baslik": "İçerik Onayları",
+     "ikon": "fa-clipboard-check",
+     "dosya": "moduller/uye/icerik-onaylari-ornek-menu.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "icerik-onaylari-ornek-menu-n",
+     "baslik": "Akdeniz Tipi 7 Günlük Şablon",
+     "ikon": "fa-clipboard-check",
+     "dosya": "moduller/uye/icerik-onaylari-ornek-menu-n.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "icerik-onaylari-paket",
+     "baslik": "İçerik Onayları",
+     "ikon": "fa-clipboard-check",
+     "dosya": "moduller/uye/icerik-onaylari-paket.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "moderasyon",
+     "baslik": "Moderasyon",
+     "ikon": "fa-shield-halved",
+     "dosya": "moduller/uye/moderasyon.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "destek-gruplari",
+     "baslik": "Destek Grupları",
+     "ikon": "fa-people-group",
+     "dosya": "moduller/uye/destek-gruplari.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "destek-gruplari-n-duzenle",
+     "baslik": "Destek Grupları · Düzenle",
+     "ikon": "fa-people-group",
+     "dosya": "moduller/uye/destek-gruplari-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "destek-gruplari-yeni",
+     "baslik": "Destek Grupları · Yeni Kayıt",
+     "ikon": "fa-people-group",
+     "dosya": "moduller/uye/destek-gruplari-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "bildirim-sablonlari",
+     "baslik": "Bildirim Şablonları",
+     "ikon": "fa-envelope-open-text",
+     "dosya": "moduller/uye/bildirim-sablonlari.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "bildirim-sablonlari-n-duzenle",
+     "baslik": "Bildirim Şablonları · Düzenle",
+     "ikon": "fa-envelope-open-text",
+     "dosya": "moduller/uye/bildirim-sablonlari-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "iletisim-kayitlari",
+     "baslik": "İletişim Kayıtları",
+     "ikon": "fa-paper-plane",
+     "dosya": "moduller/uye/iletisim-kayitlari.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "bildirimlerim",
+     "baslik": "Bildirimlerim",
+     "ikon": "fa-bell",
+     "dosya": "moduller/uye/bildirimlerim.html",
+     "hazir": true,
+     "menude": false
+    }
+   ]
+  },
+  {
+   "id": "etkilesim",
+   "ad": "Etkileşim",
+   "cekirdek": false,
+   "acik": true,
+   "grup": "uye",
+   "sira": 7,
+   "klasor": "moduller/etkilesim/",
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "sosyal",
+    "analist"
+   ],
+   "bagimli": [],
+   "bilesenler": [
+    "veri-tablosu",
+    "satir-eylemleri",
+    "toplu-islem",
+    "cop-sekmesi",
+    "aranabilir-liste",
+    "cip-girisi",
+    "tarih-saat",
+    "sekmeli-duzenleme",
+    "dil-secici",
+    "zengin-metin",
+    "ai-uret",
+    "sirali-havuz",
+    "eposta-onizleme",
+    "eposta",
+    "bildirim-onizleme",
+    "gorsel-alani",
+    "kirpma",
+    "medya-secici",
+    "medya-etiketleme",
+    "grafik",
+    "kpi",
+    "kart",
+    "avatar",
+    "durum-rozeti",
+    "bos-durum",
+    "cekmece",
+    "pencere",
+    "onay",
+    "onay-zinciri",
+    "eposta-kodu",
+    "kisa-bildirim",
+    "uyari-bandi",
+    "zorunlu-alan",
+    "silinemez",
+    "tasiyarak-silme-tetik",
+    "entegrasyon-karti"
+   ],
+   "ayarlar": {
+    "zorunlu": {
+     "yanit": {
+      "taslak": [],
+      "yayin": [
+       "yanit"
+      ],
+      "sistem": []
+     },
+     "bulten": {
+      "taslak": [
+       "konu"
+      ],
+      "yayin": [
+       "tur",
+       "konu",
+       "haberler"
+      ],
+      "sistem": [
+       "zaman"
+      ]
+     },
+     "bulten-turu": {
+      "taslak": [],
+      "yayin": [
+       "ad",
+       "gun",
+       "saat"
+      ],
+      "sistem": []
+     },
+     "test": {
+      "taslak": [],
+      "yayin": [
+       "eposta"
+      ],
+      "sistem": []
+     },
+     "push": {
+      "taslak": [
+       "baslik"
+      ],
+      "yayin": [
+       "baslik",
+       "metin",
+       "kanal"
+      ],
+      "sistem": [
+       "zaman",
+       "gorsel",
+       "haber"
+      ]
+     },
+     "reklam": {
+      "taslak": [
+       "ad"
+      ],
+      "yayin": [
+       "ad",
+       "alan",
+       "kod",
+       "gorsel",
+       "baslangic",
+       "cihaz"
+      ],
+      "sistem": []
+     }
+    }
+   },
+   "sayfalar": [
+    {
+     "id": "push",
+     "baslik": "Push Bildirimleri",
+     "ikon": "fa-bell",
+     "dosya": "moduller/etkilesim/push.html",
+     "hazir": true,
+     "menude": true,
+     "roller": [
+      "super",
+      "gyy",
+      "sosyal"
+     ]
+    },
+    {
+     "id": "push-duzenle",
+     "baslik": "Push Bildirimi Düzenle",
+     "ikon": "fa-bell",
+     "dosya": "moduller/etkilesim/push-duzenle.html",
+     "hazir": true,
+     "menude": false,
+     "roller": [
+      "super",
+      "gyy",
+      "sosyal"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sosyal-medya",
+   "ad": "Sosyal Medya Merkezi",
+   "cekirdek": false,
+   "acik": true,
+   "grup": "sosyal",
+   "sira": 8,
+   "klasor": "moduller/sosyal-medya/",
+   "roller": [
+    "super",
+    "gyy",
+    "sosyal",
+    "analist"
+   ],
+   "bagimli": [],
+   "bilesenler": [
+    "veri-tablosu",
+    "satir-eylemleri",
+    "toplu-islem",
+    "cop-sekmesi",
+    "aranabilir-liste",
+    "tarih-saat",
+    "sekmeli-duzenleme",
+    "dil-secici",
+    "sosyal-sekmesi",
+    "sosyal-onizleme",
+    "medya-secici",
+    "medya-etiketleme",
+    "kirpma",
+    "takvim",
+    "maskeli-alan",
+    "durum-rozeti",
+    "cekmece",
+    "onay",
+    "onay-zinciri",
+    "eposta-kodu",
+    "kisa-bildirim",
+    "uyari-bandi",
+    "ozellik-anahtari",
+    "entegrasyon-karti",
+    "kpi",
+    "zorunlu-alan",
+    "kayda-gore-blok",
+    "bos-durum",
+    "yayin-kanallari",
+    "sayfa-durumu",
+    "avatar",
+    "kart"
+   ],
+   "ayarlar": {
+    "zorunlu": {
+     "gonderi": {
+      "taslak": [
+       "metin"
+      ],
+      "yayin": [
+       "metin"
+      ],
+      "sistem": [
+       "gorsel",
+       "zaman",
+       "hesap"
+      ]
+     },
+     "hizli": {
+      "taslak": [],
+      "yayin": [
+       "haber",
+       "metin",
+       "platform",
+       "zaman"
+      ],
+      "sistem": [
+       "zaman"
+      ]
+     },
+     "hesap": {
+      "taslak": [],
+      "yayin": [
+       "platform",
+       "ad"
+      ],
+      "sistem": []
+     }
+    },
+    "gorsel_alanlari": {
+     "gonderi": {
+      "_kaynak": "yalnız sosyal oranlar (oran_olculeri); web ve mobil kırpım yok"
+     }
+    },
+    "_editor": "Gönderi metni araç çubuğu her platformun kendi editörünün yeteneklerini kullanır (Ekip, 24.11.2026). araclar: b-u/i-u Unicode kalın/italik · b/i/u/s/kod/spoiler/alinti/link-metin Telegram'ın gerçek biçimi (MarkdownV2) · emoji · etiket (#, öneri listesiyle) · kisi (@, hesap önerisiyle) · link. kesim: 'daha fazla'dan önce görünen karakter (yaklaşık).",
+    "platformlar": [
+     {
+      "id": "x",
+      "ad": "X",
+      "ikon": "fa-brands fa-x-twitter",
+      "acik": true,
+      "oranlar": [
+       "16:9",
+       "1:1",
+       "serbest"
+      ],
+      "editor": {
+       "sinir": 280,
+       "link_uzunluk": 23,
+       "araclar": [
+        "b-u",
+        "i-u",
+        "emoji",
+        "etiket",
+        "kisi",
+        "link"
+       ],
+       "not": "X biçimlendirme desteklemez: kalın ve italik Unicode harfle · bağlantı 23 karakter sayılır"
+      }
+     },
+     {
+      "id": "facebook",
+      "ad": "Facebook",
+      "ikon": "fa-brands fa-facebook",
+      "acik": true,
+      "oranlar": [
+       "1.91:1",
+       "1:1",
+       "serbest"
+      ],
+      "editor": {
+       "sinir": 2000,
+       "araclar": [
+        "b-u",
+        "i-u",
+        "emoji",
+        "etiket",
+        "kisi",
+        "link",
+        "konum"
+       ],
+       "not": "Sayfa gönderisinde kalın yok (Unicode harf) · bağlantı önizleme kartı açar · @ ile sayfa ve kişi etiketlenir"
+      }
+     },
+     {
+      "id": "linkedin",
+      "ad": "LinkedIn",
+      "ikon": "fa-brands fa-linkedin",
+      "acik": true,
+      "oranlar": [
+       "1.91:1",
+       "1:1",
+       "serbest"
+      ],
+      "editor": {
+       "sinir": 3000,
+       "kesim": 210,
+       "araclar": [
+        "b-u",
+        "i-u",
+        "emoji",
+        "etiket",
+        "kisi",
+        "link"
+       ],
+       "not": "Kalın ve italik Unicode harfle · ilk ~210 karakter 'daha fazla'dan önce görünür"
+      }
+     },
+     {
+      "id": "instagram",
+      "ad": "Instagram",
+      "ikon": "fa-brands fa-instagram",
+      "acik": true,
+      "oranlar": [
+       "1:1",
+       "4:5",
+       "serbest"
+      ],
+      "editor": {
+       "sinir": 2200,
+       "kesim": 125,
+       "etiket_siniri": 30,
+       "araclar": [
+        "b-u",
+        "i-u",
+        "emoji",
+        "etiket",
+        "kisi",
+        "konum",
+        "gorselde-etiket"
+       ],
+       "link_yok": true,
+       "not": "Açıklamadaki bağlantı tıklanmaz (profildeki bağlantı kullanılır) · ilk 125 karakter 'daha fazla'dan önce · en fazla 30 etiket"
+      }
+     },
+     {
+      "id": "telegram",
+      "ad": "Telegram",
+      "ikon": "fa-brands fa-telegram",
+      "acik": true,
+      "oranlar": [
+       "16:9",
+       "1:1",
+       "serbest"
+      ],
+      "editor": {
+       "sinir": 1024,
+       "araclar": [
+        "b",
+        "i",
+        "u",
+        "s",
+        "kod",
+        "spoiler",
+        "alinti",
+        "link-metin",
+        "emoji",
+        "etiket"
+       ],
+       "not": "Gerçek biçim (MarkdownV2): kalın, italik, altı çizili, üstü çizili, kod, gizli metin · görselli gönderide 1024, görselsiz 4096 karakter"
+      }
+     },
+     {
+      "id": "threads",
+      "ad": "Threads",
+      "ikon": "fa-brands fa-threads",
+      "acik": true,
+      "tur": "yazi",
+      "resmi_yol": "Threads API (Meta)",
+      "oranlar": [
+       "1:1",
+       "4:5",
+       "serbest"
+      ],
+      "editor": {
+       "sinir": 500,
+       "araclar": [
+        "emoji",
+        "etiket",
+        "kisi",
+        "link"
+       ],
+       "not": "Bağlantı önizleme kartı açar · gönderi başına bir konu etiketi",
+       "dogrulanacak": [
+        "konu etiketi sayısı (gönderi başına 1)",
+        "görsel oranları"
+       ]
+      }
+     },
+     {
+      "id": "bluesky",
+      "ad": "Bluesky",
+      "ikon": "fa-brands fa-bluesky",
+      "acik": true,
+      "tur": "yazi",
+      "resmi_yol": "AT Protocol API",
+      "oranlar": [
+       "16:9",
+       "1:1",
+       "serbest"
+      ],
+      "editor": {
+       "sinir": 300,
+       "araclar": [
+        "emoji",
+        "etiket",
+        "kisi",
+        "link"
+       ],
+       "not": "300 karakter · bağlantı kartı açar · en fazla 4 görsel",
+       "dogrulanacak": [
+        "görsel sayısı (4)",
+        "bağlantının karakter sayımı"
+       ]
+      }
+     },
+     {
+      "id": "youtube-shorts",
+      "ad": "YouTube Shorts",
+      "ikon": "fa-brands fa-youtube",
+      "acik": true,
+      "tur": "video",
+      "resmi_yol": "YouTube Data API",
+      "oranlar": [
+       "9:16"
+      ],
+      "editor": {
+       "baslik_sinir": 100,
+       "sinir": 5000,
+       "araclar": [
+        "emoji",
+        "etiket",
+        "link"
+       ],
+       "etiket_alani": true,
+       "kapak_karesi": true,
+       "not": "Dikey video · başlık 100, açıklama 5000 karakter",
+       "dogrulanacak": [
+        "en uzun süre (3 dk)",
+        "etiket alanının toplam sınırı",
+        "kapak karesinin API ile seçilebilmesi"
+       ]
+      }
+     },
+     {
+      "id": "instagram-reels",
+      "ad": "Instagram Reels",
+      "ikon": "fa-brands fa-instagram",
+      "acik": true,
+      "tur": "video",
+      "resmi_yol": "Instagram Graph API",
+      "oranlar": [
+       "9:16"
+      ],
+      "editor": {
+       "sinir": 2200,
+       "kesim": 125,
+       "etiket_siniri": 30,
+       "araclar": [
+        "emoji",
+        "etiket",
+        "kisi"
+       ],
+       "link_yok": true,
+       "kapak_karesi": true,
+       "not": "Dikey video · açıklama 2200 karakter, ilk 125 karakter görünür · en fazla 30 etiket · açıklamadaki bağlantı tıklanmaz",
+       "dogrulanacak": [
+        "API ile en uzun süre",
+        "kapak karesi (zaman konumu) desteği"
+       ]
+      }
+     },
+     {
+      "id": "tiktok",
+      "ad": "TikTok",
+      "ikon": "fa-brands fa-tiktok",
+      "acik": true,
+      "tur": "video",
+      "resmi_yol": "TikTok Content Posting API",
+      "onay_gerekir": "Uygulama onayı gerekir",
+      "oranlar": [
+       "9:16"
+      ],
+      "editor": {
+       "sinir": 2200,
+       "araclar": [
+        "emoji",
+        "etiket",
+        "kisi"
+       ],
+       "link_yok": true,
+       "kapak_karesi": true,
+       "not": "Dikey video · açıklama 2200 karakter · bağlantı tıklanmaz · uygulama onaylanana kadar gönderiler yalnız özel görünür",
+       "dogrulanacak": [
+        "açıklama sınırı (2200)",
+        "en uzun süre",
+        "onaysız uygulamada görünürlük kuralı"
+       ]
+      }
+     }
+    ],
+    "oran_olculeri": {
+     "9:16": [
+      1080,
+      1920
+     ],
+     "16:9": [
+      1200,
+      675
+     ],
+     "1:1": [
+      1080,
+      1080
+     ],
+     "4:5": [
+      1080,
+      1350
+     ],
+     "1.91:1": [
+      1200,
+      628
+     ]
+    }
+   },
+   "sayfalar": [
+    {
+     "id": "gonderi",
+     "baslik": "Gönderi Oluştur",
+     "ikon": "fa-pen-to-square",
+     "dosya": "moduller/sosyal-medya/gonderi.html",
+     "hazir": true,
+     "menude": true,
+     "roller": [
+      "super",
+      "gyy",
+      "sosyal"
+     ]
+    },
+    {
+     "id": "kuyruk",
+     "baslik": "Yayın Takvimi",
+     "ikon": "fa-calendar-check",
+     "dosya": "moduller/sosyal-medya/kuyruk.html",
+     "hazir": true,
+     "menude": true,
+     "rozet": "sosyal_hata",
+     "roller": [
+      "super",
+      "gyy",
+      "sosyal",
+      "analist"
+     ]
+    },
+    {
+     "id": "hesaplar",
+     "baslik": "Hesaplar",
+     "ikon": "fa-share-nodes",
+     "dosya": "moduller/sosyal-medya/hesaplar.html",
+     "hazir": true,
+     "menude": true,
+     "roller": [
+      "super",
+      "gyy",
+      "sosyal"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "site",
+   "ad": "Site Yönetimi",
+   "cekirdek": false,
+   "acik": true,
+   "grup": "site",
+   "sira": 9,
+   "klasor": "moduller/site/",
+   "roller": [
+    "super",
+    "gyy"
+   ],
+   "bagimli": [],
+   "bilesenler": [
+    "veri-tablosu",
+    "kart",
+    "kpi",
+    "durum-rozeti",
+    "bos-durum"
+   ],
+   "sayfalar": [
+    {
+     "id": "menu",
+     "baslik": "Menü ve Navigasyon",
+     "ikon": "fa-bars",
+     "dosya": "moduller/site/index.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "sss",
+     "baslik": "Sıkça Sorulan Sorular",
+     "ikon": "fa-circle-question",
+     "dosya": "moduller/site/sss.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "sss-n-duzenle",
+     "baslik": "Sıkça Sorulan Sorular · Düzenle",
+     "ikon": "fa-circle-question",
+     "dosya": "moduller/site/sss-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "sss-konular-n-duzenle",
+     "baslik": "Konu düzenle",
+     "ikon": "fa-circle-question",
+     "dosya": "moduller/site/sss-konular-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "sss-konular-yeni",
+     "baslik": "Yeni konu",
+     "ikon": "fa-circle-question",
+     "dosya": "moduller/site/sss-konular-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "sss-yeni",
+     "baslik": "Sıkça Sorulan Sorular · Yeni Kayıt",
+     "ikon": "fa-circle-question",
+     "dosya": "moduller/site/sss-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam",
+     "baslik": "Reklam ve Sponsorluk",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "reklam-teklifleri",
+     "baslik": "Reklam Teklifleri",
+     "ikon": "fa-handshake",
+     "dosya": "moduller/site/reklam-teklifleri.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "arama-yonetimi",
+     "baslik": "Arama Yönetimi",
+     "ikon": "fa-magnifying-glass",
+     "dosya": "moduller/site/arama-yonetimi.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "ceviri-eksikleri",
+     "baslik": "Çeviri Eksikleri",
+     "ikon": "fa-language",
+     "dosya": "moduller/site/ceviri-eksikleri.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "sponsorluklar",
+     "baslik": "Reklam & Sponsorluk",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/sponsorluklar.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "sponsorluklar-n-duzenle",
+     "baslik": "Reklam & Sponsorluk · Düzenle",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/sponsorluklar-n-duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "sponsorluklar-yeni",
+     "baslik": "Reklam & Sponsorluk · Yeni Kayıt",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/sponsorluklar-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-alan-form",
+     "baslik": "Yeni reklam alanı",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-alan-form.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-kampanya-form",
+     "baslik": "Eti Lifalif",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-kampanya-form.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-komisyon-ayarlari",
+     "baslik": "Komisyon ayarları",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-komisyon-ayarlari.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-komisyon-form",
+     "baslik": "Kasım 2026 · Memorial",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-komisyon-form.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-konumlar",
+     "baslik": "Reklam & Sponsorluk",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-konumlar.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-konumlar-sehir",
+     "baslik": "Yeni şehir",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-konumlar-sehir.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-konumlar-sehir-n",
+     "baslik": "İstanbul",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-konumlar-sehir-n.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-konumlar-ulke",
+     "baslik": "Yeni ülke",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-konumlar-ulke.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-konumlar-ulke-n",
+     "baslik": "Türkiye",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-konumlar-ulke-n.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-kreatif-form",
+     "baslik": "Yeni kreatif",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-kreatif-form.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-kreatifler",
+     "baslik": "Reklam & Sponsorluk",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-kreatifler.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-nokta",
+     "baslik": "Diet demo klinik koridoru",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-nokta.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-noktalar",
+     "baslik": "Reklam & Sponsorluk",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-noktalar.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-paket-form",
+     "baslik": "Ürün · Premium · Kategori",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-paket-form.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-paketler",
+     "baslik": "Reklam & Sponsorluk",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-paketler.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-performans",
+     "baslik": "Reklam & Sponsorluk",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-performans.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-raporlari",
+     "baslik": "Reklam & Sponsorluk",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-raporlari.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-raporlari-n",
+     "baslik": "Reklam & Sponsorluk · Detay",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-raporlari-n.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-sektor-form",
+     "baslik": "Süt ürünleri",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-sektor-form.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-sponsorlar",
+     "baslik": "Reklam & Sponsorluk",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-sponsorlar.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-sunum-ayarlari",
+     "baslik": "Kurallar",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-sunum-ayarlari.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-takvim",
+     "baslik": "Reklam & Sponsorluk",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-takvim.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-veren-form",
+     "baslik": "Alpro",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-veren-form.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "reklam-verenler",
+     "baslik": "Reklam & Sponsorluk",
+     "ikon": "fa-rectangle-ad",
+     "dosya": "moduller/site/reklam-verenler.html",
+     "hazir": true,
+     "menude": false
+    }
+   ]
+  },
+  {
+   "id": "kullanicilar",
+   "ad": "Kullanıcılar",
+   "cekirdek": true,
+   "acik": true,
+   "grup": "sistem",
+   "sira": 10,
+   "klasor": "cekirdek/kullanicilar/",
+   "roller": [
+    "super",
+    "gyy"
+   ],
+   "bagimli": [],
+   "bilesenler": [
+    "veri-tablosu",
+    "satir-eylemleri",
+    "toplu-islem",
+    "cop-sekmesi",
+    "bos-durum",
+    "aranabilir-liste",
+    "cip-girisi",
+    "sekmeli-duzenleme",
+    "onay-zinciri",
+    "eposta-kodu",
+    "kisa-bildirim",
+    "uyari-bandi",
+    "durum-rozeti",
+    "kart",
+    "kisa-liste",
+    "avatar",
+    "eposta",
+    "telefon",
+    "zengin-metin",
+    "zorunlu-alan",
+    "silinemez"
+   ],
+   "ayarlar": {
+    "zorunlu": {
+     "okur-durum": {
+      "taslak": [],
+      "yayin": [
+       "gerekce"
+      ],
+      "sistem": []
+     },
+     "okur": {
+      "taslak": [
+       "ad"
+      ],
+      "yayin": [
+       "ad"
+      ],
+      "sistem": []
+     },
+     "uye-durum": {
+      "taslak": [],
+      "yayin": [
+       "gerekce"
+      ],
+      "sistem": []
+     },
+     "uye": {
+      "taslak": [
+       "ad"
+      ],
+      "yayin": [
+       "ad",
+       "eposta"
+      ],
+      "sistem": []
+     },
+     "davet": {
+      "taslak": [],
+      "yayin": [
+       "ad",
+       "eposta",
+       "rol"
+      ],
+      "sistem": []
+     }
+    }
+   },
+   "sayfalar": [
+    {
+     "id": "liste",
+     "baslik": "Kullanıcılar",
+     "ikon": "fa-users",
+     "dosya": "cekirdek/kullanicilar/index.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "uye",
+     "baslik": "Ekip Üyesi",
+     "ikon": "fa-user",
+     "dosya": "cekirdek/kullanicilar/uye.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "davet",
+     "baslik": "Ekip Üyesi Davet Et",
+     "ikon": "fa-user-plus",
+     "dosya": "cekirdek/kullanicilar/davet.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "okurlar",
+     "baslik": "Üyeler",
+     "ikon": "fa-user-group",
+     "dosya": "cekirdek/kullanicilar/okurlar.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "okur",
+     "baslik": "Üye Detayı",
+     "ikon": "fa-user",
+     "dosya": "cekirdek/kullanicilar/okur.html",
+     "hazir": true,
+     "menude": false
+    }
+   ]
+  },
+  {
+   "id": "kimlik-yetki",
+   "ad": "Kimlik ve Yetki",
+   "cekirdek": true,
+   "acik": true,
+   "grup": "sistem",
+   "sira": 11,
+   "klasor": "cekirdek/kimlik-yetki/",
+   "roller": [
+    "super",
+    "gyy"
+   ],
+   "bagimli": [],
+   "bilesenler": [
+    "veri-tablosu",
+    "satir-eylemleri",
+    "toplu-islem",
+    "cop-sekmesi",
+    "bos-durum",
+    "aranabilir-liste",
+    "cip-girisi",
+    "sekmeli-duzenleme",
+    "izin-matrisi",
+    "onay",
+    "onay-zinciri",
+    "eposta-kodu",
+    "tasiyarak-silme",
+    "tasiyarak-silme-tetik",
+    "kisa-bildirim",
+    "uyari-bandi",
+    "durum-rozeti",
+    "kart",
+    "kisa-liste",
+    "avatar",
+    "birimli-sayi",
+    "eposta",
+    "telefon",
+    "sifre-alani",
+    "kod-kutulari",
+    "giris-duzeni",
+    "sayfa-durumu",
+    "gorsel-alani",
+    "kirpma",
+    "zorunlu-alan",
+    "silinemez"
+   ],
+   "ayarlar": {
+    "gorsel_alanlari": {
+     "profil": {
+      "web": {
+       "kart": {
+        "oran": "1:1",
+        "px": [
+         256,
+         256
+        ]
+       }
+      }
+     }
+    },
+    "zorunlu": {
+     "davet-kabul": {
+      "taslak": [],
+      "yayin": [
+       "sifre",
+       "sifre-tekrar",
+       "kurallar"
+      ],
+      "sistem": []
+     },
+     "yeni-sifre": {
+      "taslak": [],
+      "yayin": [
+       "sifre",
+       "sifre-tekrar"
+      ],
+      "sistem": []
+     },
+     "sifremi-unuttum": {
+      "taslak": [],
+      "yayin": [
+       "eposta"
+      ],
+      "sistem": []
+     },
+     "giris": {
+      "taslak": [],
+      "yayin": [
+       "eposta",
+       "sifre"
+      ],
+      "sistem": []
+     },
+     "profil": {
+      "taslak": [],
+      "yayin": [
+       "ad",
+       "eposta"
+      ],
+      "sistem": []
+     },
+     "izin-grubu": {
+      "taslak": [
+       "ad"
+      ],
+      "yayin": [
+       "ad"
+      ],
+      "sistem": [
+       "kod"
+      ]
+     },
+     "rol": {
+      "taslak": [
+       "ad"
+      ],
+      "yayin": [
+       "ad",
+       "seviye"
+      ],
+      "sistem": []
+     }
+    }
+   },
+   "sayfalar": [
+    {
+     "id": "roller",
+     "baslik": "Roller ve Yetki",
+     "ikon": "fa-user-shield",
+     "dosya": "cekirdek/kimlik-yetki/index.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "rol",
+     "baslik": "Rol Düzenle",
+     "ikon": "fa-user-shield",
+     "dosya": "cekirdek/kimlik-yetki/rol.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "izin-gruplari",
+     "baslik": "İzin Grupları",
+     "ikon": "fa-layer-group",
+     "dosya": "cekirdek/kimlik-yetki/izin-gruplari.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "izin-grubu",
+     "baslik": "İzin Grubu Düzenle",
+     "ikon": "fa-layer-group",
+     "dosya": "cekirdek/kimlik-yetki/izin-grubu.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "oturumlar",
+     "baslik": "Aktif Oturumlar",
+     "ikon": "fa-laptop",
+     "dosya": "cekirdek/kimlik-yetki/oturumlar.html",
+     "hazir": true,
+     "menude": false,
+     "roller": [
+      "super",
+      "gyy",
+      "editor",
+      "kat-ed",
+      "sosyal",
+      "analist"
+     ]
+    },
+    {
+     "id": "bildirimler",
+     "baslik": "Bildirimler",
+     "ikon": "fa-bell",
+     "dosya": "cekirdek/kimlik-yetki/bildirimler.html",
+     "hazir": true,
+     "menude": false,
+     "roller": [
+      "super",
+      "gyy",
+      "editor",
+      "kat-ed",
+      "sosyal",
+      "analist"
+     ]
+    },
+    {
+     "id": "guvenlik",
+     "baslik": "Güvenlik Politikası",
+     "ikon": "fa-shield-halved",
+     "dosya": "cekirdek/kimlik-yetki/guvenlik.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "profil",
+     "baslik": "Profilim",
+     "ikon": "fa-user",
+     "dosya": "cekirdek/kimlik-yetki/profil.html",
+     "hazir": true,
+     "menude": false,
+     "roller": [
+      "super",
+      "gyy",
+      "editor",
+      "kat-ed",
+      "sosyal",
+      "analist"
+     ]
+    },
+    {
+     "id": "giris",
+     "baslik": "Giriş",
+     "ikon": "fa-right-to-bracket",
+     "dosya": "cekirdek/kimlik-yetki/giris.html",
+     "hazir": true,
+     "menude": false,
+     "roller": [
+      "super",
+      "gyy",
+      "editor",
+      "kat-ed",
+      "sosyal",
+      "analist"
+     ]
+    },
+    {
+     "id": "dogrulama",
+     "baslik": "İki Adımlı Doğrulama",
+     "ikon": "fa-shield",
+     "dosya": "cekirdek/kimlik-yetki/dogrulama.html",
+     "hazir": true,
+     "menude": false,
+     "roller": [
+      "super",
+      "gyy",
+      "editor",
+      "kat-ed",
+      "sosyal",
+      "analist"
+     ]
+    },
+    {
+     "id": "sifremi-unuttum",
+     "baslik": "Şifremi Unuttum",
+     "ikon": "fa-key",
+     "dosya": "cekirdek/kimlik-yetki/sifremi-unuttum.html",
+     "hazir": true,
+     "menude": false,
+     "roller": [
+      "super",
+      "gyy",
+      "editor",
+      "kat-ed",
+      "sosyal",
+      "analist"
+     ]
+    },
+    {
+     "id": "yeni-sifre",
+     "baslik": "Yeni Şifre",
+     "ikon": "fa-key",
+     "dosya": "cekirdek/kimlik-yetki/yeni-sifre.html",
+     "hazir": true,
+     "menude": false,
+     "roller": [
+      "super",
+      "gyy",
+      "editor",
+      "kat-ed",
+      "sosyal",
+      "analist"
+     ]
+    },
+    {
+     "id": "davet-kabul",
+     "baslik": "Davet ve E-posta Onayı",
+     "ikon": "fa-envelope-circle-check",
+     "dosya": "cekirdek/kimlik-yetki/davet-kabul.html",
+     "hazir": true,
+     "menude": false,
+     "roller": [
+      "super",
+      "gyy",
+      "editor",
+      "kat-ed",
+      "sosyal",
+      "analist"
+     ]
+    },
+    {
+     "id": "dogrulama-kurulum",
+     "baslik": "2FA Kurulumu",
+     "ikon": "fa-shield",
+     "dosya": "cekirdek/kimlik-yetki/dogrulama-kurulum.html",
+     "hazir": true,
+     "menude": false,
+     "roller": [
+      "super",
+      "gyy",
+      "editor",
+      "kat-ed",
+      "sosyal",
+      "analist"
+     ]
+    },
+    {
+     "id": "davet-eposta",
+     "baslik": "Davet E-postası Önizlemesi",
+     "ikon": "fa-envelope",
+     "dosya": "cekirdek/kimlik-yetki/davet-eposta.html",
+     "hazir": true,
+     "menude": false,
+     "roller": [
+      "super",
+      "gyy"
+     ]
+    },
+    {
+     "id": "baglanti-gecersiz",
+     "baslik": "Bağlantı Geçersiz",
+     "ikon": "fa-link-slash",
+     "dosya": "cekirdek/kimlik-yetki/baglanti-gecersiz.html",
+     "hazir": true,
+     "menude": false,
+     "roller": [
+      "super",
+      "gyy",
+      "editor",
+      "kat-ed",
+      "sosyal",
+      "analist"
+     ]
+    },
+    {
+     "id": "yetki-yok",
+     "baslik": "Yetki Yok (403)",
+     "ikon": "fa-ban",
+     "dosya": "cekirdek/kimlik-yetki/403.html",
+     "hazir": true,
+     "menude": false,
+     "roller": [
+      "super",
+      "gyy",
+      "editor",
+      "kat-ed",
+      "sosyal",
+      "analist"
+     ]
+    },
+    {
+     "id": "bulunamadi",
+     "baslik": "Sayfa Bulunamadı (404)",
+     "ikon": "fa-circle-question",
+     "dosya": "cekirdek/kimlik-yetki/404.html",
+     "hazir": true,
+     "menude": false,
+     "roller": [
+      "super",
+      "gyy",
+      "editor",
+      "kat-ed",
+      "sosyal",
+      "analist"
+     ]
+    },
+    {
+     "id": "cikis",
+     "baslik": "Oturum Sonlandırıldı",
+     "ikon": "fa-right-from-bracket",
+     "dosya": "cekirdek/kimlik-yetki/cikis.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "500",
+     "baslik": "Sunucu Hatası",
+     "ikon": "fa-triangle-exclamation",
+     "dosya": "cekirdek/kimlik-yetki/500.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "bakim",
+     "baslik": "Bakım Modu",
+     "ikon": "fa-screwdriver-wrench",
+     "dosya": "cekirdek/kimlik-yetki/bakim.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "cevrimdisi",
+     "baslik": "Bağlantı Yok",
+     "ikon": "fa-wifi",
+     "dosya": "cekirdek/kimlik-yetki/cevrimdisi.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "basarili",
+     "baslik": "İşlem Tamamlandı",
+     "ikon": "fa-circle-check",
+     "dosya": "cekirdek/kimlik-yetki/basarili.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-gruplar",
+     "baslik": "Dada Diet Yetki Grupları",
+     "ikon": "fa-user-lock",
+     "dosya": "cekirdek/kimlik-yetki/diyet-gruplar.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-grup",
+     "baslik": "Dada Diet Yetki Grubu",
+     "ikon": "fa-user-lock",
+     "dosya": "cekirdek/kimlik-yetki/diyet-grup.html",
+     "hazir": true,
+     "menude": false
+    }
+   ]
+  },
+  {
+   "id": "site-ayarlari",
+   "ad": "Site Ayarları",
+   "cekirdek": true,
+   "acik": true,
+   "grup": "sistem",
+   "sira": 12,
+   "klasor": "cekirdek/site-ayarlari/",
+   "roller": [
+    "super",
+    "gyy"
+   ],
+   "bagimli": [],
+   "ayarlar": {
+    "zorunlu": {
+     "site": {
+      "taslak": [],
+      "yayin": [
+       "site-adi",
+       "eposta"
+      ]
+     }
+    }
+   },
+   "sayfalar": [
+    {
+     "id": "ayarlar",
+     "baslik": "Site Ayarları",
+     "ikon": "fa-sliders",
+     "dosya": "cekirdek/site-ayarlari/index.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "diyet-ayarlar",
+     "baslik": "Dada Diet Ayar Kayıtları",
+     "ikon": "fa-sliders",
+     "dosya": "cekirdek/site-ayarlari/diyet-ayarlar.html",
+     "hazir": true,
+     "menude": false
+    }
+   ]
+  },
+  {
+   "id": "entegrasyonlar",
+   "ad": "Entegrasyonlar",
+   "cekirdek": true,
+   "acik": true,
+   "grup": "sistem",
+   "sira": 13,
+   "klasor": "cekirdek/entegrasyonlar/",
+   "roller": [
+    "super"
+   ],
+   "bagimli": [],
+   "ayarlar": {
+    "zorunlu": {
+     "anahtar": {
+      "taslak": [],
+      "yayin": [
+       "ad",
+       "kapsam"
+      ],
+      "sistem": [
+       "gecerlilik",
+       "deger"
+      ]
+     },
+     "ayar": {
+      "taslak": [],
+      "yayin": [
+       "ad",
+       "adres"
+      ],
+      "sistem": [
+       "api-anahtari",
+       "imza-sirri",
+       "siklik",
+       "zaman-asimi",
+       "deneme",
+       "onbellek"
+      ]
+     }
+    }
+   },
+   "bilesenler": [
+    "entegrasyon-karti",
+    "kart-suzgeci",
+    "maskeli-alan",
+    "durum-rozeti",
+    "uyari-bandi",
+    "log-goruntuleyici",
+    "veri-tablosu",
+    "satir-eylemleri",
+    "silinemez",
+    "cekmece",
+    "onay",
+    "onay-zinciri",
+    "eposta-kodu",
+    "kisa-bildirim",
+    "sekmeli-duzenleme",
+    "aranabilir-liste",
+    "cip-girisi",
+    "birimli-sayi",
+    "ozellik-anahtari",
+    "ilerleme",
+    "grafik",
+    "bos-durum",
+    "zorunlu-alan"
+   ],
+   "sayfalar": [
+    {
+     "id": "liste",
+     "baslik": "Entegrasyonlar",
+     "ikon": "fa-plug",
+     "dosya": "cekirdek/entegrasyonlar/index.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "ayar",
+     "baslik": "Entegrasyon Ayarı",
+     "ikon": "fa-gear",
+     "dosya": "cekirdek/entegrasyonlar/ayar.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "api",
+     "baslik": "API Anahtarları",
+     "ikon": "fa-key",
+     "dosya": "cekirdek/entegrasyonlar/api.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-servisler",
+     "baslik": "Dada Diet Servis Bağlantıları",
+     "ikon": "fa-plug",
+     "dosya": "cekirdek/entegrasyonlar/diyet-servisler.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-servis",
+     "baslik": "Dada Diet Servis Bağlantısı",
+     "ikon": "fa-plug",
+     "dosya": "cekirdek/entegrasyonlar/diyet-servis.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-ozellik",
+     "baslik": "Özellik Anahtarları",
+     "ikon": "fa-toggle-on",
+     "dosya": "cekirdek/entegrasyonlar/diyet-ozellik.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-servis-anthropic",
+     "baslik": "Anthropic (yapay zekâ)",
+     "ikon": "fa-plug",
+     "dosya": "cekirdek/entegrasyonlar/diyet-servis-anthropic.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-servis-ga4",
+     "baslik": "Google Analytics 4",
+     "ikon": "fa-plug",
+     "dosya": "cekirdek/entegrasyonlar/diyet-servis-ga4.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-servis-gurme",
+     "baslik": "Dada Gourmet mekân eşitlemesi",
+     "ikon": "fa-plug",
+     "dosya": "cekirdek/entegrasyonlar/diyet-servis-gurme.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-servis-off",
+     "baslik": "Open Food Facts",
+     "ikon": "fa-plug",
+     "dosya": "cekirdek/entegrasyonlar/diyet-servis-off.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-servis-posta",
+     "baslik": "Posta sunucusu (SMTP)",
+     "ikon": "fa-plug",
+     "dosya": "cekirdek/entegrasyonlar/diyet-servis-posta.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-servis-search-console",
+     "baslik": "Google Search Console",
+     "ikon": "fa-plug",
+     "dosya": "cekirdek/entegrasyonlar/diyet-servis-search-console.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-servis-tesseract",
+     "baslik": "Tesseract OCR",
+     "ikon": "fa-plug",
+     "dosya": "cekirdek/entegrasyonlar/diyet-servis-tesseract.html",
+     "hazir": true,
+     "menude": false
+    }
+   ]
+  },
+  {
+   "id": "yasal-metinler",
+   "ad": "Yasal Metinler",
+   "cekirdek": true,
+   "acik": true,
+   "grup": "sistem",
+   "sira": 14,
+   "klasor": "cekirdek/yasal-metinler/",
+   "roller": [
+    "super",
+    "gyy"
+   ],
+   "bagimli": [],
+   "ayarlar": {
+    "zorunlu": {
+     "metin": {
+      "taslak": [
+       "ad"
+      ],
+      "yayin": [
+       "ad",
+       "metin"
+      ],
+      "sistem": [
+       "surum",
+       "yururluk",
+       "adres",
+       "seo-baslik",
+       "seo-aciklama"
+      ]
+     }
+    }
+   },
+   "bilesenler": [
+    "veri-tablosu",
+    "satir-eylemleri",
+    "toplu-islem",
+    "cop-sekmesi",
+    "aranabilir-liste",
+    "bos-durum",
+    "durum-rozeti",
+    "uyari-bandi",
+    "sekmeli-duzenleme",
+    "dil-secici",
+    "zengin-metin",
+    "tarih-saat",
+    "ai-uret",
+    "seo-sekmesi",
+    "cip-girisi",
+    "fark-gorunumu",
+    "birimli-sayi",
+    "onay",
+    "onay-zinciri",
+    "eposta-kodu",
+    "kisa-bildirim",
+    "silinemez",
+    "zorunlu-alan"
+   ],
+   "sayfalar": [
+    {
+     "id": "liste",
+     "baslik": "Yasal Metinler",
+     "ikon": "fa-file-contract",
+     "dosya": "cekirdek/yasal-metinler/index.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "duzenle",
+     "baslik": "Yasal Metin Düzenle",
+     "ikon": "fa-file-pen",
+     "dosya": "cekirdek/yasal-metinler/duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "surumler",
+     "baslik": "Sürüm Geçmişi",
+     "ikon": "fa-clock-rotate-left",
+     "dosya": "cekirdek/yasal-metinler/surumler.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "onaylar",
+     "baslik": "Onay Kayıtları",
+     "ikon": "fa-list-check",
+     "dosya": "cekirdek/yasal-metinler/onaylar.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-metinler",
+     "baslik": "Dada Diet Metin Sürümleri",
+     "ikon": "fa-scale-balanced",
+     "dosya": "cekirdek/yasal-metinler/diyet-metinler.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-metin",
+     "baslik": "Dada Diet Metin Sürümü",
+     "ikon": "fa-scale-balanced",
+     "dosya": "cekirdek/yasal-metinler/diyet-metin.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-veri-talebi",
+     "baslik": "Veri Talebi",
+     "ikon": "fa-user-shield",
+     "dosya": "cekirdek/yasal-metinler/diyet-veri-talebi.html",
+     "hazir": true,
+     "menude": false
+    }
+   ]
+  },
+  {
+   "id": "sayfalar",
+   "ad": "Sayfalar",
+   "cekirdek": true,
+   "acik": true,
+   "grup": "sistem",
+   "sira": 15,
+   "klasor": "cekirdek/sayfalar/",
+   "roller": [
+    "super",
+    "gyy"
+   ],
+   "bagimli": [],
+   "ayarlar": {
+    "zorunlu": {
+     "sayfa": {
+      "taslak": [
+       "baslik"
+      ],
+      "yayin": [
+       "baslik",
+       "metin"
+      ],
+      "sistem": [
+       "adres",
+       "seo-baslik",
+       "seo-aciklama"
+      ]
+     }
+    }
+   },
+   "bilesenler": [
+    "veri-tablosu",
+    "satir-eylemleri",
+    "toplu-islem",
+    "cop-sekmesi",
+    "aranabilir-liste",
+    "bos-durum",
+    "durum-rozeti",
+    "uyari-bandi",
+    "sekmeli-duzenleme",
+    "dil-secici",
+    "zengin-metin",
+    "ai-uret",
+    "seo-sekmesi",
+    "cip-girisi",
+    "birimli-sayi",
+    "satir-listesi",
+    "kayda-gore-blok",
+    "onay",
+    "onay-zinciri",
+    "eposta-kodu",
+    "kisa-bildirim",
+    "zorunlu-alan"
+   ],
+   "sayfalar": [
+    {
+     "id": "liste",
+     "baslik": "Sayfalar",
+     "ikon": "fa-file-lines",
+     "dosya": "cekirdek/sayfalar/index.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "duzenle",
+     "baslik": "Sayfa Düzenle",
+     "ikon": "fa-file-pen",
+     "dosya": "cekirdek/sayfalar/duzenle.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-sayfalar",
+     "baslik": "Dada Diet Sayfaları ve SEO",
+     "ikon": "fa-file-lines",
+     "dosya": "cekirdek/sayfalar/diyet-sayfalar.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-sayfa",
+     "baslik": "Dada Diet Sayfası",
+     "ikon": "fa-file-lines",
+     "dosya": "cekirdek/sayfalar/diyet-sayfa.html",
+     "hazir": true,
+     "menude": false
+    }
+   ]
+  },
+  {
+   "id": "raporlar",
+   "ad": "Raporlar",
+   "cekirdek": true,
+   "acik": true,
+   "grup": "sistem",
+   "sira": 16,
+   "klasor": "cekirdek/raporlar/",
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed",
+    "sosyal",
+    "analist"
+   ],
+   "bagimli": [],
+   "ayarlar": {
+    "zorunlu": {
+     "disa-aktarim": {
+      "taslak": [],
+      "yayin": [
+       "alanlar"
+      ],
+      "sistem": [
+       "rapor",
+       "bicim",
+       "aralik"
+      ]
+     }
+    }
+   },
+   "bilesenler": [
+    "veri-tablosu",
+    "satir-eylemleri",
+    "aranabilir-liste",
+    "tarih-araligi",
+    "durum-rozeti",
+    "bos-durum",
+    "kpi",
+    "kart",
+    "kisa-liste",
+    "onay",
+    "onay-zinciri",
+    "kisa-bildirim",
+    "uyari-bandi",
+    "silinemez",
+    "grafik",
+    "ilerleme",
+    "cop-sekmesi",
+    "cekmece",
+    "zorunlu-alan"
+   ],
+   "sayfalar": [
+    {
+     "id": "liste",
+     "baslik": "Sistem Raporu",
+     "ikon": "fa-chart-pie",
+     "dosya": "cekirdek/raporlar/index.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "site",
+     "baslik": "Site İstatistikleri",
+     "ikon": "fa-chart-line",
+     "dosya": "cekirdek/raporlar/site.html",
+     "hazir": true,
+     "menude": true,
+     "roller": [
+      "super",
+      "gyy",
+      "analist"
+     ]
+    },
+    {
+     "id": "disa-aktarim",
+     "baslik": "Dışa Aktarımlar",
+     "ikon": "fa-file-export",
+     "dosya": "cekirdek/raporlar/disa-aktarim.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-raporlar",
+     "baslik": "Dada Diet Raporları",
+     "ikon": "fa-chart-column",
+     "dosya": "cekirdek/raporlar/diyet-raporlar.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-istatistik",
+     "baslik": "Dada Diet İçerik Envanteri",
+     "ikon": "fa-chart-line",
+     "dosya": "cekirdek/raporlar/diyet-istatistik.html",
+     "hazir": true,
+     "menude": false
+    }
+   ]
+  },
+  {
+   "id": "denetim-izi",
+   "ad": "Denetim İzi",
+   "cekirdek": true,
+   "acik": true,
+   "grup": "sistem",
+   "sira": 17,
+   "klasor": "cekirdek/denetim-izi/",
+   "roller": [
+    "super",
+    "gyy",
+    "analist"
+   ],
+   "bagimli": [],
+   "bilesenler": [
+    "veri-tablosu",
+    "satir-eylemleri",
+    "aranabilir-liste",
+    "tarih-araligi",
+    "durum-rozeti",
+    "bos-durum",
+    "kpi",
+    "kart",
+    "kisa-liste",
+    "onay",
+    "onay-zinciri",
+    "kisa-bildirim",
+    "uyari-bandi",
+    "silinemez",
+    "fark-gorunumu",
+    "log-goruntuleyici"
+   ],
+   "sayfalar": [
+    {
+     "id": "liste",
+     "baslik": "Denetim İzi",
+     "ikon": "fa-clipboard-list",
+     "dosya": "cekirdek/denetim-izi/index.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "loglar",
+     "baslik": "Sistem Logları",
+     "ikon": "fa-terminal",
+     "dosya": "cekirdek/denetim-izi/loglar.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "kayit",
+     "baslik": "Denetim Kaydı",
+     "ikon": "fa-file-lines",
+     "dosya": "cekirdek/denetim-izi/kayit.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "log",
+     "baslik": "Log Kaydı",
+     "ikon": "fa-terminal",
+     "dosya": "cekirdek/denetim-izi/log.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-log",
+     "baslik": "Dada Diet Log Kayıtları",
+     "ikon": "fa-clipboard-list",
+     "dosya": "cekirdek/denetim-izi/diyet-log.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-log-kaydi",
+     "baslik": "Dada Diet Log Ayrıntısı",
+     "ikon": "fa-clipboard-list",
+     "dosya": "cekirdek/denetim-izi/diyet-log-kaydi.html",
+     "hazir": true,
+     "menude": false
+    }
+   ]
+  },
+  {
+   "id": "sistem-sagligi",
+   "ad": "Sistem Sağlığı",
+   "cekirdek": true,
+   "acik": true,
+   "grup": "sistem",
+   "sira": 18,
+   "klasor": "cekirdek/sistem-sagligi/",
+   "roller": [
+    "super"
+   ],
+   "bagimli": [],
+   "bilesenler": [
+    "kart",
+    "saglik-kutusu",
+    "uyari-bandi",
+    "veri-tablosu",
+    "satir-eylemleri",
+    "silinemez",
+    "log-goruntuleyici",
+    "grafik",
+    "entegrasyon-karti",
+    "cekmece",
+    "onay",
+    "onay-zinciri",
+    "eposta-kodu",
+    "durum-rozeti",
+    "bos-durum"
+   ],
+   "sayfalar": [
+    {
+     "id": "ana",
+     "baslik": "Sistem Sağlığı",
+     "ikon": "fa-heart-pulse",
+     "dosya": "cekirdek/sistem-sagligi/index.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "onbellek",
+     "baslik": "Önbellek ve Rutin Temizlik",
+     "ikon": "fa-broom",
+     "dosya": "cekirdek/sistem-sagligi/onbellek.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyet-durum",
+     "baslik": "Dada Diet Servis Durumu",
+     "ikon": "fa-heart-pulse",
+     "dosya": "cekirdek/sistem-sagligi/diyet-durum.html",
+     "hazir": true,
+     "menude": false
+    }
+   ]
+  },
+  {
+   "id": "yardim",
+   "ad": "Yardım ve Kurumsal",
+   "cekirdek": true,
+   "acik": true,
+   "grup": "sistem",
+   "sira": 19,
+   "klasor": "cekirdek/yardim/",
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed",
+    "sosyal",
+    "satis",
+    "destek",
+    "finans",
+    "analist"
+   ],
+   "bagimli": [],
+   "bilesenler": [
+    "veri-tablosu",
+    "kart",
+    "kpi",
+    "durum-rozeti",
+    "bos-durum"
+   ],
+   "sayfalar": [
+    {
+     "id": "arama",
+     "baslik": "Arama Sonuçları",
+     "ikon": "fa-magnifying-glass",
+     "dosya": "cekirdek/yardim/arama.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "hakkimizda",
+     "baslik": "Hakkımızda",
+     "ikon": "fa-building-columns",
+     "dosya": "cekirdek/yardim/hakkimizda.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "iletisim",
+     "baslik": "İletişim",
+     "ikon": "fa-envelope",
+     "dosya": "cekirdek/yardim/iletisim.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "sss",
+     "baslik": "Sıkça Sorulan Sorular",
+     "ikon": "fa-circle-question",
+     "dosya": "cekirdek/yardim/sss.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "kvkk",
+     "baslik": "KVKK Aydınlatma Metni",
+     "ikon": "fa-user-lock",
+     "dosya": "cekirdek/yardim/kvkk.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "gizlilik",
+     "baslik": "Gizlilik Politikası",
+     "ikon": "fa-lock",
+     "dosya": "cekirdek/yardim/gizlilik.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "kullanim",
+     "baslik": "Kullanım Koşulları",
+     "ikon": "fa-file-contract",
+     "dosya": "cekirdek/yardim/kullanim.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "cerez",
+     "baslik": "Çerez Politikası",
+     "ikon": "fa-cookie-bite",
+     "dosya": "cekirdek/yardim/cerez.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "durumlar",
+     "baslik": "Durum Ekranları",
+     "ikon": "fa-layer-group",
+     "dosya": "cekirdek/yardim/durumlar.html",
+     "hazir": true,
+     "menude": false
+    }
+   ]
+  }
+ ]
+}

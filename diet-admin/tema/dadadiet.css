@@ -1,0 +1,65 @@
+/* =====================================================================
+   TEMA · Dada Diet — YALNIZCA RENK VE LOGO. Yazı tipi, köşe, boşluk ve bileşen dili
+   burada DEĞİL, cekirdek/css/kabuk.css içindedir (Dada Haber paneliyle aynı çekirdek).
+   ===================================================================== */
+:root{
+  /* marka — Dada Diet yeşili #009A44 (kanon/markalar/diet.css --marka). Skala Dada Diet temasındaki oranlarla aynı renkten türetildi;
+     beyaz metin için dolu zeminlerde 400 (#007735) kullanılır. */
+  --marka-10:#F0F9F4; --marka-25:#DFF2E8; --marka-50:#BFE6D0; --marka-100:#8CD2AB; --marka-200:#4AB77A; --marka-300:#009A44; --marka-400:#007735; --marka-500:#00682E; --marka-600:#005525; --marka-700:#00431E; --marka-800:#002C14; --marka-900:#00160A;
+  --acc:var(--marka-400);
+  --acc-deep:var(--marka-500);
+  --acc-rgb:0,119,53;
+  --acc-ink:var(--marka-500);
+  --on-acc:#FFFFFF;
+
+  --btn-bg:var(--marka-400);
+  --btn-fg:#FFFFFF;
+  --btn-bg-hover:var(--marka-500);
+
+  /* nötrler */
+  --ink:#121212;
+  --slate:#121212;
+  --slate-2:#494949;
+  --muted:#6B6B6B;
+  --line:#ECECEC;
+  --line-2:#DEDEDE;
+  --paper:#FFFFFF;
+  --bg:#F7F7F7;
+  --golge-rgb:18,18,18;
+  --perde:rgba(18,18,18,.5);
+
+  /* anlamsal (rozet, uyarı, delta) */
+  --ok:#19750A;       --ok-tint:#E6F3E2;
+  --warn:#9A5B00;     --warn-tint:#FFF1D6;
+  --danger:#C8102E;   --danger-tint:#FBE7EA; --danger-deep:#A30D25;
+  --info:#0D6B8A;     --info-tint:#E2F1F6;
+
+  /* yan menü (koyu) */
+  --menu-bg:#141414;
+  --menu-glow:rgba(var(--acc-rgb),.10);
+  --on-menu:rgba(255,255,255,.80);
+  --on-menu-mut:rgba(255,255,255,.52);
+  --on-menu-faint:rgba(255,255,255,.40);
+  --menu-hair:rgba(255,255,255,.09);
+  --menu-hover:rgba(255,255,255,.06);
+  --menu-hover-fg:#FFFFFF;
+  --menu-active-bg:var(--acc);
+  --menu-active-fg:#FFFFFF;
+  --menu-active-icon:#FFFFFF;
+  --menu-active-cnt-bg:#FFFFFF;
+  --menu-active-cnt-fg:var(--acc);
+  --menu-accent:var(--marka-200);
+  --menu-cnt-bg:var(--acc);
+  --menu-cnt-fg:#FFFFFF;
+  --sig-filter:brightness(0) invert(1);
+
+}
+
+/* logo — sitenin kelime işareti (kanon/varlik/dadafit-kelime.svg · viewBox 1129,594×288,296 · oran ≈ 3,92) */
+:root{--logo-oran:3.92}
+.kb-logo{background-image:url("dadadiet.svg")}
+.kb-logo-isaret{background-image:url("dadadiet.svg")}
+.kb-logo-acik{background-image:url("dadadiet-koyu.svg")}
+
+/* dokunma hedefi (bütün sayfalar tema dosyasını yükler): tablet ve telefonda düğmeler en az 44 px */
+@media(max-width:1024px){.pnl-main .btn{min-height:44px}}

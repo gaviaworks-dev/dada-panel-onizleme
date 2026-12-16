@@ -1,0 +1,107 @@
+{
+ "_aciklama": "Panel kabuğunun örnek verisi (üst bar bildirimleri, personalar, menü rozetleri). Gerçek kişi ya da anahtar içermez.",
+ "simdi": {
+  "tarih": "2026-12-12",
+  "gun": "Cumartesi",
+  "saat": "09.30"
+ },
+ "personalar": {
+  "satis": {
+   "ad": "Selin Aksoy",
+   "bas_harf": "SA",
+   "unvan": "Diyetisyen Sorumlusu",
+   "eposta": "selin.aksoy@dadadiet.ornek"
+  },
+  "destek": {
+   "ad": "Melis Karaca",
+   "bas_harf": "EŞ",
+   "unvan": "Destek",
+   "eposta": "melis.karaca@dadadiet.ornek"
+  },
+  "finans": {
+   "ad": "Levent Sarı",
+   "bas_harf": "BD",
+   "unvan": "Finans",
+   "eposta": "levent.sari@dadadiet.ornek"
+  },
+  "super": {
+   "ad": "Selin Aydemir",
+   "bas_harf": "SA",
+   "unvan": "Yönetici",
+   "eposta": "selin.aydemir@dadadiet.ornek"
+  },
+  "gyy": {
+   "ad": "Ayşe Yıldız",
+   "bas_harf": "AY",
+   "unvan": "İçerik Editörü",
+   "eposta": "ayse.yildiz@dadadiet.ornek"
+  },
+  "editor": {
+   "ad": "Mehmet Koçak",
+   "bas_harf": "MK",
+   "unvan": "Editör",
+   "eposta": "mehmet.kocak@dadadiet.ornek"
+  },
+  "kat-ed": {
+   "ad": "Burak Tan",
+   "bas_harf": "BT",
+   "unvan": "Klinik Editör",
+   "eposta": "burak.tan@dadadiet.ornek"
+  },
+  "sosyal": {
+   "ad": "Ece Demirel",
+   "bas_harf": "ED",
+   "unvan": "Sosyal Medya Uzmanı",
+   "eposta": "ece.demirel@dadadiet.ornek"
+  },
+  "analist": {
+   "ad": "Kerem Aksoy",
+   "bas_harf": "KA",
+   "unvan": "Salt Okur",
+   "eposta": "kerem.aksoy@dadadiet.ornek"
+  }
+ },
+ "rozetler": {
+  "onay_bekleyen": 8,
+  "destek_acik": 0,
+  "sosyal_hata": 2
+ },
+ "bildirimler": [
+  {
+   "saat": "09.24",
+   "ikon": "fa-clipboard-check",
+   "tur": "warm",
+   "baslik": "İçerik onayı bekliyor",
+   "metin": "Diyetisyen başvurusu ve hizmet paketi onay kuyruğunda",
+   "hedef": "uye.icerik-onaylari",
+   "okunmadi": true
+  },
+  {
+   "saat": "09.10",
+   "ikon": "fa-comment-dots",
+   "tur": "info",
+   "baslik": "Yeni geri bildirim",
+   "metin": "Üyelerden 5 yeni geri bildirim geldi",
+   "hedef": "uye.geri-bildirimler",
+   "okunmadi": true
+  },
+  {
+   "saat": "08.40",
+   "ikon": "fa-wallet",
+   "tur": "info",
+   "baslik": "Ödeme talebi",
+   "metin": "Hakediş defterinde bekleyen ödeme talebi var",
+   "hedef": "diyetisyen.hakedisler",
+   "okunmadi": false
+  },
+  {
+   "saat": "Dün",
+   "ikon": "fa-heart-pulse",
+   "tur": "ok",
+   "baslik": "Sistem durumu",
+   "metin": "Bütün bağlantılar çalışıyor",
+   "hedef": "sistem-sagligi.diyet-durum",
+   "okunmadi": false
+  }
+ ]
+}
