@@ -15,8 +15,13 @@
   function boyut(b){ return b >= 1048576 ? (b / 1048576).toLocaleString('tr', { maximumFractionDigits: 1 }) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
   function ik(a){ return '<i class="fa-solid ' + a + '" aria-hidden="true"></i>'; }
   var GORSEL = /^image\/(jpeg|png|webp)$/, SINIR = 10;
-  var HAVUZ = [['salon-giris.jpg', 'Salon · giriş', '1920×1080'], ['agirlik-alani.jpg', 'Ağırlık alanı', '1920×1080'], ['grup-dersi.jpg', 'Grup dersi', '1920×1280'], ['kosu-parkuru.jpg', 'Koşu parkuru', '2400×1350'],
-               ['antrenor-portre.jpg', 'Antrenör portresi', '1600×2000'], ['esneme-hareketi.jpg', 'Esneme hareketi', '1920×1080'], ['dambil-press.jpg', 'Dambıl press', '1920×1080'], ['etkinlik-start.jpg', 'Etkinlik · start', '2400×1350']];
+  var HAVUZ = [['mekan-kapak.jpg', 'Mekân · kapak', '1920×1080'], ['meze-tabagi.jpg', 'Meze tabağı', '1920×1080'], ['sef-portre.jpg', 'Şef portresi', '1600×2000'], ['salon-ic-mekan.jpg', 'Salon · iç mekân', '2400×1350'],
+               ['teras.jpg', 'Teras', '1920×1280'], ['tatli-tabagi.jpg', 'Tatlı tabağı', '1920×1080'], ['sarap-mahzeni.jpg', 'Şarap mahzeni', '1920×1080'], ['menu-karti.jpg', 'Menü kartı', '1600×2000']];
+
+  /* havuz sayfadan verilebilir: <script type="application/json" id="kbHavuz">[["ad.jpg","Etiket","1920×1080"],…]</script> ya da window.KB_HAVUZ */
+  (function(){ try { var j = document.getElementById('kbHavuz'); if (j) HAVUZ = JSON.parse(j.textContent); else if (window.KB_HAVUZ) HAVUZ = window.KB_HAVUZ; } catch (x) {} })();
+  /* EK10: ortak havuz (bilesen.js kbHavuzAl) — öğe [ad, etiket, ölçü, adres]; adres panel köküne göre çözülür, form.js de aynı havuzu kullanır */
+  if (window.kbHavuzAl) HAVUZ = window.kbHavuzAl(HAVUZ); window.kbHavuz = HAVUZ;
 
   function dosyaDenetle(f){
     if (!GORSEL.test(f.type)) { bildir(f.name + ' yüklenmedi: yalnızca JPG, PNG ya da WEBP'); return false; }
@@ -33,7 +38,7 @@
     /* Revize 2 · ortak pencere kalıbı: kb-kap-bas (başlık solda, × sağ üstte) / kb-kap-govde (arama + ızgara) / kb-kap-alt-cubuk */
     ov.innerHTML = '<div class="ft-pencere" role="dialog" aria-modal="true" aria-labelledby="fmHavuzBas"><div class="kb-kap-bas"><div><h2 id="fmHavuzBas">Medya Havuzu</h2><div class="kb-kap-alt">Görsel adı ya da etiketiyle arayın</div></div><button type="button" class="kb-kapat" data-fm-kapat aria-label="Kapat">' + ik('fa-xmark') + '</button></div><div class="kb-kap-govde">'
       + '<div class="fm-havuz-ara"><input class="finput" type="search" placeholder="Görsel adı ya da etiket ara" aria-label="Havuzda ara"></div><div class="fm-havuz">'
-      + HAVUZ.map(function(h, i){ return '<button type="button" class="fm-havuz-oge" data-i="' + i + '" aria-pressed="false"><span class="fm-resim is-ornek">' + ik('fa-image') + '</span><b>' + esc(h[1]) + '</b><span>' + esc(h[0]) + ' · ' + h[2] + '</span></button>'; }).join('')
+      + HAVUZ.map(function(h, i){ return '<button type="button" class="fm-havuz-oge" data-i="' + i + '" aria-pressed="false">' + (h[3] ? '<span class="fm-resim" style="background-image:url(&quot;' + esc(h[3]) + '&quot;)"></span>' : '<span class="fm-resim is-ornek">' + ik('fa-image') + '</span>') + '<b>' + esc(h[1]) + '</b><span>' + esc(h[0]) + ' · ' + h[2] + '</span></button>'; }).join('')
       + '</div><p class="fhint fm-havuz-bos" hidden>Aramayla eşleşen görsel yok.</p></div><div class="kb-kap-alt-cubuk"><span class="fhint kb-sol" data-fm-secili>' + (coklu ? 'Birden fazla seçebilirsiniz' : 'Bir görsel seçin') + '</span><button type="button" class="btn btn-ghost btn-sm" data-fm-kapat>Vazgeç</button><button type="button" class="btn btn-acc btn-sm" data-fm-tamam disabled>' + ik('fa-check') + (coklu ? 'Seçilenleri Ekle' : 'Seç') + '</button></div></div>';
     document.body.appendChild(ov);
     var tamam = ov.querySelector('[data-fm-tamam]'), onceki = document.activeElement;
@@ -45,7 +50,7 @@
       if (e.target === ov || e.target.closest('[data-fm-kapat]')) return kapat();
       var o = e.target.closest('.fm-havuz-oge');
       if (o) { var ac = o.getAttribute('aria-pressed') !== 'true'; if (!coklu) her('.fm-havuz-oge', function(x){ x.setAttribute('aria-pressed', 'false'); }, ov); o.setAttribute('aria-pressed', ac ? 'true' : 'false'); var n = secili().length; tamam.disabled = !n; ov.querySelector('[data-fm-secili]').textContent = n ? n + ' görsel seçildi' : (coklu ? 'Birden fazla seçebilirsiniz' : 'Bir görsel seçin'); return; }
-      if (e.target.closest('[data-fm-tamam]')) { var L = secili().map(function(x){ var h = HAVUZ[+x.getAttribute('data-i')]; return { ad: h[0], bilgi: 'Havuzdan · ' + h[2], url: '' }; }); kapat(); sec(L); }
+      if (e.target.closest('[data-fm-tamam]')) { var L = secili().map(function(x){ var h = HAVUZ[+x.getAttribute('data-i')]; return { ad: h[0], bilgi: 'Havuzdan · ' + h[2], url: h[3] || '' }; }); /* EK10 */ kapat(); sec(L); }
     });
     ov.querySelector('input').addEventListener('input', function(){ var q = this.value.toLocaleLowerCase('tr'), n = 0; her('.fm-havuz-oge', function(x){ var g = x.textContent.toLocaleLowerCase('tr').indexOf(q) >= 0; x.hidden = !g; if (g) n++; }, ov); ov.querySelector('.fm-havuz-bos').hidden = n > 0; });
     ov.querySelector('input').focus();
@@ -143,15 +148,19 @@
     function etiket(el){ var r = el.closest('.frow'); var l = r && r.querySelector('label, .flabel'); return l ? l.textContent.replace(/\s+/g, ' ').trim() : ''; }
     var A = [];
     her('#pDetay input.finput[type=text], #pDetay textarea.ftext, #pDetay .ke-alan, #pSeo input.finput[type=text], #pSeo textarea.ftext', function(el){
-      if (el.id === 'sSlug' || el.closest('.kb-cip-girdi, .slug-row, section[data-liste]') || el.hasAttribute('data-fm-url') || el.readOnly) return;
+      if (el.id === 'sSlug' || el.closest('.kb-cip-girdi, .slug-row, section[data-liste]') || el.hasAttribute('data-fm-url') || el.readOnly || el.hasAttribute('data-cevrilmez')) return;
       if (!el.classList.contains('ke-alan') && !CEV.test(etiket(el))) return;
       A.push(el); el.setAttribute('data-cevrilir', '');
     }, form);
-    function oku(el){ return el.classList.contains('ke-alan') ? (el.textContent.trim() ? el.innerHTML : '') : el.value; }
+    /* açık işaret: sekmesi ya da etiketi süzgece uymayan ama canlıda çevrilen alan */
+    her('[data-sayfa-cevrilir]', function(el){ if (A.indexOf(el) < 0 && !el.closest('section[data-liste]')) { A.push(el); el.setAttribute('data-cevrilir', ''); } }, form);
+    function oku(el){ if (el.classList.contains('ke-alan') && el._kbEditor) return el._kbEditor.isEmpty ? '' : el._kbEditor.getHTML(); return el.classList.contains('ke-alan') ? (el.textContent.trim() ? el.innerHTML : '') : el.value; }
     function yaz(el, v){ if (el.classList.contains('ke-alan')) { if (window.kbEditorYaz) window.kbEditorYaz(el, v || '<p></p>'); else el.innerHTML = v; } else { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); } }
     function sakla(){ D[akt] = A.map(oku); }
     function dolu(d){ return (D[d] || []).filter(function(v){ return v && v.replace(/<[^>]+>/g, '').trim(); }).length; }
-    function durum(d){ var n = dolu(d); return YAYIN[d] && n ? ['ok', 'Yayında'] : n ? ['taslak', 'Taslak · yayında değil'] : ['yok', 'Çeviri eklenmedi']; }
+    function durum(d){ var ib = B.querySelector('button[data-dil="' + d + '"]'), ilk = ib && ib.getAttribute('data-dil-durum'); /* EK13 K6: sunucudan gelen ilk durum, dil düzenlenene kadar */
+      if (!D[d] && (ilk === 'yayinda' || ilk === 'taslak')) return ilk === 'yayinda' ? ['ok', 'Yayında'] : ['taslak', 'Taslak · yayında değil'];
+      var n = dolu(d); return YAYIN[d] && n ? ['ok', 'Yayında'] : n ? ['taslak', 'Taslak · yayında değil'] : ['yok', 'Çeviri eklenmedi']; }
     function ciz(){
       her('button[data-dil]', function(b){ var d = b.getAttribute('data-dil'), s = durum(d); b.classList.toggle('is-on', d === akt); b.setAttribute('aria-pressed', d === akt ? 'true' : 'false'); var n = b.querySelector('.fd-nokta'); if (n) { n.className = 'fd-nokta ' + s[0]; n.title = s[1]; } }, B);
       her('[data-ft-ceviri] tr[data-dil]', function(r){

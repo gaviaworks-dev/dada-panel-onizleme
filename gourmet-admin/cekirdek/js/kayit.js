@@ -1254,6 +1254,17 @@ window.PANEL = {
     "gyy"
    ]
   },
+  "site.reklam-alanlari": {
+   "baslik": "Reklam Alanları",
+   "ikon": "fa-table-cells-large",
+   "modul_ad": "Site Yönetimi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
   "site.reklam": {
    "baslik": "Reklam ve Sponsorluk",
    "ikon": "fa-rectangle-ad",
@@ -1969,7 +1980,7 @@ window.PANEL = {
    ]
   },
   "raporlar.liste": {
-   "baslik": "Sistem Raporu",
+   "baslik": "Raporlar",
    "ikon": "fa-chart-pie",
    "modul_ad": "Raporlar",
    "hazir": true,
@@ -2347,8 +2358,30 @@ window.PANEL = {
     "gyy"
    ]
   },
+  "reklam.paket": {
+   "baslik": "Paket",
+   "ikon": "fa-box-open",
+   "modul_ad": "Reklam (Gourmet alt ekranları)",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
   "reklam.noktalar": {
    "baslik": "Görsel Noktaları",
+   "ikon": "fa-location-crosshairs",
+   "modul_ad": "Reklam (Gourmet alt ekranları)",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "reklam.nokta": {
+   "baslik": "Mekân kapağı",
    "ikon": "fa-location-crosshairs",
    "modul_ad": "Reklam (Gourmet alt ekranları)",
    "hazir": true,
@@ -2393,6 +2426,17 @@ window.PANEL = {
   },
   "reklam.raporlar": {
    "baslik": "Kampanya Raporları",
+   "ikon": "fa-file-lines",
+   "modul_ad": "Reklam (Gourmet alt ekranları)",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "reklam.rapor": {
+   "baslik": "Rapor",
    "ikon": "fa-file-lines",
    "modul_ad": "Reklam (Gourmet alt ekranları)",
    "hazir": true,

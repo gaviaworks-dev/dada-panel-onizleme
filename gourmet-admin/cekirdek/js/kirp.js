@@ -77,7 +77,8 @@
     });
     ov.querySelector('[data-kp-yakin]').addEventListener('input', function(e){
       var c = kirpim(durum.aktif), o = aktifOran();
-      durum.duz[durum.aktif] = { cx: c.x + c.g / 2, cy: c.y + c.y2 / 2, z: +e.target.value, r: o.r };
+      /* serbest oranda (EK9, Haber düzeltmesi): kutunun o anki en-boyu korunarak büyür/küçülür */
+      durum.duz[durum.aktif] = { cx: c.x + c.g / 2, cy: c.y + c.y2 / 2, z: +e.target.value, r: o.r || (c.g * durum.W) / (c.y2 * durum.H) };
       ciz();
     });
     ov.querySelector('[data-kp-kirpmasiz]').addEventListener('change', function(e){ if(e.target.checked) durum.kirpmasiz[durum.aktif] = true; else delete durum.kirpmasiz[durum.aktif]; ciz(); });
@@ -98,7 +99,9 @@
       var r = durum.yer, rect = sahne.getBoundingClientRect();
       if(surukle.tur === 'odak'){ odakYaz((e.clientX - rect.left - r.ox) / r.g, (e.clientY - rect.top - r.oy) / r.y); return; }
       var dx = (e.clientX - surukle.bx) / r.g, dy = (e.clientY - surukle.by) / r.y, c = surukle.c, o = aktifOran();
-      if(surukle.tur === 'tasi') durum.duz[durum.aktif] = { cx: c.x + c.g / 2 + dx, cy: c.y + c.y2 / 2 + dy, z: c.z, r: o.r };
+      /* taşı: serbest oranda elle verilen boyut korunur (EK9, Haber düzeltmesi: taşıyınca boyut sıfırlanıyordu) */
+      if(surukle.tur === 'tasi') durum.duz[durum.aktif] = o.r ? { cx: c.x + c.g / 2 + dx, cy: c.y + c.y2 / 2 + dy, z: c.z, r: o.r }
+        : { cx: c.x + c.g / 2 + dx, cy: c.y + c.y2 / 2 + dy, z: 1, r: (c.g * durum.W) / (c.y2 * durum.H), serbestG: c.g, serbestY: c.y2 };
       else { var g = Math.max(.12, Math.min(1 - c.x, c.g + dx)), h = Math.max(.12, Math.min(1 - c.y, c.y2 + dy)); durum.duz[durum.aktif] = { cx: c.x + g / 2, cy: c.y + h / 2, z: 1, r: (g * durum.W) / (h * durum.H), serbestG: g, serbestY: h }; }
       ciz();
     });
@@ -132,7 +135,7 @@
     var o = durum.oranlar.filter(function(x){ return x.id === id; })[0], d = durum.duz[id], W = durum.W, H = durum.H;
     var r = o.r || (d && d.r) || W / H, z = d ? d.z || 1 : 1;
     var cw = Math.min(W, H * r) / z, ch = cw / r;
-    if(d && d.serbestG){ cw = d.serbestG * W; ch = d.serbestY * H; }
+    if(d && d.serbestG){ cw = d.serbestG * W; ch = d.serbestY * H; z = Math.max(1, Math.min(3, Math.min(W, H * (cw / ch)) / cw)); }
     var cx = d ? d.cx * W : durum.odak.x * W, cy = d ? d.cy * H : durum.odak.y * H;
     var x0 = Math.max(0, Math.min(W - cw, cx - cw / 2)), y0 = Math.max(0, Math.min(H - ch, cy - ch / 2));
     return { x: x0 / W, y: y0 / H, g: cw / W, y2: ch / H, z: z };
@@ -172,8 +175,8 @@
     sahne.classList.toggle('kip-odak', durum.kip === 'odak');
     ov.querySelector('[data-kp-ipucu]').textContent = durum.kip === 'odak'
       ? 'Görselde önemli yere tıklayın ya da noktayı sürükleyin; düzeltilmemiş bütün oranlar ona göre hizalanır.'
-      : (o.r ? 'Çerçeveyi sürükleyin, tekerlek ya da sürgüyle yakınlaştırın. Yalnızca bu oran değişir.' : 'Serbest oran: çerçeveyi taşıyın, sağ alt köşeden boyutlandırın.');
-    var yk = ov.querySelector('[data-kp-yakin]'); yk.value = c.z; yk.disabled = !o.r || km;
+      : (o.r ? 'Çerçeveyi sürükleyin, tekerlek ya da sürgüyle yakınlaştırın. Yalnızca bu oran değişir.' : 'Serbest oran: sağ alt köşeden boyutlandırın, çerçeveyi taşıyın; tekerlek ya da sürgü aynı en-boyda yakınlaştırır.');
+    var yk = ov.querySelector('[data-kp-yakin]'); yk.value = c.z; yk.disabled = !!km;
     ov.querySelector('[data-kp-yakin-deger]').textContent = '%' + Math.round(c.z * 100);
     ov.querySelector('[data-kp-kirpmasiz]').checked = !!km;
 
@@ -223,7 +226,9 @@
     return s;
   }
   var once = null;
-  function kapat(){ ov.classList.remove('open'); document.body.style.overflow = ''; if(once && once.focus) once.focus(); }
+  /* kapanınca çerçevenin taşıma kipi düşer: .kp-cerceve.is-tasinir pointer-events:auto, kapalı (görünmez) pencerede sayfanın o bölgesine
+     tıklamayı yutuyordu (EK9, Haber düzeltmesi) */
+  function kapat(){ ov.classList.remove('open'); var c_ = ov.querySelector('[data-kp-cerceve]'); if(c_) c_.classList.remove('is-tasinir'); document.body.style.overflow = ''; if(once && once.focus) once.focus(); }
 
   window.kbKirp = function(o){
     if(!ov) kur();

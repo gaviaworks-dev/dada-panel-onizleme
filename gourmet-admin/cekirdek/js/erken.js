@@ -13,3 +13,14 @@
   }
   d.classList.toggle('kb-dar', dar);
 })();
+
+/* ÇEKİRDEK · şimdi (EK9, Dada Haber düzeltmesi): tarih seçicisi, aralık hazır seçimleri ve kaydet zamanı prototipin dondurulmuş
+   "bugün"ü (23.11.2026 16.05) yerine gerçek saati kullanır. Değer İstanbul duvar saati: {y, a (0–11), g, h, m}. */
+(function(){
+  var bicim = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+  window.kbSimdi = function(){
+    var p = {}; bicim.formatToParts(new Date()).forEach(function(x){ p[x.type] = x.value; });
+    return { y: +p.year, a: +p.month - 1, g: +p.day, h: (+p.hour) % 24, m: +p.minute };
+  };
+  window.kbSimdiMetin = function(){ var s = window.kbSimdi(), i = function(n){ return (n < 10 ? '0' : '') + n; }; return i(s.g) + '.' + i(s.a + 1) + '.' + s.y + ' ' + i(s.h) + '.' + i(s.m); };
+})();

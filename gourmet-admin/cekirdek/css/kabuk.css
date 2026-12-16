@@ -479,3 +479,6 @@ a.act-row:hover{background:var(--bg)}
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
 }
+/* EK11 (2026-12-16) · boş durum bağlantısı telefonda 44 — yama_ek11.py yazar */
+@media (max-width:640px){.pnl-empty a.pe-tag{min-height:44px}}
+/* EK11 SON */
