@@ -1900,6 +1900,151 @@
    ]
   },
   {
+   "id": "reklam",
+   "ad": "Reklam ve Sponsorluk (alt ekranlar)",
+   "cekirdek": false,
+   "acik": true,
+   "grup": "site",
+   "sira": 99,
+   "klasor": "moduller/reklam/",
+   "roller": [
+    "super",
+    "gyy"
+   ],
+   "bagimli": [
+    "site"
+   ],
+   "bilesenler": [
+    "veri-tablosu",
+    "kart",
+    "kpi",
+    "durum-rozeti",
+    "bos-durum"
+   ],
+   "sayfalar": [
+    {
+     "id": "yerlesimler",
+     "baslik": "Reklam Yerleşimleri",
+     "ikon": "fa-table-cells-large",
+     "dosya": "moduller/reklam/yerlesimler.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "kreatifler",
+     "baslik": "Reklam Kreatifleri",
+     "ikon": "fa-image",
+     "dosya": "moduller/reklam/kreatifler.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "kreatif",
+     "baslik": "Reklam Kreatifi",
+     "ikon": "fa-image",
+     "dosya": "moduller/reklam/kreatif.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "noktalar",
+     "baslik": "Kombin Noktaları",
+     "ikon": "fa-location-crosshairs",
+     "dosya": "moduller/reklam/noktalar.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "verenler",
+     "baslik": "Reklam Verenler",
+     "ikon": "fa-briefcase",
+     "dosya": "moduller/reklam/verenler.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "veren",
+     "baslik": "Reklam Veren",
+     "ikon": "fa-briefcase",
+     "dosya": "moduller/reklam/veren.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "sponsorluk",
+     "baslik": "Sponsorlar ve Partnerler",
+     "ikon": "fa-handshake",
+     "dosya": "moduller/reklam/sponsorluk.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "takvim",
+     "baslik": "Reklam Yayın Takvimi",
+     "ikon": "fa-calendar",
+     "dosya": "moduller/reklam/takvim.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "performans",
+     "baslik": "Reklam Performansı",
+     "ikon": "fa-chart-line",
+     "dosya": "moduller/reklam/performans.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "raporlar",
+     "baslik": "Reklam Raporları",
+     "ikon": "fa-file-lines",
+     "dosya": "moduller/reklam/raporlar.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "kurallar",
+     "baslik": "Reklam Sunum Kuralları",
+     "ikon": "fa-scale-balanced",
+     "dosya": "moduller/reklam/kurallar.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "konumlar",
+     "baslik": "Reklam Konumları",
+     "ikon": "fa-earth-europe",
+     "dosya": "moduller/reklam/konumlar.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "paketler",
+     "baslik": "Reklam Paketleri",
+     "ikon": "fa-boxes-stacked",
+     "dosya": "moduller/reklam/paketler.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "sektorler",
+     "baslik": "Reklam Sektörleri",
+     "ikon": "fa-industry",
+     "dosya": "moduller/reklam/sektorler.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "komisyon",
+     "baslik": "Reklam Komisyonu",
+     "ikon": "fa-percent",
+     "dosya": "moduller/reklam/komisyon.html",
+     "hazir": true,
+     "menude": false
+    }
+   ]
+  },
+  {
    "id": "kullanicilar",
    "ad": "Kullanıcılar",
    "cekirdek": true,
@@ -3121,5 +3266,25 @@
     }
    ]
   }
- ]
+ ],
+ "_menu_ust_aciklama": "Menüde olmayan sayfa (alt, detay, düzenleme) → seçili görünecek menü maddesi. Sayfalar body'de data-menu-ust taşır; Fit kabuk.js bugün yalnız data-sayfa okuduğu için reklam sayfalarında menü kalemi ayrıca seçili yazılıdır (Gourmet kabuk.js satır 79'daki okuma eklenince gerekmez).",
+ "menu_ust": {
+  "reklam.komisyon": "site.reklam",
+  "reklam.konumlar": "site.reklam",
+  "reklam.kreatif": "site.reklam",
+  "reklam.kreatifler": "site.reklam",
+  "reklam.kurallar": "site.reklam",
+  "reklam.noktalar": "site.reklam",
+  "reklam.paketler": "site.reklam",
+  "reklam.performans": "site.reklam",
+  "reklam.raporlar": "site.reklam",
+  "reklam.sektorler": "site.reklam",
+  "reklam.sponsorluk": "site.reklam",
+  "reklam.takvim": "site.reklam",
+  "reklam.veren": "site.reklam",
+  "reklam.verenler": "site.reklam",
+  "reklam.yerlesimler": "site.reklam",
+  "site.reklam-alani": "site.reklam",
+  "site.reklam-kampanya": "site.reklam"
+ }
 }

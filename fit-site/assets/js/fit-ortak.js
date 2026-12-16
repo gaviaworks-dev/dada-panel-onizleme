@@ -1011,3 +1011,14 @@
   });
   window.addEventListener('pageshow', function(){ document.documentElement.classList.remove('gecis-cik'); });
 })();
+
+/* Reklam önizlemesi (16 Ara 2026 · Beyar: "standart, native bir de creative … Gastro, Diet, Gourmet kalitesinde").
+   Başlatıcı ayrı dosyada: assets/js/reklam/fit-baslat.js (anahtar, işaretler, çekirdek). Bu blok yalnız onu yükler;
+   kök yolu bu betiğin kendi src'sinden okunur (alt klasördeki sayfalarda da doğru). */
+(function(){
+  if(window.dgReklam || document.querySelector('script[src*="reklam/fit-baslat.js"]')) return;
+  var ben = document.currentScript || document.querySelector('script[src*="fit-ortak.js"]');
+  var kok = ((ben && ben.getAttribute('src')) || '').replace(/assets\/js\/fit-ortak\.js.*$/, '');
+  var s = document.createElement('script'); s.src = kok + 'assets/js/reklam/fit-baslat.js';
+  (document.head || document.documentElement).appendChild(s);
+})();
