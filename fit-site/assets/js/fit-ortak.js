@@ -698,111 +698,68 @@
 
   /* 6 · DADA MENTOR ASİSTANI (R3) — ortak kabuk bileşeni */
   var SAYFA = (d.body.getAttribute('data-fit-page') || kok.location.pathname.split('/').pop().replace('.html', '') || '');
-  var ONERI = {
-    'dadafit-hub-v1': ['Bugün ne yapayım?', '15 dakikam var', 'Evde ekipmansız ne yapabilirim?'],
-    'egzersiz-detay-v1': ['Bu hareketin kolay hali?', 'Hangi kası çalıştırır?', 'Kaç set yapmalıyım?'],
-    'antrenman-ozeti-v1': ['Yarın ne yapmalıyım?', 'Bugünkü seansı yorumla', 'Dinlenme gününde ne yapılır?'],
-    'program-detay-v1': ['Bu program bana uygun mu?', 'Haftada kaç gün gerekir?', 'Bir günü kaçırırsam ne olur?']
-  };
-  var GENEL = ['Bugün ne yapayım?', '15 dakikam var', 'Yeni başlıyorum, nereden başlamalıyım?'];
-  var mentor = { el: null, fab: null, baglam: '', gecmis: [] };
+  /* 2026-12-16 · Beyar: sağdan açılan "Dada Mentor · Fit" sohbet paneli kaldırıldı. Yerine Dada Gourmet'teki (canlı)
+     Mentor kartı yapısı: sol altta açılan kart · üstte MENTOR + küçült (–) · portre videosu · DadaMentor adı ·
+     "Pro pakette" ve "Yakında" rozetleri · tanıtım balonu · açıklama · tam genişlik "Üye ol". Renk Fit'in.
+     Sohbet yok (Mentör henüz yayında değil); FIT_MENTOR.ac / kapat / durum aynı adla kalır, hepsi kartı açar ya da kapatır. */
+  var mentor = { el: null, fab: null, vid: null };
   /* kanon hesap ekranları (kabuk betiği yüklenmez) yalnızca girişliyken görülür */
   function girisli() { return d.body.classList.contains('is-auth') || !kok.FIT_SHELL || /[?&]auth=1/.test(ARA); }
   function mentorKur() {
     if (SAYFA === 'antrenman-ekrani-v1' || d.body.hasAttribute('data-mentor-yok')) return;   /* antrenman ekranında gizli */
+    var ben = d.querySelector('script[src*="fit-ortak.js"]');
+    var KOK_VIDEO = ((ben && ben.getAttribute('src') || '').replace(/js\/fit-ortak\.js.*$/, '') || 'assets/') + 'video/';
     var f = d.createElement('button'); f.type = 'button'; f.className = 'mentor-fab'; f.id = 'mentorFab';
-    f.setAttribute('aria-label', 'Dada Mentor’a sor'); f.setAttribute('aria-haspopup', 'dialog'); f.innerHTML = ik('compass') + '<span>Mentör</span>';
-    var p = d.createElement('aside'); p.className = 'yan-panel tam mentor-panel'; p.id = 'mentorPanel'; p.hidden = true;
-    p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Dada Mentor · Fit');
-    p.innerHTML = '<div class="yp-bas"><h3><span class="mentor-imge">' + ik('compass') + '</span>Dada Mentor · Fit</h3>' +
-      '<button class="simge-dugme" type="button" data-mentor="gecmis" aria-label="Konuşma geçmişi">' + ik('clock-rotate-left') + '</button>' +
-      '<button class="simge-dugme" type="button" data-mentor="kapat" aria-label="Paneli kapat">' + ik('xmark') + '</button></div>' +
-      '<div class="yp-govde" id="mentorGovde" aria-live="polite"></div>' +
-      '<div class="yp-alt" id="mentorAlt"><form class="mp-yazi" id="mentorForm"><label class="sr-only" for="mentorGirdi">Mentor’a sor</label>' +
-      '<input id="mentorGirdi" type="text" placeholder="Mentor’a sor" autocomplete="off" /><button class="simge-dugme" type="submit" aria-label="Gönder">' + ik('arrow-up') + '</button></form>' +
-      '<p class="mp-not">Genel bilgilendirme amaçlıdır, tıbbi tavsiye değildir.</p></div>';
-    d.body.appendChild(f); d.body.appendChild(p); mentor.el = p; mentor.fab = f;
-    f.addEventListener('click', function () { ac('', 'bos'); });
-    p.addEventListener('click', function (e) {
-      var m = e.target.closest('[data-mentor]'); if (!m) return;
-      var ne = m.getAttribute('data-mentor');
-      if (ne === 'kapat') kapat();
-      else if (ne === 'gecmis') durum('gecmis');
-      else if (ne === 'baglam-kapat') { mentor.baglam = ''; var c = p.querySelector('.mp-baglam'); if (c) c.remove(); }
-      else if (ne === 'oneri') sor(m.textContent.trim());
-      else if (ne === 'tekrar') sor(mentor.sonSoru || 'Bugün ne yapayım?');
-      else if (ne === 'yeni') durum('bos');
-      else if (ne === 'ekle') { m.innerHTML = ik('check') + ' Planına eklendi'; m.disabled = true; }
-    });
-    p.querySelector('#mentorForm').addEventListener('submit', function (e) { e.preventDefault(); var g = p.querySelector('#mentorGirdi'), t = g.value.trim(); if (t) { g.value = ''; sor(t); } });
+    f.setAttribute('aria-label', 'DadaMentor kartını aç'); f.setAttribute('aria-haspopup', 'dialog'); f.setAttribute('aria-controls', 'mentorKart'); f.setAttribute('aria-expanded', 'false');
+    f.innerHTML = ik('compass') + '<span>Mentör</span>';
+    var uye = girisli();
+    var p = d.createElement('aside'); p.className = 'fit-mentor'; p.id = 'mentorKart'; p.hidden = true;
+    p.setAttribute('role', 'dialog'); p.setAttribute('aria-labelledby', 'fmAd');
+    p.innerHTML =
+      '<div class="fm-medya" aria-hidden="true"><video muted loop playsinline preload="none" poster="' + KOK_VIDEO + 'mentor-panel.jpg" data-src="' + KOK_VIDEO + 'mentor-panel.mp4"></video></div>' +
+      '<div class="fm-karart" aria-hidden="true"></div>' +
+      '<div class="fm-ust"><span class="fm-etiket">' + ik('comment-dots') + 'Mentor</span>' +
+        '<button class="fm-kucult" type="button" data-mentor="kapat" aria-label="Kartı küçült">' + ik('minus') + '</button></div>' +
+      '<div class="fm-alt">' +
+        '<div class="fm-kimlik"><span class="fm-av" aria-hidden="true">' + ik('compass') + '</span>' +
+          '<span class="fm-kim"><span class="fm-ad" id="fmAd"><b>Dada</b>Mentor</span>' +
+          '<span class="fm-rozetler"><span class="fm-pro">' + ik('crown') + 'Pro pakette</span><span class="fm-yakinda">Yakında</span></span></span></div>' +
+        '<p class="fm-balon">Antrenmanında sana yol gösteren kişisel koçun.</p>' +
+        '<p class="fm-ipucu">Bugün hangi antrenmanı yapacağını, seviyene uyan programı ve haftalık hareket planını Mentör’le planlarsın.</p>' +
+        (uye ? '<a class="fm-btn" href="pro-v1.html">Pro paketini incele</a>'
+             : '<a class="fm-btn" href="fit-giris.html#kayit">Üye ol</a>') +
+      '</div>';
+    d.body.appendChild(f); d.body.appendChild(p); mentor.el = p; mentor.fab = f; mentor.vid = p.querySelector('video');
+    f.addEventListener('click', function () { ac(); });
+    p.addEventListener('click', function (e) { if (e.target.closest('[data-mentor="kapat"]')) kapat(); });
     d.addEventListener('click', function (e) {
       var a = e.target.closest('[data-mentor-ac]'); if (!a) return;
-      e.preventDefault(); ac(a.getAttribute('data-mentor-ac') || '', 'bos');
+      e.preventDefault(); ac();
     });
     var q = qs('durum').split(',').filter(function (x) { return /^r3-/.test(x); })[0];
-    if (q && q !== 'r3-kapali') ac(qs('baglam'), q.slice(3));
+    if (q && q !== 'r3-kapali') ac();
   }
-  function govde() { return mentor.el.querySelector('#mentorGovde'); }
-  function baglamHtml() { return mentor.baglam ? '<span class="mp-baglam">' + kacis(mentor.baglam) + '<button type="button" data-mentor="baglam-kapat" aria-label="Bağlamı kaldır">' + ik('xmark') + '</button></span>' : ''; }
-  function kartHtml() {
-    return '<div class="mini-kart"><span class="mn-gorsel">' + ik('person-walking') + '</span><div class="mn-govde"><b>15 Dakika Tüm Vücut</b><span>Başlangıç · Ekipmansız · 15 dk</span>' +
-      '<div class="mn-eylem"><button class="metin-dugme" type="button" data-mentor="ekle">' + ik('plus') + ' Planıma ekle</button><a class="metin-dugme" href="program-detay-v1.html">Aç ' + ik('arrow-right') + '</a></div></div></div>';
+  function videoOynat() {
+    var v = mentor.vid; if (!v) return;
+    if (kok.matchMedia && kok.matchMedia('(prefers-reduced-motion: reduce)').matches) return;   /* hareketi azalt: yalnız afiş */
+    if (!v.getAttribute('src')) v.setAttribute('src', v.getAttribute('data-src'));
+    var s = v.play(); if (s && s.catch) s.catch(function () {});
   }
-  function yanit(soru) {
-    var s = soru.toLocaleLowerCase('tr');
-    if (/ağr|agri|sızı|acıyor|yaralan|sakat/.test(s)) return 'agri';
-    if (/hata/.test(s)) return 'hata';
-    if (/ne yapayım|dakikam|ekipmansız|nereden başla|yarın/.test(s)) return 'kartli';
-    return 'yanit';
-  }
-  var METIN = {
-    yanit: 'Bu hareket ağırlıklı olarak ön bacak ve kalça kaslarını çalıştırır; karın bölgesi dengeyi sağlar. İlk haftalarda 2–3 set, 8–12 tekrar iyi bir başlangıçtır.',
-    kartli: '15 dakikan varsa tüm vücudu çalıştıran kısa bir seans iyi gider. Ekipman gerekmez; ısınmayı atlamadan başlayabilirsin.',
-    agri: 'Diz çevresini zorlamadan devam etmek için bugün Goblet Squat’ı atlayabilirsin. Yerine sandalyeye otur-kalk ya da kalça köprüsü deneyebilirsin; ikisi de dizine daha az yük bindirir.'
-  };
-  function durum(ad, soru) {
-    var g = govde(), alt = mentor.el.querySelector('#mentorAlt'); alt.hidden = false;
-    var bas = baglamHtml();
-    var soruB = '<div class="balon ben">' + kacis(soru || mentor.sonSoru || 'Bugün ne yapayım?') + '</div>';
-    if (ad === 'giris' || (!girisli() && ad !== 'kapali')) {
-      alt.hidden = true;
-      g.innerHTML = '<div class="lib-empty show"><div class="ico">' + ik('lock') + '</div><h3>Mentor’la konuşmak için giriş yap</h3><p>Sorularına antrenman geçmişine göre yanıt verebilmesi için hesabın gerekiyor.</p><a class="btn btn-fit" href="fit-giris.html?return=' + encodeURIComponent(SAYFA + '.html') + '">Giriş Yap</a></div>';
-    } else if (ad === 'gecmis') {
-      alt.hidden = true;
-      g.innerHTML = '<div class="sira" style="justify-content:space-between"><b>Geçmiş konuşmalar</b><span class="ornek-veri">' + ik('flask') + ' Örnek veri</span></div><ul class="mp-gecmis">' +
-        ['Yarın ne yapmalıyım?|Dün · Antrenman özeti', 'Bu hareketin kolay hali?|3 gün önce · Goblet Squat', '15 dakikam var|Geçen hafta · Ana sayfa'].map(function (x) { var a = x.split('|'); return '<li><button type="button" data-mentor="oneri"><b>' + a[0] + '</b><span>' + a[1] + '</span></button></li>'; }).join('') +
-        '</ul><button class="btn btn-ghost" type="button" data-mentor="yeni">' + ik('plus') + ' Yeni Konuşma</button>';
-    } else if (ad === 'yaziyor') {
-      g.innerHTML = bas + soruB + '<div class="balon" aria-label="Mentor yazıyor"><span class="yaziyor"><i></i><i></i><i></i></span></div>';
-    } else if (ad === 'yanit' || ad === 'kartli') {
-      g.innerHTML = bas + soruB + '<div class="balon">' + METIN[ad] + '</div>' + (ad === 'kartli' ? kartHtml() : '');
-    } else if (ad === 'agri') {
-      g.innerHTML = bas + '<div class="balon ben">' + kacis(soru || 'Dizim ağrıyor') + '</div>' +
-        '<div class="hr-note" role="note">' + ik('shield-heart') + '<p><b>Ağrın sürüyorsa bir sağlık uzmanına danış.</b></p></div>' +
-        '<div class="balon">' + METIN.agri + '</div><a class="metin-dugme" href="saglik-bilgilendirme-v1.html">' + ik('shield-heart') + ' Sağlık Bilgilendirme</a>';
-    } else if (ad === 'hata') {
-      g.innerHTML = bas + soruB + '<div class="balon">Yanıt alınamadı. Bağlantını kontrol edip yeniden deneyebilirsin.<div class="sira ust"><button class="btn btn-ghost" type="button" data-mentor="tekrar">' + ik('rotate-right') + ' Tekrar Dene</button></div></div>';
-    } else {
-      var on = ONERI[SAYFA] || GENEL;
-      g.innerHTML = bas + '<p class="mp-karsilama">Merhaba, ben Mentor. Hareketle ilgili ne sormak istersin?</p><div class="mp-oneri">' +
-        on.map(function (x) { return '<button class="chip" type="button" data-mentor="oneri">' + x + '</button>'; }).join('') + '</div>';
-    }
-    mentor.durumAd = ad; g.scrollTop = g.scrollHeight;
-  }
-  function sor(t) {
-    if (!girisli()) { durum('giris'); return; }
-    mentor.sonSoru = t; durum('yaziyor', t);
-    clearTimeout(mentor.zm); mentor.zm = setTimeout(function () { durum(yanit(t), t); }, 900);
-  }
-  function ac(baglam, ad) {
+  function ac() {
     if (!mentor.el) return;
-    if (baglam) mentor.baglam = baglam;
+    /* kart, düğmenin o anki yerinde açılır (çerez bandı düğmeyi kaldırdıysa kart da kalkar) */
+    var b = mentor.fab.style.bottom || ''; mentor.el.style.bottom = b;
     mentor.el.hidden = false; d.body.classList.add('mentor-acik'); mentor.fab.setAttribute('aria-expanded', 'true');
-    durum(ad || 'bos');
-    var g = mentor.el.querySelector('#mentorGirdi'); if (g && !mentor.el.querySelector('#mentorAlt').hidden && kok.innerWidth > 640) g.focus({ preventScroll: true });
+    videoOynat();
+    var k = mentor.el.querySelector('.fm-kucult'); if (k) k.focus({ preventScroll: true });
   }
-  function kapat() { if (!mentor.el || mentor.el.hidden) return; mentor.el.hidden = true; d.body.classList.remove('mentor-acik'); mentor.fab.setAttribute('aria-expanded', 'false'); clearTimeout(mentor.zm); mentor.fab.focus({ preventScroll: true }); }
-  kok.FIT_MENTOR = { ac: ac, kapat: kapat, durum: function (ad, baglam) { if (ad === 'kapali') return kapat(); ac(baglam || '', ad); } };
+  function kapat() {
+    if (!mentor.el || mentor.el.hidden) return;
+    mentor.el.hidden = true; d.body.classList.remove('mentor-acik'); mentor.fab.setAttribute('aria-expanded', 'false');
+    if (mentor.vid) mentor.vid.pause();
+    mentor.fab.focus({ preventScroll: true });
+  }
+  kok.FIT_MENTOR = { ac: function () { ac(); }, kapat: kapat, durum: function (ad) { if (ad === 'kapali') return kapat(); ac(); } };
 
   /* 7 · Yüzen düğmeler imzanın üstüne binmez; mesaj düğmesi varsa Mentor onun üstünde durur */
   function sohbetKur() {

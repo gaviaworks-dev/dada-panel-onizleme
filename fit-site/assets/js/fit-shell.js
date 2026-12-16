@@ -796,8 +796,6 @@ var TOPBAR = ''+
 '        <a class="bs-item bs-diet" href="'+ECO.diet+'" title="DadaDiet"><i class="fa-solid fa-heart-pulse"></i><span class="bs-name"><span class="bd">dada</span><span class="sf">diet</span></span></a>\n'+
 '        <a class="bs-item bs-gourmet" href="'+ECO.gourmet+'" title="DadaGourmet"><i class="fa-solid fa-map-location-dot"></i><span class="bs-name"><span class="bd">dada</span><span class="sf">gourmet</span></span></a>\n'+
 '        <a class="bs-item bs-fit is-active" href="dadafit-hub-v1.html" aria-current="page"><i class="fa-solid fa-dumbbell"></i><span class="bs-name"><span class="bd">dada</span><span class="sf">fit</span></span></a>\n'+
-'        <span class="bs-item bs-akademi is-soon" aria-disabled="true" aria-label="DadaAkademi — kilitli"><i class="fa-solid fa-graduation-cap"></i><span class="bs-name"><span class="bd">dada</span><span class="sf">akademi</span></span><i class="fa-solid fa-lock sr-lock" aria-hidden="true"></i></span>\n'+
-'        <span class="bs-item bs-store is-soon" aria-disabled="true" aria-label="DadaStore — kilitli"><i class="fa-solid fa-bag-shopping"></i><span class="bs-name"><span class="bd">dada</span><span class="sf">store</span></span><i class="fa-solid fa-lock sr-lock" aria-hidden="true"></i></span>\n'+
 /* 🔴 DADACAMPUS KALEMİ KALDIRILDI — Beyar, 2026-08-29 (§W2: eski karar
    silinmez, üstüne yazılır). §O1'in yedi kalemi ALTIYA indi:
      ① Gastro ② Diet ③ Gourmet ④ Fit AKTİF ⑤ DadaAkademi ⑥ DadaStore
@@ -896,9 +894,8 @@ var RAIL = [
   {ad:'Gastro',  ikon:'fa-solid fa-utensils',          href:ECO.gastro,  acc:'#E14827', rgb:'225,72,39'},
   {ad:'Diet',    ikon:'fa-solid fa-heart-pulse',       href:ECO.diet,    acc:'#3BB77E', rgb:'59,183,126'},
   {ad:'Gourmet', ikon:'fa-solid fa-map-location-dot',  href:ECO.gourmet, acc:'#b14fc5', rgb:'177,79,197'},
-  {ad:'Fit',     ikon:'fa-solid fa-dumbbell',          href:'dadafit-hub-v1.html', acc:'#0093D0', rgb:'0,147,208', aktif:true},
-  {ad:'DadaAkademi', ikon:'fa-solid fa-graduation-cap', kilit:true},
-  {ad:'DadaStore',   ikon:'fa-solid fa-bag-shopping',   kilit:true}
+  {ad:'Fit',     ikon:'fa-solid fa-dumbbell',          href:'dadafit-hub-v1.html', acc:'#0093D0', rgb:'0,147,208', aktif:true}
+  /* DadaAkademi ve DadaStore (kilitli) Fit'te yok — 2026-12-16 */
 ];
 
 function railHtml(){

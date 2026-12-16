@@ -807,22 +807,42 @@ label.anahtar input[type="checkbox"]{position:static;opacity:1;appearance:auto;-
 .sohbet-kutu h3{margin:0 0 6px;font-size:var(--yazi-16)}.sohbet-kutu p{margin:0 0 14px;font-size:var(--yazi-14);line-height:1.5;color:var(--metin-ikincil)}
 .sohbet-kutu .sk-sira{display:flex;gap:8px;flex-wrap:wrap}.sohbet-kutu .btn{min-height:44px;flex:1;justify-content:center;white-space:nowrap}
 body.mentor-acik .mentor-fab{display:none}
+/* --- E4b · DadaMentor kartı (2026-12-16) — Dada Gourmet canlı Mentor kartının yapısı, Fit renkleriyle.
+   Sol altta, Mentör düğmesinin yerinde açılır; 360 × 515. Portre videosu kartın tamamını kaplar,
+   alttan mürekkep karartması metni okutur. Sohbet yok: "Pro pakette · Yakında". */
+.fit-mentor{position:fixed;z-index:94;left:22px;bottom:22px;width:360px;height:515px;max-height:calc(100dvh - 44px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border-radius:24px;border:1px solid rgba(255,255,255,.16);background:var(--murekkep,#211E16);color:#fff;box-shadow:0 28px 80px rgba(33,30,22,.46);font-weight:500;translate:0 calc(-1 * var(--imza-kalk-sol,0px));animation:fm-gir .32s cubic-bezier(.2,.8,.2,1)}
+.fit-mentor[hidden]{display:none}
+@keyframes fm-gir{from{opacity:0;transform:translateY(12px) scale(.98);transform-origin:left bottom}to{opacity:1;transform:none}}
+.fit-mentor .fm-medya{position:absolute;inset:0;background:var(--murekkep,#211E16)}
+.fit-mentor .fm-medya video{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.fit-mentor .fm-karart{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(33,30,22,.05) 0%,rgba(0,0,0,0) 30%,rgba(33,30,22,.34) 54%,rgba(33,30,22,.82) 78%,rgba(33,30,22,.97) 100%)}
+.fit-mentor .fm-ust{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:14px 14px 0 16px}
+.fit-mentor .fm-etiket{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.fit-mentor .fm-etiket i{font-size:12px;color:var(--marka,#0093D0)}
+.fit-mentor .fm-kucult{position:relative;display:grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(33,30,22,.35);color:rgba(255,255,255,.82);font-size:12px;cursor:pointer;transition:background .2s,color .2s}
+.fit-mentor .fm-kucult::after{content:"";position:absolute;inset:-7px}
+.fit-mentor .fm-kucult:hover{background:rgba(255,255,255,.14);color:#fff}
+.fit-mentor .fm-kucult:focus-visible,.fit-mentor .fm-btn:focus-visible{outline:3px solid var(--marka,#0093D0);outline-offset:3px}
+.fit-mentor .fm-alt{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;padding:16px 17px 17px}
+.fit-mentor .fm-kimlik{display:flex;align-items:center;gap:11px}
+.fit-mentor .fm-av{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--marka,#0093D0);color:#fff;font-size:15px;box-shadow:0 0 0 3px rgba(0,147,208,.28)}
+.fit-mentor .fm-kim{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fit-mentor .fm-ad{font-size:15.5px;line-height:1.1;font-weight:300;color:#fff}
+.fit-mentor .fm-ad b{font-weight:800}
+.fit-mentor .fm-rozetler{display:flex;flex-wrap:wrap;gap:6px}
+.fit-mentor .fm-pro,.fit-mentor .fm-yakinda{display:inline-flex;align-items:center;gap:6px;border-radius:8px;font-size:11.5px;line-height:1.2;white-space:nowrap}
+.fit-mentor .fm-pro{padding:6px 11px;background:color-mix(in srgb,var(--marka,#0093D0) 14%,#fff);color:var(--marka-koyu,#006E9C);font-weight:700}
+.fit-mentor .fm-pro i{font-size:11px}
+.fit-mentor .fm-yakinda{padding:5px 10px;border:1px solid rgba(255,255,255,.18);background:rgba(33,30,22,.4);color:rgba(255,255,255,.82);font-weight:600}
+.fit-mentor .fm-balon{align-self:flex-start;max-width:94%;margin:2px 0 0;padding:12px 15px;border-radius:4px 15px 15px;border:1px solid rgba(255,255,255,.12);background:rgba(33,30,22,.86);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);font-size:15.5px;line-height:1.4;font-weight:600;color:#fff}
+.fit-mentor .fm-ipucu{margin:0;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.72)}
+.fit-mentor .fm-btn{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:3px;padding:9px 10px;border-radius:12px;background:var(--marka,#0093D0);color:#fff;font-size:13.5px;font-weight:700;text-decoration:none;box-shadow:0 5px 18px rgba(0,147,208,.42);transition:background .2s,transform .2s}
+.fit-mentor .fm-btn:hover{background:var(--marka-koyu,#006E9C);color:#fff;transform:translateY(-1px)}
+@media (max-width:1024px){.fit-mentor{left:16px;bottom:calc(85px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 85px - 16px - env(safe-area-inset-bottom,0px))}}
+@media (max-width:640px){.fit-mentor{width:auto;right:16px;max-width:360px;height:min(515px,calc(100dvh - 85px - 16px - env(safe-area-inset-bottom,0px)))}}
+@media (prefers-reduced-motion:reduce){.fit-mentor{animation:none}}
 @media (max-width:1024px){ .mentor-fab{left:16px;bottom:calc(85px + env(safe-area-inset-bottom,0px))} .msj-fab{right:16px;bottom:calc(85px + env(safe-area-inset-bottom,0px))} .to-top{right:16px;bottom:calc(153px + env(safe-area-inset-bottom,0px) + var(--bc-lift,0px))} .sohbet-kutu{right:16px;bottom:calc(153px + env(safe-area-inset-bottom,0px))} }
 @media (max-width:640px){ .mentor-fab{height:52px;padding:0 18px 0 6px;gap:10px;font-size:var(--yazi-14);border-radius:16px} .mentor-fab>i{width:40px;height:40px} .msj-fab,.msj-fab.is-bos{width:52px;height:52px} .to-top{bottom:calc(149px + env(safe-area-inset-bottom,0px) + var(--bc-lift,0px))} }
-.mentor-panel .mp-baglam{display:inline-flex;align-items:center;gap:var(--bosluk-6);max-width:100%;padding:var(--bosluk-4) var(--bosluk-4) var(--bosluk-4) var(--bosluk-12);border-radius:var(--yuvarlak-hap);background:var(--aksan-yikama);border:var(--cizgi-1) solid var(--aksan-cizgi);font-size:var(--yazi-12);font-weight:var(--agirlik-kalin);color:var(--aksan-koyu)}
-.mentor-panel .mp-baglam button{display:inline-grid;place-items:center;width:28px;height:28px;border:0;border-radius:var(--yuvarlak-daire);background:none;color:inherit;cursor:pointer;position:relative}
-.mentor-panel .mp-baglam button::after{content:"";position:absolute;inset:-8px}
-.mentor-panel .mp-karsilama{font-size:var(--yazi-15);font-weight:var(--agirlik-kalin);color:var(--murekkep);margin:0}
-.mentor-panel .mp-oneri{display:flex;flex-wrap:wrap;gap:var(--bosluk-8)}
-.mentor-panel .mp-oneri .chip{min-height:44px}
-.mentor-panel .mp-yazi{display:flex;gap:var(--bosluk-8);align-items:center}
-.mentor-panel .mp-yazi input{flex:1;min-width:0;min-height:44px;padding:0 var(--bosluk-14);border-radius:var(--yuvarlak-hap);border:var(--cizgi-1) solid var(--cizgi);background:var(--zemin);font:inherit;font-size:var(--yazi-14);color:var(--murekkep)}
-.mentor-panel .mp-yazi input:focus{outline:none;border-color:var(--aksan);box-shadow:var(--golge-halka)}
-.mentor-panel .mp-yazi .simge-dugme{background:var(--aksan);color:#fff}
-.mentor-panel .mp-not{margin:var(--bosluk-8) 0 0;font-size:var(--yazi-11);color:var(--metin-ikincil);text-align:center;font-weight:var(--agirlik-orta)}
-.mentor-panel .balon{max-width:88%}
-.mentor-panel .hr-note{margin-top:0;padding:var(--bosluk-12) var(--bosluk-14)}
-.mentor-panel .hr-note p{font-size:var(--yazi-13)}
 .yaziyor{display:inline-flex;gap:var(--bosluk-4);align-items:center}
 .yaziyor i{width:6px;height:6px;border-radius:var(--yuvarlak-daire);background:var(--metin-ikincil);animation:yaziyor 1s infinite ease-in-out}
 .yaziyor i:nth-child(2){animation-delay:.15s}.yaziyor i:nth-child(3){animation-delay:.3s}
