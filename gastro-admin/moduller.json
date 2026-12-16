@@ -1555,6 +1555,22 @@
           "dosya": "moduller/reklam-satis/onizleme.html",
           "hazir": true,
           "menude": true
+        },
+        {
+          "id": "teklifler",
+          "baslik": "Reklam Teklifleri",
+          "ikon": "fa-envelope-open-text",
+          "dosya": "moduller/reklam-satis/teklifler.html",
+          "hazir": true,
+          "menude": true
+        },
+        {
+          "id": "teklif",
+          "baslik": "Reklam Teklifi",
+          "ikon": "fa-envelope-open-text",
+          "dosya": "moduller/reklam-satis/teklif.html",
+          "hazir": true,
+          "menude": false
         }
       ]
     },
@@ -1580,6 +1596,17 @@
         "durum-rozeti",
         "bos-durum"
       ],
+      "ayarlar": {
+        "zorunlu": {
+          "icerik-onay-karar": {
+            "taslak": [],
+            "yayin": [
+              "karar_notu"
+            ],
+            "sistem": []
+          }
+        }
+      },
       "sayfalar": [
         {
           "id": "uyeler",
@@ -1838,7 +1865,7 @@
             "_kaynak": "yalnız sosyal oranlar (oran_olculeri); web ve mobil kırpım yok"
           }
         },
-        "_editor": "Gönderi metni araç çubuğu her platformun kendi editörünün yeteneklerini kullanır (Beyar, 24.11.2026). araclar: b-u/i-u Unicode kalın/italik · b/i/u/s/kod/spoiler/alinti/link-metin Telegram'ın gerçek biçimi (MarkdownV2) · emoji · etiket (#, öneri listesiyle) · kisi (@, hesap önerisiyle) · link. kesim: 'daha fazla'dan önce görünen karakter (yaklaşık).",
+        "_editor": "Gönderi metni araç çubuğu her platformun kendi editörünün yeteneklerini kullanır (Ekip, 24.11.2026). araclar: b-u/i-u Unicode kalın/italik · b/i/u/s/kod/spoiler/alinti/link-metin Telegram'ın gerçek biçimi (MarkdownV2) · emoji · etiket (#, öneri listesiyle) · kisi (@, hesap önerisiyle) · link. kesim: 'daha fazla'dan önce görünen karakter (yaklaşık).",
         "platformlar": [
           {
             "id": "x",
@@ -2394,6 +2421,14 @@
           "menude": false
         },
         {
+          "id": "reklam-alanlar",
+          "baslik": "Reklam Alanları",
+          "ikon": "fa-table-cells-large",
+          "dosya": "moduller/site/reklam-alanlar.html",
+          "hazir": true,
+          "menude": true
+        },
+        {
           "id": "reklam",
           "baslik": "Reklam ve Sponsorluk",
           "ikon": "fa-rectangle-ad",
@@ -2487,6 +2522,14 @@
           "baslik": "Zamanlanmış Görev",
           "ikon": "fa-list-check",
           "dosya": "moduller/site/gorev.html",
+          "hazir": true,
+          "menude": false
+        },
+        {
+          "id": "gorev-plan",
+          "baslik": "Görev Planı",
+          "ikon": "fa-list-check",
+          "dosya": "moduller/site/gorev-plan.html",
           "hazir": true,
           "menude": false
         },

@@ -7,12 +7,12 @@
 <title>Giriş · DadaGastro Yönetim Paneli</title>
 <link rel="stylesheet" href="../../assets/vendor/fontawesome-6.5.2/css/all.min.css?v=c84e8169">
 <link rel="stylesheet" href="../../tema/dadagastro.css?v=c94bb035" data-tema>
-<link rel="stylesheet" href="../../cekirdek/css/kabuk.css?v=8c2a8af7">
-<link rel="stylesheet" href="../../cekirdek/css/bilesen.css?v=6f3aa5ac">
+<link rel="stylesheet" href="../../cekirdek/css/kabuk.css?v=ff88b891">
+<link rel="stylesheet" href="../../cekirdek/css/bilesen.css?v=442aacee">
 <link rel="stylesheet" href="../../cekirdek/css/tarih-sec.css?v=a6ecda4a">
-<link rel="stylesheet" href="../../cekirdek/css/revize.css?v=4c8b0d80">
+<link rel="stylesheet" href="../../cekirdek/css/revize.css?v=f365d7e8">
 <link rel="stylesheet" href="../../tema/dadagastro-ek.css?v=a2d06172">
-<!--P:bas--><script src="../js/kayit.js?v=e95466a4"></script><script src="../js/erken.js?v=2cbfb3f6"></script><!--/P:bas-->
+<!--P:bas--><script src="../js/kayit.js?v=9706146c"></script><script src="../js/erken.js?v=a3cd03f8"></script><!--/P:bas-->
 </head>
 <body class="kb-giris-sayfa" data-sayfa="kimlik-yetki.giris">
 <aside class="kb-giris-marka" aria-label="DadaGastro Yönetim Paneli">
@@ -28,8 +28,8 @@
     <h1><span data-durum-gizle="dustu">Panele giriş</span><span data-durum-goster="dustu" hidden>Yeniden giriş</span></h1>
     <p class="kg-alt-metin">DadaGastro ekip hesabınızla girin. Hesabınız yoksa yöneticinizden davet isteyin.</p>
     <form class="form-grid" id="grForm" data-zorunlu-kayit="kimlik-yetki.giris">
-    <div class="frow"><label for="grEposta">E-posta</label><div class="kb-eposta"><input class="finput" id="grEposta" type="email" data-eposta value="selin.aydemir@ornek.dadagastro.test" autocomplete="email" data-alan-id="eposta" data-zorunlu-metin="E-posta adresinizi yazın."><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div><div class="ferr"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>Geçerli bir e-posta yazın.</div></div>
-    <div class="frow"><label for="grSifre">Şifre</label><div class="kb-sifre"><input class="finput" id="grSifre" type="password" value="DadaGastro2026!" autocomplete="current-password" data-alan-id="sifre" data-zorunlu-metin="Şifrenizi yazın."><button type="button" data-sifre-goster aria-label="Şifreyi göster"><i class="fa-solid fa-eye" aria-hidden="true"></i></button></div><div class="ferr"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>Şifre zorunlu.</div></div>
+    <div class="frow"><label for="grEposta">E-posta</label><div class="kb-eposta"><input class="finput" id="grEposta" type="email" data-eposta value="selin.aydemir@ornek.dadagastro.test" autocomplete="email" data-alan-id="eposta" data-zorunlu-metin="E-posta adresinizi yazın."><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div><div class="ferr"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span>Geçerli bir e-posta yazın.</span></div></div>
+    <div class="frow"><label for="grSifre">Şifre</label><div class="kb-sifre"><input class="finput" id="grSifre" type="password" value="DadaGastro2026!" autocomplete="current-password" data-alan-id="sifre" data-zorunlu-metin="Şifrenizi yazın."><button type="button" data-sifre-goster aria-label="Şifreyi göster"><i class="fa-solid fa-eye" aria-hidden="true"></i></button></div><div class="ferr"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span>Şifre zorunlu.</span></div></div>
     </form>
     <div class="kb-giris-satir"><label class="kb-secenek"><input type="checkbox" checked>Beni Hatırla</label><a class="kb-bag" data-hedef="kimlik-yetki.sifremi-unuttum" href="sifremi-unuttum.html">Şifremi unuttum</a></div>
     <a class="btn btn-acc" data-dogrula="#grForm" data-hedef="kontrol-paneli.ana" data-hedef-ek="?rol=super" href="../../moduller/kontrol-paneli/index.html?rol=super"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>Giriş Yap</a>
@@ -37,11 +37,11 @@
     <p class="kb-giris-not">Prototip ekranları: <a class="kb-bag" data-hedef="kimlik-yetki.dogrulama" href="dogrulama.html">Yeni cihaz (kod)</a> · <a class="kb-bag" data-hedef="kimlik-yetki.giris" data-hedef-ek="?durum=dustu" href="giris.html?durum=dustu">Oturum düştü</a> · <a class="kb-bag" data-hedef="kimlik-yetki.davet-kabul" href="davet-kabul.html">Davet</a> · <a class="kb-bag" data-hedef="kimlik-yetki.baglanti-gecersiz" href="baglanti-gecersiz.html">Bağlantı geçersiz</a></p>
   </div>
 </main>
-<script src="../../cekirdek/js/kabuk.js?v=9b566963"></script>
-<script src="../../cekirdek/js/bilesen.js?v=49e503fb"></script>
-<script src="../../cekirdek/js/tarih-sec.js?v=c3b8e0f0"></script>
-<script src="../../cekirdek/js/form.js?v=4ef22638"></script>
-<script src="../../cekirdek/js/alan.js?v=a8280a25"></script>
-<script src="../../cekirdek/js/kirp.js?v=feb75db7"></script>
+<script src="../../cekirdek/js/kabuk.js?v=2a578e4d"></script>
+<script src="../../cekirdek/js/bilesen.js?v=51a98023"></script>
+<script src="../../cekirdek/js/tarih-sec.js?v=3df3a561"></script>
+<script src="../../cekirdek/js/form.js?v=6a7bdf53"></script>
+<script src="../../cekirdek/js/alan.js?v=721c8cb5"></script>
+<script src="../../cekirdek/js/kirp.js?v=f728b158"></script>
 </body>
 </html>

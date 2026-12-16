@@ -1670,6 +1670,32 @@ window.PANEL = {
     "finans"
    ]
   },
+  "reklam-satis.teklifler": {
+   "baslik": "Reklam Teklifleri",
+   "ikon": "fa-envelope-open-text",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "satis",
+    "finans"
+   ]
+  },
+  "reklam-satis.teklif": {
+   "baslik": "Reklam Teklifi",
+   "ikon": "fa-envelope-open-text",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "satis",
+    "finans"
+   ]
+  },
   "uye.uyeler": {
    "baslik": "Üyeler",
    "ikon": "fa-users",
@@ -2057,6 +2083,17 @@ window.PANEL = {
     "gyy"
    ]
   },
+  "site.reklam-alanlar": {
+   "baslik": "Reklam Alanları",
+   "ikon": "fa-table-cells-large",
+   "modul_ad": "Site Yönetimi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
   "site.reklam": {
    "baslik": "Reklam ve Sponsorluk",
    "ikon": "fa-rectangle-ad",
@@ -2180,6 +2217,17 @@ window.PANEL = {
   },
   "site.gorev": {
    "baslik": "Zamanlanmış Görev",
+   "ikon": "fa-list-check",
+   "modul_ad": "Site Yönetimi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "site.gorev-plan": {
+   "baslik": "Görev Planı",
    "ikon": "fa-list-check",
    "modul_ad": "Site Yönetimi",
    "hazir": true,
@@ -3511,6 +3559,13 @@ window.PANEL = {
   }
  ],
  "zorunlu": {
+  "uye.icerik-onay-karar": {
+   "taslak": [],
+   "yayin": [
+    "karar_notu"
+   ],
+   "sistem": []
+  },
   "sosyal-medya.gonderi": {
    "taslak": [
     "metin"

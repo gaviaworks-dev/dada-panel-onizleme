@@ -39,7 +39,7 @@ table td.kb-url :is(.kb-kisa,.kb-alt-not){max-width:280px}
 @media(max-width:640px){.kb-kaydet.kb-kaydet-ic{flex-wrap:wrap}.kb-kaydet.kb-kaydet-ic .kk-sag{margin-left:0;width:100%}.kb-kaydet.kb-kaydet-ic .kk-sag .btn{flex:1}}
 
 /* 3 — kayıt ayrıntısı penceresi (satir.js · Diet ile aynı kural, 15.12.2026): tek × (alttaki "Kapat" yok), alt çubuk yalnız gerçek işlem varsa */
-/* Kayıt ayrıntısı penceresi (Beyar 15.12.2026): kart 14px, düğme 10px, yuvarlak düğme yok; tek kapatma; 390'da alttan açılır */
+/* Kayıt ayrıntısı penceresi (Ekip 15.12.2026): kart 14px, düğme 10px, yuvarlak düğme yok; tek kapatma; 390'da alttan açılır */
 .kb-ayrinti-ov>.ft-pencere.kb-ayrinti{width:min(600px,100%);border-radius:14px;border:1px solid var(--line)}
 .kb-ayrinti .kb-kapat,.kb-ayrinti .btn{border-radius:10px}
 .kb-ayrinti .kb-kap-bas h2{font-size:var(--fs-17)}

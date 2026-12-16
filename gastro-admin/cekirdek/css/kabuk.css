@@ -53,12 +53,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn-acc{background:var(--btn-bg);color:var(--btn-fg)}
 .btn-acc:hover{background:var(--btn-bg-hover)}
 .btn-ghost{background:var(--paper);color:var(--slate);border:1px solid var(--line)}
-/* KURAL (Beyar, 24.11.2026): ikincil kontrollerin üstüne gelme dili tek — üst bardaki çan gibi:
+/* KURAL (Ekip, 24.11.2026): ikincil kontrollerin üstüne gelme dili tek — üst bardaki çan gibi:
    kehribar çerçeve, koyu kehribar yazı ve ikon, zemin ve konum değişmez. Çerçeveli düğme, ikon
    düğmesi ve rol düğmesi aynı kuralı paylaşır; düğmeler üstüne gelince yerinden oynamaz. */
 .btn-ghost:hover,.btn-ghost:focus-visible,.pnl-bell:hover,.pnl-bell:focus-visible,.kb-rol-btn:hover,.kb-rol-btn[aria-expanded="true"]{border-color:var(--acc);color:var(--acc-ink)}
 .kb-rol-btn:hover i,.kb-rol-btn[aria-expanded="true"] i{color:var(--acc-ink)}
-/* KURAL (Beyar, 24.11.2026): yıkıcı işlem (çöpe taşı, sil, kaldır) üstüne gelince kırmızı — çerçeveli düğme, ikon düğmesi ve menü kalemi aynı */
+/* KURAL (Ekip, 24.11.2026): yıkıcı işlem (çöpe taşı, sil, kaldır) üstüne gelince kırmızı — çerçeveli düğme, ikon düğmesi ve menü kalemi aynı */
 .btn-ghost.danger:hover,.btn-ghost.danger:focus-visible{border-color:var(--danger);color:var(--danger);background:var(--danger-tint)}
 .pnl-menu .danger:hover,.pnl-menu .danger:focus-visible{background:var(--danger-tint);color:var(--danger)}
 .pnl-menu .danger:hover i{color:var(--danger)}
@@ -479,3 +479,6 @@ a.act-row:hover{background:var(--bg)}
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
 }
+/* EK11 (2026-12-16) · boş durum bağlantısı telefonda 44 — yama_ek11.py yazar */
+@media (max-width:640px){.pnl-empty a.pe-tag{min-height:44px}}
+/* EK11 SON */
