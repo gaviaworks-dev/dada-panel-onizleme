@@ -31,8 +31,8 @@
   <title id="baslik-kadin-arka">Kadın gövde, arka görünüm — tıklanabilir kas haritası</title>
 
   <image class="an-govde" x="0" y="0" width="758" height="1380"
-         href="../dump/fit-prototip/assets/img/anatomi/govde-kadin-arka.png"
-         xlink:href="../dump/fit-prototip/assets/img/anatomi/govde-kadin-arka.png"/>
+         href="../fit-ortak/img/anatomi/govde-kadin-arka.png"
+         xlink:href="../fit-ortak/img/anatomi/govde-kadin-arka.png"/>
 
   <g class="an-bolgeler">
     <path class="an-bolge" id="gluteus-maximus" data-kas="gluteus-maximus"

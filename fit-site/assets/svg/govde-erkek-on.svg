@@ -31,8 +31,8 @@
   <title id="baslik-erkek-on">Erkek gövde, ön görünüm — tıklanabilir kas haritası</title>
 
   <image class="an-govde" x="0" y="0" width="758" height="1380"
-         href="../dump/fit-prototip/assets/img/anatomi/govde-erkek-on.png"
-         xlink:href="../dump/fit-prototip/assets/img/anatomi/govde-erkek-on.png"/>
+         href="../fit-ortak/img/anatomi/govde-erkek-on.png"
+         xlink:href="../fit-ortak/img/anatomi/govde-erkek-on.png"/>
 
   <g class="an-bolgeler">
     <path class="an-bolge" id="quadriceps" data-kas="quadriceps"
