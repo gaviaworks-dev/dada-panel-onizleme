@@ -22,7 +22,8 @@
     var m = marka(k);
     /* reklam-duzeltici: kare logo (logoOran ≤ 1,15: Kahve Dünyası, BP, Tesla Supercharger) `rk-logo-kare` alır; plakalar ona göre kare olur (reklam.css) */
     if (m.logo) { return '<img class="rk-logo' + (m.logoZemin === 'koyu' ? ' rk-logo-koyu' : '') + (m.logoOran && m.logoOran <= 1.15 ? ' rk-logo-kare' : '') + '" src="' + url(m.logo) + '" alt="' + kac(alt == null ? m.ad : alt) + '" loading="lazy" decoding="async">'; }
-    return '<span class="rk-wordmark rk-kimlik-yazi" lang="en">' + kac(m.kisaAd || m.ad) + '</span>';
+    var ad = m.kisaAd || m.ad;
+    return '<span class="rk-wordmark rk-kimlik-yazi' + (ad.length > 8 ? ' rk-wm-uzun rk-wm-cokuzun' : ad.length > 6 ? ' rk-wm-uzun' : '') + '" lang="en">' + kac(ad) + '</span>';
   }
   var etiket = function () { return '<span class="rk-etiket">Sponsorlu</span>'; };
   /* Hedef bağ (reklam-duzeltici, 11 Kas; TEK KAYNAK, sayfa betikleri ve araçlar B.bag'i kullanır): `hedef` kökten göreli iç bağsa prototipte
@@ -60,7 +61,7 @@
   /* ── T1 · liste üstü görsel kreatif (canlı: x-reklam.slot bicim=leaderboard → `rk-bant rk-leaderboard` + <picture>) ── */
   B.t1 = function (k, o) {
     var m = marka(k), boyut = k.boyut || '728x90';
-    var foto = gorsel(k) ? '<span class="rk-t1-sahne"><img class="rk-t1-foto" src="' + gorsel(k) + '" alt="" loading="lazy" decoding="async" width="400" height="300"></span>' : '';
+    var foto = gorsel(k) ? '<span class="rk-t1-sahne' + (k.gorselTip === 'urun' ? ' rk-t1-urun' : '') + '"><img class="rk-t1-foto" src="' + gorsel(k) + '" alt="" loading="lazy" decoding="async" width="400" height="300"></span>' : '';
     return '<aside ' + kok(o.kod, k, 'rk-slot rk-bant rk-leaderboard rk-t1 rk-t1-' + boyut + ' ' + m.renkSinif) + ad(k) + '>' + etiket() +
       '<a class="rk-gorsel-bag rk-t1-bag" ' + bag(k) + '>' + foto +
       '<span class="rk-t1-panel"><span class="rk-t1-logo">' + logo(k) + '</span>' +

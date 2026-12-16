@@ -4797,6 +4797,23 @@ window.FIT_PAGI = function(cfg){
 
   function toplamSayfa(n){ return Math.max(1, Math.ceil(n / boy)); }
 
+  var boy0 = boy, kolonSon = 0;
+  function izgara(){ var g = cfg.ust; if(!g || !g.getClientRects().length) return null; var s = getComputedStyle(g);
+    var k = /grid/.test(s.display) ? s.gridTemplateColumns.split(' ').filter(function(x){ return x && x !== 'none'; }).length : 0; return k > 1 ? { g: g, k: k } : null; }
+  /* Sütun sayısı ve görünür native sayısından sayfa boyunu düzeltir; değiştiyse true (bir kez yeniden çizilir) */
+  function tamSatir(n){
+    var z = izgara(); if(!z) return false;
+    kolonSon = z.k;
+    var a = [].filter.call(z.g.children, function(c){ return c.hasAttribute('data-rk-birim') && c.getClientRects().length && c.getBoundingClientRect().width < z.g.clientWidth * 0.9; }).length;
+    var yeni = Math.max(z.k, Math.ceil((boy0 + a) / z.k) * z.k - a);
+    if (yeni === boy || n <= yeni) { if (yeni !== boy) { boy = yeni; } return false; }
+    boy = yeni; return true;
+  }
+  if (cfg.ust) { cfg.ust.setAttribute('data-fit-pagi', ''); }
+  /* Reklamlar sayfa çizildikten SONRA yerleşir: yerleşince sayfa boyu bir kez daha denetlenir */
+  var cizildi = false; document.addEventListener('dg-reklam-degisti', function(){ if (cizildi) { boy = boy0; ciz(); } });
+  var rz = 0; window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(function(){ var z = izgara(); if (z && z.k !== kolonSon) { boy = boy0; ciz(); } }, 200); });
+
   /* gösterilecek sayfa numaraları — aktifin iki yanı + ilk + son */
   function pencere(aktif, son){
     var set = {}, ekle = function(n){ if(n >= 1 && n <= son) set[n] = 1; };
@@ -4824,12 +4841,17 @@ window.FIT_PAGI = function(cfg){
   }
 
   function ciz(){
+    cizildi = true;
     var hepsi = cfg.liste() || [];
     var son   = toplamSayfa(hepsi.length);
     if(sayfa > son) sayfa = son;
 
     var bas = (sayfa - 1) * boy;
     cfg.ciz(hepsi.slice(bas, bas + boy), hepsi);
+    /* 16 Ara, 3. tur (Beyar: "satır bitmeden diğer sayfalar var"): sonraki sayfa varken hiçbir satır yarım kalmaz.
+       Izgaradaki native reklamlar da sayılır; sayfa boyu sütun sayısına göre ayarlanır (yalnız son sayfa eksik kalabilir). */
+    document.dispatchEvent(new CustomEvent('fit-liste-cizildi'));
+    if (tamSatir(hepsi.length)) { son = toplamSayfa(hepsi.length); if (sayfa > son) sayfa = son; bas = (sayfa - 1) * boy; cfg.ciz(hepsi.slice(bas, bas + boy), hepsi); document.dispatchEvent(new CustomEvent('fit-liste-cizildi')); }
 
     kap.innerHTML = '';
     /* tek sayfalık sonuçta ray gösterilmez — ama özet satırı KALIR

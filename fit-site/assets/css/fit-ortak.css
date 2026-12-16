@@ -1076,3 +1076,14 @@ main section.zebra-dolgu{padding-top:var(--sec-pad,74px) !important}
 @media(max-width:1024px){body:has(.lst-side.open) .feedback-tab{display:none !important}.lst-side .sheet-close{min-width:44px;min-height:44px}}
 /* …ve çerez bandı belirirken kalkış payı geçişle geldiği için çekmece bir an görünüyordu: kapalıyken görünmez (kapanış animasyonu bitince). */
 @media(max-width:1024px){.lst-side:not(.open){visibility:hidden;transition:transform .34s var(--ease),visibility 0s .34s !important}.lst-side.open{visibility:visible}}
+
+/* Döngü video yer tutucusu → gerçek hareket görseli (16 Ara, 3. tur) */
+.hub-media.video.vd-gorsel,.yer-tutucu.video.vd-gorsel{position:relative;isolation:isolate;background:#1d1b16}
+.hub-media.video.vd-gorsel::before,.yer-tutucu.video.vd-gorsel::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--vd-gorsel) center/cover no-repeat;animation:vdDongu 8s ease-in-out infinite alternate}
+.hub-media.video.vd-gorsel::after,.yer-tutucu.video.vd-gorsel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 35%,transparent 60%,rgba(0,0,0,.45))}
+.hub-media.video.vd-gorsel .vd-yer{display:none}
+.yer-tutucu.video.vd-gorsel{color:transparent;border-color:transparent;overflow:hidden}
+.yer-tutucu.video.vd-gorsel>i{color:#fff;opacity:.9;font-size:var(--yazi-34);text-shadow:0 2px 12px rgba(0,0,0,.4)}
+@keyframes vdDongu{from{transform:scale(1)}to{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.hub-media.video.vd-gorsel::before,.yer-tutucu.video.vd-gorsel::before{animation:none}}
+

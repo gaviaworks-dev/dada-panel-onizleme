@@ -220,7 +220,10 @@
       sok1();
       var kap = bul();
       if (!kap) { return; }
-      var org = [].slice.call(kap.children).filter(function (c) { return c.tagName !== 'TEMPLATE' && !bizim(c); });
+      /* Fit (16 Ara, 3. tur · "sonraki sayfa varken yarım satır yok"): sayfalanan listede yerler GÖRÜNÜR organiklere göre hesaplanır
+         (gizli sayfadaki kartların arasına native düşmez). Kap gizliyse eski davranış: tüm çocuklar */
+      var org0 = [].slice.call(kap.children).filter(function (c) { return c.tagName !== 'TEMPLATE' && !bizim(c); });
+      var org = kap.getClientRects().length ? org0.filter(function (c) { return c.getClientRects().length; }) : org0;
       var n = org.length, kolon = sonKolon = kolonSay(kap, sutun);
       if (!n) { yogunlukSonra(); return; }
       var adim = N * sutun, yer = [0];
@@ -287,6 +290,9 @@
     if (ro) { ro.observe(kok0 || bul()); }
     sokulecek.push(function () { if (ro) { ro.disconnect(); } sok1(); listeler.splice(listeler.indexOf(kayit), 1); });
   }
+
+  /* Fit: sayfalayıcı (FIT_PAGI) sayfa değiştirince native yerleri görünür kartlara göre yeniden kurulur */
+  document.addEventListener('fit-liste-cizildi', function () { listeler.forEach(function (l) { l.duzen(); }); });
 
   /* ── Yerleştirme: öncelik → bütçe → marka tavanı ── */
   function yerlestir() {
@@ -369,7 +375,12 @@
     }
     return [];
   }
-  function bildir() { document.dispatchEvent(new CustomEvent('dg-reklam-degisti', { detail: { acik: acik, durum: durum } })); }
+  /* Fit (16 Ara, 3. tur): gerçek marka demo kreatifleri (markalar.json `demo`) etiketin yanında "Demo" rozeti taşır */
+  function demoIsaretle() {
+    var M = (window.DG_REKLAM_VERI || {}).markalar || {};
+    [].forEach.call(document.querySelectorAll('[data-rk-marka]'), function (e) { var m = M[e.getAttribute('data-rk-marka')]; e.classList.toggle('rk-demo', !!(m && m.demo)); });
+  }
+  function bildir() { demoIsaretle(); document.dispatchEvent(new CustomEvent('dg-reklam-degisti', { detail: { acik: acik, durum: durum } })); }
 
   /* ── Mobil yoğunluk (SunumKurallari yogunluk.mobil_yuzde; panel reklam.js "%30 YOĞUNLUK" bloğu): 767 px ve altında görünür reklam
      birimlerinin toplam yüksekliği içeriğin yüzdesini geçerse sondan başa birim gizlenir (`data-rk-yogunluk-gizli`, kanon kuralı).

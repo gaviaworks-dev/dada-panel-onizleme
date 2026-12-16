@@ -674,6 +674,19 @@ main .fc-head p{font-size:13px;color:var(--muted);font-weight:500;margin-top:5px
 <link rel="stylesheet" href="../fit-ortak/kanon/alt-cubuk.css">
 <link rel="stylesheet" href="../fit-ortak/kanon/hero.css">
 <link rel="stylesheet" href="assets/css/fit-duzen.css" />
+<style>
+/* 16 Ara, 3. tur (Beyar: "eksik boşluk kalmayacak"): yarım satır bırakan ızgaralar tam satıra oturur */
+.yer-cards:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}
+@media (min-width:1025px){
+  .isb-grid:has(>:nth-child(5):last-child){grid-template-columns:repeat(6,1fr)}
+  .isb-grid:has(>:nth-child(5):last-child)>*{grid-column:span 2}
+  .isb-grid:has(>:nth-child(5):last-child)>:nth-child(n+4){grid-column:span 3}
+}
+@media (min-width:641px) and (max-width:1024px){
+  .isb-grid>:last-child:nth-child(odd),.yer-cards>:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media (max-width:640px){.yer-cards:has(>:nth-child(2):last-child){grid-template-columns:1fr}}
+</style>
 </head>
 <body data-brand="fit" data-fit-page="reklam-ver">
 

@@ -163,6 +163,47 @@
     d.body.insertAdjacentHTML('beforeend', '<div class="rk-fit-bildirim" id="keToast" role="status" aria-live="polite"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span id="keToastMsg"></span></div>');
   }
 
+  /* ── 4b · Satır tamamlayıcı (16 Ara, 3. tur; Beyar: "sitede böyle eksik boşluk kalmayacak", "burası eksik olmayacak") ──
+     Sayfalanmayan kart ızgaralarında son satır yarım kalırsa (görünür kart sayısı sütun sayısının katı değilse) eksik yer
+     native kartla (GN-FEED havuzu, sayfadaki kartın klonu) doldurulur; en çok 2 kart. Sayfalanan listeleri FIT_PAGI düzeltir
+     (data-fit-pagi). Reklamlar kapalıysa ya da sayfa reklamsızsa dokunulmaz. */
+  function satirTamamla() {
+    [].forEach.call(d.querySelectorAll('[data-rk-tamamla]'), function (e) { e.remove(); });
+    var R = window.dgReklam, V = window.DG_REKLAM_VERI, du = R && R.durum && R.durum();
+    if (!R || !R.acik() || !V || !du || !du.sayfa || !window.dgFitNative) { return; }
+    var havuz = [].concat(V.alanlar['GN-FEED'] || []), mk = du.markalar || [];
+    havuz.sort(function (a, b) { return (mk.indexOf(b.marka) >= 0) - (mk.indexOf(a.marka) >= 0); });
+    var kok = d.getElementById('pageMain') || d.querySelector('main') || d.body;
+    [].forEach.call(kok.querySelectorAll('*'), function (g) {
+      if (g.hasAttribute('data-fit-pagi') || g.closest('[data-rk-birim],.rk-sar,.rk-slot,header,footer,nav,dialog,[hidden]') || !g.getClientRects().length) { return; }
+      var s = getComputedStyle(g);
+      if (!/grid/.test(s.display)) { return; }
+      var k = s.gridTemplateColumns.split(' ').filter(function (x) { return x && x !== 'none'; }).length;
+      if (k < 2) { return; }
+      var w = g.clientWidth, c = [].filter.call(g.children, function (e) { return e.tagName !== 'TEMPLATE' && e.getClientRects().length && e.offsetWidth < w * 0.9; });
+      var kart = c.filter(function (e) { return !e.hasAttribute('data-rk-birim') && e.offsetHeight > 100 && e.offsetWidth < w * 0.6 && e.querySelector('h2,h3,h4'); });
+      if (kart.length < 2 || kart.length < c.length - 2) { return; }
+      var r = c.length % k, eksik = r ? k - r : 0;
+      if (!eksik || eksik > 2) { return; }
+      var kullan = [].map.call(d.querySelectorAll('[data-rk-kreatif]'), function (e) { return e.getAttribute('data-rk-kreatif'); });
+      for (var i = 0; i < eksik; i++) {
+        var x = havuz.filter(function (h) { return kullan.indexOf(h.id) < 0; })[0];
+        if (!x) { break; }
+        kullan.push(x.id);
+        var t = d.createElement('template');
+        t.innerHTML = String(window.dgFitNative(x, { kod: 'GN-FEED', liste: g, sira: c.length + i }) || '').trim();
+        var el = t.content.firstElementChild;
+        if (!el) { break; }
+        el.setAttribute('data-rk-birim', 'GN-FEED'); el.setAttribute('data-rk-tamamla', '');
+        g.appendChild(el);
+      }
+    });
+  }
+  var stBek = 0;
+  var stSonra = function () { clearTimeout(stBek); stBek = setTimeout(satirTamamla, 250); };
+  d.addEventListener('dg-reklam-degisti', stSonra);
+  window.addEventListener('resize', stSonra);
+
   /* ── 5 · Çekirdek ── */
   function cekirdek() {
     if (d.querySelector('script[src*="assets/js/reklam/reklam.js"]')) { return; }

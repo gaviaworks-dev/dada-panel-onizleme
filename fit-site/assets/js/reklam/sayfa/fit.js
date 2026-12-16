@@ -85,5 +85,6 @@
   }
   var KART = { egzersiz: egzersiz, program: program, challenge: challenge, klon: klon };
   var native = function (k, o) { return (KART[k.kart] || B.native)(k, o); };
+  window.dgFitNative = native; /* fit-baslat.js satır tamamlayıcı aynı kart çizicisini kullanır */
   ['EK-FEED', 'PL-FEED', 'CM-FEED', 'GN-FEED', 'AS-FEED', 'ED-FEED', 'SL-FEED', 'RT-FEED', 'AN-FEED', 'SB-FEED'].forEach(function (kod) { R.ciz(kod, native); });
 })();

@@ -1022,3 +1022,25 @@
   var s = document.createElement('script'); s.src = kok + 'assets/js/reklam/fit-baslat.js';
   (document.head || document.documentElement).appendChild(s);
 })();
+
+/* 16 Ara, 3. tur (Beyar: "gri Döngü video yer tutucusu kalmasın"): döngü video yer tutucusu olan kartlara ve hareket alanlarına
+   hareketin gerçek görseli konur (kütüphanedeki aynı hareketin fotoğrafı). Görsel hafif ileri-geri yakınlaşır (döngü hissi);
+   azaltılmış harekette durağan. Video dosyası geldiğinde <video> öğesi varsa bu blok dokunmaz. */
+(function () {
+  var U = 'https://images.unsplash.com/photo-', G = {"Goblet Squat": "1574680096145-d05b474e2155", "Hava Squat": "1605296867304-46d5465a13f1", "Plank": "1566241142559-40e1dab266c6", "Burpee": "1534438327276-14e5300c3a48", "Dambıl Kürek": "1532384748853-8f54a8f476e2", "Mountain Climber": "1571019613454-1cb2f99b2d8b", "Barfiks": "1571019613576-2b22c76fd955", "Şınav": "1598971639058-fab3c3109a00", "Hamle": "1434608519344-49d77a699e1d", "Göğüs Press": "1571008887538-b36bb32f4571", "Omuz Press": "1581009146145-b5ef050c2e1e", "Yan Plank": "1544367567-0f2fcb009e0b", "Dips": "1567013127542-490d757e51fc", "Biceps": "1517344884509-a0c97ec11bcc", "Dead Bug": "1518611012118-696072aa579a", "Bulgar Split Squat": "1534258936925-c58bed479fcb", "Kettlebell Swing": "1603287681836-b174ce5074c2", "Romanya": "1526506118085-60ce8714f8c5", "Inverted Row": "1517963879433-6ad2b056d712", "Band Row": "1549060279-7e168fcee0c2", "Superman": "1522898467493-49726bf28798", "Glute Bridge": "1571019614242-c5c5dee9f50b", "Tek Bacak Köprü": "1591258370814-01609b341790", "Yana Açma": "1599901860904-17e6ed7083a0", "Y-T-W": "1594381898411-846e7d193883", "Pistol Squat": "1434608519344-49d77a699e1d", "Turkish Get-Up": "1517963879433-6ad2b056d712"};
+  function bul(ad) { ad = ad || ''; var k = Object.keys(G).filter(function (x) { return ad.indexOf(x) >= 0; })[0]; return k ? U + G[k] + '?w=900&q=80&auto=format&fit=crop' : null; }
+  function kur() {
+    [].forEach.call(document.querySelectorAll('.hub-media.video:not(.vd-gorsel), .yer-tutucu.video:not(.vd-gorsel)'), function (m) {
+      if (m.querySelector('video')) { return; }
+      var kart = m.closest('.hub-card, a, article'), h = kart && kart.querySelector('h3,h4');
+      var ad = h ? h.textContent : (document.querySelector('h1') || {}).textContent;
+      var u = bul(ad) || bul('Goblet Squat');
+      m.style.setProperty('--vd-gorsel', 'url("' + u + '")');
+      m.classList.add('vd-gorsel');
+    });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', kur); } else { kur(); }
+  var bek = 0;
+  new MutationObserver(function () { if (!bek) { bek = requestAnimationFrame(function () { bek = 0; kur(); }); } }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+

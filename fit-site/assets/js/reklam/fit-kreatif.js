@@ -276,67 +276,41 @@
      Ders seçilince birincil çağrı "… için yer ayır" olur; prototipte ayırma yalnız onay metni gösterir (istek gitmez). İkinci çağrı
      "Salonu incele" salon sayfasına gider. */
   var gs = function (n) { return n < 10 ? '0' + n : '' + n; };
+  /* 16 Ara, 3. tur (Beyar: "macfiti koy… daha kaliteli premium reklam kısmı koy"): koyu, sinematik kulüp hero'su.
+     Tek ana buton; sarı kutu, çip yığını, sayaç yok. Kulüp fotoğrafları yavaş geçişle döner, küçük resimlerle seçilir. */
   A.salon = {
     ciz: function (k, o) {
-      var m = B.marka(k);
-      var gunler = k.gunler || [];
-      var sekme = gunler.map(function (g, i) { return '<button type="button" role="tab" class="rk-sl-gun" aria-selected="' + (i ? 'false' : 'true') + '" data-rk-gun="' + i + '">' + kac(g.ad) + '</button>'; }).join('');
-      var dersler = gunler.map(function (g, i) {
-        return '<div class="rk-sl-dersler" role="tabpanel" data-rk-gun-pano="' + i + '"' + (i ? ' hidden' : '') + '>' + g.dersler.map(function (x) {
-          var az = x[2] <= 3;
-          return '<button type="button" class="rk-sl-ders" aria-pressed="false" data-rk-ders="' + kac(g.ad + ' ' + x[0] + ' ' + x[1]) + '"><b>' + kac(x[0]) + '</b><span>' + kac(x[1]) + '</span>' +
-            '<small class="' + (az ? 'rk-sl-az' : '') + '">' + x[2] + ' yer</small></button>';
-        }).join('') + '</div>';
-      }).join('');
-      var ol = (k.olanaklar || []).map(function (x) { return '<li>' + ik(x[0]) + ' ' + kac(x[1]) + '</li>'; }).join('');
-      return '<div role="region" ' + kokAttr(o, k, 'rk-slot rk-salon') + ' aria-label="Sponsorlu salon · ' + kac(m.ad) + '">' +
-        '<div class="rk-sl-foto"><img src="' + url(k.gorsel) + '" alt="' + kac(k.alt || '') + '" loading="lazy" decoding="async">' +
-        '<span class="rk-sl-ust">' + ik('fa-star') + ' ' + kac(k.ust || '') + '</span>' +
-        (k.bitis ? '<span class="rk-sl-sayac" data-rk-bitis="' + kac(k.bitis) + '" aria-label="Kampanyanın bitmesine kalan süre">' + ik('fa-hourglass-half') + ' <span data-rk-kalan>—</span></span>' : '') + '</div>' +
-        '<div class="rk-sl-govde"><div class="rk-vt-ust"><span class="rk-vt-logo">' + B.logo(k) + '</span>' + etiket + '</div>' +
-        '<h3>' + kac(k.baslik) + '</h3><p class="rk-sl-konum">' + ik('fa-location-dot') + ' ' + kac(k.konum || '') + '</p>' +
-        (k.puan ? '<p class="rk-sl-puan">' + ik('fa-star') + ' <b>' + kac(k.puan) + '</b> <span>(' + kac(k.yorum || '') + ' yorum)</span></p>' : '') +
-        '<ul class="rk-sl-olanak">' + ol + '</ul>' +
-        (k.teklif ? '<p class="rk-sl-teklif">' + ik('fa-gift') + ' ' + kac(k.teklif) + '</p>' : '') +
-        '<div class="rk-sl-deneme"><span class="rk-sl-baslik">' + ik('fa-calendar-check') + ' Ücretsiz deneme dersi</span><div class="rk-sl-gunler" role="tablist" aria-label="Gün">' + sekme + '</div>' + dersler + '</div>' +
-        '<div class="rk-sl-eylem"><button type="button" class="rk-vt-cta rk-sl-ayir" disabled>' + kac(k.cta || 'Deneme dersi ayır') + '</button>' +
-        '<a class="rk-sl-incele" ' + B.bag(k) + '>' + kac(k.cta2 || 'Salonu incele') + ' ' + ik('fa-arrow-right') + '</a></div>' +
-        '<p class="rk-sl-onay" role="status" aria-live="polite" hidden></p></div></div>';
+      var m = B.marka(k), g = k.gorseller && k.gorseller.length ? k.gorseller : [k.gorsel];
+      var kat = g.map(function (u, i) { return '<img class="rk-sl-kare' + (i ? '' : ' rk-acik') + '" src="' + url(u) + '" alt="' + (i ? '' : kac(k.alt || '')) + '"' + (i ? ' aria-hidden="true"' : '') + ' loading="lazy" decoding="async">'; }).join('');
+      var kucuk = g.length > 1 ? '<div class="rk-sl-kucuk" role="group" aria-label="Kulüp fotoğrafları">' + g.map(function (u, i) {
+        return '<button type="button" data-rk-kare="' + i + '" aria-pressed="' + (i ? 'false' : 'true') + '" aria-label="Fotoğraf ' + (i + 1) + '"><img src="' + url(u) + '" alt="" loading="lazy" decoding="async"></button>';
+      }).join('') + '</div>' : '';
+      var bilgi = (k.bilgiler || []).map(function (x) { return '<li><span>' + kac(x[0]) + '</span><b>' + kac(x[1]) + '</b></li>'; }).join('');
+      return '<div role="region" ' + kokAttr(o, k, 'rk-slot rk-salon rk-salon-premium') + ' aria-label="Sponsorlu kulüp · ' + kac(m.ad) + '">' +
+        '<div class="rk-sl-sahne">' + kat + '<span class="rk-sl-perde" aria-hidden="true"></span></div>' +
+        '<div class="rk-sl-icerik">' +
+          '<div class="rk-sl-kimlik"><span class="rk-sl-logo">' + B.logo(k) + '</span>' + etiket + '</div>' +
+          '<p class="rk-sl-ust">' + kac(k.ust || '') + '</p>' +
+          '<h3 class="rk-sl-ad">' + kac(k.baslik) + '</h3>' +
+          '<p class="rk-sl-metin">' + kac(k.metin || '') + '</p>' +
+          (bilgi ? '<ul class="rk-sl-bilgi">' + bilgi + '</ul>' : '') +
+          '<div class="rk-sl-eylem"><a class="rk-sl-cta" ' + B.bag(k) + '>' + kac(k.cta || 'Ücretsiz dene') + ' ' + ik('fa-arrow-right') + '</a>' +
+          (k.teklif ? '<span class="rk-sl-teklif">' + kac(k.teklif) + '</span>' : '') + '</div>' +
+          (k.konum ? '<p class="rk-sl-konum">' + ik('fa-location-dot') + ' ' + kac(k.konum) + '</p>' : '') +
+        '</div>' + kucuk + '</div>';
     },
-    kur: function (el, k) {
-      var sec = null, ayir = el.querySelector('.rk-sl-ayir'), onay = el.querySelector('.rk-sl-onay'), varsay = k.cta || 'Deneme dersi ayır';
-      el.querySelectorAll('[data-rk-gun]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          var i = b.getAttribute('data-rk-gun');
-          el.querySelectorAll('[data-rk-gun]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
-          el.querySelectorAll('[data-rk-gun-pano]').forEach(function (p) { p.hidden = p.getAttribute('data-rk-gun-pano') !== i; });
-        });
-      });
-      el.querySelectorAll('[data-rk-ders]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          sec = b.getAttribute('data-rk-ders');
-          el.querySelectorAll('[data-rk-ders]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-          ayir.disabled = false; ayir.textContent = sec + ' · yer ayır'; onay.hidden = true;
-          olay(el, 'salon_ders_sec', { ders: sec });
-        });
-      });
-      ayir.addEventListener('click', function () {
-        if (!sec) { return; }
-        onay.hidden = false; onay.innerHTML = ik('fa-circle-check') + ' ' + kac(sec) + ' deneme dersin ayrıldı. Önizleme: istek gönderilmedi.';
-        ayir.disabled = true; ayir.textContent = varsay;
-        olay(el, 'salon_deneme_ayir', { ders: sec });
-      });
-      var s = el.querySelector('[data-rk-bitis]');
-      if (s) {
-        var bitis = Date.parse(s.getAttribute('data-rk-bitis')), yaz = s.querySelector('[data-rk-kalan]');
-        var tik = function () {
-          if (!el.isConnected) { return; }
-          var f = Math.max(0, bitis - Date.now()), g = Math.floor(f / 864e5), sa = Math.floor(f / 36e5) % 24, dk = Math.floor(f / 6e4) % 60;
-          yaz.textContent = f ? 'Kampanya ' + g + ' gün ' + gs(sa) + ':' + gs(dk) + ' sonra bitiyor' : 'Kampanya bitti';
-          if (f) { setTimeout(tik, 30000); }
-        };
-        tik();
-      }
+    kur: function (el) {
+      var k = el.querySelectorAll('.rk-sl-kare'), d = el.querySelectorAll('[data-rk-kare]'), n = 0, zaman = null;
+      if (k.length < 2) { return; }
+      var git = function (i) {
+        n = (i + k.length) % k.length;
+        k.forEach(function (x, j) { x.classList.toggle('rk-acik', j === n); });
+        d.forEach(function (x, j) { x.setAttribute('aria-pressed', j === n ? 'true' : 'false'); });
+      };
+      var dur = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var don = function () { if (dur) { return; } clearTimeout(zaman); zaman = setTimeout(function () { if (!el.isConnected) { return; } git(n + 1); don(); }, 5200); };
+      d.forEach(function (b, i) { b.addEventListener('click', function () { git(i); don(); olay(el, 'salon_foto', { foto: i + 1 }); }); });
+      don();
     }
   };
 })();
