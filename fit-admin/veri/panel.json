@@ -1,0 +1,125 @@
+{
+ "_aciklama": "Panel kabuğunun örnek verisi (üst bar bildirimleri, personalar, menü rozetleri). Gerçek kişi ya da anahtar içermez.",
+ "simdi": {
+  "tarih": "2026-12-12",
+  "gun": "Cumartesi",
+  "saat": "09.30"
+ },
+ "personalar": {
+  "satis": {
+   "ad": "Selin Aksoy",
+   "bas_harf": "SA",
+   "unvan": "Antrenör ve Satış Sorumlusu",
+   "eposta": "selin.aksoy@dadafit.ornek"
+  },
+  "destek": {
+   "ad": "Elif Şahin",
+   "bas_harf": "EŞ",
+   "unvan": "Destek Uzmanı",
+   "eposta": "elif.sahin@dadafit.ornek"
+  },
+  "finans": {
+   "ad": "Burak Demir",
+   "bas_harf": "BD",
+   "unvan": "Finans Sorumlusu",
+   "eposta": "burak.demir@dadafit.ornek"
+  },
+  "super": {
+   "ad": "Selin Aydemir",
+   "bas_harf": "SA",
+   "unvan": "Süper Admin",
+   "eposta": "selin.aydemir@dadafit.ornek"
+  },
+  "gyy": {
+   "ad": "Ayşe Yıldız",
+   "bas_harf": "AY",
+   "unvan": "İçerik Müdürü",
+   "eposta": "ayse.yildiz@dadafit.ornek"
+  },
+  "editor": {
+   "ad": "Mehmet Koçak",
+   "bas_harf": "MK",
+   "unvan": "Hareket Editörü",
+   "eposta": "mehmet.kocak@dadafit.ornek"
+  },
+  "kat-ed": {
+   "ad": "Burak Tan",
+   "bas_harf": "BT",
+   "unvan": "Spor Editörü",
+   "eposta": "burak.tan@dadafit.ornek"
+  },
+  "sosyal": {
+   "ad": "Ece Demirel",
+   "bas_harf": "ED",
+   "unvan": "Sosyal Medya Uzmanı",
+   "eposta": "ece.demirel@dadafit.ornek"
+  },
+  "analist": {
+   "ad": "Kerem Aksoy",
+   "bas_harf": "KA",
+   "unvan": "Analist",
+   "eposta": "kerem.aksoy@dadafit.ornek"
+  }
+ },
+ "rozetler": {
+  "onay_bekleyen": 8,
+  "destek_acik": 4,
+  "sosyal_hata": 2
+ },
+ "bildirimler": [
+  {
+   "saat": "09.24",
+   "ikon": "fa-clipboard-check",
+   "tur": "warm",
+   "baslik": "İçerik onayı bekliyor",
+   "metin": "Yeni egzersiz anlatımı editör onayına düştü",
+   "hedef": "uye.icerik-onaylari",
+   "okunmadi": true
+  },
+  {
+   "saat": "09.10",
+   "ikon": "fa-life-ring",
+   "tur": "info",
+   "baslik": "Yeni destek talebi",
+   "metin": "Apple Health adım verisi iki gündür gelmiyor",
+   "hedef": "uye.destek",
+   "okunmadi": true
+  },
+  {
+   "saat": "08.45",
+   "ikon": "fa-user-check",
+   "tur": "info",
+   "baslik": "Antrenör başvurusu",
+   "metin": "Naz Erdem başvuru belgelerini tamamladı",
+   "hedef": "antrenor.antrenorler",
+   "okunmadi": true
+  },
+  {
+   "saat": "08.02",
+   "ikon": "fa-credit-card",
+   "tur": "ok",
+   "baslik": "Paket alımı tamamlandı",
+   "metin": "Elif Şahin · aylık koçluk paketi",
+   "hedef": "antrenor.paket-alimlari",
+   "okunmadi": false
+  },
+  {
+   "saat": "07.30",
+   "ikon": "fa-heart-pulse",
+   "tur": "ok",
+   "baslik": "Gece görevleri tamamlandı",
+   "metin": "Yedekleme ve arama dizini güncellendi",
+   "hedef": "sistem-sagligi.ana",
+   "okunmadi": false
+  },
+  {
+   "saat": "Dün",
+   "ikon": "fa-scale-balanced",
+   "tur": "info",
+   "baslik": "Yasal metin sürümü yayımlandı",
+   "metin": "Gizlilik Politikası yeni sürümü yürürlükte",
+   "hedef": "yasal-metinler.liste",
+   "okunmadi": false
+  }
+ ]
+}

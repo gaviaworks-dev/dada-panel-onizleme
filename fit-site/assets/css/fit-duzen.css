@@ -1,0 +1,801 @@
+/* DadaFit · ortak düzen kuralları (Revize 32). Bütün site sayfalarında en son yüklenir.
+   Gurme, Diyet ve Gastro ile ortak tutulacak kurallar: filtre aralığı, düğme grubu, başlık kademeleri, metin yaslama, sihirbaz. */
+
+/* ---- 3. Filtre listeleri: sıkı satır, 44px dokunma alanı korunur ---- */
+.fct-head{padding:11px 0}
+.fct-body{padding:0 0 10px}
+.fct-row{padding:3px 0;gap:9px;font-size:13.5px}
+.fct-row .cbx{width:18px;height:18px}
+.fct-sub,.fct-alt{margin-top:0}
+@media(max-width:1024px){.fct-row{min-height:44px;padding:0}}
+
+/* ---- 4. Challenge sayfası ---- */
+.chl-body>.pf-tabbar{margin-bottom:18px}
+.chl-time .ct-track{display:none}
+.chl-time .ct-line{justify-content:space-between}
+.ct-gunler{position:relative;margin:16px 0 4px}
+.cg-dizi{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.cg{display:grid;place-items:center;height:38px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.7);font-size:12px;font-variant-numeric:tabular-nums}
+.cg.is-tamam{background:var(--fit-bright);border-color:var(--fit-bright);color:#10202a}
+.cg.is-bos{background:transparent;border-style:dashed}
+.cg.is-bugun{border:2px solid #fff;color:#fff}
+.cg.is-soluk{opacity:.45}
+.ct-gunler.is-katilmadi .cg-dizi{filter:blur(.3px)}
+.cg-cagri{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:6px;background:linear-gradient(90deg,rgba(20,18,12,0),rgba(20,18,12,.78) 22%,rgba(20,18,12,.78) 78%,rgba(20,18,12,0));color:rgba(255,255,255,.85);font-size:13px;font-weight:600;text-align:center}
+.ct-facts2{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px !important;margin-top:16px}
+.ct-facts2 li{display:grid !important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.ct-facts2 li>i{grid-row:1/3;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.08);color:var(--fit-bright);font-size:14px}
+.ct-facts2 li>span:last-child{grid-column:2}
+.ct-halka-li{grid-template-columns:auto minmax(0,1fr) !important}
+.ct-halka{grid-row:1/3;position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--fit-bright) calc(var(--o)*1%),rgba(255,255,255,.12) 0)}
+.ct-halka::before{content:"";position:absolute;inset:4px;border-radius:50%;background:#1f1d17}
+.ct-halka b{position:relative;font-size:11px !important;line-height:1.1;text-align:center;white-space:normal !important;max-width:36px}
+.ct-halka-li>span:last-child{grid-row:1/3;align-self:center}
+.chl-adimlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0 4px;padding:0;list-style:none}
+.chl-adimlar li{display:flex;align-items:center;gap:9px;min-width:0;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:12.5px;color:rgba(255,255,255,.8)}
+.chl-adimlar .ca-no{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.1);font-size:11px;font-weight:800;color:#fff}
+.chl-adimlar .ca-ad{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chl-adimlar li.is-tamam .ca-no{background:var(--fit-bright);color:#10202a}
+.chl-adimlar li.is-sira{border-color:var(--fit-bright)}
+.chl-mini{margin:10px 0}
+.chl-card-top .pct{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08)}
+@media(max-width:1024px){.ct-facts2{grid-template-columns:repeat(2,minmax(0,1fr))}.cg-dizi{grid-template-columns:repeat(min(var(--n),10),minmax(0,1fr))}}
+@media(max-width:640px){.cg-dizi{grid-template-columns:repeat(7,minmax(0,1fr))}.cg{height:34px}.cg-cagri{position:static;background:none;margin-top:10px}.cg-cagri .btn{width:100%;min-height:44px}}
+.cg-cagri{position:static;background:none;justify-content:space-between;margin-top:12px;padding:0;text-align:left}
+.ct-gunler.is-katilmadi .cg-dizi{filter:none}
+.cg.is-soluk{opacity:.6}
+.chl-adimlar .ca-ad{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3}
+.chl-adimlar{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+
+/* ---- 5. Sihirbaz kuralı (bütün sihirbazlar: programını bul, antrenman oluşturucu, antrenör bul, salon bul) ---- */
+:is(.pb-opts,.wg-opts,.pick-grid){display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+:is(.pb-opts,.wg-opts,.pick-grid):has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+:is(.pb-opts,.wg-opts,.pick-grid):has(> :nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+:is(.pb-opts,.wg-opts,.pick-grid):has(> :nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr)) !important}
+:is(.pb-opts,.wg-opts,.pick-grid):has(> :nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+:is(.pb-opt,.wg-opt,.pick){position:relative;display:flex !important;flex-direction:column;align-items:flex-start !important;gap:8px !important;padding:14px !important;min-height:44px;height:100%}
+:is(.pb-opt,.wg-opt,.pick) :is(.ico,.pk-ico){width:32px !important;height:32px !important;font-size:14px}
+:is(.pb-opt,.wg-opt,.pick) b{font-size:14px !important;line-height:1.3}
+:is(.pb-opt,.wg-opt,.pick) small{font-size:12px !important;line-height:1.4;margin-top:2px}
+/* ortak onay işareti yalnız kendi işareti olmayan kartlara: kartın kendi işareti (.pk-check vb.) varsa ikinci işaret çizilmez */
+:is(.pb-opt[aria-pressed="true"],.wg-opt[aria-pressed="true"],.wg-opt.is-on,.pick:has(input:checked)):not(:has(.pk-check,[class*="check"],[class*="-tik"]))::after{content:"\f00c";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;top:10px;right:10px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--fit,var(--tomato));color:#fff;font-size:10px}
+/* ikinci soru: ayırıcı çizgi ve numara */
+:is(.pb-q,.wg-q)+:is(.pb-q,.wg-q){margin-top:6px;padding-top:24px;border-top:1px solid var(--line)}
+.pb-q-no{display:inline-grid;place-items:center;margin-right:10px;padding:2px 8px;border-radius:999px;background:var(--fit-tint,var(--tomato-tint));color:var(--fit-deep,var(--tomato));font-size:11.5px;font-weight:800;vertical-align:middle;font-variant-numeric:tabular-nums}
+@media(max-width:1024px){:is(.pb-opts,.wg-opts,.pick-grid){grid-template-columns:repeat(2,minmax(0,1fr)) !important}:is(.pb-opts,.wg-opts,.pick-grid)>:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:400px){:is(.pb-opts,.wg-opts,.pick-grid){grid-template-columns:minmax(0,1fr) !important}}
+
+/* ---- 6. Sihirbaz sonuç ekranı ---- */
+.pb-head{border-bottom:1px solid var(--line)}
+.pb-yanitlar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.pb-yanit{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:4px 6px 4px 12px;border:1px solid var(--fit-line,var(--line));border-radius:999px;background:var(--fit-tint,var(--tomato-tint));color:var(--fit-deep,var(--tomato));font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.pb-yanit span{padding:2px 8px;border-radius:999px;background:var(--paper);color:var(--slate-2);font-size:11px;font-weight:600}
+.pb-list2{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pb-list2 .pb-hit{display:flex !important;flex-direction:column;align-items:stretch !important;gap:8px !important;padding:18px !important}
+.pb-list2 .pb-hit-ilk{grid-column:1/-1;padding:22px !important;border-color:var(--fit,var(--tomato)) !important;background:linear-gradient(135deg,var(--fit-tint,var(--tomato-tint)),var(--paper) 60%)}
+.pb-hit-ust{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pb-tur{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fit-deep,var(--tomato))}
+.pb-en{padding:3px 10px;border-radius:999px;background:var(--fit,var(--tomato));color:#fff;font-size:11.5px;font-weight:800}
+.pb-list2 .rank{width:24px !important;height:24px !important;border-radius:8px !important;background:var(--bg) !important;color:var(--slate-2) !important;font-size:12px !important;border:1px solid var(--line)}
+.pb-list2 .ad{font-size:17px !important;margin:0 !important}
+.pb-hit-ilk .ad{font-size:21px !important}
+.pb-not{font-size:13px;color:var(--slate-2);line-height:1.5}
+.pb-olculer{display:flex;flex-wrap:wrap;gap:6px}
+.pb-olcu{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--slate-2)}
+.pb-olcu i{color:var(--fit-deep,var(--tomato));font-size:11px}
+.pb-nicin{display:flex;flex-wrap:wrap;gap:4px 14px;margin:2px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--slate-2)}
+.pb-nicin li{display:inline-flex;align-items:center;gap:6px}
+.pb-nicin i{color:var(--kurumsal-yesil-koyu,#2c9963);font-size:11px}
+.pb-hit-alt{display:flex;justify-content:flex-end;margin-top:auto;padding-top:6px}
+.pb-incele{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--fit-deep,var(--tomato))}
+.pb-side h3{padding-top:18px;border-top:1px solid var(--line)}
+.pb-side-not{margin:-4px 0 10px;font-size:12.5px;color:var(--muted)}
+@media(max-width:640px){.pb-list2{grid-template-columns:minmax(0,1fr)}.pb-hit-alt .btn{width:100%;min-height:44px;justify-content:center}.pb-yanit{min-height:44px}}
+
+/* ---- 7. Program durum kartı: solda halka, ortada bilgi, sağda düğmeler; boydan boya çubuk ve çizgi yok ---- */
+.pd-durum{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"halka bas acts" "halka line acts" "halka meta acts" "x x x";column-gap:22px;row-gap:6px;align-items:center}
+.pd-durum .fp-head{grid-area:bas;margin:0;padding:0;border:0;justify-content:flex-start;gap:12px}
+.pd-durum .fp-head h3{margin:0}
+.pd-durum #pgLine{grid-area:line;font-size:13.5px !important}
+.pd-durum .fp-bar{display:none}
+.pd-durum .fp-meta{grid-area:meta;margin-top:2px;gap:6px}
+.pd-durum .fp-meta>span{padding:3px 9px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.pd-durum #pgActs{grid-area:acts;margin:0 !important;justify-content:flex-end;flex-wrap:nowrap !important}
+.pd-durum #pgActs .btn{white-space:nowrap}
+.pd-durum>*:not(.fp-head):not(#pgLine):not(.fp-bar):not(.fp-meta):not(#pgActs):not(.pd-halka){grid-column:1/-1}
+.pd-halka{grid-area:halka;position:relative;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--fit,var(--tomato)) calc(var(--o)*1%),var(--line) 0)}
+.pd-halka::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--paper)}
+.pd-halka b{position:relative;font-size:18px;font-weight:800;color:var(--slate);font-variant-numeric:tabular-nums}
+@media(max-width:1024px){.pd-durum{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"halka bas" "halka line" "meta meta" "acts acts" "x x"}.pd-durum #pgActs{justify-content:flex-start;flex-wrap:wrap !important;margin-top:10px !important}}
+@media(max-width:640px){.pd-halka{width:64px;height:64px}.pd-halka b{font-size:15px}.pd-durum #pgActs .btn{flex:1 1 100%;min-height:44px;justify-content:center}}
+
+/* ---- 9. Düğme grupları: masaüstünde tek satır, küçük ve basık; telefonda alt alta, 44px ---- */
+@media(min-width:1025px){
+  :is(.sira,.ft-stop-acts,.chl-card-acts,.pd-hcta,.evd-acts,.evd-bridge-acts,.kutu-acts,.df-cta-acts){flex-wrap:nowrap !important;gap:8px !important}
+  :is(.sira,.ft-stop-acts,.chl-card-acts,.pd-hcta,.evd-acts,.evd-bridge-acts,.kutu-acts,.df-cta-acts)>.btn{flex:0 1 auto;min-width:0;min-height:40px;padding:0 14px;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+.ft-stop{padding:22px 24px !important}
+.ft-stop h3{margin-bottom:8px !important}
+.ft-stop p,.ft-stop li{line-height:1.55 !important}
+.ft-stop ul{margin:6px 0 14px !important}
+.ft-stop-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media(max-width:1024px){:is(.sira,.ft-stop-acts,.chl-card-acts,.pd-hcta,.evd-acts,.evd-bridge-acts)>.btn{min-height:44px}}
+@media(max-width:640px){.ft-stop-acts>.btn{flex:1 1 100%;justify-content:center}}
+
+/* ---- 12. Sağ sütun aşağıya: bilgi kutuları içeriğin altında, sayfa ortalanmış ve daha dar ---- */
+.iki-kolon:not(.esit):not(.eylem-once){grid-template-columns:minmax(0,1fr) !important;max-width:980px;margin-inline:auto;gap:18px}
+.iki-kolon:not(.esit):not(.eylem-once)>.yigin:last-child:not(:first-child){display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start;padding-top:18px;border-top:1px solid var(--line)}
+.iki-kolon:not(.esit):not(.eylem-once)>.yigin:last-child:not(:first-child)>.kutu{margin:0}
+/* program detayı: genel bakış tek sütun; "Kimler için?" altta */
+.pd-over{grid-template-columns:minmax(0,1fr) !important;max-width:980px;margin-inline:auto;gap:22px !important}
+.pd-over .pd-fit-card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:start}
+.pd-over .pd-fit-card>:not(.pd-coachline){grid-column:1}
+.pd-over .pd-coachline{grid-column:2;grid-row:1/4;margin:0 !important;padding:0 !important;border:0 !important}
+@media(max-width:768px){.pd-over .pd-fit-card{grid-template-columns:minmax(0,1fr)}.pd-over .pd-coachline{grid-column:1;grid-row:auto;margin-top:14px !important}}
+/* dönem sayfası: kartlar eşit yükseklik */
+.ortak-izgara.iki{align-items:stretch}
+.ortak-izgara.iki>*{height:100%}
+/* çok haftalı programlarda hafta noktaları sığsın */
+.pd-weeks.pd-weeks-cok{display:grid !important;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 8px}
+.pd-ex.is-blok{cursor:default}
+
+/* ---- 8. Test detayı (Dada Diyet düzeni): "Önce oku" açık kartlar; amaç ve kimler için yan yana, güvenlik uyarısı açık ---- */
+.ft-once-izgara{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:stretch;margin-bottom:14px}
+.ft-once-izgara>.ft-blk{margin:0 !important;height:100%}
+.ft-col .ft-acc{pointer-events:none;cursor:default}
+.ft-col .ft-acc-ok{display:none}
+.ft-col .ft-acc-h .ft-blk-h{padding:16px 18px 6px !important;gap:12px !important;border:0 !important;background:none !important}
+.ft-col .ft-acc-h h2{font-size:17px !important;margin:0 !important}
+.ft-col .ft-acc-h .ic{width:36px !important;height:36px !important;font-size:15px !important}
+.ft-col .ft-acc-govde{padding:6px 18px 18px !important}
+.ft-col .ft-acc-govde[hidden]{display:block !important}
+.ft-once-izgara .ft-two{grid-template-columns:minmax(0,1fr) !important;gap:10px !important}
+.ft-col #guvenlik{border-color:var(--hs-warn-line,#f1d9a8) !important}
+.ft-col #guvenlik .ft-acc-h .ft-blk-h p{display:none}
+.ft-tier{margin:22px 0 12px !important}
+@media(max-width:900px){.ft-once-izgara{grid-template-columns:minmax(0,1fr)}}
+.ft-once-izgara>.ft-blk,.ft-col #guvenlik{border:1px solid var(--line) !important;border-radius:var(--radius-lg,16px) !important;background:var(--paper) !important}
+.ft-col #guvenlik{margin-top:0 !important}
+
+/* ---- 13. Sohbet paneli (Dada Diyet şablonu; bütün Dada sitelerinde ortak yapı) ---- */
+.sohbet-ov{position:fixed;inset:0;z-index:1200;background:rgba(15,14,10,.55);opacity:0;transition:opacity .2s}
+.sohbet-ov.acik{opacity:1}
+.sohbet-panel{position:fixed;top:0;right:0;bottom:0;z-index:1201;display:flex;flex-direction:column;width:min(440px,100vw);background:var(--paper);box-shadow:-12px 0 40px rgba(0,0,0,.18);border-radius:16px 0 0 16px;transform:translateX(100%);transition:transform .22s ease}
+.sohbet-panel.acik{transform:none}
+.sohbet-panel[hidden],.sohbet-ov[hidden]{display:none}
+.sp-ust{display:flex;align-items:flex-start;gap:10px;padding:20px 20px 16px;border-bottom:1px solid var(--line)}
+.sp-ust>div{flex:1;min-width:0}
+.sp-ust h2{margin:0;font-size:18px}
+.sp-ust p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.sp-ik{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--slate);font-size:16px;cursor:pointer;text-decoration:none}
+.sp-govde{flex:1;overflow:auto;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+.sp-bos{max-width:340px;text-align:center}
+.sp-bos-ik{display:inline-grid;place-items:center;width:52px;height:52px;margin-bottom:16px;border-radius:14px;background:var(--tomato-tint);color:var(--tomato);font-size:20px}
+.sp-bos h3{margin:0 0 8px;font-size:17px}
+.sp-bos p{margin:0 0 18px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.sp-bos .btn{min-height:44px;padding:0 22px}
+.sp-link{display:flex;width:fit-content;align-items:center;gap:6px;margin:12px auto 0;font-weight:700;font-size:14px;color:var(--tomato);text-decoration:none}
+html.sp-kilit{overflow:hidden}
+@media(max-width:640px){.sohbet-panel{width:100vw;border-radius:0}}
+@media(prefers-reduced-motion:reduce){.sohbet-panel,.sohbet-ov{transition:none}}
+
+/* ---- 15. Başlık kademeleri: her etiketin tek boyu (masaüstü / tablet / telefon) ----
+   H1 sayfa başlığı 40 / 32 / 28 · bölüm başlığı (H2) 28 / 24 / 22 · kart ve kutu başlığı (H2 kart içinde, H3) 18 / 17 / 16 · H4 15
+   Bölümün kimliğini başlığın üstündeki küçük etiket (eyebrow) taşır; başlık sayfa başlığıyla yarışmaz. */
+main h1{font-size:40px !important;line-height:1.12 !important;letter-spacing:-.02em}
+main :is(.sec-head,.sec-head-x,.sec-fit>.wrap,.pd-over-main,.pd-prog-l,.evd-about,.evd-others .sec-head,.lib-top,.mb-intro,.kutu-bolum-bas)>h2,
+main :is(.sec-head,.sec-head-x)>div>h2,
+main section>.wrap>h2{font-size:28px !important;line-height:1.2 !important;letter-spacing:-.015em}
+main :is(.kutu,.kutu-bas,.ft-blk,.fp-card,.pd-fit-card,.evd-card,.chl-card,[class*="-kart"],[class*="-card"]) h2{font-size:18px !important;line-height:1.3 !important}
+main h3{font-size:18px !important;line-height:1.3 !important}
+main h4{font-size:15px !important;line-height:1.35 !important}
+main :is([class*="-kart"],[class*="-card"],.kutu) h3{font-size:16px !important}
+main .df-cta h2,main .evd-bridge h3{font-size:24px !important}
+@media(max-width:1024px){main h1{font-size:32px !important}main :is(.sec-head,.sec-head-x,.sec-fit>.wrap,.pd-over-main,.pd-prog-l,.evd-about,.lib-top,.mb-intro)>h2,main :is(.sec-head,.sec-head-x)>div>h2,main section>.wrap>h2{font-size:24px !important}main h3{font-size:17px !important}main .df-cta h2{font-size:22px !important}}
+@media(max-width:640px){main h1{font-size:28px !important}main :is(.sec-head,.sec-head-x,.sec-fit>.wrap,.pd-over-main,.pd-prog-l,.evd-about,.lib-top,.mb-intro)>h2,main :is(.sec-head,.sec-head-x)>div>h2,main section>.wrap>h2{font-size:22px !important}main h3{font-size:16px !important}main h4{font-size:14.5px !important}}
+/* başlık olmayan ölçü etiketleri başlık boyunu almaz */
+main .ft-side h3,main .lib-stat b{font-size:inherit}
+/* kalan aykırılar: kart içindeki H2 kart başlığıdır (18), bölüm başlığı H2 28; CTA panelleri 24 */
+main h2{font-size:28px !important;line-height:1.2 !important}
+main :is(.sz-block,.fc-head,.subcat-head,.fpx-sum-main,.kutu,.kutu-bas,.ft-blk,.fp-card,.pd-fit-card,.evd-card,.chl-card,.ft-acc-h,[class*="-kart"]:not(main),[class*="-card"]:not(main),form,fieldset,.hs-kart,.hesap-kart,.panel-kart) h2{font-size:18px !important;line-height:1.3 !important}
+main :is(.df-chal-main,.chl-cta-panel,.df-cta,.dn-one-ic) h2{font-size:24px !important}
+main .ft-col .ft-acc-h h2{font-size:17px !important}
+@media(max-width:1024px){main h2{font-size:24px !important}main :is(.df-chal-main,.chl-cta-panel,.df-cta,.dn-one-ic) h2{font-size:22px !important}}
+@media(max-width:640px){main h2{font-size:22px !important}main :is(.df-chal-main,.chl-cta-panel,.df-cta,.dn-one-ic) h2{font-size:20px !important}}
+@media(max-width:1024px){main :is(.sz-block,.fc-head,.subcat-head,.fpx-sum-main,.kutu,.kutu-bas,.ft-blk,.fp-card,.pd-fit-card,.evd-card,.chl-card,form,fieldset) h2{font-size:17px !important}}
+
+/* ---- 23. "Bu hareket": üç düğme tek satır, bilgi altta ---- */
+.bh-not{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px}
+@media(min-width:1025px){.kutu .sira>.btn{padding:0 12px;font-size:13px}}
+
+/* ---- 16. Challenge takvimi: arkada hafif görsel (rotalardaki gibi, sönük) ---- */
+.chl-time{position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(24,22,17,.97) 0%,rgba(24,22,17,.9) 45%,rgba(24,22,17,.72) 100%),url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1600&q=70&auto=format&fit=crop&sat=-40') center right/cover no-repeat !important}
+.chl-time>*{position:relative}
+
+/* ---- 17. Etkinlik CTA bandı: marka renginin altında hafif koşu görseli ---- */
+.evd-bridge{position:relative;overflow:hidden;background:linear-gradient(100deg,color-mix(in srgb,var(--tomato-deep) 97%,transparent) 0%,color-mix(in srgb,var(--tomato-deep) 86%,transparent) 45%,color-mix(in srgb,var(--tomato) 72%,transparent) 100%),url('https://images.unsplash.com/photo-1552196563-55cd4e45efb3?w=1600&q=70&auto=format&fit=crop&sat=-30') center/cover no-repeat !important}
+
+/* ---- 20. Salon detayı zebra düzeni: alt bölümler bant, bantlar sırayla açık/tonlu, görsel bir sağda bir solda ---- */
+.sd-zebra{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;margin:16px 0;border:1px solid var(--line);border-radius:var(--radius-lg,16px);overflow:hidden;background:var(--paper)}
+.sd-zebra-ton{background:var(--tomato-tint)}
+.sd-zebra-ters{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.sd-zebra-ters .sd-zebra-gorsel{order:-1}
+.sd-zebra-ic{padding:20px 22px;min-width:0}
+.sd-zebra-ic .sd-altbas{margin-top:0 !important;padding-top:0 !important;border:0 !important}
+.sd-zebra-gorsel{position:relative;min-height:150px;background:center/cover no-repeat;background-color:var(--bg)}
+.sd-zebra-gorsel::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.35))}
+.sd-zebra-ik{position:absolute;left:16px;bottom:14px;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--paper);color:var(--tomato);font-size:16px}
+@media(max-width:768px){.sd-zebra,.sd-zebra-ters{grid-template-columns:minmax(0,1fr)}.sd-zebra-gorsel{order:-1;min-height:110px}}
+.sd-zebra>.sd-zebra-gorsel{margin:0 !important;align-self:stretch;height:auto !important;border-radius:0 !important;padding:0 !important}
+.sd-zebra{align-items:stretch;padding:0 !important}
+
+/* ---- 21. Dar sayfa (yalnız içeriği sayfayı doldurmayan alanlar): liste ve form panelleri ortada, daha dar.
+   İki yandaki boşluk ileride dikey reklam alanı olabilir; şimdilik reklam yok. Kart ızgaraları, detay ve filtreli sayfalar bu kuralın dışında. ---- */
+[data-pane="liderlik"]>section>.wrap,[data-pane="puan"]>section>.wrap,[data-pane="ilr-olcum"] .wrap,[data-pane="ilr-olcum"]>section{max-width:880px;margin-inline:auto}
+
+/* ---- 22. Set kaydı: kart satırlar, birim içerde, set ilerleme şeridi; işaretleyince sayfa kaymaz ---- */
+.ed-set-prog{display:flex;align-items:center;gap:14px;margin:0 0 10px;font-size:12.5px;color:var(--slate-2)}
+.ed-set-prog b{color:var(--slate);font-variant-numeric:tabular-nums}
+.esp-bar{flex:1;display:flex;gap:4px}
+.esp-bar i{flex:1;height:6px;border-radius:99px;background:var(--line)}
+.esp-bar i.on{background:var(--fit,var(--tomato))}
+.ed-set-head{display:none !important}
+.ed-set-row{grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) 70px 44px 34px !important;padding:8px !important;margin:0 0 8px;border:1px solid var(--line);background:var(--paper);border-radius:14px !important}
+.ed-set-row.done{background:var(--paper) !important;border-color:var(--fit,var(--tomato));box-shadow:inset 3px 0 0 var(--fit,var(--tomato))}
+.ed-set-no{width:30px !important;height:30px !important;border-radius:50% !important;font-size:12.5px !important}
+.ed-alan{position:relative;display:block;min-width:0}
+.ed-alan input{padding-right:42px !important;text-align:left !important;padding-left:12px !important}
+.ed-alan small{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;color:var(--muted);pointer-events:none}
+.ed-set-row:not(.done) .ed-set-check{background:var(--paper) !important;color:var(--muted) !important;border:1.5px dashed var(--line-2,var(--line)) !important}
+.ed-set-check{width:44px;height:44px;border-radius:12px}
+.ed-set-del{opacity:.55}
+.ed-set-del:hover{opacity:1}
+@media(max-width:400px){.ed-set-row{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 58px 44px !important}.ed-set-del{grid-column:auto}.ed-alan input{padding-right:30px !important}.ed-alan small{right:6px}}
+/* 22 düzeltme: dar sütunda sayı kesilmesin — birim sayının altında, kutunun içinde */
+.ed-alan input{padding:0 4px 13px !important;text-align:center !important;min-height:48px;font-variant-numeric:tabular-nums}
+.ed-alan small{left:0;right:0 !important;top:auto;bottom:5px;transform:none;text-align:center;font-size:10px;letter-spacing:.04em;text-transform:uppercase}
+.ed-set-row .ed-rpe{min-height:48px}
+/* 22 düzeltme: telefonda sil düğmesi alta düşmesin — altı sütun tek satır */
+@media(max-width:400px){.ed-set-row{grid-template-columns:26px minmax(0,1fr) minmax(0,1fr) 54px 44px 26px !important;gap:6px !important;padding:8px 6px !important}.ed-set-row .ed-rpe{padding:0 4px !important;font-size:12.5px}.ed-set-del{grid-column:auto !important;grid-row:auto !important;width:26px !important}}
+@media(max-width:400px){.ed-set-row{grid-template-columns:24px minmax(44px,1fr) minmax(44px,1fr) 46px 44px 22px !important;gap:5px !important;padding:8px 5px !important}.ed-set-no{width:24px !important;height:24px !important;font-size:11.5px !important}.ed-set-del{width:22px !important}.ed-set-row .ed-rpe{background-position:right 3px center !important;padding-right:12px !important}}
+@media(max-width:360px){.ed-set-row{grid-template-columns:22px minmax(40px,1fr) minmax(40px,1fr) 42px 44px 22px !important;gap:4px !important;padding:8px 4px !important}.ed-set-no{width:22px !important;height:22px !important}}
+
+/* ---- 7b. Program durumu kartı: üstte halka + durum bilgisi, altta ayrı eylem satırı.
+   Düğmeler metin sütununu sıkıştırmasın (Revize 33b) ---- */
+.pd-durum{grid-template-columns:auto minmax(0,1fr) !important;grid-template-areas:"halka bas" "halka line" "halka meta" "acts acts" "x x" !important;column-gap:20px;row-gap:8px}
+.pd-durum .fp-head{flex-wrap:wrap}
+.pd-durum .fp-head h3{white-space:nowrap}
+.pd-durum .fp-head :is(.badge,.rozet,[class*="durum-"],span[class*="etiket"]){white-space:nowrap}
+.pd-durum #pgLine{max-width:72ch}
+.pd-durum .fp-meta{display:flex;flex-wrap:wrap}
+.pd-durum .fp-meta>span{white-space:nowrap}
+.pd-durum #pgActs{display:flex;flex-wrap:wrap !important;justify-content:flex-start !important;gap:8px !important;margin-top:12px !important;padding-top:16px;border-top:1px solid var(--line)}
+.pd-durum #pgActs .btn{flex:0 0 auto;min-height:44px;padding:0 16px;font-size:14px}
+.pd-durum #pgActs .btn:first-child{margin-right:auto}
+@media(max-width:640px){.pd-durum #pgActs .btn{flex:1 1 calc(50% - 4px)}.pd-durum #pgActs .btn:first-child{flex-basis:100%;margin-right:0}}
+@media(max-width:640px){.pd-durum{grid-template-areas:"halka bas" "line line" "meta meta" "acts acts" "x x" !important;column-gap:14px}.pd-durum .fp-head h3{white-space:normal}}
+@media(max-width:640px){.pd-durum #pgActs{display:grid !important;grid-template-columns:1fr 1fr}.pd-durum #pgActs .btn{width:100%;min-width:0;padding:0 8px;justify-content:center}.pd-durum #pgActs .btn:first-child,.pd-durum #pgActs .btn:last-child:nth-child(even){grid-column:1/-1}.pd-durum #pgActs [hidden]{display:none !important}}
+
+/* ---- 22b. Set kaydı sade görünüm + dinlenme kutusu yumuşak açılır ---- */
+.ed-rest.yum{overflow:hidden;padding-top:0;padding-bottom:0;box-sizing:border-box}
+.ed-rest{background:var(--paper) !important;border-bottom:1px solid var(--line) !important}
+.ed-rest.warn{background:#fffaf2 !important}
+.ed-rest-acts button{background:transparent;border-color:var(--line)}
+.ed-set-prog{margin-bottom:4px}
+.esp-bar i{height:4px}
+.ed-set-row{border:0 !important;border-bottom:1px solid var(--line) !important;border-radius:0 !important;margin:0 !important;padding:10px 2px !important;background:transparent !important;box-shadow:none !important}
+.ed-set-row:last-child{border-bottom:0 !important}
+.ed-set-row.done{background:transparent !important;box-shadow:none !important}
+.ed-set-no{background:transparent !important;border:1.5px solid var(--line) !important;color:var(--slate-2) !important}
+.ed-set-row.done .ed-set-no{background:var(--fit,var(--tomato)) !important;border-color:transparent !important;color:#fff !important}
+.ed-alan input,.ed-set-row .ed-rpe{background:var(--bg) !important;border:1px solid transparent !important;border-radius:10px !important;box-shadow:none !important}
+.ed-alan input:focus,.ed-set-row .ed-rpe:focus{border-color:var(--fit,var(--tomato)) !important;background:var(--paper) !important}
+.ed-set-row:not(.done) .ed-set-check{border:1.5px solid var(--line) !important;border-style:solid !important}
+.ed-set-row.done .ed-set-check{box-shadow:none !important;outline:0}
+.ed-set-del{background:transparent !important;border:0 !important}
+.ed-rest.yum{padding-top:0 !important;padding-bottom:0 !important}
+
+/* ---- 24. Kural: ortak `.ayar-satir span{display:block}` (yalnız metin satırı için) ikon kutusunu ve eylem alanını bozmasın.
+   İkon kutusu her zaman ortalı ızgara, eylem alanı yatay sıra; içindeki rozetler satır içi kalır. Kalıcı denetim: site_r32_test.py "ikon-kutusu" ---- */
+.ayar-satir .as-ikon{display:grid !important;place-items:center;line-height:1}
+.ayar-satir .as-ikon>i{display:block;line-height:1}
+.ayar-satir .as-eylem{display:flex !important;align-items:center}
+.ayar-satir .as-eylem span{display:inline-flex;align-items:center}
+.ayar-satir .as-metin{flex:1;min-width:0}
+
+/* ---- 20b. Salon zebra: 3. bölümden sonrası eşit kart ızgarası ---- */
+.sd-zebra-izgara{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0;align-items:stretch}
+.sd-zebra-kart{padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius-lg,16px);background:var(--paper);min-width:0}
+.sd-zebra-kart .sd-altbas{margin-top:0 !important;padding-top:0 !important;border:0 !important}
+.sd-zebra-kart:only-child,.sd-zebra-kart:last-child:nth-child(odd){grid-column:1/-1}
+@media(max-width:768px){.sd-zebra-izgara{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- 25. Etkinlik / rota tanıtım metni: tek paragraf akışı, aralar sıkı, demo notu küçük ---- */
+.evd-about .evd-ozet{font-size:16px;font-weight:600;color:var(--slate);margin:6px 0 10px}
+.evd-about .evd-metin p{margin:0 0 8px;line-height:1.7}
+.evd-about .evd-metin p:last-child{margin-bottom:0}
+.evd-about .evd-kaynak{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+
+/* ---- 26. Enerji Defterim: not kutusu nefes payı + liste bölümleri dar ve ortalı (filtre/başlık dokunulmadı) ---- */
+#yediklerim .mod-cta + .ed-note,#hareketlerim .mod-cta + .ed-note{margin-top:20px}
+#yediklerim .ed-note,#hareketlerim .ed-note{margin-bottom:8px}
+#yediklerim,#hareketlerim,#kaynak{padding-bottom:max(56px,var(--bosluk-56,56px))}
+#yediklerim>.wrap,#hareketlerim>.wrap,#kaynak>.wrap{max-width:960px;margin-inline:auto}
+
+/* ---- 27. Egzersizlerim: Bugün ve Notlar dar/ortalı · Geçmiş filtre çubuğu ve gün gruplu liste ---- */
+[data-pane="egz-bugun"]>.wrap,[data-pane="egz-notlar"]>.wrap{max-width:960px;margin-inline:auto}
+.gc-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 18px;align-items:center;margin:4px 0 16px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.gc-bar .cipler{margin:0 !important;padding:0 !important;border:0 !important;flex-wrap:nowrap;gap:6px}
+.gc-bar .cipler-basligi{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.gc-bolmeli{display:inline-flex;padding:3px !important;border-radius:12px;background:var(--bg)}
+.gc-bolmeli .cip{border:0 !important;background:transparent !important;border-radius:9px !important;min-height:36px;padding:0 12px !important;font-size:13px;color:var(--slate-2) !important;box-shadow:none !important}
+.gc-bolmeli .cip.aktif{background:var(--paper) !important;color:var(--slate) !important;box-shadow:0 1px 3px rgba(0,0,0,.08) !important;font-weight:700}
+.gc-cipler{display:flex;overflow-x:auto;scrollbar-width:none}
+.gc-cipler::-webkit-scrollbar{display:none}
+.gc-cipler .cip{min-height:36px;font-size:13px;white-space:nowrap}
+.gc-sag{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.gc-sayi{font-size:12.5px;font-weight:700;color:var(--slate-2)}
+.gc-temizle{border:0;background:none;color:var(--fit,var(--tomato));font-weight:600;font-size:12.5px;cursor:pointer;min-height:36px;padding:0 4px}
+.gc-temizle[hidden]{display:none}
+#egzGecmisTablo .gc-grup th{padding:14px 16px 6px !important;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--bg);text-align:left;border:0}
+#egzGecmisTablo td{vertical-align:middle}
+#egzGecmisTablo td small{display:block;margin-top:2px}
+@media(max-width:1024px){.gc-bar{grid-template-columns:minmax(0,1fr) auto}.gc-bar .gc-cipler{grid-column:1/-1;grid-row:2}.gc-bolmeli .cip,.gc-cipler .cip,.gc-temizle{min-height:44px}}
+@media(max-width:640px){
+  .gc-bar{grid-template-columns:minmax(0,1fr)}.gc-bolmeli{overflow-x:auto;max-width:100%}.gc-sag{justify-content:space-between}
+  #egzGecmisTablo thead{display:none}
+  #egzGecmisTablo,#egzGecmisTablo tbody{display:block}
+  #egzGecmisTablo tr:not(.gc-grup){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  #egzGecmisTablo tr.gc-grup{display:block}#egzGecmisTablo tr.gc-grup th{display:block}
+  #egzGecmisTablo tr:not(.gc-grup) td{display:block;padding:0 !important;border:0 !important;text-align:left !important}
+  #egzGecmisTablo td:nth-child(1){grid-column:1}#egzGecmisTablo td:nth-child(4){grid-column:2;grid-row:1}
+  #egzGecmisTablo td:nth-child(2),#egzGecmisTablo td:nth-child(3){font-size:12.5px;color:var(--slate-2)}
+  #egzGecmisTablo td:nth-child(2){grid-column:1}#egzGecmisTablo td:nth-child(3){grid-column:2;text-align:right !important}
+}
+
+/* ---- 28. Antrenörüm: sade antrenör kartları (çoklu) + sağdan detay paneli ---- */
+.ant-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px;margin-top:8px}
+.ant-kart{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--paper);text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,box-shadow .2s}
+.ant-kart:hover{border-color:var(--fit,var(--tomato));box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.ant-kart:focus-visible{outline:3px solid var(--fit,var(--tomato));outline-offset:2px}
+.ant-foto{width:56px;height:56px;border-radius:50%;background:center/cover var(--bg);flex:none}
+.ant-govde{min-width:0;display:block}
+.ant-govde b{display:block;font-size:15px;color:var(--slate)}
+.ant-rol{display:block;font-size:12.5px;color:var(--slate-2);margin-top:2px}
+.ant-alt{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:12px;color:var(--muted)}
+.ant-alt i{margin-right:3px}
+.ant-sag{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ant-sag .rozet{white-space:nowrap}
+.ant-ornek{font-size:11px;color:var(--muted);white-space:nowrap}
+.ant-detay-ok{font-size:12.5px;font-weight:700;color:var(--fit,var(--tomato));white-space:nowrap}
+.ant-panel .sp-bas{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ant-p-kim{display:flex;align-items:center;gap:12px;min-width:0}
+.ant-p-kim h3{margin:0;font-size:17px}
+.ant-p-kim span:not(.ant-foto){font-size:12.5px;color:var(--slate-2)}
+.ant-p-govde{flex:1;overflow:auto;padding:16px 20px}
+.ant-p-govde .fpx-ant-bilgi{display:block;margin:14px 0 0}
+.ant-p-govde .fpx-ant-alan{padding:12px 0;border-top:1px solid var(--line)}
+.ant-p-govde dt{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px}
+.ant-p-govde dd{margin:0;font-size:14px;color:var(--slate)}
+.ant-p-govde dd small{display:block;margin-top:3px;font-size:12.5px;color:var(--slate-2)}
+.ant-p-alt{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--line)}
+.ant-p-alt .btn{flex:1;justify-content:center;min-height:44px}
+@media(max-width:520px){.ant-kart{grid-template-columns:48px minmax(0,1fr)}.ant-foto{width:48px;height:48px}.ant-sag{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}}
+.ant-panel .sp-bas{padding:20px 20px 16px;border-bottom:1px solid var(--line)}
+.ant-ov.acik{opacity:1}
+
+/* ---- 29. Hareket Profilim: iç sekmeler sade, dar ve hizalı ---- */
+#hareketprofil-pane-hp-hedef>.bolum,[id^="hareketprofil-pane-hp-"]>.bolum.kap{max-width:920px;margin-inline:auto}
+/* soru kartları: kart başlığı aynı şeyi söylediği için iç özet satırı ve "şu anki yanıtın" satırı gösterilmez; seçim çiplerde görünür */
+.kart.form[data-alan-kart] .kart-govde>.ayar-satir[data-alan]{display:none !important}
+.kart.form[data-alan-kart]>.kart-sayac{display:none}
+.kart.form[data-alan-kart] .kart-govde{padding-top:4px}
+.kart.form[data-alan-kart] .cipler{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
+.kart.form[data-alan-kart] .cipler-basligi{flex-basis:100%;margin:0 0 2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kart.form[data-alan-kart] .cipler .cip{min-height:40px}
+.kart.form[data-alan-kart] .kart-alt{display:flex;flex-direction:row-reverse;justify-content:flex-start;gap:8px;flex-wrap:wrap}
+/* uygunluk: gün başına üç kuşak hap düğmesi (onay kutusu + anahtar çifti yerine) */
+[data-uygunluk-gun]{display:grid !important;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px}
+[data-uygunluk-gun] .as-ikon{display:none !important}
+[data-uygunluk-gun] .as-eylem{gap:6px !important}
+[data-uygunluk-gun] .kanal-hucre{position:relative;display:inline-flex !important;align-items:center;justify-content:center;min-width:78px;height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:13px;font-weight:600;color:var(--slate-2);transition:background .15s,border-color .15s,color .15s}
+[data-uygunluk-gun] .kanal-hucre .anahtar{position:absolute !important;inset:0;margin:0;cursor:pointer;display:block !important}
+[data-uygunluk-gun] .kanal-hucre .anahtar input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+[data-uygunluk-gun] .kanal-hucre .anahtar-ray{display:none !important}
+[data-uygunluk-gun] .kanal-hucre .kart-sayac{margin:0 !important;color:inherit !important;font:inherit !important;pointer-events:none;display:inline !important}
+[data-uygunluk-gun] .kanal-hucre:has(input:checked){background:var(--fit,var(--tomato));border-color:var(--fit,var(--tomato));color:#fff}
+[data-uygunluk-gun] .kanal-hucre:has(input:focus-visible){outline:3px solid var(--fit,var(--tomato));outline-offset:2px}
+@media(max-width:640px){[data-uygunluk-gun]{grid-template-columns:minmax(0,1fr)}[data-uygunluk-gun] .as-eylem{display:grid !important;grid-template-columns:repeat(3,1fr)}[data-uygunluk-gun] .kanal-hucre{min-width:0;height:44px}}
+
+/* ---- 30. Kadın Sağlığı: sade ayar kartı, anahtar sağda hizalı, eylemler tek satır ---- */
+.ks-bolum[hidden]{display:none !important}
+.ks-bolum>.wrap{max-width:920px;margin-inline:auto}
+.ks-bolum .kutu{padding:6px 22px 18px}
+.ks-bolum .kutu>.ayar-satir{display:grid !important;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0 !important;flex-wrap:nowrap}
+.ks-bolum .kutu>.ayar-satir>div{min-width:0}
+.ks-bolum .kutu>.ayar-satir b{font-size:15px}
+.ks-bolum .kutu>.ayar-satir span{margin-top:3px;line-height:1.55}
+.ks-bolum .anahtar{display:inline-flex !important;align-items:center;gap:0;font-size:0;cursor:pointer;min-height:44px}
+.ks-bolum label.anahtar input[type="checkbox"]{appearance:none !important;-webkit-appearance:none !important;position:relative !important;width:46px !important;height:26px !important;margin:0;border-radius:99px;background:var(--line);cursor:pointer;transition:background .2s;flex:none}
+.ks-bolum .anahtar input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.ks-bolum label.anahtar input[type="checkbox"]:checked{background:var(--fit,var(--tomato))}
+.ks-bolum .anahtar input:checked::after{transform:translateX(20px)}
+.ks-bolum .anahtar input:focus-visible{outline:3px solid var(--fit,var(--tomato));outline-offset:2px}
+.ks-bolum .kutu .sira{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px;border-top:1px solid var(--line);margin-top:4px}
+.ks-bolum .kutu .sira .metin-dugme{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-weight:600;color:var(--slate)}
+.ks-bolum .kucuk{margin-top:10px}
+
+/* ---- 31. Pro ödeme akışı: tek sütun, ortalı; paket özeti üstte, adımlar alt alta, başlat en sonda ---- */
+.wiz-grid.wiz-tek{display:block !important;max-width:780px;margin-inline:auto}
+.wiz-tek .wiz-main{max-width:none}
+.wiz-tek .plan-sum.ps-ust{position:static !important;margin:0 0 22px;display:grid;grid-template-columns:minmax(0,1fr);border-radius:18px;overflow:hidden}
+.wiz-tek .ps-ust .ps-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wiz-tek .ps-ust .ps-feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;margin:0}
+.wiz-tek .ps-ust .ps-more{margin:10px 0 0}
+.wiz-tek .adim-kart{position:relative;margin-left:34px}
+.wiz-tek .adim-kart::before{content:"";position:absolute;left:-22px;top:-18px;bottom:-18px;width:2px;background:var(--line)}
+.wiz-tek .adim-kart::after{content:"";position:absolute;left:-28px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--fit,var(--tomato))}
+.wiz-tek .ps-son{display:flex;flex-direction:column;gap:12px;margin-left:34px}
+.wiz-tek .ps-son-ic{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.wiz-tek .ps-son .ps-total{margin:0;padding:0;border:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.wiz-tek .ps-son #startSub{min-height:48px;padding:0 22px}
+.wiz-tek .ps-son .ps-note,.wiz-tek .ps-son .ps-switch{margin:0;font-size:12.5px}
+@media(max-width:640px){.wiz-tek .ps-ust .ps-feats{grid-template-columns:minmax(0,1fr)}.wiz-tek .adim-kart,.wiz-tek .ps-son{margin-left:0}.wiz-tek .adim-kart::before,.wiz-tek .adim-kart::after{display:none}.wiz-tek .ps-son #startSub{width:100%;justify-content:center}}
+.wiz-tek .wiz-main>.hr-note,.wiz-tek .plan-sum.ps-ust{margin-left:34px}
+@media(max-width:640px){.wiz-tek .wiz-main>.hr-note,.wiz-tek .plan-sum.ps-ust{margin-left:0}}
+
+/* ---- 32. Çözüm Merkezi · Destek Taleplerim: geniş kolon, filtre bölmeli seçici (sayaç rozetli, durum renkli nokta) ---- */
+[data-pane="taleplerim"] .hesap-kolonu{max-width:1120px;margin-inline:auto}
+[data-pane="taleplerim"]>.bolum:first-of-type{padding-bottom:0 !important}
+[data-pane="taleplerim"]>.bolum:first-of-type+.bolum{padding-top:18px !important}
+[data-pane="taleplerim"] .hs-rail{max-width:1120px;margin:0 auto !important;padding:0 !important;background:none !important;border:0 !important;box-shadow:none !important}
+[data-pane="taleplerim"] .ayar-satir .as-eylem{gap:10px}
+[data-pane="taleplerim"] .ayar-satir .as-eylem>i{color:var(--muted)}
+@media(max-width:640px){[data-pane="taleplerim"] .ayar-satir{display:grid !important;grid-template-columns:40px minmax(0,1fr);gap:4px 12px}[data-pane="taleplerim"] .ayar-satir .as-eylem{grid-column:2;justify-content:space-between}}
+
+/* ---- 33. Ana sayfa · üye "Bugün" paneli: tek dil (koyu cam), iç kutular aynı satır stili, tekrar eden "Örnek veri" yok ---- */
+.hb-bugun{background:rgba(16,15,12,.66) !important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12) !important;border-radius:22px !important;padding:20px !important;gap:10px !important;box-shadow:0 18px 50px rgba(0,0,0,.28) !important;color:#fff}
+.hb-bugun .dl-head{display:flex;align-items:center;justify-content:space-between}
+.hb-bugun .dl-head h3{color:#fff !important;font-size:18px}
+.hb-bugun .ornek-veri{background:transparent !important;border:1px dashed rgba(255,255,255,.3) !important;color:rgba(255,255,255,.7) !important;font-size:11.5px}
+.hb-bugun .r2 .kutu .ornek-veri,.hb-bugun .kutu-bas .ornek-veri{display:none !important}
+.hb-bugun :is(.hazir-serit,.kutu,.hb-satir){background:rgba(255,255,255,.06) !important;border:1px solid rgba(255,255,255,.1) !important;border-radius:16px !important;box-shadow:none !important;color:#fff !important;padding:14px 16px !important;margin:0 !important}
+.hb-bugun :is(.hazir-serit,.kutu,.hb-satir) :is(b,h3,h4,strong){color:#fff !important}
+.hb-bugun :is(.hazir-serit,.kutu,.hb-satir) :is(span,p,small):not(.ornek-veri):not(.btn *):not(.rozet):not([class*="hap"]){color:rgba(255,255,255,.74) !important}
+.hb-bugun .kutu-bas{margin-bottom:10px !important;padding:0 !important;border:0 !important}
+.hb-bugun .kutu-bas h3{font-size:15px !important}
+.hb-bugun :is(.hs-ikon,.hb-ikon,.ks-ikon){background:rgba(255,255,255,.1) !important;color:var(--marka-parlak-3,#87cce9) !important;border:0 !important}
+.hb-bugun .btn-ghost,.hb-bugun .btn-line{background:transparent !important;color:#fff !important;border:1px solid rgba(255,255,255,.3) !important}
+.hb-bugun .btn-ghost:hover,.hb-bugun .btn-line:hover{background:rgba(255,255,255,.1) !important}
+.hb-bugun :is(.olcer,.fp-bar,.ki-bar,.ki-ray){background:rgba(255,255,255,.14) !important}
+.hb-bugun .kart-ilerleme{background:transparent !important}
+.hb-bugun :is(.rozet,[class*="hap"],.fp-badge){background:rgba(135,204,233,.14) !important;border-color:transparent !important;color:var(--marka-parlak-3,#87cce9) !important}
+.hb-bugun .durum-serit{opacity:.85}
+
+/* ---- 34. Ana sayfa · rota vitrini: fotoğraf koyulaştırıldı (yazı okunur), aktivite çipleri eşit ızgara ---- */
+.rv::before{opacity:.32 !important;filter:brightness(.55) saturate(.8)}
+.rv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,14,.72) 0%,rgba(20,18,14,.45) 45%,transparent 75%);pointer-events:none}
+.rv>*{position:relative;z-index:1}
+.rv p{color:rgba(255,255,255,.86) !important;text-align:left !important}
+.rv-akt{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.rv-akt a{width:100%;min-width:0;background:rgba(20,18,14,.4) !important}
+.rv-akt a>:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rv-akt a span{flex:none}
+@media(max-width:640px){.rv-akt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---- 35. Ana sayfa · şehir ligi: kürsü (ilk 3) + sıralı çubuklar, görünür olunca yükselir ---- */
+.sl-kap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:stretch}
+.sl-kursu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px;padding:22px 20px 0;border:1px solid var(--line);border-radius:20px;background:var(--paper);box-shadow:var(--golge-sm);min-height:300px;overflow:hidden}
+.sl-ks{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-width:0}
+.sl-ks b{font-size:15px;color:var(--slate)}
+.sl-ks small{font-size:12px;color:var(--slate-2);font-variant-numeric:tabular-nums}
+.sl-madalya{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-weight:800;color:#fff;background:var(--fit,var(--tomato));box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.sl-ks:nth-child(1) .sl-madalya{background:#9aa5ad}.sl-ks:nth-child(3) .sl-madalya{background:#c28a5a}
+.sl-sutun{width:100%;border-radius:14px 14px 0 0;background:linear-gradient(180deg,var(--fit,var(--tomato)),color-mix(in srgb,var(--fit,var(--tomato)) 55%,#fff));height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.sl-ks:nth-child(1) .sl-sutun,.sl-ks:nth-child(3) .sl-sutun{background:linear-gradient(180deg,color-mix(in srgb,var(--fit,var(--tomato)) 70%,#fff),color-mix(in srgb,var(--fit,var(--tomato)) 30%,#fff))}
+.sl-gor .sl-sutun{height:calc(var(--h) * 1.7px)}
+.sl-liste{list-style:none;margin:0;padding:8px 20px;border:1px solid var(--line);border-radius:20px;background:var(--paper);box-shadow:var(--golge-sm);display:flex;flex-direction:column;justify-content:center}
+.sl-liste li{display:grid;grid-template-columns:26px minmax(0,120px) minmax(0,1fr) auto;align-items:center;gap:12px;min-height:54px;border-top:1px solid var(--line)}
+.sl-liste li:first-child{border-top:0}
+.sl-liste .sl-no{font-weight:800;color:var(--muted);text-align:center}
+.sl-liste b{font-size:14.5px;color:var(--slate)}
+.sl-liste b small{margin-left:6px;padding:2px 7px;border-radius:99px;background:var(--tomato-tint);color:var(--tomato-deep,var(--tomato));font-size:10.5px}
+.sl-cubuk{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.sl-cubuk i{display:block;height:100%;width:0;border-radius:inherit;background:var(--fit,var(--tomato));transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.sl-gor .sl-cubuk i{width:calc(var(--o) * 1%)}
+.sl-liste .sl-dk{font-size:12.5px;color:var(--slate-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sl-liste li.ben{background:linear-gradient(90deg,var(--tomato-tint),transparent);margin:0 -20px;padding:0 20px;border-radius:12px}
+.sl-liste li.ben .sl-no{color:var(--fit,var(--tomato))}
+@media(prefers-reduced-motion:reduce){.sl-sutun,.sl-cubuk i{transition:none}}
+@media(max-width:900px){.sl-kap{grid-template-columns:minmax(0,1fr)}.sl-kursu{min-height:250px}}
+@media(max-width:480px){.sl-liste li{grid-template-columns:22px minmax(0,1fr) auto}.sl-liste .sl-cubuk{grid-column:2/-1;grid-row:2;margin-bottom:10px}}
+.hb-bugun>.r2{display:contents}
+.hb-bugun .satir>i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.1) !important;color:var(--marka-parlak-3,#87cce9) !important}
+.hb-bugun .satir{background:transparent !important;border:0 !important;padding:0 !important}
+@media(max-width:480px){.hb-bugun .seri-sayac{display:grid !important;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}.hb-bugun .seri-sayac *{max-width:100%}}
+@media(max-width:640px){.rv-akt a{font-size:12.5px;padding:4px 10px 4px 5px;gap:7px}.rv-akt a>:last-child{white-space:normal;line-height:1.2;overflow:visible}}
+@media(max-width:640px){#egzGecmisTablo{min-width:0 !important;width:100% !important}#egzGecmisTablo tr:not(.gc-grup){width:100%}.gc-bolmeli .cip{white-space:nowrap}.gc-bolmeli{width:100%;justify-content:space-between}}
+#egzGecmisTablo td.gc-ayni{color:transparent}
+.ant-govde b .ant-ornek{display:inline-flex;margin-left:6px;font-weight:500;vertical-align:middle}
+
+/* =====================  REVİZE 35  ===================== */
+/* ---- 36. Kural: tablo satırı düğmesi (.dugme.satir) — liste satırının ".satir > i" ikon kutusu kuralı bu düğmeye karışmaz.
+   Standart ince kenarlı düğme: 40px, ikon + yazı yan yana, ikon kutusu yok; tabloda sağa hizalı, eşit genişlik.
+   Kalıcı denetim: site_r32_test.py "satir-dugme" ---- */
+.dugme.satir>i,.dugme.satir>.no{all:unset;font-family:inherit;display:inline-block;width:auto;height:auto;background:none !important;border-radius:0;color:inherit;font-size:13px;line-height:1}
+.dugme.satir>i.fa-solid,.dugme.satir>i.fas{font-family:"Font Awesome 6 Free";font-weight:900}
+.dugme.satir>i.fa-regular,.dugme.satir>i.far{font-family:"Font Awesome 6 Free";font-weight:400}
+.dugme.satir{display:inline-flex !important;align-items:center;justify-content:center;gap:8px !important;min-height:40px !important;padding:0 14px !important;border-radius:10px !important;font-size:13px !important;font-weight:700;background:var(--paper) !important;color:var(--slate) !important;border:1px solid var(--line) !important;box-shadow:none !important;white-space:nowrap;min-width:132px}
+.dugme.satir:hover{border-color:var(--fit,var(--tomato)) !important;color:var(--fit,var(--tomato)) !important}
+.dugme.satir.birincil,tr:first-child .dugme.satir[data-ana]{background:var(--fit,var(--tomato)) !important;border-color:transparent !important;color:#fff !important}
+table td:has(>.dugme.satir:only-child),table th.kayit-sutun{text-align:right !important;white-space:nowrap}
+@media(max-width:1024px){.dugme.satir{min-height:44px !important}}
+
+/* ---- 37. Durum hapı: önündeki nokta, hapın kendi ikonu varsa gösterilmez ---- */
+.durum-hapi:has(>i)::before{display:none !important}
+.durum-hapi{white-space:nowrap}
+
+/* ---- 38. Programlarım: rozet kartları nefes payı + 3 sütun ---- */
+.kart-govde>div:has(>.rozet-karti){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-bottom:6px}
+.rozet-karti{margin:0 !important;padding:16px 18px !important;border:1px solid var(--line);border-radius:14px;align-items:center}
+.rozet-karti+.rozet-karti{margin-top:0 !important}
+.kart:has(.rozet-karti){margin-bottom:28px}
+@media(max-width:768px){.kart-govde>div:has(>.rozet-karti){grid-template-columns:minmax(0,1fr)}}
+
+/* ---- 39. Kural: dar sekme (.dar-pane) — içerik 960px ortalı. Yalnız içi sayfayı doldurmayan liste/form sekmelerine verilir.
+   Kalıcı denetim: site_r32_test.py "dar-pane" (içerik ≤ 960px ve ortalı) ---- */
+.dar-pane :is(.wrap,.kap,.bolum.kap){max-width:calc(960px + 2 * var(--kap-yan,32px)) !important;margin-inline:auto !important}
+.dar-pane :is(.wrap,.kap) :is(.wrap,.kap){max-width:none !important;padding-inline:0 !important}
+.dar-pane .hesap-kolonu,.dar-pane .ab-grid{max-width:none !important}
+/* veri ve izinler sayfası: iki kart aynı dar kolon */
+.fp-body>.wrap:has(.fp-card .fp-toggle){max-width:calc(960px + 2 * var(--kap-yan,32px));margin-inline:auto}
+@media(max-width:1024px){.dar-pane :is(.wrap,.kap){max-width:none !important}}
+
+/* ---- 40. Antrenörüm: antrenör listesi tek sütun bağlantı satırları + boş durum ---- */
+.ant-liste{grid-template-columns:minmax(0,1fr) !important;gap:10px}
+a.ant-kart{text-decoration:none}
+.ant-sag{flex-direction:row !important;align-items:center !important;gap:14px !important}
+.ant-ok{color:var(--muted);font-size:13px}
+.ant-bos{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:44px 24px;border:1px dashed var(--line);border-radius:20px;background:var(--paper)}
+.ant-bos-ik{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--tomato-tint);color:var(--tomato);font-size:22px}
+.ant-bos h3{margin:6px 0 0;font-size:18px}
+.ant-bos p{margin:0 0 8px;max-width:440px;color:var(--slate-2);font-size:14px;line-height:1.6}
+@media(max-width:520px){.ant-sag{grid-column:1/-1;justify-content:space-between}}
+
+/* ---- 41. Kural: sekme çubuğu sığmazsa soldan kesilmez — "safe center", yatay kaydırma, kenar solması.
+   Seçili sekme görünür alana alınır (fit-ortak.js). Kalıcı denetim: site_r32_test.py "sekme-tasma" ---- */
+.sekmeler{justify-content:safe center !important;overflow-x:auto;scrollbar-width:none;scroll-padding-inline:24px}
+.sekmeler::-webkit-scrollbar{display:none}
+.sekmeler.kayar{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
+.sekmeler>.sekme{flex:none}
+
+/* ---- 42. Antrenörüm · Randevularım özeti: sayılar başlığın altında tek satır ---- */
+.dar-pane .fpx-sum{display:flex !important;flex-direction:column;gap:18px}
+.dar-pane .fpx-sum .fpx-stats{display:flex !important;flex-direction:row !important;gap:28px;border:0 !important;padding:16px 0 0 !important;border-top:1px solid var(--line) !important;margin:0 !important;width:auto !important}
+.dar-pane .fpx-sum .fpx-stat{display:flex;align-items:baseline;gap:8px;padding:0 !important;border:0 !important}
+.dar-pane .fpx-sum .fpx-stat b,.dar-pane .fpx-sum .fpx-stat strong{font-size:24px}
+@media(max-width:520px){.dar-pane .fpx-sum .fpx-stats{flex-wrap:wrap;gap:12px 20px}}
+/* ---- 43. Antrenörüm · Antrenör Programları: kısa kart, "Programı gör" sağda ---- */
+[data-pane="ant-program"] .kart.dolgulu{padding:20px 22px !important;margin-bottom:14px}
+[data-pane="ant-program"] .paket-ozellikler{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0 !important}
+[data-pane="ant-program"] .kart-eylem{display:flex;justify-content:flex-end;margin-top:14px !important;padding-top:14px;border-top:1px solid var(--line)}
+/* ---- 44. Satır listesi rozetleri aynı genişlik, sağda hizalı (görüşme geçmişi, son kayıtlar, izinler) ---- */
+.dar-pane :is(.kalem-satiri,.ayar-satir) :is(.rozet,.durum-hapi){min-width:112px;justify-content:center}
+.dar-pane .kalem-satiri .ks-uc{margin-left:auto}
+
+/* ---- 45. Egzersiz geçmişi: dönem solda, kanıt sağda — iki bölmeli seçici aynı tasarım; sayaç tablonun üstünde; Tarih sütunu yok ---- */
+.gc-bar{grid-template-columns:auto auto !important;justify-content:space-between;padding:8px !important}
+.gc-bar .gc-sag{grid-column:1/-1;grid-row:2;padding:8px 6px 2px;border-top:1px solid var(--line)}
+.gc-cipler{display:inline-flex !important;padding:3px !important;border-radius:12px;background:var(--bg);gap:2px !important;justify-self:end}
+.gc-cipler .cip{border:0 !important;background:transparent !important;border-radius:9px !important;min-height:36px;padding:0 12px !important;font-size:13px;color:var(--slate-2) !important;box-shadow:none !important}
+.gc-cipler .cip.aktif{background:var(--paper) !important;color:var(--slate) !important;box-shadow:0 1px 3px rgba(0,0,0,.08) !important;font-weight:700}
+#egzGecmisTablo th:first-child,#egzGecmisTablo td:first-child{width:auto}
+#egzGecmisTablo :is(th,td):nth-child(2),#egzGecmisTablo :is(th,td):nth-child(3){width:110px;text-align:right !important}
+#egzGecmisTablo :is(th,td):nth-child(4){width:150px;padding-left:28px !important}
+#egzGecmisTablo .gc-gun{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
+@media(max-width:1024px){.gc-bar{grid-template-columns:minmax(0,1fr) !important}.gc-cipler{justify-self:start;overflow-x:auto;max-width:100%}.gc-bar .gc-cipler{grid-row:auto}.gc-bar .gc-sag{grid-row:auto}}
+
+/* ---- 46. Çözüm Merkezi · Destek Taleplerim: alt süzgeç üst sekme menüsüyle aynı bileşen; menü, süzgeç ve kartlar aynı genişlik/hiza; satırlarda nefes payı ---- */
+[data-pane="taleplerim"] .hs-rail{display:flex;justify-content:center}
+[data-pane="taleplerim"] .kart.panel{margin-bottom:28px}
+[data-pane="taleplerim"] .kart-bas{padding-bottom:18px !important;margin-bottom:6px}
+[data-pane="taleplerim"] .ayar-liste .ayar-satir{padding:16px 24px !important}
+[data-pane="taleplerim"] .ayar-liste .ayar-satir .as-eylem{min-width:190px;justify-content:flex-end}
+[data-pane="taleplerim"] .ayar-liste .ayar-satir :is(.pstat,.durum-hapi){min-width:132px;justify-content:center;display:inline-flex}
+[data-pane="taleplerim"] .pstat::before{display:none !important}
+[data-pane="taleplerim"]>.bolum:first-of-type+.bolum{padding-top:28px !important}
+@media(max-width:640px){[data-pane="taleplerim"] .ayar-liste .ayar-satir{padding:14px 16px !important}[data-pane="taleplerim"] .ayar-liste .ayar-satir .as-eylem{min-width:0}}
+.tk-bos{display:flex;flex-direction:column;align-items:center;gap:6px;padding:36px 20px;text-align:center;color:var(--slate-2)}
+.tk-bos[hidden]{display:none}
+.tk-bos i{font-size:22px;color:var(--muted)}
+.tk-bos b{color:var(--slate)}
+
+/* ---- 47. Program detayı · yaşam dönemi programı: dar tek sütun, sekme + açılır satırlar, sağlık şeridi altta ---- */
+.r5-kap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.r5-tek{border:1px solid var(--line);border-radius:20px;background:var(--paper);padding:22px 24px}
+.r5-bas{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.r5-sekmeler{display:inline-flex;gap:2px;padding:3px;border-radius:12px;background:var(--bg)}
+.r5-sekmeler button{min-height:40px;padding:0 16px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--slate-2);cursor:pointer}
+.r5-sekmeler button[aria-selected="true"]{background:var(--paper);color:var(--slate);box-shadow:0 1px 3px rgba(0,0,0,.08);font-weight:700}
+.r5-panel>p{margin:0 0 14px;line-height:1.7}
+.r5-ak{border-top:1px solid var(--line)}
+.r5-ak:last-of-type{border-bottom:1px solid var(--line)}
+.r5-ak summary{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:56px;cursor:pointer;list-style:none}
+.r5-ak summary::-webkit-details-marker{display:none}
+.r5-ak-ik>*{display:grid !important;place-items:center;width:36px !important;height:36px !important;border-radius:10px;background:var(--tomato-tint);color:var(--tomato);font-style:normal;font-weight:800}
+.r5-ak summary b{font-size:15px;color:var(--slate)}
+.r5-ak-ok{color:var(--muted);transition:transform .2s}
+.r5-ak[open] .r5-ak-ok{transform:rotate(180deg)}
+.r5-ak-ic{padding:0 0 14px 52px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.r5-ak-ic p{margin:0;color:var(--slate-2)}
+.r5-panel .kucuk{margin:12px 0 0}
+.r5-panel .kart-ilerleme{margin-top:16px !important}
+.r5-eylem{margin-top:18px}
+.r5-eylem .sira{margin:0 !important}
+.r5-saglik{margin:0 !important;width:100%}
+@media(max-width:640px){.r5-tek{padding:18px 16px}.r5-sekmeler{width:100%}.r5-sekmeler button{flex:1;min-height:44px}.r5-ak-ic{padding-left:0}}
+
+/* ---- 48. Kural: zebra nefes payı — zemin değişen bölümler arasında içerik kenara yapışmaz (≥56px masaüstü, ≥40px telefon).
+   Kalıcı denetim: site_r32_test.py "zebra-nefes" ---- */
+main section.sec,main>section.sec-fit,.zebra>section{padding-top:max(var(--sec-ust,0px),56px);padding-bottom:max(var(--sec-alt,0px),56px)}
+@media(max-width:640px){main section.sec,main>section.sec-fit,.zebra>section{padding-top:40px;padding-bottom:40px}}
+section.sec>.wrap>.sec-head{margin-bottom:24px}
+
+/* ---- 49. Program detayı · haftalık plan: 960px ortalı; hafta sekmeleri başlığın altında sola hizalı tek satır ---- */
+#hafta-plani>.wrap{max-width:calc(960px + 2 * var(--kap-yan,32px));margin-inline:auto}
+#hafta-plani .sec-head{display:flex !important;flex-direction:column;align-items:stretch !important;gap:18px}
+#hafta-plani .sec-head .lead{max-width:none}
+#hafta-plani .pd-wtabs{display:flex !important;justify-content:flex-start !important;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 !important}
+#hafta-plani .pd-wtabs::-webkit-scrollbar{display:none}
+#hafta-plani .pd-wtab{flex:none}
+#hafta-plani .pd-day-head{gap:14px}
+#hafta-plani .pd-day.rest .pd-day-head{min-height:0;padding-top:12px !important;padding-bottom:12px !important}
+
+/* ---- 50. Kural: yaslama sınırı — kelime araları açılacaksa paragraf sola yaslı kalır (fit-ortak.js ölçer) ---- */
+.jt.jt-sol{text-align:left !important;text-align-last:auto !important}
+
+/* ---- 51. Etkinlik/rota köprü bandı: türe uygun fotoğraf bandın tamamını kaplar, üstte marka karartması ---- */
+.evd-bridge{background:linear-gradient(100deg,rgba(18,40,58,.92) 0%,rgba(20,60,90,.78) 45%,rgba(0,110,160,.55) 100%),var(--evd-gorsel,none) center/cover no-repeat !important;background-color:var(--marka-koyu-zemin,#1d3b52) !important}
+.evd-bridge::before,.evd-bridge::after{display:none !important}
+
+/* ---- 52. Ana sayfa · üye özeti: hero'nun altında kendi bölümü, yalnız giriş yapan üyeye; geniş ızgara ---- */
+body:not(.is-auth) .hb-ozet-kap{display:none !important}
+.hb-ozet-kap{position:relative;z-index:2;margin-top:28px !important;margin-bottom:12px !important;padding-top:0 !important}
+.hb-ozet-kap .hb-bugun{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;gap:14px !important;max-width:none !important;width:100% !important;padding:24px !important}
+.hb-ozet-kap .hb-bugun>.dl-head{grid-column:1/-1}
+.hb-ozet-kap .hb-bugun .hazir-serit{grid-column:1/-1}
+.hb-ozet-kap .hb-bugun>.hb-satir:not(:has(.fa-trophy)){grid-column:span 2}
+.hb-ozet-kap .hb-bugun .kutu{grid-column:span 1;grid-row:span 2}
+.hb-ozet-kap .hb-bugun .seri-sayac{grid-column:span 1}
+.hb-ozet-kap .hb-bugun>.hb-satir:has(.fa-trophy){grid-column:span 1}
+.hb-ozet-kap .hb-bugun>.r2>[data-d]:not(.kutu):not(.hazir-serit){grid-column:1/-1}
+.hb-ozet-kap .hb-bugun .durum-serit{grid-column:1/-1}
+.hb-ek{display:contents}
+body:not(.ornek) .hb-ek{display:none !important}
+.hb-ek-kart{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;align-items:start;padding:16px !important;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;transition:background .2s}
+.hb-ek-kart:hover{background:rgba(255,255,255,.1)}
+.hb-ek-ik{grid-row:span 2;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.1);color:var(--marka-parlak-3,#87cce9)}
+.hb-ek-gv{display:flex;flex-direction:column;gap:3px;min-width:0}
+.hb-ek-gv small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.hb-ek-d{font-size:14.5px;color:#fff}.hb-ek-d b{font-size:17px}
+.hb-ek-a{font-size:12.5px;color:rgba(255,255,255,.7)}
+.hb-ek-git{grid-column:2;font-size:12.5px;font-weight:700;color:var(--marka-parlak-3,#87cce9);margin-top:6px}
+.hb-tarih{display:inline-block;margin-left:10px;font-size:13px;font-weight:500;color:rgba(255,255,255,.65)}
+@media(max-width:1024px){.hb-ozet-kap .hb-bugun{grid-template-columns:repeat(2,minmax(0,1fr))}.hb-ozet-kap .hb-bugun>.hb-satir:not(:has(.fa-trophy)){grid-column:1/-1}}
+@media(max-width:640px){.hb-ozet-kap .hb-bugun{grid-template-columns:minmax(0,1fr);padding:18px !important}.hb-ozet-kap .hb-bugun>*{grid-column:1/-1 !important;grid-row:auto !important}}
+
+/* ---- 53. Rota vitrini geçişleri: şehir göstergesi kayar, kart içeriği sırayla gelir, rota çizgisi kendini çizer ---- */
+.rv-sehir{position:relative}
+.rv-sehir button{position:relative;z-index:1;transition:color .25s}
+.rv-sehir button.on{background:transparent !important;border-color:transparent !important}
+.rv-gosterge{position:absolute;left:0;top:0;z-index:0;border-radius:999px;background:var(--marka,#0093d0);transition:transform .35s cubic-bezier(.2,.8,.2,1),width .35s,height .35s;pointer-events:none}
+#rvKart.rv-cik>*{opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s}
+#rvKart.rv-gir>*{animation:rvGir .45s cubic-bezier(.2,.8,.2,1) both}
+#rvKart.rv-gir>*:nth-child(2){animation-delay:.05s}#rvKart.rv-gir>*:nth-child(3){animation-delay:.1s}#rvKart.rv-gir>*:nth-child(4){animation-delay:.15s}#rvKart.rv-gir>*:nth-child(5){animation-delay:.2s}#rvKart.rv-gir>*:nth-child(6){animation-delay:.25s}
+#rvKart .rv-kart-filigran{animation:rvKay .6s cubic-bezier(.2,.8,.2,1) both}
+#rvKart.rv-gir .rv-kart-cizgi svg{animation:rvCiz 1s .1s cubic-bezier(.4,0,.2,1) both}
+@keyframes rvGir{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes rvKay{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes rvCiz{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.rv-akt a span{transition:transform .2s}
+.rv-akt a:hover span{transform:scale(1.08)}
+/* sayfalar arası geçiş (destekleyen tarayıcılarda): kısa solma */
+@media(prefers-reduced-motion:reduce){.rv-gosterge,#rvKart.rv-cik>*{transition:none}#rvKart.rv-gir>*,#rvKart .rv-kart-filigran,#rvKart .rv-kart-cizgi svg{animation:none}}
+/* sayfa geçişi: vitrin bağlantısına tıklanınca kısa solma, yeni sayfa yumuşak açılır (tarayıcı desteğinden bağımsız) */
+html.gecis-cik body{opacity:0;transition:opacity .22s ease}
+@keyframes sayfaGir{from{opacity:0}to{opacity:1}}
+html.gecis-gir body{animation:sayfaGir .32s ease both}
+@media(prefers-reduced-motion:reduce){html.gecis-cik body{transition:none}html.gecis-gir body{animation:none}}
+.dar-pane .fpx-sum{align-items:stretch !important;text-align:left !important;padding:24px 28px !important;grid-template-columns:none !important}
+.dar-pane .fpx-sum>*{margin-left:0 !important;max-width:none !important;width:auto !important}
+.dar-pane .fpx-sum .fpx-stats{justify-content:flex-start !important}
+#hafta-plani .sec-head>div{flex:none !important;height:auto !important;min-height:0 !important}
+#hafta-plani .sec-head{min-height:0 !important;height:auto !important}
+[data-pane="taleplerim"] .hesap-kolonu>.kart{max-width:none !important;width:100% !important}
+body.ornek .hb-ozet-kap .hb-ek{display:contents !important}
+.hb-ozet-kap .hb-bugun{background:var(--marka-koyu-zemin,#1f1d18) !important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hb-ozet-kap .hb-bugun .seri-sayac .ornek-veri,.hb-ozet-kap .hb-bugun .seri-sayac .yalniz-ornek:has(.ornek-veri){display:none !important}
+.hb-ozet-kap .hb-bugun .dl-head .ornek-veri{display:inline-flex !important}
+
+/* ---- 54. Antrenman oluşturucu · vücut modeli kartı: DadaFit sitesindeki gibi gövde ve etiket ortalı, büyük gövde ---- */
+.wg-opt.govde{flex-direction:column !important;align-items:center !important;justify-content:center;text-align:center !important;padding:44px 20px 36px !important;gap:18px !important}
+.wg-opt.govde .wg-govde{max-width:230px;margin-inline:auto}
+.wg-opt.govde .txt{width:100%;text-align:center}
+.wg-opt.govde b{font-size:17px}
+.wg-opt.govde small{font-size:14px}
+@media(max-width:640px){.wg-opt.govde{padding:24px 12px 20px !important}.wg-opt.govde .wg-govde{max-width:140px}}
+
+/* =====================  REVİZE 36  ===================== */
+/* ---- 55. Set takibi: punto bir kademe küçük, değerler ortalı, kutular aynı yükseklik ---- */
+.ed-set-row{padding:8px 2px !important;align-items:center !important}
+.ed-alan input{min-height:42px !important;font-size:15px !important;padding:0 4px 12px !important}
+.ed-alan small{font-size:9.5px !important;bottom:4px}
+.ed-set-row .ed-rpe{min-height:42px !important;font-size:14px !important;text-align:center !important;text-align-last:center;padding:0 18px 0 8px !important}
+.ed-set-check{width:44px !important;height:42px !important}
+.ed-set-no{width:26px !important;height:26px !important;font-size:12px !important}
+@media(max-width:400px){.ed-set-check{height:44px !important}}
+
+/* ---- 56. Fit Testi · Test künyesi: etiket başlıkları ikincil, kart başlığı sayfa kademesinde ---- */
+.ft-side-card .ft-fact .tx>h3{font-size:11.5px !important;line-height:1.3 !important;letter-spacing:.06em !important;font-weight:700 !important;color:var(--muted) !important;margin:0 0 4px !important;text-transform:uppercase}
+.ft-side-card .ft-fact .tx>b{font-size:15px !important}
+.ft-side-card .ft-fact .tx>small,.ft-side-card .ft-eq li{font-size:13px !important}
+.ft-side-card .ft-side-h h2{font-size:18px !important;margin:0 !important}
+.ft-side-card .ft-fact>i{width:36px !important;height:36px !important;font-size:14px !important}
+
+/* ---- 57. Çözüm Merkezi: durum süzgeci talep kartına birleşik sekme şeridi (üst sayfa menüsünden bağımsız), geçiş animasyonlu ---- */
+#tkFilter.kart-seridi{display:flex !important;justify-content:flex-start !important;gap:2px !important;margin:0 !important;padding:0 20px !important;border:0 !important;border-bottom:1px solid var(--line) !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;overflow-x:auto;scrollbar-width:none;width:auto !important;max-width:none !important}
+#tkFilter.kart-seridi::-webkit-scrollbar{display:none}
+#tkFilter.kart-seridi .sekme{position:relative;display:inline-flex !important;align-items:center;gap:8px;min-height:48px;padding:0 14px !important;border:0 !important;border-radius:0 !important;background:transparent !important;color:var(--slate-2) !important;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:none !important}
+#tkFilter.kart-seridi .sekme::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;border-radius:0;background:var(--fit,var(--tomato));transform:scaleX(0);transition:transform .25s cubic-bezier(.2,.8,.2,1);display:block !important}
+#tkFilter.kart-seridi .sekme.aktif{color:var(--slate) !important}
+#tkFilter.kart-seridi .sekme.aktif::after{transform:scaleX(1)}
+#tkFilter.kart-seridi .sekme-sayi{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--bg);font-size:11.5px;font-weight:700;color:var(--slate-2)}
+#tkFilter.kart-seridi .sekme.aktif .sekme-sayi{background:var(--fit,var(--tomato));color:#fff}
+.kart-govde.tk-gec{animation:tkGec .3s ease both}
+@keyframes tkGec{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.kart-govde.tk-gec{animation:none}#tkFilter.kart-seridi .sekme::after{transition:none}}
+@media(max-width:1024px){#tkFilter.kart-seridi .sekme{min-height:48px}}
+
+/* ---- 58. Ana sayfa · Şehir Ligi (Revize 36): görselli kürsü + haftalık grafik + üye katkı şeridi ---- */
+.sl36{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.sl-kursu2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;min-height:340px}
+.sl-kart{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(180deg,var(--marka,#0093d0),var(--marka-koyu-zemin,#1f1d18));color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;min-height:240px;transform:translateY(24px);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s}
+.sl-kart.s1{min-height:330px}.sl-kart.s2{min-height:280px}
+.sl-gor .sl-kart{transform:none;opacity:1}.sl-gor .sl-kart.s2{transition-delay:.12s}.sl-gor .sl-kart.s3{transition-delay:.24s}
+.sl-foto{position:absolute;inset:0;background:center/cover no-repeat;opacity:.55;filter:saturate(.9)}
+.sl-kart::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,30,45,.05) 20%,rgba(15,30,45,.85) 100%)}
+.sl-siluet{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;fill:rgba(255,255,255,.12);z-index:1}
+.sl-kart .sl-madalya{position:absolute;top:14px;left:14px;z-index:2;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-weight:800;color:#1f1d18;background:#f1c94b;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.sl-kart.s2 .sl-madalya{background:#d5dbe0}.sl-kart.s3 .sl-madalya{background:#d4a27a}
+.sl-kart-alt{position:relative;z-index:2;display:flex;flex-direction:column;gap:2px}
+.sl-kart-alt>b{font-size:18px}.sl-kart.s1 .sl-kart-alt>b{font-size:22px}
+.sl-kart-alt span{font-size:13px;color:rgba(255,255,255,.85)}.sl-kart-alt span b{font-size:20px;color:#fff;font-variant-numeric:tabular-nums}
+.sl-kart-alt small{opacity:.75}
+.sl-grafik{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;background:var(--paper);padding:20px 22px;box-shadow:var(--golge-sm)}
+.sl-g-bas{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sl-g-bas b{font-size:15px}.sl-g-bas span{font-size:12px;color:var(--muted)}
+.sl-g-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}
+.sl-g-liste li{display:grid;grid-template-columns:22px 104px minmax(0,1fr) 40px;align-items:center;gap:10px;min-height:40px}
+.sl-no{font-weight:800;color:var(--muted);text-align:center}
+.sl-ad{font-size:14px;font-weight:700;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-ad small{margin-left:4px;padding:1px 6px;border-radius:99px;background:var(--tomato-tint);color:var(--tomato-deep,var(--tomato));font-size:10px}
+.sl-cubuk2{display:block;height:26px;border-radius:99px;background:var(--bg);overflow:hidden}
+.sl-cubuk2 i{display:flex;align-items:center;justify-content:flex-end;height:100%;width:0;padding-right:10px;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--fit,var(--tomato)) 55%,#fff),var(--fit,var(--tomato)));color:#fff;font-style:normal;font-size:12px;font-weight:700;white-space:nowrap;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.sl-gor .sl-cubuk2 i{width:calc(var(--w) * 1%)}
+.sl-g-liste li.ben .sl-cubuk2 i{background:linear-gradient(90deg,#f6b26b,#e8833a)}
+.sl-g-liste li.ben .sl-no{color:#e8833a}
+.sl-trend{font-size:11.5px;font-weight:800;text-align:right}.sl-trend.yukari{color:#2f9e6b}.sl-trend.asagi{color:#d0583a}.sl-trend.ayni{color:var(--muted)}
+.sl-katki{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--tomato-tint);font-size:13px;color:var(--slate)}
+.sl-katki i{color:var(--tomato)}.sl-katki span{flex:1;min-width:0}
+.sl-katki a{font-weight:700;color:var(--tomato-deep,var(--tomato));white-space:nowrap;text-decoration:none}
+body:not(.is-auth) .sl-katki{display:none !important}
+@media(prefers-reduced-motion:reduce){.sl-kart,.sl-cubuk2 i{transition:none}}
+@media(max-width:1024px){.sl36{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.sl-kursu2{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;min-height:0;gap:10px;padding-bottom:4px;scrollbar-width:none}.sl-kursu2::-webkit-scrollbar{display:none}.sl-kart{flex:0 0 72%;scroll-snap-align:start;min-height:220px !important}.sl-g-liste li{grid-template-columns:20px 84px minmax(0,1fr) 30px;gap:8px}.sl-katki{flex-wrap:wrap}}
+
+/* ---- 59. Ana sayfa · Challenge geçiş bandı: içerik → topluluk bölümleri arasında, eşit nefes payı ---- */
+#challenge[data-gecis-bandi]{padding-top:64px !important;padding-bottom:64px !important}
+#challenge[data-gecis-bandi] .df-chal .ornek-veri+.ornek-veri,#challenge[data-gecis-bandi] .df-chal-side .ornek-veri{display:none}
+.sl-cubuk2 i{gap:3px}
+@media(max-width:640px){.sl-kart.s1{order:-1}.sl-ad small{display:none}.sl-g-liste li.ben .sl-ad{color:#e8833a}.sl-g-bas{flex-direction:column;gap:2px}}
+@media(max-width:400px){.ed-set-row .ed-rpe{padding:0 12px 0 0 !important;font-size:12.5px !important;background-position:right 2px center !important}}
