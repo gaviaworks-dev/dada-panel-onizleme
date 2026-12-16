@@ -106,5 +106,9 @@
 .frk-xy label{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-12);font-weight:var(--fw-kalin);color:var(--muted)}
 .frk-xy .finput{width:68px;min-height:34px;padding:4px 8px;font-variant-numeric:tabular-nums}
 .km-satir.frk-xy-sec{border-color:var(--slate);box-shadow:0 0 0 1px var(--slate) inset}
-@media(max-width:640px){.km-satir:has(.frk-xy){flex-wrap:wrap}.km-satir:has(.frk-xy) .km-yazi{flex-basis:calc(100% - 120px)}.frk-xy{margin-left:34px}}
+/* x / y kutuları her ekranda metnin altında ayrı satır: ürün adı sıkışmaz */
+.km-satir:has(.frk-xy){flex-wrap:wrap;row-gap:8px}
+.km-satir:has(.frk-xy) .frk-xy{order:10;flex-basis:100%;padding-left:34px}
+.km-satir:has(.frk-xy) .km-yazi small{white-space:normal}
 .frk-xy .finput{border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.frk-nokta-yan .km-satir.is-duzenle .km-yazi{grid-template-columns:1fr}

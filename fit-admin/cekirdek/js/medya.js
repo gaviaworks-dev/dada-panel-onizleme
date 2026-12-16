@@ -268,18 +268,22 @@
           var d = document.createElement('span'); d.className = 'frk-nokta frk-nokta-arti'; d.dataset.nid = 'n' + (++sayac);
           d.style.setProperty('--x', '50%'); d.style.setProperty('--y', '50%'); d.textContent = '0';
           fig.appendChild(d); hazirla(d); s.dataset.nid = d.dataset.nid;
-          if(!s.querySelector('.frk-no')){ var y = s.querySelector('.km-yazi'); if(y) y.insertAdjacentHTML('afterbegin', '<span class="frk-no"></span>'); }
           kutular(s); konum(d, 500, 500); sec(d.dataset.nid); kirlet();
         }
       });
       var canli = S.map(function(s){ return s.dataset.nid; });
       noktalar().forEach(function(d){ if(canli.indexOf(d.dataset.nid) < 0){ var tr = govde && bul(govde, d.dataset.nid); if(tr) tr.remove(); d.remove(); } });
+      var yaz = function(el, v){ if(el && el.textContent !== v) el.textContent = v; };
       S.forEach(function(s, i){
         var d = bul(fig, s.dataset.nid); if(!d) return;
-        var t = d.firstChild; if(t && t.nodeType === 3) t.nodeValue = String(i + 1); else d.insertBefore(document.createTextNode(String(i + 1)), d.firstChild);
-        var no = s.querySelector('.frk-no'); if(no) no.textContent = i + 1;
-        var tr = govde && bul(govde, s.dataset.nid); if(tr && tr.cells[0]){ var tn = tr.cells[0].querySelector('.frk-no'); if(tn) tn.textContent = i + 1; }
-        d.setAttribute('aria-label', 'Nokta ' + (i + 1) + ' · sürükleyin ya da ok tuşlarıyla taşıyın');
+        var n = String(i + 1), t = d.firstChild;
+        if(t && t.nodeType === 3){ if(t.nodeValue !== n) t.nodeValue = n; } else d.insertBefore(document.createTextNode(n), d.firstChild);
+        /* Numara rozeti satır düzenlenirken eklenmez (alan.js'nin girdi kutularını sıkıştırıyordu); "Tamam"dan sonra eklenir */
+        var y = s.querySelector('.km-yazi');
+        if(y && !y.querySelector('input,textarea,select') && !y.querySelector('.frk-no')) y.insertAdjacentHTML('afterbegin', '<span class="frk-no"></span>');
+        yaz(s.querySelector('.km-yazi .frk-no'), n);
+        var tr = govde && bul(govde, s.dataset.nid); if(tr && tr.cells[0]) yaz(tr.cells[0].querySelector('.frk-no'), n);
+        var al = 'Nokta ' + n + ' · sürükleyin ya da ok tuşlarıyla taşıyın'; if(d.getAttribute('aria-label') !== al) d.setAttribute('aria-label', al);
       });
     }
     /* İlk eşleme: sıra aynı (sunucu çıktısı) */
@@ -287,6 +291,7 @@
     N0.forEach(function(d, i){ var id = 'n' + (++sayac); d.dataset.nid = id; hazirla(d); if(S0[i]) S0[i].dataset.nid = id; if(T0[i]) T0[i].dataset.nid = id; });
     S0.forEach(function(s){ kutular(s); var d = bul(fig, s.dataset.nid); if(d){ var k = oku(d); konum(d, k.x, k.y, 'ilk'); } });
     esle();
-    if(liste && window.MutationObserver) new MutationObserver(function(){ esle(); }).observe(liste, { childList: true });
+    var bekle = 0;
+    if(liste && window.MutationObserver) new MutationObserver(function(){ if(bekle) return; bekle = requestAnimationFrame(function(){ bekle = 0; esle(); }); }).observe(liste, { childList: true, subtree: true });
   });
 })();
