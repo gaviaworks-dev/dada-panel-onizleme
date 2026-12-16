@@ -185,6 +185,92 @@ K['fit-anatomi']=m=>tel(m,`
       <div><div class="g" style="${bg('https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=400&q=70&auto=format&fit=crop')}"></div><b>Halat çekiş</b><small>Sırt · hazır</small></div></div></div>
   ${altnav(m,[['fa-sun','Bugün'],['fa-person-running','Hareketler',1],['FAB','fa-play','Başla'],['fa-clipboard-list','Programlarım'],['fa-user','Profil']])}`);
 
+
+/* ═════════ FIT ÖZELLİKLER (yalnız tasarım; arka uç/API değişmez) ═════════ */
+const FU=id=>`https://images.unsplash.com/photo-${id}?w=720&q=70&auto=format&fit=crop`;
+const F_BENCH=FU('1581009146145-b5ef050c2e1e'), F_SQUAT=FU('1574680096145-d05b474e2155'), F_GYM=FU('1534438327276-14e5300c3a48'), F_KOSU=FU('1476480862126-209bfaa8edc8');
+/* 1 · Geçmişteki benle yarış — giriş: egzersiz detayı */
+K['fx-egz-detay']=m=>tel(m,`
+  <div class="dt-hero"><div class="foto" style="${bg(F_BENCH)}"></div><div class="kaplama"></div></div>
+  <div class="ust-dugmeler"><span class="kare koyu">${fa('fa-arrow-left')}</span><span class="bosluk"></span><span class="kare koyu">${fa('fa-bookmark')}</span><span class="kare koyu">${fa('fa-share-nodes')}</span><span class="kare koyu">${fa('fa-bars')}</span></div>
+  <div class="dt-yazi"><span class="eyebrow">GÖĞÜS · DUMBBELL</span><h2>Dumbbell bench press</h2><div class="meta"><span>${fa('fa-signal')}Orta</span><span>${fa('fa-video')}Son kaydın var</span></div></div>
+  <div class="sayfa-kagit dt-kagit"><span class="tutamak"></span>
+    <div class="ozet-kart"><div><span>${fa('fa-layer-group')}Set</span><b>4</b></div><div><span>${fa('fa-repeat')}Tekrar</span><b>8–12</b></div><div><span>${fa('fa-stopwatch')}Dinlenme</span><b>90</b><small>sn</small></div></div>
+    <div class="oz-cip"><span>${fa('fa-circle')}Göğüs</span><span>${fa('fa-circle')}Ön omuz</span><span>${fa('fa-circle')}Triceps</span></div>
+    <div class="bulucu" style="padding:12px 14px"><span class="ik" style="width:44px;height:44px;font-size:17px">${fa('fa-clock-rotate-left')}</span><div><b style="font-size:15.5px">1 ay önceki kaydın: 16 kg × 10</b><small>14 Kasım · videolu kayıt · yarışa hazır</small></div>${fa('fa-chevron-right')}</div>
+    <div class="dt-sekme"><span class="on">Nasıl yapılır</span><span>Geçmişim</span><span>Benzerleri</span></div>
+  </div>
+  <div class="alt-cubuk"><div class="btn vurgu-cerceve" style="font-size:15px">${fa('fa-ghost')} Geçmişteki benle yarış</div><div class="btn ana" style="flex:0 0 120px">${fa('fa-play')} Başla</div></div>`,{acik:1});
+K['fx-yaris-kamera']=m=>tel(m,`<div class="koyu-ekran">
+  <div class="kam-foto" style="${bg(F_BENCH)}"></div><div class="kam-golge" style="${bg(F_BENCH)}"></div><div class="kam-cerceve"></div>
+  <div class="kam-ust"><span class="kare koyu">${fa('fa-xmark')}</span><span class="bosluk"></span>
+    <span class="kam-sec">${fa('fa-ghost','style="color:#7FD3F5"')} Gölge: <b>1 ay önceki sen</b> ${fa('fa-chevron-down','style="font-size:11px"')}</span>
+    <span class="kare koyu">${fa('fa-camera-rotate')}</span></div>
+  <div class="skor"><div><small>Sen · bugün</small><b>9</b></div><span class="vs">VS</span><div class="golge-k"><small>14 Kasım</small><b>7</b></div></div>
+  <div class="kam-alt">
+    <div class="kam-bilgi">${fa('fa-person-running','style="color:#7FD3F5"')}<span style="flex:0 0 auto">Gölgenin 2 tekrar önündesin</span><div class="cubuk"><em style="width:58%"></em><i style="width:75%;opacity:.85"></i></div></div>
+    <div class="kam-bilgi" style="font-size:13px">${fa('fa-user-group')}<span style="flex:1">Arkadaşının kaydını gölge yap</span><span class="avatar" style="width:28px;height:28px;font-size:12px;background:#E8913A">E</span><span class="avatar" style="width:28px;height:28px;font-size:12px;background:#6B5BD6">M</span><span class="avatar" style="width:28px;height:28px;font-size:12px;background:#3A9E6B">K</span></div>
+    <div class="kam-dugmeler"><span class="kare">${fa('fa-pause')}</span><div class="btn ana">${fa('fa-stop')} Seti bitir</div><span class="kare">${fa('fa-volume-high')}</span></div>
+  </div></div>`,{acik:1,evAcik:1});
+K['fx-yaris-paylas']=m=>tel(m,`
+  <div class="basit-ust"><span class="kare">${fa('fa-xmark')}</span><b>Yarışını paylaş</b><span class="bosluk"></span></div>
+  <div class="paylas-video">
+    <div style="${bg(F_BENCH)};filter:saturate(.9)"><span class="et">1 AY ÖNCE · 14 KASIM</span><span class="sk">7<small>tekrar · 16 kg</small></span></div>
+    <div style="${bg(F_BENCH)};background-position:60% center"><span class="et" style="background:var(--m)">BUGÜN</span><span class="sk">9<small>tekrar · 18 kg</small></span></div>
+    <span class="oynat">${fa('fa-play')}</span><span class="marka">${wm(m,14)}</span>
+  </div>
+  <div class="paylas-ozet"><div><b>Dumbbell bench press</b><div style="font-size:13px;color:var(--slate);margin-top:3px">Tek video · 0:24 · iki hâl yan yana</div></div><span class="fark">+2 tekrar · +2 kg</span></div>
+  <div class="paylas-hedef"><div><span><i class="fa-brands fa-instagram"></i></span>Hikâye</div><div><span><i class="fa-brands fa-whatsapp"></i></span>WhatsApp</div><div><span>${fa('fa-user-group')}</span>Arkadaşlar</div><div><span>${fa('fa-download')}</span>Kaydet</div></div>
+  <div class="alt-cubuk"><div class="btn">Tekrar yarış</div><div class="btn ana">${fa('fa-share-nodes')} Paylaş</div></div>`);
+
+/* 2 · Sayım sesi — giriş: antrenman başlamadan önce; profil: Tezahürat bırak */
+const dalga=n=>`<span class="dalga">${Array.from({length:n},(_,i)=>`<i style="height:${6+Math.round(12*Math.abs(Math.sin(i*1.7)))}px"></i>`).join('')}</span>`;
+K['fx-sayim-sesi']=m=>tel(m,`
+  <div class="basit-ust"><span class="kare">${fa('fa-arrow-left')}</span><div><b>Sayım sesi</b><div style="font-size:13px;color:var(--slate)">Üst Vücut Kuvvet · başlamadan önce</div></div><span class="bosluk"></span></div>
+  <div class="ses-govde">
+    <h3>Ses</h3>
+    <div class="ses"><span class="ik">${fa('fa-volume-high')}</span><div class="yazi"><b>Varsayılan</b><small>Dada Fit sayım sesi</small></div><span class="dinle">${fa('fa-play')}</span><span class="sec"></span></div>
+    <h3>Sporcu ve antrenör paketleri <span class="etiket">SPONSORLU</span></h3>
+    <div class="ses on"><span class="logo-k">M</span><div class="yazi"><b>Sporcu ses paketi</b><small>“Son 3, bırakma!” · Markanız sunar</small></div><span class="dinle">${fa('fa-play')}</span><span class="sec">${fa('fa-check')}</span></div>
+    <div class="ses"><span class="logo-k" style="background:var(--m-derin)">M</span><div class="yazi"><b>Antrenör ses paketi</b><small>“Nefes ver, kalk!” · Markanız sunar</small></div><span class="dinle">${fa('fa-play')}</span><span class="sec"></span></div>
+    <h3>Arkadaş tezahüratları</h3>
+    <div class="ses"><span class="avatar" style="background:#E8913A">E</span><div class="yazi"><b>Ece · 5 sn</b>${dalga(26)}</div><span class="anahtar on"></span></div>
+    <div class="ses"><span class="avatar" style="background:#6B5BD6">M</span><div class="yazi"><b>Mert · 5 sn</b>${dalga(26)}</div><span class="anahtar on"></span></div>
+    <div style="font-size:13px;color:var(--slate);line-height:1.4">${fa('fa-circle-info','style="color:var(--m-derin)"')} Tezahüratlar her setin son iki tekrarında çalar.</div>
+  </div>
+  <div class="alt-cubuk"><div class="btn" style="flex:0 0 120px">Atla</div><div class="btn ana">${fa('fa-play')} Antrenmana başla</div></div>`);
+K['fx-tezahurat']=m=>tel(m,`
+  <div class="basit-ust"><span class="kare">${fa('fa-arrow-left')}</span><b>Tezahürat bırak</b><span class="bosluk"></span></div>
+  <div class="tz-kart"><span class="avatar" style="background:#E8913A">E</span><div style="flex:1"><b style="font-size:16px">Ece Arslan</b><div style="font-size:13.5px;color:var(--slate);margin-top:3px">Bugün 19.30 · Bacak günü</div></div><span class="etiket">ARKADAŞ</span></div>
+  <div class="tz-kayit"><div class="sure">0:03 <small>/ 0:05</small></div>
+    <div class="buyuk-dalga">${Array.from({length:34},(_,i)=>`<i class="${i>20?'bos':''}" style="height:${10+Math.round(50*Math.abs(Math.sin(i*1.3)))}px"></i>`).join('')}</div>
+    <span class="kaydet">${fa('fa-microphone')}</span>
+    <p>5 saniyelik kaydın, Ece’nin setlerindeki son tekrarlarda çalar. Gönderilmeden önce dinleyebilirsin.</p></div>
+  <div class="alt-cubuk"><div class="btn">${fa('fa-rotate-left')} Yeniden</div><div class="btn ana">${fa('fa-paper-plane')} Gönder</div></div>`);
+
+/* 3 · Sporcular şu an ne dinliyor — giriş: ana sayfa */
+const SERVIS=`<span class="mz-ac"><span><i class="fa-brands fa-spotify" style="color:#1DB954"></i></span><span><i class="fa-brands fa-youtube" style="color:#FF0000"></i></span><span><i class="fa-brands fa-apple"></i></span></span>`;
+const gomme=(r1,r2,t)=>`<span class="gomme" style="background:linear-gradient(135deg,${r1},${r2})"><i class="fa-solid fa-music n"></i>${t||''}</span>`;
+K['fx-ana-muzik']=m=>K['ana-fit'](m).replace(/<div class="bg-ara ara">[\s\S]*?<\/div>\s*<div class="ipucu">[\s\S]*?<\/div>/,
+  `<div class="mz-giris vurgu-cerceve">${gomme('#0093D0','#211E16')}<div style="flex:1"><b>Sporcular şu an ne dinliyor</b><small>Bu hafta en çok antrenman yapılan şarkılar</small></div>${fa('fa-chevron-right')}</div>`);
+K['fx-muzik']=m=>{const S=[['#3A2A6B','#D64B7A','Demir Ritim','Kuzey Hattı','4.812'],['#0F5C4A','#7ED957','Son Set','Gece Koşucuları','3.977'],['#7A2E12','#F5A623','Yüksek Nabız','Mavi Bant','3.106'],['#1D3B70','#43C6F1','Rekor Günü (albüm)','Atlas','2.540']];
+  return tel(m,`
+  <div class="mz-hero"><div class="foto" style="${bg(F_GYM)}"></div></div>
+  <div class="ust-dugmeler"><span class="kare koyu">${fa('fa-arrow-left')}</span><span class="bosluk"></span><span class="kare koyu">${fa('fa-bars')}</span></div>
+  <div class="mz-yazi"><span class="eyebrow">BU HAFTA DADA FIT’TE</span><h2>Sporcular şu an ne dinliyor</h2><small>18.420 antrenmanda çalınan şarkılar</small></div>
+  <div class="sayfa-kagit mz-kagit">
+    <div class="seg" style="padding:3px"><span class="on" style="height:38px">Şarkılar</span><span style="height:38px">Albümler</span></div>
+    ${S.map((x,i)=>`<div class="mz-satir"><span class="sira-no">${i+1}</span>${gomme(x[0],x[1])}<div class="yazi"><b>${x[2]}</b><small>${x[3]}</small><em>${fa('fa-dumbbell')} ${x[4]} kişi bununla çalıştı</em></div>${SERVIS}</div>`).join('')}
+    <h3 style="margin:6px 0 0;font-size:17px;font-weight:800">Sana özel listeler</h3>
+    <div class="mz-listeler">
+      <div class="mz-liste" style="background:linear-gradient(160deg,#00628A,#0093D0)"><b>Bacak günü</b><small>32 şarkı</small></div>
+      <div class="mz-liste" style="background:linear-gradient(160deg,#0F5C4A,#3A9E6B)"><b>Koşu</b><small>170+ bpm</small></div>
+      <div class="mz-liste" style="background:linear-gradient(160deg,#7A2E12,#E8913A)"><b>Rekor</b><small>Son set için</small></div>
+      <div class="mz-liste" style="background:linear-gradient(160deg,#211E16,#56514A)"><b>Senin temponda</b><small>Benzer performans</small></div>
+      <div class="mz-liste" style="background:linear-gradient(160deg,#111,#3a3a3a)"><span class="sp">SPONSORLU</span><b>Markanız</b><small>Reklam alanı</small></div>
+    </div>
+  </div>`,{acik:1});};
+
 /* ═════════ Basım ═════════ */
 const ADLAR={fit:'Fit',gastro:'Gastro',gourmet:'Gourmet',diyet:'Diyet'};
 function bas(el){
@@ -192,6 +278,7 @@ function bas(el){
   const sira=yalniz?yalniz.split(','):SIRA;
   el.innerHTML=sira.map(k=>{const m=M[k];let a='';
     if(alt){a=alt.split('.').reduce((o,p)=>o&&o[p],m)||'';}
+    if(el.dataset.etiket){a=el.dataset.etiket;}
     return `<div class="tel-kutu"><div class="tel-ad"><i class="nokta" style="background:${m.renk}"></i>${ADLAR[k]}${a?` <span>· ${a}</span>`:''}</div>${K[kok](m)}</div>`;}).join('');
   if(kok==='splash'){el.querySelectorAll('.sp').forEach(s=>s.classList.add('oynat'));}
 }
