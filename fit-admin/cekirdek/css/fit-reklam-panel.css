@@ -2,9 +2,9 @@
    Yalnız modüle özgü parçalar: bölüm gezintisi, tür rozeti, tür seçim kartları, kombin noktası önizlemesi ve nokta tipi, marka rengi.
    Ölçü kuralı: rozet 6px, düğme ve denetim 10px, kart 14px; hap ya da yuvarlak düğme yok. Renk tema değişkenlerinden. */
 
-/* ---- bölüm gezintisi: 14 sekme satıra sığmazsa alt satıra iner (Diğer menüsüne girmez: sekmeler bağlantıdır) ---- */
+/* ---- bölüm gezintisi: tek satır, sığmayan sekmeler yatay kaydırılır (16.12.2026 · "Tek satır slider olacak"); masaüstü ve telefonda aynı ---- */
 .frk-bolum-kap{margin:0 0 4px;min-width:0}
-.sa-form-tabs.frk-bolumler{flex-wrap:wrap;padding:0;row-gap:0}
+.sa-form-tabs.frk-bolumler{flex-wrap:nowrap;padding:0}
 .frk-bolumler .sa-form-tab{padding:12px 12px 10px;text-decoration:none}
 .frk-bolumler .sa-form-tab .ch-cnt{font-size:var(--fs-11);font-weight:var(--fw-kalin);color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;line-height:1.4}
 .frk-bolum-sec{display:none;position:relative}
@@ -14,8 +14,6 @@
 .frk-bolum-menu a{display:flex;align-items:center;gap:10px;text-decoration:none}
 .frk-bolum-menu a.is-sec{font-weight:var(--fw-kalin);color:var(--slate)}
 @media(max-width:640px){
-  .frk-bolumler{display:none}
-  .frk-bolum-sec{display:block}
   .frk-bolum-menu{left:0;right:0;min-width:0}
 }
 
@@ -24,22 +22,22 @@
 .frk-tur i{font-size:var(--fs-11)}
 .frk-tur-standart{background:var(--paper);color:var(--slate-2);border-color:var(--line)}
 .frk-tur-native{background:rgba(var(--acc-rgb),.10);color:var(--acc-ink);border-color:rgba(var(--acc-rgb),.28)}
-.frk-tur-creative{background:var(--slate);color:var(--paper)}
+.frk-tur-creative,.frk-tur-creative i{background:#1f2937;color:#fff!important;border-color:#1f2937}
 .frk-turler{display:inline-flex;flex-wrap:wrap;gap:4px}
 .frk-kod{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:var(--fs-12);font-weight:var(--fw-kalin);color:var(--slate);letter-spacing:.01em}
 
 /* ---- marka rengi kutusu ---- */
 .frk-renk{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.12);vertical-align:-2px;margin-right:6px;flex:none}
-.frk-renk[data-marka="velora"]{background:#E0485A}
-.frk-renk[data-marka="runsen"]{background:#F26B1D}
-.frk-renk[data-marka="nutrifit"]{background:#1F8A4C}
-.frk-renk[data-marka="wearix"]{background:#1B2330}
-.frk-renk[data-marka="hydro"]{background:#1565C0}
-.frk-renk[data-marka="termofit"]{background:#C0392B}
-.frk-renk[data-marka="bodyclub"]{background:#F2B705}
-.frk-renk[data-marka="movewell"]{background:#00897B}
-.frk-renk[data-marka="vitalis"]{background:#6A3FA0}
 .frk-renk[data-marka="nike"]{background:#111111}
+.frk-renk[data-marka="decathlon"]{background:#3643BA}
+.frk-renk[data-marka="macfit"]{background:#DF1D2F}
+.frk-renk[data-marka="asics"]{background:#001E62}
+.frk-renk[data-marka="proteinocean"]{background:#1A1A1A}
+.frk-renk[data-marka="garmin"]{background:#0A0A0A}
+.frk-renk[data-marka="erikli"]{background:#0067B1}
+.frk-renk[data-marka="bauerfeind"]{background:#00539F}
+.frk-renk[data-marka="therabody"]{background:#111111}
+.frk-renk[data-marka="solgar"]{background:#7A5C1E}
 
 /* ---- kreatif formu: tür seçimi (üç kart) ve creative çeşidi ---- */
 .frk-tur-sec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -91,3 +89,22 @@
 .frk-sayfa-butce{display:flex;flex-wrap:wrap;gap:6px}
 .frk-iki-kart{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
 @media(max-width:1024px){.frk-iki-kart{grid-template-columns:minmax(0,1fr)}}
+/* 16.12.2026 · Gastro alt sekmeleri (Reklam verenler | Sektörler | Arşiv · Bölüm sponsorlukları | Kanal markaları ve komisyon defteri) */
+.frk-alt-sekme{display:flex;flex-wrap:nowrap;gap:8px;margin:-4px 0 18px;overflow-x:auto;scrollbar-width:none}.frk-alt-sekme::-webkit-scrollbar{display:none}.frk-alt-sekme>*{flex:none}
+.frk-alt-sekme .chip{text-decoration:none}
+/* Kampanyalar: ad sütunu sıkışmaz (Pages'te 32 px'e düşüyordu). Gastro'daki gibi Yerleşim ve Gösterim dar ekranda varsayılan gizli */
+.ptable th.kb-ana,.ptable td.kb-ana{min-width:200px}
+@media (max-width:1679px){.ptable th.frk-genis,.ptable td.frk-genis{display:none}}
+
+/* ---- kombin noktası sürükle-bırak (medya.js) · 16.12.2026 ---- */
+.frk-nokta[role=slider]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.frk-nokta[role=slider]:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px var(--slate)}
+.frk-nokta.is-surukle{cursor:grabbing;z-index:6;transform:translate(-50%,-50%) scale(1.12);box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.frk-nokta-gorsel.is-surukle{cursor:grabbing}
+.frk-nokta-gorsel.is-surukle img{pointer-events:none}
+.frk-xy{display:inline-flex;gap:6px;flex:none}
+.frk-xy label{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-12);font-weight:var(--fw-kalin);color:var(--muted)}
+.frk-xy .finput{width:68px;min-height:34px;padding:4px 8px;font-variant-numeric:tabular-nums}
+.km-satir.frk-xy-sec{border-color:var(--slate);box-shadow:0 0 0 1px var(--slate) inset}
+@media(max-width:640px){.km-satir:has(.frk-xy){flex-wrap:wrap}.km-satir:has(.frk-xy) .km-yazi{flex-basis:calc(100% - 120px)}.frk-xy{margin-left:34px}}
+.frk-xy .finput{border:1px solid var(--line);border-radius:10px;background:var(--paper)}

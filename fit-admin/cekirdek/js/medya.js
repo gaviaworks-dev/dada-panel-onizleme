@@ -140,7 +140,7 @@
     var CEV = /başlık|^ad$|adı$|^ad |açıklama|özet|metin|içerik|uyarı|ipucu|talimat|^not|soru|yanıt|slogan|tanıtım|hakkında|nasıl|alt yazı|altyazı|anahtar kelime/i;
     function etiket(el){ var r = el.closest('.frow'); var l = r && r.querySelector('label, .flabel'); return l ? l.textContent.replace(/\s+/g, ' ').trim() : ''; }
     var A = [];
-    her('#pDetay input.finput[type=text], #pDetay textarea.ftext, #pDetay .ke-alan, #pSeo input.finput[type=text], #pSeo textarea.ftext', function(el){
+    her(form.hasAttribute && form.hasAttribute('data-dil-her-panel') ? '.sa-form-panel input.finput[type=text], .sa-form-panel textarea.ftext' : '#pDetay input.finput[type=text], #pDetay textarea.ftext, #pDetay .ke-alan, #pSeo input.finput[type=text], #pSeo textarea.ftext', function(el){
       if (el.id === 'sSlug' || el.closest('.kb-cip-girdi, .slug-row, section[data-liste]') || el.hasAttribute('data-fm-url') || el.readOnly) return;
       if (!el.classList.contains('ke-alan') && !CEV.test(etiket(el))) return;
       A.push(el); el.setAttribute('data-cevrilir', '');
@@ -177,5 +177,116 @@
       else if (is === 'temizle') { D[d] = A.map(function(){ return ''; }); YAYIN[d] = false; if (d === akt) { kilit = true; A.forEach(function(el){ yaz(el, ''); }); kilit = false; } ciz(); bildir(ad + ' çevirisi temizlendi'); }
     });
     ciz();
+  });
+})();
+
+/* ---------------- Kombin noktaları: önizlemede sürükle-bırak (16.12.2026) ----------------
+   Beyar: "Bu dotları şey üzerinde sürükleyip bırakamıyor muyuz? Onlar önemli."
+   Nokta fare, dokunma ya da klavyeyle (ok tuşları ±10, Shift ±50) taşınır; konum binde (0–1000) yazılır.
+   Önizleme ↔ liste iki yönlü: sürükleyince listedeki x / y kutuları, satır özeti ve nokta tablosu anında güncellenir;
+   kutuya yazınca nokta yer değiştirir. Her değişiklik formu "Kaydedilmemiş değişiklikler var" durumuna alır.
+   "Nokta ekle" ile gelen satıra ortada yeni nokta açılır; silinen satırın noktası kalkar; sıralama değişince numaralar yenilenir. */
+(function(){
+  var sinir = function(v){ v = Math.round(+v || 0); return v < 0 ? 0 : v > 1000 ? 1000 : v; };
+  document.querySelectorAll('.frk-nokta-gorsel').forEach(function(fig){
+    var duzen = fig.closest('.frk-nokta-duzen') || fig.parentNode;
+    var bol = fig.closest('.frk-etk-kombin') || duzen;
+    var liste = duzen.querySelector('.kb-madde[data-satir-liste]');
+    var govde = bol.querySelector('.frk-alt-tablo tbody');
+    var F = fig.closest('[data-form]');
+    var sayac = 0;
+    function kirlet(){ if(F) F.dispatchEvent(new CustomEvent('kb-secim', { bubbles: true })); }
+    function noktalar(){ return [].slice.call(fig.querySelectorAll('.frk-nokta')); }
+    function satirlar(){ return liste ? [].slice.call(liste.querySelectorAll(':scope > .km-satir')) : []; }
+    function oku(d){ return { x: sinir(parseFloat(d.style.getPropertyValue('--x')) * 10), y: sinir(parseFloat(d.style.getPropertyValue('--y')) * 10) }; }
+    function bul(sec, nid){ return sec.querySelector('[data-nid="' + nid + '"]'); }
+    function hazirla(d){
+      d.setAttribute('tabindex', '0'); d.setAttribute('role', 'slider');
+      d.setAttribute('aria-valuemin', '0'); d.setAttribute('aria-valuemax', '1000');
+      d.addEventListener('pointerdown', basla); d.addEventListener('keydown', tus);
+    }
+    function kutular(s){
+      if(!s || s.querySelector('.frk-xy')) return;
+      var k = document.createElement('span'); k.className = 'frk-xy';
+      k.innerHTML = '<label><span>x</span><input class="finput" type="number" inputmode="numeric" min="0" max="1000" step="1" data-nx aria-label="Yatay konum (binde)"></label>'
+                  + '<label><span>y</span><input class="finput" type="number" inputmode="numeric" min="0" max="1000" step="1" data-ny aria-label="Dikey konum (binde)"></label>';
+      var y = s.querySelector('.km-yazi'); (y ? y.after(k) : s.appendChild(k));
+      k.addEventListener('input', function(){
+        var d = bul(fig, s.dataset.nid); if(!d) return;
+        konum(d, sinir(k.querySelector('[data-nx]').value), sinir(k.querySelector('[data-ny]').value), 'kutu');
+      });
+      k.addEventListener('focusin', function(){ sec(s.dataset.nid); });
+    }
+    /* Konumu her yere yazar: nokta, aria, satır kutuları, satır özeti, tablo hücresi */
+    function konum(d, x, y, kaynak){
+      d.style.setProperty('--x', (x / 10) + '%'); d.style.setProperty('--y', (y / 10) + '%');
+      d.setAttribute('aria-valuenow', x); d.setAttribute('aria-valuetext', 'x ' + x + ' / y ' + y + ' (binde)');
+      var s = liste && bul(liste, d.dataset.nid);
+      if(s){
+        if(kaynak !== 'kutu'){ var nx = s.querySelector('[data-nx]'), ny = s.querySelector('[data-ny]'); if(nx){ nx.value = x; ny.value = y; } }
+        var sm = s.querySelector('.km-yazi small'); if(sm && /x \d+ \/ y \d+/.test(sm.textContent)) sm.textContent = sm.textContent.replace(/x \d+ \/ y \d+/, 'x ' + x + ' / y ' + y);
+      }
+      var tr = govde && bul(govde, d.dataset.nid);
+      if(tr && tr.cells[4]) tr.cells[4].textContent = x + ' / ' + y;
+    }
+    function sec(nid){
+      noktalar().forEach(function(d){ d.classList.toggle('is-sec', d.dataset.nid === nid); });
+      satirlar().forEach(function(s){ s.classList.toggle('frk-xy-sec', s.dataset.nid === nid); });
+    }
+    var tut = null;
+    function basla(e){
+      if(e.button > 0) return;
+      e.preventDefault();
+      var d = e.currentTarget; tut = { d: d, id: e.pointerId, oynadi: false };
+      d.setPointerCapture(e.pointerId); d.classList.add('is-surukle'); fig.classList.add('is-surukle'); sec(d.dataset.nid);
+      d.addEventListener('pointermove', oyna); d.addEventListener('pointerup', birak); d.addEventListener('pointercancel', birak);
+    }
+    function oyna(e){
+      if(!tut || e.pointerId !== tut.id) return;
+      var r = fig.getBoundingClientRect();
+      konum(tut.d, sinir((e.clientX - r.left) / r.width * 1000), sinir((e.clientY - r.top) / r.height * 1000));
+      tut.oynadi = true;
+    }
+    function birak(e){
+      if(!tut) return;
+      var d = tut.d; d.classList.remove('is-surukle'); fig.classList.remove('is-surukle');
+      d.removeEventListener('pointermove', oyna); d.removeEventListener('pointerup', birak); d.removeEventListener('pointercancel', birak);
+      if(tut.oynadi) kirlet();
+      tut = null;
+    }
+    function tus(e){
+      var adim = e.shiftKey ? 50 : 10, dx = { ArrowLeft: -adim, ArrowRight: adim }[e.key] || 0, dy = { ArrowUp: -adim, ArrowDown: adim }[e.key] || 0;
+      if(!dx && !dy) return;
+      e.preventDefault();
+      var d = e.currentTarget, k = oku(d); konum(d, sinir(k.x + dx), sinir(k.y + dy)); sec(d.dataset.nid); kirlet();
+    }
+    /* Satır ↔ nokta eşlemesi; ekle / sil / sırala sonrası numaralar */
+    function esle(){
+      var S = satirlar(), N = noktalar();
+      S.forEach(function(s){
+        if(!s.dataset.nid){
+          var d = document.createElement('span'); d.className = 'frk-nokta frk-nokta-arti'; d.dataset.nid = 'n' + (++sayac);
+          d.style.setProperty('--x', '50%'); d.style.setProperty('--y', '50%'); d.textContent = '0';
+          fig.appendChild(d); hazirla(d); s.dataset.nid = d.dataset.nid;
+          if(!s.querySelector('.frk-no')){ var y = s.querySelector('.km-yazi'); if(y) y.insertAdjacentHTML('afterbegin', '<span class="frk-no"></span>'); }
+          kutular(s); konum(d, 500, 500); sec(d.dataset.nid); kirlet();
+        }
+      });
+      var canli = S.map(function(s){ return s.dataset.nid; });
+      noktalar().forEach(function(d){ if(canli.indexOf(d.dataset.nid) < 0){ var tr = govde && bul(govde, d.dataset.nid); if(tr) tr.remove(); d.remove(); } });
+      S.forEach(function(s, i){
+        var d = bul(fig, s.dataset.nid); if(!d) return;
+        var t = d.firstChild; if(t && t.nodeType === 3) t.nodeValue = String(i + 1); else d.insertBefore(document.createTextNode(String(i + 1)), d.firstChild);
+        var no = s.querySelector('.frk-no'); if(no) no.textContent = i + 1;
+        var tr = govde && bul(govde, s.dataset.nid); if(tr && tr.cells[0]){ var tn = tr.cells[0].querySelector('.frk-no'); if(tn) tn.textContent = i + 1; }
+        d.setAttribute('aria-label', 'Nokta ' + (i + 1) + ' · sürükleyin ya da ok tuşlarıyla taşıyın');
+      });
+    }
+    /* İlk eşleme: sıra aynı (sunucu çıktısı) */
+    var N0 = noktalar(), S0 = satirlar(), T0 = govde ? [].slice.call(govde.rows) : [];
+    N0.forEach(function(d, i){ var id = 'n' + (++sayac); d.dataset.nid = id; hazirla(d); if(S0[i]) S0[i].dataset.nid = id; if(T0[i]) T0[i].dataset.nid = id; });
+    S0.forEach(function(s){ kutular(s); var d = bul(fig, s.dataset.nid); if(d){ var k = oku(d); konum(d, k.x, k.y, 'ilk'); } });
+    esle();
+    if(liste && window.MutationObserver) new MutationObserver(function(){ esle(); }).observe(liste, { childList: true });
   });
 })();

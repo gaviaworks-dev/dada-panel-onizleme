@@ -23,7 +23,7 @@
     /* reklam-duzeltici: kare logo (logoOran ≤ 1,15: Kahve Dünyası, BP, Tesla Supercharger) `rk-logo-kare` alır; plakalar ona göre kare olur (reklam.css) */
     if (m.logo) { return '<img class="rk-logo' + (m.logoZemin === 'koyu' ? ' rk-logo-koyu' : '') + (m.logoOran && m.logoOran <= 1.15 ? ' rk-logo-kare' : '') + '" src="' + url(m.logo) + '" alt="' + kac(alt == null ? m.ad : alt) + '" loading="lazy" decoding="async">'; }
     var ad = m.kisaAd || m.ad;
-    return '<span class="rk-wordmark rk-kimlik-yazi' + (ad.length > 8 ? ' rk-wm-uzun rk-wm-cokuzun' : ad.length > 6 ? ' rk-wm-uzun' : '') + '" lang="en">' + kac(ad) + '</span>';
+    return '<span class="rk-wordmark rk-kimlik-yazi' + (ad.length > 8 ? ' rk-wm-uzun rk-wm-cokuzun' : ad.length > 6 ? ' rk-wm-uzun' : '') + '" lang="en" style="--wm-n:' + ad.length + '">' + kac(ad) + '</span>';
   }
   var etiket = function () { return '<span class="rk-etiket">Sponsorlu</span>'; };
   /* Hedef bağ (reklam-duzeltici, 11 Kas; TEK KAYNAK, sayfa betikleri ve araçlar B.bag'i kullanır): `hedef` kökten göreli iç bağsa prototipte

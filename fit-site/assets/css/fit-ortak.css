@@ -1086,4 +1086,5 @@ main section.zebra-dolgu{padding-top:var(--sec-pad,74px) !important}
 .yer-tutucu.video.vd-gorsel>i{color:#fff;opacity:.9;font-size:var(--yazi-34);text-shadow:0 2px 12px rgba(0,0,0,.4)}
 @keyframes vdDongu{from{transform:scale(1)}to{transform:scale(1.07)}}
 @media (prefers-reduced-motion:reduce){.hub-media.video.vd-gorsel::before,.yer-tutucu.video.vd-gorsel::before{animation:none}}
-
+/* Fotoğraflı kart medyası (16.12.2026 · yer tutucu ikon yerine gerçek görsel) */
+.hub-media.foto{background-color:var(--zemin-2);background-size:cover;background-position:center;background-repeat:no-repeat}

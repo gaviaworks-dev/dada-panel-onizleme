@@ -1191,7 +1191,8 @@ body:has(main .rk-yayilim-alan) main.page-main{padding-bottom:0!important}
 @media(max-width:600px){.pufl-grid:has([data-native-sponsor]) .puf-card{height:154px;min-height:154px}}
 
 /* Native sponsorship signals: one shared 4px stripe, unchanged organic card anatomy. */
-[data-native-sponsor],.rk-native-kilitli{position:relative;box-shadow:inset 4px 0 0 var(--rk-dugme,#9b2b16),var(--shadow-sm,0 2px 6px #0001)}
+/* Fit (16.12.2026 · Beyar: "yazı o hilalin içine girmiş"): Fit kartlarında yatay dolgu yok; 4 px şerit metnin ilk harfini örtüyordu. Şerit kalktı; marka rengi yalnız "Sponsorlu" hapında ve kimlik satırında. Kart organikle birebir aynı kalıpta. */
+[data-native-sponsor],.rk-native-kilitli{position:relative}
 /* VD-N1 (Beyar 2026-09-27): .vid-card'ın yatay dolgusu yok, şerit başlığın ve kimlik satırının ilk harfine biniyordu; yalnız sponsor kartında metin şeridin sağından (4px şerit + 10px nefes) başlar, sağda simetrik. Organik kart değişmez. */
 [data-native-sponsor].vid-card>:is(h4,.vmeta){padding-inline:14px}
 .rk-native-hap{position:absolute;right:8px;top:8px;z-index:3;border-radius:var(--radius-full,999px);padding:4px 8px;font-size:12px!important;line-height:16px;background:var(--rk-dugme,#9b2b16)!important;color:white!important;font-weight:600}
@@ -1255,7 +1256,7 @@ body:has(main .rk-yayilim-alan) main.page-main{padding-bottom:0!important}
 @media(max-width:640px){.rk-kart .rk-kart-logo{width:32px;height:32px;right:8px;top:8px;padding:4.8px}.lst-grid .rk-kart .rk-native-recipe-chip{font-size:13px;line-height:15.5px}}
 .rk-kart .rk-kart-medya img{padding:56px 8% 8%;object-fit:contain;background:#fff}
 .rk-kart .r-foot{min-height:33px}
-[data-native-sponsor]::before,.rk-native-kilitli::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--rk-dugme);z-index:4;pointer-events:none;border-radius:var(--radius-lg) 0 0 var(--radius-lg)}
+/* Fit 16.12.2026: native kartın sol 4 px şeridi (::before) kaldırıldı — metni ve logoyu kesiyordu. */
 [data-native-sponsor].puf-card .puf-fig{-webkit-mask-image:none;mask-image:none;background-color:#fff}
 [data-native-sponsor].puf-card .puf-fig::after{display:none}
 .pufl-grid:has([data-native-sponsor]) .puf-body>:last-child{height:24px;min-height:24px;display:flex;align-items:center;margin-top:9px}

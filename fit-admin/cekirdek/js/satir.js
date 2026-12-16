@@ -20,7 +20,7 @@
     if (!anaEl && alt) ana = temiz(td.textContent.replace(altEl.textContent, ''));
     if (alt === ana) alt = '';
     var durum = td.querySelector('.pstat');
-    return { ana: ana, alt: alt, tarih: TARIH.test(ana), saat: SAAT.test(alt), durum: durum ? durum.className : '' };
+    return { ana: ana, alt: alt, tarih: TARIH.test(ana), saat: SAAT.test(alt), durum: durum ? durum.className : '', anaEl: durum || anaEl, td: td };
   }
   function birlestir(h){ if (!h.alt) return h.ana; return h.ana + (h.tarih && h.saat ? ' ' : ' · ') + h.alt; }
   function ac(tr, dugme){
@@ -61,16 +61,65 @@
     });
     if (!dl.children.length) satir('Bilgi', 'Bu kayıt için gösterilecek ek bilgi yok');
     gv.appendChild(dl); p.appendChild(gv);
-    /* alt çubuk: yalnız gerçek işlemler (Düzenle, PDF, Çöpe taşı) */
+    /* alt çubuk (Gastro "Önizle" kalıbı, 16.12.2026 · Beyar: "Çöpe taşı butonu var, çok çirkin"): Kapat | Düzenle.
+       Silme pencerede yok: satırdaki çöp düğmesi onay penceresiyle ayrı çalışır. Düzenleme sayfası olan kayıt sayfaya gider;
+       olmayan kayıtta "Düzenle" aynı pencereyi forma çevirir (alanlar, durum seçimi, İptal | Kaydet) ve satıra yazar. */
     var alt_ = el('div', 'kb-kap-alt-cubuk');
-    var sil = eylem && eylem.querySelector('[data-sil]');
-    if (sil) { var s = el('button', 'btn btn-ghost btn-sm danger kb-sol'); s.type = 'button'; s.innerHTML = '<i class="fa-solid fa-trash" aria-hidden="true"></i>'; s.appendChild(document.createTextNode('Çöpe taşı')); s.addEventListener('click', function(){ kapat(); sil.click(); }); alt_.appendChild(s); }
+    var kp = el('button', 'btn btn-ghost btn-sm kb-sol', 'Kapat'); kp.type = 'button'; kp.addEventListener('click', kapat); alt_.appendChild(kp);
     if (/fatura|belge|dönem|satış|hakediş|rapor/i.test(ad)) { var d = el('button', 'btn btn-ghost btn-sm'); d.type = 'button'; d.innerHTML = '<i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>'; d.appendChild(document.createTextNode('PDF İndir')); d.addEventListener('click', function(){ bildir(baslik + ' indirildi'); }); alt_.appendChild(d); }
     var duz = eylem && (eylem.querySelector('a[href][aria-label="Düzenle"]') || eylem.querySelector('a[href][title="Düzenle"]'));
     if (duz) { var e = el('a', 'btn btn-acc btn-sm'); e.href = duz.getAttribute('href'); e.innerHTML = '<i class="fa-solid fa-pen" aria-hidden="true"></i>'; e.appendChild(document.createTextNode('Düzenle')); alt_.appendChild(e); }
-    if (alt_.children.length) p.appendChild(alt_);
+    else if (alanlar.length && !(kart && kart.hasAttribute('data-salt-okunur'))) {
+      var db = el('button', 'btn btn-acc btn-sm'); db.type = 'button'; db.innerHTML = '<i class="fa-solid fa-pen" aria-hidden="true"></i>'; db.appendChild(document.createTextNode('Düzenle'));
+      db.addEventListener('click', function(){ duzenle(p, gv, alt_, alanlar, tr, kart, baslik, h); }); alt_.appendChild(db);
+    }
+    p.appendChild(alt_);
     ov.appendChild(p); document.body.appendChild(ov);
     ov.addEventListener('click', function(e){ if (e.target === ov) kapat(); }); document.addEventListener('keydown', tus); x.focus();
+  }
+  function durumlar(kart){
+    if (!kart) return [];
+    var gor = {};
+    return Array.prototype.slice.call(kart.querySelectorAll('[data-sekme]')).filter(function(c){ var k = c.getAttribute('data-sekme'); if (!k || k === 'hepsi' || k === 'cop' || gor[k]) return false; gor[k] = 1; return true; })
+      .map(function(c){ var s = c.cloneNode(true), n = s.querySelector('.ch-cnt'); if (n) n.remove(); return { k: c.getAttribute('data-sekme'), a: temiz(s.textContent) }; });
+  }
+  function duzenle(p, gv, alt_, alanlar, tr, kart, baslik, h2){
+    var form = el('form', 'kb-ayrinti-form'); form.noValidate = true; var girdiler = [], dur = durumlar(kart);
+    alanlar.forEach(function(a, i){
+      if (!a.anaEl && !a.td) return;
+      var id = 'kbAyr' + i, sar = el('div', 'frow'), lb = el('label', '', a.et); lb.htmlFor = id; sar.appendChild(lb);
+      var g;
+      if (a.durum && dur.length) {
+        g = el('select', 'finput'); dur.forEach(function(d){ var o = el('option', '', d.a); o.value = d.k; if (d.a === a.ana || d.k === tr.getAttribute('data-durum')) o.selected = true; g.appendChild(o); });
+      } else if ((a.ana || '').length > 70) { g = el('textarea', 'ftext'); g.rows = 3; g.value = a.ana; }
+      else { g = el('input', 'finput'); g.type = 'text'; g.value = a.ana; }
+      g.id = id; if (a.ana_mi) { g.required = true; g.setAttribute('aria-required', 'true'); lb.appendChild(el('span', 'kb-zorunlu', ' *')); }
+      sar.appendChild(g);
+      if (a.alt && !a.durum) { var ip = el('span', 'fhint', a.alt); sar.appendChild(ip); }
+      form.appendChild(sar); girdiler.push({ a: a, g: g });
+    });
+    var hata = el('p', 'kb-ayrinti-hata'); hata.hidden = true; hata.setAttribute('role', 'alert'); form.appendChild(hata);
+    gv.innerHTML = ''; gv.appendChild(form);
+    alt_.innerHTML = '';
+    var ip = el('button', 'btn btn-ghost btn-sm kb-sol', 'İptal'); ip.type = 'button'; ip.addEventListener('click', kapat);
+    var ky = el('button', 'btn btn-acc btn-sm'); ky.type = 'submit'; ky.innerHTML = '<i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>'; ky.appendChild(document.createTextNode('Kaydet')); ky.setAttribute('form', 'kbAyrintiForm'); form.id = 'kbAyrintiForm';
+    alt_.appendChild(ip); alt_.appendChild(ky);
+    h2.textContent = baslik + ' · düzenle';
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var bos = girdiler.filter(function(x){ return x.g.required && !temiz(x.g.value); })[0];
+      if (bos) { hata.hidden = false; hata.textContent = bos.a.et + ' boş bırakılamaz.'; bos.g.setAttribute('aria-invalid', 'true'); bos.g.focus(); return; }
+      girdiler.forEach(function(x){
+        var a = x.a, v = x.g.tagName === 'SELECT' ? x.g.options[x.g.selectedIndex].text : temiz(x.g.value);
+        if (x.g.tagName === 'SELECT') { tr.setAttribute('data-durum', x.g.value); if (a.anaEl) a.anaEl.lastChild ? (a.anaEl.lastChild.textContent = v) : (a.anaEl.textContent = v); return; }
+        if (v === a.ana) return;
+        if (a.anaEl) { a.anaEl.textContent = v; } else { a.td.textContent = v; }
+        if (a.ana_mi) tr.setAttribute('data-baslik', v);
+      });
+      kapat(); bildir(temiz(girdiler[0] && girdiler[0].a.ana_mi ? girdiler[0].g.value : baslik) + ' kaydedildi');
+      document.dispatchEvent(new CustomEvent('kb-satir-duzenlendi', { detail: { satir: tr } }));
+    });
+    var ilk = form.querySelector('input,select,textarea'); if (ilk) ilk.focus();
   }
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('[data-satir-detay]'); if (!b) return;

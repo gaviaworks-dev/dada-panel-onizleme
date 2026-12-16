@@ -64,3 +64,9 @@ table td.kb-url :is(.kb-kisa,.kb-alt-not){max-width:280px}
   .kb-ayrinti-dl dd:last-child{border-bottom:0}
   .kb-ayrinti-dl dt:nth-last-child(2){border-bottom:0}
 }
+/* 16.12.2026 · satır ayrıntısı penceresi düzenleme kipi (Gastro "Önizle → Düzenle"): alanlar alt alta, zorunlu yıldızı, hata satırı */
+.kb-ayrinti-form{display:grid;gap:14px}
+.kb-ayrinti-form .frow{margin:0}
+.kb-ayrinti-form .kb-zorunlu{color:var(--red,#D92D20)}
+.kb-ayrinti-form .finput,.kb-ayrinti-form .ftext{width:100%}
+.kb-ayrinti-hata{margin:0;color:var(--red,#D92D20);font-size:13px;font-weight:600}

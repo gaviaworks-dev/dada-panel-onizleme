@@ -337,7 +337,12 @@
 .slug-wrap .finput{border:none;border-radius:0;box-shadow:none!important;min-width:0}
 
 /* sekmeli düzenleme */
-.sa-form-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);padding:0 22px;min-width:0;flex-wrap:nowrap} /* taşma kaydırma değil: kbSekmeSigdir → Diğer */
+.sa-form-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);padding:0 22px;min-width:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth} /* 16.12.2026: tek satır yatay kaydırma (kbSekmeSigdir) */
+.sa-form-tabs::-webkit-scrollbar{display:none}
+.sa-form-tabs>*{flex:none}
+.sa-form-tabs.kb-sol{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36px);mask-image:linear-gradient(90deg,transparent 0,#000 36px)}
+.sa-form-tabs.kb-sag{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.sa-form-tabs.kb-sol.kb-sag{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 calc(100% - 36px),transparent)}
 .sa-form-tab.is-tasan{display:none}
 .sa-form-diger{position:relative;flex:none}
 .sa-form-diger[hidden]{display:none}
@@ -1240,7 +1245,7 @@ body.kb-giris-sayfa{min-height:100vh;margin:0;display:grid;grid-template-columns
 .kb-giris-ikon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:var(--fs-22);background:rgba(var(--acc-rgb),.16);color:var(--acc-ink)}
 .kb-giris-ikon.ok{background:var(--ok-tint);color:var(--ok)}.kb-giris-ikon.hata{background:var(--danger-tint);color:var(--danger)}
 .kb-giris-dar-logo{display:none}
-@media(max-width:900px){body.kb-giris-sayfa{grid-template-columns:1fr}.kb-giris-marka{display:none}.kb-giris{padding:32px 20px;justify-content:flex-start}.kb-giris-dar-logo{display:block;margin:0 auto 28px;filter:brightness(0)}.kb-giris-dar-logo.kb-logo{background-image:url("../../tema/dada-koyu.svg");filter:none}}
+@media(max-width:900px){body.kb-giris-sayfa{grid-template-columns:1fr}.kb-giris-marka{display:none}.kb-giris{padding:32px 20px;justify-content:flex-start}.kb-giris-dar-logo{display:block;margin:0 auto 28px;filter:brightness(0)}.kb-giris-dar-logo.kb-logo{background-image:url("../../tema/dadafit-koyu.svg");filter:none}}
 .kb-sifre{position:relative}
 .kb-sifre input{padding-right:44px}
 .kb-sifre [data-sifre-goster]{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:none;background:none;border-radius:8px;color:var(--muted);cursor:pointer}

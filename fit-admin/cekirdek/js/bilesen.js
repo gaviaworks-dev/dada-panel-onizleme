@@ -562,27 +562,29 @@
   /* KURAL · sekme taşması: sekmeler satıra sığmıyorsa kesilmez, kaymaz; sığmayanlar sondaki "Diğer" menüsüne girer (araç satırındaki
      kuralın aynısı). Seçili sekme her zaman görünür kalır. Pencere boyu, yazı tipi ya da sekme değişince yeniden ölçülür. */
   var sdNo = 0;
+  /* 16.12.2026 · Beyar: "Böyle 2 satırlı tabler kabul edilmiyor. Tek satır slider olacak." Sekme şeridi her ekranda tek satır;
+     sığmayan sekmeler "Diğer" menüsüne değil yatay kaydırmaya girer (fare tekeri, sürükleme, dokunma). Kenarlarda devamı gösteren solma,
+     etkin sekme görünür alana kaydırılır. */
   function sekmeSigdir(T){
-    var tabs = Array.prototype.filter.call(T.children, function(x){ return x.classList.contains('sa-form-tab') && !x.classList.contains('sa-diger-btn'); });
-    var dig = T.querySelector(':scope > .sa-form-diger');
-    tabs.forEach(function(x){ x.classList.remove('is-tasan'); }); if(dig) dig.hidden = true;
+    var dig = T.querySelector(':scope > .sa-form-diger'); if(dig) dig.remove();
+    Array.prototype.forEach.call(T.children, function(x){ x.classList.remove('is-tasan'); });
+    T.classList.add('kb-kaydir');
     if(!T.getClientRects().length) return;
-    function tasiyor(){ var r = T.getBoundingClientRect(), sag = r.right - parseFloat(getComputedStyle(T).paddingRight) + 1, son = null;
-      Array.prototype.forEach.call(T.children, function(x){ if(!x.hidden && x.offsetWidth && !x.classList.contains('is-tasan')) son = x; }); return son && son.getBoundingClientRect().right > sag; }
-    if(!tasiyor()) return;
-    if(!dig){
-      var id = 'kbSekDiger' + (++sdNo); dig = document.createElement('div'); dig.className = 'sa-form-diger';
-      dig.innerHTML = '<button type="button" class="sa-form-tab sa-diger-btn" data-acilir="' + id + '" aria-haspopup="menu" aria-expanded="false">Diğer<span class="sd-say"></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="pnl-menu sa-diger-menu" id="' + id + '" role="menu"></div>';
-      T.appendChild(dig);
-      dig.querySelector('.pnl-menu').addEventListener('click', function(e){ var b = e.target.closest('[data-sekme-hedef]'); if(!b) return; var h = T.querySelector('.sa-form-tab[data-panel="' + b.dataset.sekmeHedef + '"]'); if(h){ h.click(); setTimeout(function(){ sekmeSigdir(T); }, 0); } });
+    if(!T._kbKaydir){ T._kbKaydir = 1;
+      var kenar = function(){ var m = T.scrollWidth - T.clientWidth; T.classList.toggle('kb-sol', T.scrollLeft > 2); T.classList.toggle('kb-sag', m - T.scrollLeft > 2); };
+      T.addEventListener('scroll', kenar, { passive: true });
+      T.addEventListener('wheel', function(e){ if(T.scrollWidth <= T.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; T.scrollLeft += e.deltaY; e.preventDefault(); kenar(); }, { passive: false });
+      var bas = null, kay = false;
+      T.addEventListener('pointerdown', function(e){ if(e.pointerType !== 'mouse' || T.scrollWidth <= T.clientWidth) return; bas = { x: e.clientX, s: T.scrollLeft }; kay = false; });
+      window.addEventListener('pointermove', function(e){ if(!bas) return; var d = e.clientX - bas.x; if(Math.abs(d) > 5){ kay = true; T.scrollLeft = bas.s - d; } });
+      window.addEventListener('pointerup', function(){ bas = null; setTimeout(function(){ kay = false; }, 0); });
+      T.addEventListener('click', function(e){ if(kay){ e.preventDefault(); e.stopPropagation(); } }, true);
+      T._kbKenar = kenar;
     }
-    dig.hidden = false;
-    var gor = tabs.filter(function(x){ return !x.hidden && x.offsetWidth; });
-    for(var i = gor.length - 1; i >= 0 && tasiyor(); i--){ if(gor[i].classList.contains('is-on')) continue; gor[i].classList.add('is-tasan'); }
-    var tas = tabs.filter(function(x){ return x.classList.contains('is-tasan'); });
-    dig.querySelector('.sd-say').textContent = tas.length;
-    dig.querySelector('.pnl-menu').innerHTML = tas.map(function(x){ return '<button type="button" role="menuitem" data-sekme-hedef="' + x.dataset.panel + '">' + x.innerHTML + '</button>'; }).join('');
-    dig.querySelector('.sa-diger-btn').classList.toggle('has-error', tas.some(function(x){ return x.classList.contains('has-error'); }));
+    var on = T.querySelector(':scope > .is-on, :scope > [aria-selected="true"], :scope > [aria-current="page"]');
+    if(on && T.scrollWidth > T.clientWidth){ var r = on.getBoundingClientRect(), t = T.getBoundingClientRect();
+      if(r.left < t.left + 24 || r.right > t.right - 24) T.scrollLeft += (r.left + r.width / 2) - (t.left + t.width / 2); }
+    T._kbKenar();
   }
   window.kbSekmeSigdir = function(){ document.querySelectorAll('.sa-form-tabs').forEach(sekmeSigdir); };
   (function(){ var b_; function yap(){ clearTimeout(b_); b_ = setTimeout(window.kbSekmeSigdir, 40); }

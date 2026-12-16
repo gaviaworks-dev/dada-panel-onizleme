@@ -49,7 +49,7 @@
   /* Klon kart (16 Ara, 2. tur; her sayfada native): listenin İLK organik kartı kopyalanır, görseli, başlığı, özeti ve bağları kreatifle
      değişir; kayıt kimliği, kaydet/beğen düğmeleri ve organik meta (etiket, puan, seviye, avatar) kopyadan çıkar. Böylece native kart
      hangi listede olursa olsun o listenin kartı gibi görünür (Gastro "native = organik kart anatomisi"). Organik kart yoksa konsept kartı. */
-  var ATIL = /(^|-)(save|kaydet|fav|favori|like|begen|badge|rozet|chip|tag|tags|pill|stat|stats|meta|rating|puan|avatar|pips|level|seviye|lv\d|ex-level|ex-tags|count|sayac)($|-)/;
+  var ATIL = /(^|-)(save|kaydet|fav|favori|like|begen|badge|rozet|chip|tag|tags|pill|stat|stats|meta|rating|puan|avatar|pips|level|seviye|lv\d|ex-level|ex-tags|count|sayac|partner|brans|bilgi|status|durum|fiyat|foto|actions|dist)($|-)/;
   function atilirMi(e) { return e.tagName === 'BUTTON' || [].some.call(e.classList, function (c) { return ATIL.test(c); }); }
   function klon(k, o) {
     var kap = o.liste;
@@ -62,10 +62,15 @@
     for (var i = 0; !gorselOk && k.gorsel && i < oT.length; i++) {
       if (/url\(/.test(getComputedStyle(oT[i]).backgroundImage)) { cT[i].style.backgroundImage = 'url(\'' + url(k.gorsel) + '\')'; cT[i].style.backgroundSize = 'cover'; cT[i].style.backgroundPosition = 'center'; gorselOk = true; }
     }
+    /* Organik kartın görseli yer tutucuysa (ikonlu boş medya) kreatifin görseli medya alanına basılır: sponsorlu kartta yer tutucu kalmaz */
+    if (!gorselOk && k.gorsel) {
+      var med = c.querySelector('[class*="media"],[class*="fig"],[class*="gorsel"],[class*="thumb"],.bg');
+      if (med) { med.style.backgroundImage = 'url(\'' + url(k.gorsel) + '\')'; med.classList.add('rk-klon-gorsel'); gorselOk = true; }
+    }
     cT.forEach(function (e) {
       ['id', 'data-kayit', 'data-slug', 'data-git', 'data-id', 'onclick', 'aria-describedby', 'aria-labelledby'].forEach(function (a) { e.removeAttribute(a); });
     });
-    [].slice.call(c.querySelectorAll('*')).forEach(function (e) { if (e.isConnected !== false && c.contains(e) && atilirMi(e)) { e.remove(); } });
+    [].slice.call(c.querySelectorAll('*')).forEach(function (e) { if (c.contains(e) && atilirMi(e)) { e.remove(); } /* klon belgeye bağlı değil: isConnected hep false, denetim c.contains ile */ });
     var bas = c.querySelector('h2,h3,h4,h5') || c.querySelector('b,strong');
     if (bas) { var ba = bas.querySelector('a'); (ba || bas).textContent = k.baslik || ''; }
     var p = [].filter.call(c.querySelectorAll('p'), function (e) { return !bas || !bas.contains(e); })[0];
@@ -81,10 +86,70 @@
       [].forEach.call(ab.attributes, function (x) { a.setAttribute(x.name, x.value); });
     });
     c.classList.add('rk-klon');
-    return B.susle(c.outerHTML, k, o);
+    /* Kimlik satırı kartın kökünde değil, başlığın gövdesinde (organik metinle aynı dolgu): kenara yapışmaz, kesilmez */
+    var t2 = document.createElement('template'); t2.innerHTML = B.susle(c.outerHTML, k, o);
+    var kart = t2.content.firstElementChild, kim = kart && kart.querySelector(':scope > .rk-native-kimlik'), bb = kart && kart.querySelector('h2,h3,h4,h5');
+    var govde = bb && bb.parentElement !== kart ? bb.parentElement : null;
+    if (kim && govde) { govde.appendChild(kim); }
+    return kart ? kart.outerHTML : '';
   }
   var KART = { egzersiz: egzersiz, program: program, challenge: challenge, klon: klon };
   var native = function (k, o) { return (KART[k.kart] || B.native)(k, o); };
   window.dgFitNative = native; /* fit-baslat.js satır tamamlayıcı aynı kart çizicisini kullanır */
   ['EK-FEED', 'PL-FEED', 'CM-FEED', 'GN-FEED', 'AS-FEED', 'ED-FEED', 'SL-FEED', 'RT-FEED', 'AN-FEED', 'SB-FEED'].forEach(function (kod) { R.ciz(kod, native); });
+})();
+
+/* Ana sayfa modül sponsorları (16 Ara 2026, 3. tur). Beyar: "burda neden reklam modülü yok, olması lazım".
+   Gastro ana sayfası: modülün içinde "Günün tarifi — [logo] Orkide sponsorluğunda" şeridi ve karuselin başında sponsorlu kutucuk.
+   Fit'te: reklamsız her hub modülünün başlık açıklamasının altına "[logo] Marka sponsorluğunda · Demo" şeridi; tıklayınca
+   markanın sponsorlu seçkisi (egzersiz-kutuphane-v1.html?secki=…) açılır. Rotalar'da ayrıca aktivite ızgarasına sponsorlu kutucuk.
+   Izgara satırı bozulmaz: şerit akışta tek satırdır, kart sayısını değiştirmez. Reklam kapanınca hepsi kalkar. */
+(function () {
+  'use strict';
+  var d = document, R = window.dgReklam, B = window.dgReklamBilesen;
+  if (!R || !B || !d.getElementById('rotaVitrin')) { return; }
+  var kac = B.kac;
+  var MOD = { vitrin: ['decathlon', 'decathlon-kettlebell', 'Egzersizlerin ekipmanı'], donem: ['bauerfeind', 'bauerfeind-isinma', 'Dönemin ısınma rehberi'],
+    antrenor: ['proteinocean', 'proteinocean-guc', 'Koçluk programlarının beslenme ortağı'], rotalar: ['asics', 'asics-kosu', 'Rotaların koşu ortağı'],
+    challenge: ['erikli', 'erikli-kardiyo', 'Challenge su ortağı'], 'sehir-ligi': ['garmin', 'garmin-kardiyo', 'Şehir Ligi zaman ortağı'],
+    kopru: ['solgar', 'solgar-kis', 'Köprünün sağlık ortağı'], enerji: ['therabody', 'therabody-toparlanma', 'Toparlanma ortağı'],
+    uygulama: ['nike', null, 'Uygulamanın giyim ortağı'] };
+  function bolum(id) {
+    if (id === 'enerji') { var h = [].filter.call(d.querySelectorAll('section.sec h2'), function (x) { return /Enerjini hesapla/.test(x.textContent); })[0]; return h && h.closest('section'); }
+    return d.getElementById(id);
+  }
+  function hedef(m, s) { return s ? 'egzersiz-kutuphane-v1.html?secki=' + s : m.site; }
+  function kur() {
+    [].forEach.call(d.querySelectorAll('.rk-modul-sp,.rk-rv-sp'), function (e) { e.remove(); });
+    if (!R.durum().acik) { return; }
+    var V = window.DG_REKLAM_VERI || {}, M = V.markalar || {};
+    Object.keys(MOD).forEach(function (id) {
+      var b = bolum(id), x = MOD[id], m = M[x[0]];
+      if (!b || !m || b.querySelector('[data-rk-birim]')) { return; }
+      var h2 = b.querySelector('h2'), sh = h2 && h2.closest('.sec-head'), p = sh || (h2 && h2.nextElementSibling && h2.nextElementSibling.tagName === 'P' ? h2.nextElementSibling : h2);
+      if (!p) { return; }
+      var dis = !x[1];
+      var a = d.createElement('a');
+      a.className = 'rk-modul-sp'; a.href = hedef(m, x[1]); a.setAttribute('data-rk-marka', x[0]);
+      if (dis) { a.target = '_blank'; a.rel = 'sponsored noopener'; }
+      a.style.setProperty('--sp-renk', m.renk || '#222');
+      a.innerHTML = '<span class="rk-modul-sp-ust">' + kac(x[2]) + '</span><span class="rk-modul-sp-logo" lang="en">' + kac(m.kisaAd || m.ad) + '</span>' +
+        '<span class="rk-modul-sp-yazi">sponsorluğunda</span>' + (m.demo ? '<span class="rk-modul-sp-demo">Demo</span>' : '') + '<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
+      a.setAttribute('aria-label', x[2] + ': ' + m.ad + ' sponsorluğunda (sponsorlu bağlantı)');
+      p.insertAdjacentElement('afterend', a);
+    });
+    var akt = d.getElementById('rvAkt'), ma = M.asics;
+    if (akt && ma && akt.children.length) {
+      var t = d.createElement('a');
+      t.className = 'rk-rv-sp'; t.href = hedef(ma, 'asics-kosu'); t.setAttribute('data-rk-marka', 'asics');
+      t.innerHTML = '<span class="rk-rv-sp-logo" lang="en">ASICS</span><span class="rk-rv-sp-metin"><b>Koşu seçkisi</b><em>Sponsorlu' + (ma.demo ? ' · Demo' : '') + '</em></span>';
+      akt.appendChild(t);
+    }
+  }
+  var zam = 0;
+  function planla() { clearTimeout(zam); zam = setTimeout(kur, 300); }
+  d.addEventListener('dg-reklam-degisti', planla);
+  var akt = d.getElementById('rvAkt');
+  if (akt && window.MutationObserver) { new MutationObserver(function (l) { if (l.some(function (r) { return [].some.call(r.addedNodes, function (n) { return n.nodeType === 1 && !n.classList.contains('rk-rv-sp'); }); })) { planla(); } }).observe(akt, { childList: true }); }
+  planla();
 })();

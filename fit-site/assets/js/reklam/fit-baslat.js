@@ -206,6 +206,11 @@
 
   /* ── 5 · Çekirdek ── */
   function cekirdek() {
+    /* Sponsorlu seçki (?secki=): reklam anahtarından bağımsız; veri.js yoksa önce o yüklenir */
+    if (/[?&]secki=/.test(location.search) && !d.querySelector('script[src*="reklam/secki.js"]')) {
+      var ys = function () { var s2 = d.createElement('script'); s2.src = KOK + 'assets/js/reklam/secki.js'; d.body.appendChild(s2); };
+      if (window.DG_REKLAM_VERI) { ys(); } else { var v = d.createElement('script'); v.src = KOK + 'assets/js/reklam/veri.js'; v.onload = ys; d.body.appendChild(v); }
+    }
     if (d.querySelector('script[src*="assets/js/reklam/reklam.js"]')) { return; }
     var s = d.createElement('script'); s.src = KOK + 'assets/js/reklam/reklam.js'; d.body.appendChild(s);
   }
