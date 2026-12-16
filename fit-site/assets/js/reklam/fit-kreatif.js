@@ -23,7 +23,7 @@
     return 'class="' + sinif + ' ' + B.marka(k).renkSinif + '" data-rk-slot="' + kac(o.kod) + '" data-rk-kod="' + kac(o.kod) + '" data-rk-marka="' + kac(k.marka) + '"' + (k.id ? ' data-rk-kreatif="' + kac(k.id) + '"' : '');
   }
   function olay(el, ad, detay) {
-    var kok = el.closest('[data-rk-kod]') || el;
+    var kok = el.closest('[data-rk-kod]') || el.querySelector('[data-rk-kod]') || el;
     var e = { kod: kok.getAttribute('data-rk-kod'), kreatif: kok.getAttribute('data-rk-kreatif'), olay: ad, detay: detay || {}, zaman: Date.now() };
     A.olaylar.push(e);
     document.dispatchEvent(new CustomEvent('dg-reklam-olay', { detail: e }));
@@ -57,9 +57,11 @@
         return '<li><button type="button" class="rk-kombin-parca" data-rk-parca="' + i + '">' +
           '<span class="rk-kombin-kirp" style="' + kirp(k, n) + '" aria-hidden="true"></span>' +
           '<span class="rk-kombin-ad"><b>' + kac(n.urun) + '</b><span>' + kac(nm.kisaAd || nm.ad) + (n.marka ? ' · eşleşen ürün' : '') + '</span></span>' +
-          '<span class="rk-kombin-fiyat">' + kac(n.fiyat || '') + '</span>' + ik('fa-chevron-right') + '</button></li>';
+          '<span class="rk-kombin-fiyat">' + (n.fiyat ? kac(n.fiyat) : n.tip === 'bilgi' ? ik('fa-circle-info') : n.tip === 'nabiz' ? '<span class="rk-kombin-yeni">' + kac(n.teklif || 'Yeni') + '</span>' : '') + '</span>' + ik('fa-chevron-right') + '</button></li>';
       }).join('');
-      return '<section ' + kokAttr(o, k, 'rk-slot rk-kombin') + ' aria-label="Sponsorlu kombin · ' + kac(m.ad) + '">' +
+      /* Dikey kreatif (oran, ör. 4/5: tek model tam boy) fotoğrafı kırpmadan iki sütunda; dip sağ sütuna geçer */
+      var dikey = k.oran ? ' style="--rk-kombin-oran:' + kac(k.oran) + '"' : '';
+      return '<div role="region" ' + kokAttr(o, k, 'rk-slot rk-kombin' + (k.oran ? ' rk-kombin-dikey' : '')) + dikey + ' aria-label="Sponsorlu kombin · ' + kac(m.ad) + '">' +
         '<div class="rk-kombin-sahne">' + sahne + '</div>' +
         '<div class="rk-kombin-yan"><div class="rk-kombin-ust"><span class="rk-kombin-logo">' + B.logo(k) + '</span>' + etiket + '</div>' +
         (k.ust ? '<span class="rk-kombin-ustbaslik">' + kac(k.ust) + '</span>' : '') +
@@ -68,7 +70,7 @@
         /* Dip: teklif, toplam ve çağrı fotoğrafın altında (masaüstünde iki sütun dengede; telefonda listenin altında) */
         '<div class="rk-kombin-dip">' + (k.teklif ? '<p class="rk-kombin-teklif">' + ik('fa-tag') + ' ' + kac(k.teklif) + '</p>' : '') +
         '<div class="rk-kombin-alt">' + (k.toplam ? '<span class="rk-kombin-toplam">' + kac(k.toplam) + '</span>' : '') +
-        '<a class="rk-kombin-cta" ' + B.bag(k) + '>' + kac(k.cta || 'Kombini gör') + ' ' + ik('fa-arrow-right') + '</a></div></div></section>';
+        '<a class="rk-kombin-cta" ' + B.bag(k) + '>' + kac(k.cta || 'Kombini gör') + ' ' + ik('fa-arrow-right') + '</a></div></div></div>';
     },
     kur: function (el) {
       if (NK()) { NK().kur(el); }
@@ -191,6 +193,150 @@
         olay(el, 'arac_secim', { alan: ad, deger: s[ad] });
       });
       hesap();
+    }
+  };
+
+  /* ── 4 · VİTRİN (kaydırmalı ürün vitrini) ─────────────────────────────────────────────────────────────────────────────────────
+     Başlık sütunu + yatay kaydırılan ürün kartları (scroll-snap). Oklar kart genişliği kadar kaydırır, uçta pasifleşir; telefonda
+     parmakla kaydırılır. "Sepete ekle" prototipte yalnız durumu değiştirir ve ölçüm olayı yazar (istek gitmez). */
+  A.vitrin = {
+    ciz: function (k, o) {
+      var m = B.marka(k);
+      var kartlar = (k.urunler || []).map(function (u, i) {
+        return '<li class="rk-vt-kart"><span class="rk-vt-foto"><img src="' + url(u.gorsel) + '" alt="" loading="lazy" decoding="async">' +
+          (u.rozet ? '<span class="rk-vt-rozet">' + kac(u.rozet) + '</span>' : '') + '</span>' +
+          '<span class="rk-vt-govde"><b>' + kac(u.ad) + '</b><span class="rk-vt-alt">' + kac(u.alt || '') + '</span>' +
+          '<span class="rk-vt-besin">' + (u.protein ? '<span>' + ik('fa-dumbbell') + ' ' + kac(u.protein) + ' protein</span>' : '') + (u.kalori ? '<span>' + ik('fa-fire') + ' ' + kac(u.kalori) + '</span>' : '') + '</span>' +
+          '<span class="rk-vt-dip"><strong>' + kac(u.fiyat || '') + '</strong><button type="button" class="rk-vt-ekle" data-rk-vt-ekle="' + i + '" aria-label="' + kac(u.ad) + ' sepete ekle">' + ik('fa-plus') + '<span>Ekle</span></button></span></span></li>';
+      }).join('');
+      return '<div role="region" ' + kokAttr(o, k, 'rk-slot rk-vitrin') + ' aria-label="Sponsorlu ürün vitrini · ' + kac(m.ad) + '">' +
+        '<div class="rk-vt-bas"><div class="rk-vt-ust"><span class="rk-vt-logo">' + B.logo(k) + '</span>' + etiket + '</div>' +
+        (k.ust ? '<span class="rk-vt-ustbaslik">' + kac(k.ust) + '</span>' : '') + '<h3>' + kac(k.baslik) + '</h3>' + (k.metin ? '<p>' + kac(k.metin) + '</p>' : '') +
+        (k.teklif ? '<p class="rk-vt-teklif">' + ik('fa-tag') + ' ' + kac(k.teklif) + '</p>' : '') +
+        '<div class="rk-vt-oklar"><button type="button" class="rk-vt-ok" data-rk-vt="-1" aria-label="Önceki ürünler">' + ik('fa-arrow-left') + '</button>' +
+        '<button type="button" class="rk-vt-ok" data-rk-vt="1" aria-label="Sonraki ürünler">' + ik('fa-arrow-right') + '</button>' +
+        '<a class="rk-vt-cta" ' + B.bag(k) + '>' + kac(k.cta || 'Tümü') + ' ' + ik('fa-arrow-right') + '</a></div></div>' +
+        '<ul class="rk-vt-ray" tabindex="0" aria-label="Ürünler (yatay kaydırılır)">' + kartlar + '</ul></div>';
+    },
+    kur: function (el, k) {
+      var ray = el.querySelector('.rk-vt-ray'), oklar = el.querySelectorAll('[data-rk-vt]');
+      var durum = function () {
+        var son = ray.scrollWidth - ray.clientWidth - 2;
+        oklar[0].disabled = ray.scrollLeft <= 2; oklar[1].disabled = ray.scrollLeft >= son;
+      };
+      oklar.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var kart = ray.querySelector('.rk-vt-kart'), adim = kart ? kart.getBoundingClientRect().width + 16 : 240;
+          ray.scrollBy({ left: +b.getAttribute('data-rk-vt') * adim, behavior: 'smooth' });
+          olay(el, 'vitrin_kaydir', { yon: +b.getAttribute('data-rk-vt') });
+        });
+      });
+      ray.addEventListener('scroll', function () { requestAnimationFrame(durum); }, { passive: true });
+      el.querySelectorAll('[data-rk-vt-ekle]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var on = b.classList.toggle('rk-vt-eklendi'), u = (k.urunler || [])[+b.getAttribute('data-rk-vt-ekle')] || {};
+          b.innerHTML = on ? ik('fa-check') + '<span>Eklendi</span>' : ik('fa-plus') + '<span>Ekle</span>';
+          b.setAttribute('aria-label', (u.ad || '') + (on ? ' sepette' : ' sepete ekle'));
+          olay(el, on ? 'vitrin_sepete_ekle' : 'vitrin_sepetten_cikar', { urun: u.ad });
+        });
+      });
+      requestAnimationFrame(durum);
+    }
+  };
+
+  /* ── 5 · ÖNCESİ / SONRASI (kaydırıcı) ──────────────────────────────────────────────────────────────────────────────────────────
+     Aynı fotoğraf iki katman: altta "önce" (soğuk ton), üstte "sonra" (sıcak, ısı haritası tonu); üst katman kaydırıcı konumuna göre
+     kırpılır. Kaydırıcı gerçek <input type="range"> (klavye ve ekran okuyucu); tutamak yalnız görsel. Görsel temsilîdir (rozet). */
+  A.oncesi = {
+    ciz: function (k, o) {
+      var m = B.marka(k), g = url(k.gorsel);
+      return '<div role="region" ' + kokAttr(o, k, 'rk-slot rk-oncesi') + ' aria-label="Sponsorlu öncesi sonrası · ' + kac(m.ad) + '" style="--rk-ab:50%">' +
+        '<div class="rk-os-sahne"><img class="rk-os-kat rk-os-once" src="' + g + '" alt="' + kac(k.alt || '') + '" loading="lazy" decoding="async">' +
+        '<img class="rk-os-kat rk-os-sonra" src="' + g + '" alt="" aria-hidden="true" loading="lazy" decoding="async">' +
+        '<span class="rk-os-etiket rk-os-sol">' + kac(k.solEtiket || 'Önce') + '</span><span class="rk-os-etiket rk-os-sag">' + kac(k.sagEtiket || 'Sonra') + '</span>' +
+        '<span class="rk-os-cizgi" aria-hidden="true"><span class="rk-os-tutamak">' + ik('fa-left-right') + '</span></span>' +
+        '<input class="rk-os-kaydirici" type="range" min="0" max="100" value="50" aria-label="Öncesi ve sonrası karşılaştırma">' +
+        '<span class="rk-os-temsili">Temsilî görsel</span></div>' +
+        '<div class="rk-os-yan"><div class="rk-vt-ust"><span class="rk-vt-logo">' + B.logo(k) + '</span>' + etiket + '</div>' +
+        (k.ust ? '<span class="rk-vt-ustbaslik">' + kac(k.ust) + '</span>' : '') + '<h3>' + kac(k.baslik) + '</h3>' + (k.metin ? '<p>' + kac(k.metin) + '</p>' : '') +
+        (k.teklif ? '<p class="rk-vt-teklif">' + ik('fa-gift') + ' ' + kac(k.teklif) + '</p>' : '') +
+        '<a class="rk-vt-cta" ' + B.bag(k) + '>' + kac(k.cta || 'İncele') + ' ' + ik('fa-arrow-right') + '</a></div></div>';
+    },
+    kur: function (el) {
+      var r = el.querySelector('.rk-os-kaydirici'), ilk = true, kok = el.querySelector('.rk-oncesi') || el;
+      r.addEventListener('input', function () {
+        kok.style.setProperty('--rk-ab', r.value + '%');
+        if (ilk) { ilk = false; olay(el, 'oncesi_kaydir', {}); }
+      });
+    }
+  };
+
+  /* ── 6 · SALON (öne çıkan spor salonu) ─────────────────────────────────────────────────────────────────────────────────────────
+     Tek görsel (salon içi), konum, puan, olanaklar, kampanya geri sayımı ve deneme dersi seçici: gün sekmesi → ders saati (kalan yer).
+     Ders seçilince birincil çağrı "… için yer ayır" olur; prototipte ayırma yalnız onay metni gösterir (istek gitmez). İkinci çağrı
+     "Salonu incele" salon sayfasına gider. */
+  var gs = function (n) { return n < 10 ? '0' + n : '' + n; };
+  A.salon = {
+    ciz: function (k, o) {
+      var m = B.marka(k);
+      var gunler = k.gunler || [];
+      var sekme = gunler.map(function (g, i) { return '<button type="button" role="tab" class="rk-sl-gun" aria-selected="' + (i ? 'false' : 'true') + '" data-rk-gun="' + i + '">' + kac(g.ad) + '</button>'; }).join('');
+      var dersler = gunler.map(function (g, i) {
+        return '<div class="rk-sl-dersler" role="tabpanel" data-rk-gun-pano="' + i + '"' + (i ? ' hidden' : '') + '>' + g.dersler.map(function (x) {
+          var az = x[2] <= 3;
+          return '<button type="button" class="rk-sl-ders" aria-pressed="false" data-rk-ders="' + kac(g.ad + ' ' + x[0] + ' ' + x[1]) + '"><b>' + kac(x[0]) + '</b><span>' + kac(x[1]) + '</span>' +
+            '<small class="' + (az ? 'rk-sl-az' : '') + '">' + x[2] + ' yer</small></button>';
+        }).join('') + '</div>';
+      }).join('');
+      var ol = (k.olanaklar || []).map(function (x) { return '<li>' + ik(x[0]) + ' ' + kac(x[1]) + '</li>'; }).join('');
+      return '<div role="region" ' + kokAttr(o, k, 'rk-slot rk-salon') + ' aria-label="Sponsorlu salon · ' + kac(m.ad) + '">' +
+        '<div class="rk-sl-foto"><img src="' + url(k.gorsel) + '" alt="' + kac(k.alt || '') + '" loading="lazy" decoding="async">' +
+        '<span class="rk-sl-ust">' + ik('fa-star') + ' ' + kac(k.ust || '') + '</span>' +
+        (k.bitis ? '<span class="rk-sl-sayac" data-rk-bitis="' + kac(k.bitis) + '" aria-label="Kampanyanın bitmesine kalan süre">' + ik('fa-hourglass-half') + ' <span data-rk-kalan>—</span></span>' : '') + '</div>' +
+        '<div class="rk-sl-govde"><div class="rk-vt-ust"><span class="rk-vt-logo">' + B.logo(k) + '</span>' + etiket + '</div>' +
+        '<h3>' + kac(k.baslik) + '</h3><p class="rk-sl-konum">' + ik('fa-location-dot') + ' ' + kac(k.konum || '') + '</p>' +
+        (k.puan ? '<p class="rk-sl-puan">' + ik('fa-star') + ' <b>' + kac(k.puan) + '</b> <span>(' + kac(k.yorum || '') + ' yorum)</span></p>' : '') +
+        '<ul class="rk-sl-olanak">' + ol + '</ul>' +
+        (k.teklif ? '<p class="rk-sl-teklif">' + ik('fa-gift') + ' ' + kac(k.teklif) + '</p>' : '') +
+        '<div class="rk-sl-deneme"><span class="rk-sl-baslik">' + ik('fa-calendar-check') + ' Ücretsiz deneme dersi</span><div class="rk-sl-gunler" role="tablist" aria-label="Gün">' + sekme + '</div>' + dersler + '</div>' +
+        '<div class="rk-sl-eylem"><button type="button" class="rk-vt-cta rk-sl-ayir" disabled>' + kac(k.cta || 'Deneme dersi ayır') + '</button>' +
+        '<a class="rk-sl-incele" ' + B.bag(k) + '>' + kac(k.cta2 || 'Salonu incele') + ' ' + ik('fa-arrow-right') + '</a></div>' +
+        '<p class="rk-sl-onay" role="status" aria-live="polite" hidden></p></div></div>';
+    },
+    kur: function (el, k) {
+      var sec = null, ayir = el.querySelector('.rk-sl-ayir'), onay = el.querySelector('.rk-sl-onay'), varsay = k.cta || 'Deneme dersi ayır';
+      el.querySelectorAll('[data-rk-gun]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var i = b.getAttribute('data-rk-gun');
+          el.querySelectorAll('[data-rk-gun]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+          el.querySelectorAll('[data-rk-gun-pano]').forEach(function (p) { p.hidden = p.getAttribute('data-rk-gun-pano') !== i; });
+        });
+      });
+      el.querySelectorAll('[data-rk-ders]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          sec = b.getAttribute('data-rk-ders');
+          el.querySelectorAll('[data-rk-ders]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          ayir.disabled = false; ayir.textContent = sec + ' · yer ayır'; onay.hidden = true;
+          olay(el, 'salon_ders_sec', { ders: sec });
+        });
+      });
+      ayir.addEventListener('click', function () {
+        if (!sec) { return; }
+        onay.hidden = false; onay.innerHTML = ik('fa-circle-check') + ' ' + kac(sec) + ' deneme dersin ayrıldı. Önizleme: istek gönderilmedi.';
+        ayir.disabled = true; ayir.textContent = varsay;
+        olay(el, 'salon_deneme_ayir', { ders: sec });
+      });
+      var s = el.querySelector('[data-rk-bitis]');
+      if (s) {
+        var bitis = Date.parse(s.getAttribute('data-rk-bitis')), yaz = s.querySelector('[data-rk-kalan]');
+        var tik = function () {
+          if (!el.isConnected) { return; }
+          var f = Math.max(0, bitis - Date.now()), g = Math.floor(f / 864e5), sa = Math.floor(f / 36e5) % 24, dk = Math.floor(f / 6e4) % 60;
+          yaz.textContent = f ? 'Kampanya ' + g + ' gün ' + gs(sa) + ':' + gs(dk) + ' sonra bitiyor' : 'Kampanya bitti';
+          if (f) { setTimeout(tik, 30000); }
+        };
+        tik();
+      }
     }
   };
 })();

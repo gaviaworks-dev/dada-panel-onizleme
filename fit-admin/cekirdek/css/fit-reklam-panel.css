@@ -1,5 +1,5 @@
 /* DadaFit panel · Reklam ve Sponsorluk modülü (moduller/reklam/*, moduller/site/reklam*.html) · 16.12.2026
-   Yalnız modüle özgü parçalar: bölüm gezintisi, tür rozeti, tür seçim kartları, kombin noktası önizlemesi, marka rengi.
+   Yalnız modüle özgü parçalar: bölüm gezintisi, tür rozeti, tür seçim kartları, kombin noktası önizlemesi ve nokta tipi, marka rengi.
    Ölçü kuralı: rozet 6px, düğme ve denetim 10px, kart 14px; hap ya da yuvarlak düğme yok. Renk tema değişkenlerinden. */
 
 /* ---- bölüm gezintisi: 14 sekme satıra sığmazsa alt satıra iner (Diğer menüsüne girmez: sekmeler bağlantıdır) ---- */
@@ -39,6 +39,7 @@
 .frk-renk[data-marka="bodyclub"]{background:#F2B705}
 .frk-renk[data-marka="movewell"]{background:#00897B}
 .frk-renk[data-marka="vitalis"]{background:#6A3FA0}
+.frk-renk[data-marka="nike"]{background:#111111}
 
 /* ---- kreatif formu: tür seçimi (üç kart) ve creative çeşidi ---- */
 .frk-tur-sec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -55,7 +56,10 @@
 [data-form]:has(#frkTurN:checked) .frk-etk-yok,
 [data-form]:has(#frkTurC:checked):has(#frkCKombin:checked) .frk-etk-kombin,
 [data-form]:has(#frkTurC:checked):has(#frkCBulucu:checked) .frk-etk-bulucu,
-[data-form]:has(#frkTurC:checked):has(#frkCPlan:checked) .frk-etk-plan{display:block}
+[data-form]:has(#frkTurC:checked):has(#frkCPlan:checked) .frk-etk-plan,
+[data-form]:has(#frkTurC:checked):has(#frkCVitrin:checked) .frk-etk-vitrin,
+[data-form]:has(#frkTurC:checked):has(#frkCOncesi:checked) .frk-etk-oncesi,
+[data-form]:has(#frkTurC:checked):has(#frkCSalon:checked) .frk-etk-salon{display:block}
 
 /* ---- kombin noktaları: görsel önizleme + nokta listesi ---- */
 .frk-nokta-duzen{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:16px}
@@ -64,8 +68,16 @@
 .frk-nokta-gorsel img{display:block;width:100%;height:auto}
 .frk-nokta-marka{position:absolute;left:10px;top:10px;padding:4px 8px;border-radius:6px;background:var(--slate);color:var(--paper);font-size:var(--fs-11-5);font-weight:var(--fw-kalin);line-height:1.3}
 .frk-nokta-etiket{position:absolute;right:10px;top:10px;padding:3px 7px;border-radius:6px;background:rgba(255,255,255,.92);color:var(--slate);font-size:var(--fs-11);font-weight:var(--fw-kalin);line-height:1.3}
-.frk-nokta{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;display:grid;place-items:center;border-radius:6px;background:var(--paper);color:var(--slate);font-size:var(--fs-12-5);font-weight:var(--fw-kalin);line-height:1;box-shadow:0 0 0 3px rgba(255,255,255,.5),0 2px 8px rgba(0,0,0,.28)}
+.frk-nokta{position:absolute;transform:translate(-50%,-50%);min-width:28px;height:28px;padding:0 6px;box-sizing:border-box;display:grid;grid-auto-flow:column;gap:5px;place-items:center;border-radius:6px;background:var(--paper);color:var(--slate);font-size:var(--fs-12-5);font-weight:var(--fw-kalin);line-height:1;box-shadow:0 0 0 3px rgba(255,255,255,.5),0 2px 8px rgba(0,0,0,.28)}
 .frk-nokta.is-sec{background:var(--slate);color:var(--paper)}
+/* nokta tipi (sitede nokta.js: fiyat etiketi, ikon, bilgi, nabız; yoksa artı) */
+.frk-nokta i{font-size:var(--fs-11)}
+.frk-nokta small{font-size:var(--fs-11-5);font-weight:var(--fw-kalin);white-space:nowrap}
+.frk-nokta-nabiz{box-shadow:0 0 0 3px rgba(var(--acc-rgb),.55),0 0 0 7px rgba(var(--acc-rgb),.22),0 2px 8px rgba(0,0,0,.28)}
+.frk-tip{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-11-5);font-weight:var(--fw-kalin);padding:3px 8px;border-radius:6px;white-space:nowrap;border:1px solid var(--line);background:var(--paper);color:var(--slate);line-height:1.35}
+.frk-tip i{font-size:var(--fs-11);color:var(--acc-ink)}
+.frk-tip-fiyat{background:var(--slate);color:var(--paper);border-color:var(--slate)}
+.frk-tip-fiyat i{color:inherit}
 /* konum: binde değer / 10, sayfada --x / --y olarak verilir (sitenin kreatif verisinden) */
 .frk-nokta{left:var(--x,50%);top:var(--y,50%)}
 .frk-nokta-yan{min-width:0;display:flex;flex-direction:column;gap:12px}
@@ -75,6 +87,7 @@
 .frk-formul{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:var(--fs-12-5);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--slate);line-height:1.6;overflow-wrap:anywhere}
 .frk-alt-tablo{margin-top:12px}
 .frk-alt-tablo .ptable{min-width:560px}
+.frk-mini{display:block;width:56px;height:42px;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:var(--bg)}
 .frk-sayfa-butce{display:flex;flex-wrap:wrap;gap:6px}
 .frk-iki-kart{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
 @media(max-width:1024px){.frk-iki-kart{grid-template-columns:minmax(0,1fr)}}

@@ -24,20 +24,25 @@
       var nk = { marka: n.marka || k.marka, hedef: n.hedef };
       var nm = B.marka(nk), kid = id + '-' + i;
       var bagla = B.bag(nk); /* reklam-duzeltici: tek kaynak (iç hedef ya da marka sitesi) */
-      return '<div class="rk-nk-nokta ' + nm.renkSinif + '" data-rk-oge="' + kac(n.id || 'nokta-' + (i + 1)) + '" data-x="' + (n.x || 500) + '" data-y="' + (n.y || 500) + '"' + (n.mx != null ? ' data-mx="' + n.mx + '" data-my="' + n.my + '"' : '') + ' hidden>' +
+      /* Fit (16 Ara, 2. tur): nokta tipi `tip` — fiyat (çekirdek yerine fiyat etiketi), ikon (parça ikonu, `ikon`), bilgi ("i"),
+         nabiz (geniş, iki halkalı dikkat noktası); yoksa artı. Kart ve davranış aynı */
+      var tip = n.tip || 'arti';
+      var cek = tip === 'fiyat' ? '<span class="rk-nk-fiyat">' + kac(n.etiket || n.fiyat || '') + '</span>'
+        : '<i class="fa-solid ' + (tip === 'ikon' ? kac(n.ikon || 'fa-tag') : tip === 'bilgi' ? 'fa-info' : tip === 'nabiz' ? 'fa-bolt' : 'fa-plus') + '"></i>';
+      return '<div class="rk-nk-nokta rk-nk-tip-' + kac(tip) + ' ' + nm.renkSinif + '" data-rk-oge="' + kac(n.id || 'nokta-' + (i + 1)) + '" data-x="' + (n.x || 500) + '" data-y="' + (n.y || 500) + '"' + (n.mx != null ? ' data-mx="' + n.mx + '" data-my="' + n.my + '"' : '') + ' hidden>' +
         '<button type="button" class="rk-nk-dugme" aria-expanded="false" aria-controls="' + kid + '" aria-label="Sponsorlu ürün: ' + kac(n.urun || n.baslik) + ' · ' + kac(nm.ad) + '">' +
-        '<span class="rk-nk-halka" aria-hidden="true"></span><span class="rk-nk-cekirdek" aria-hidden="true"><i class="fa-solid fa-plus"></i></span><span class="rk-nk-ad" aria-hidden="true">' + kac(n.urun || n.baslik) + '</span></button>' +
+        '<span class="rk-nk-halka" aria-hidden="true"></span>' + (tip === 'nabiz' ? '<span class="rk-nk-halka rk-nk-halka2" aria-hidden="true"></span>' : '') + '<span class="rk-nk-cekirdek" aria-hidden="true">' + cek + '</span><span class="rk-nk-ad" aria-hidden="true">' + kac(n.urun || n.baslik) + '</span></button>' +
         '<div class="rk-nk-kart" id="' + kid + '" role="group" aria-label="' + kac(n.baslik || n.urun) + ' · Sponsorlu" hidden>' +
         '<div class="rk-nk-kart-ust"><span class="rk-nk-logo">' + B.logo(nk) + '</span><span class="rk-etiket">Sponsorlu</span>' +
         '<button type="button" class="rk-nk-kapat" aria-label="Kartı kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>' +
         '<div class="rk-nk-kart-govde">' + (n.gorsel ? '<span class="rk-nk-urun"><img src="' + url(n.gorsel) + '" alt="" loading="lazy" decoding="async"></span>' : '') +
-        '<span class="rk-nk-metin"><b>' + kac(n.baslik || n.urun) + '</b>' + (n.metin ? '<span>' + kac(n.metin) + '</span>' : '') + '</span></div>' +
+        '<span class="rk-nk-metin"><b>' + kac(n.baslik || n.urun) + '</b>' + (n.metin ? '<span>' + kac(n.metin) + '</span>' : '') + (n.fiyat ? '<strong class="rk-nk-kart-fiyat">' + kac(n.fiyat) + '</strong>' : '') + '</span></div>' +
         (n.teklif ? '<span class="rk-nk-teklif"><i class="fa-solid fa-gift" aria-hidden="true"></i> ' + kac(n.teklif) + '</span>' : '') +
         '<a class="rk-nk-cta" ' + bagla + '>' + kac(n.cta || 'İncele') + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></div>';
     }).join('');
     return '<figure class="rk-slot rk-nk-sahne ' + m.renkSinif + '" data-rk-slot="' + kac(o.kod) + '" data-rk-kod="' + kac(o.kod) + '" data-rk-marka="' + kac(k.marka) + '" data-rk-nk aria-label="Sponsorlu görsel · ' + kac(m.ad) + '">' +
       '<img class="rk-nk-gorsel" src="' + url(k.gorsel) + '" alt="' + kac(k.alt || '') + '" decoding="async">' +
-      '<span class="rk-etiket rk-nk-etiket">Sponsorlu · ' + kac(m.ad) + '</span>' + noktalar +
+      '<span class="rk-etiket rk-nk-etiket">Sponsorlu ·&nbsp;<span lang="en">' + kac(m.ad) + '</span></span>' + noktalar +
       (k.ipucu !== false ? '<figcaption class="rk-nk-ipucu"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Noktalara dokun</figcaption>' : '') + '</figure>';
   }
 

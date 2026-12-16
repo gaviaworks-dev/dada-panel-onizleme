@@ -46,7 +46,44 @@
       '<a class="btn btn-primary rk-cc-eylem" ' + B.bag(k) + '>' + ik('fa-plus') + ' ' + kac(k.cta || 'Katıl ve başla') + '</a></div></div>';
     return B.susle(h, k, o, '.rk-cc-eylem');
   }
-  var KART = { egzersiz: egzersiz, program: program, challenge: challenge };
+  /* Klon kart (16 Ara, 2. tur; her sayfada native): listenin İLK organik kartı kopyalanır, görseli, başlığı, özeti ve bağları kreatifle
+     değişir; kayıt kimliği, kaydet/beğen düğmeleri ve organik meta (etiket, puan, seviye, avatar) kopyadan çıkar. Böylece native kart
+     hangi listede olursa olsun o listenin kartı gibi görünür (Gastro "native = organik kart anatomisi"). Organik kart yoksa konsept kartı. */
+  var ATIL = /(^|-)(save|kaydet|fav|favori|like|begen|badge|rozet|chip|tag|tags|pill|stat|stats|meta|rating|puan|avatar|pips|level|seviye|lv\d|ex-level|ex-tags|count|sayac)($|-)/;
+  function atilirMi(e) { return e.tagName === 'BUTTON' || [].some.call(e.classList, function (c) { return ATIL.test(c); }); }
+  function klon(k, o) {
+    var kap = o.liste;
+    var org = kap && [].filter.call(kap.children, function (c) { return c.tagName !== 'TEMPLATE' && !c.hasAttribute('data-rk-birim') && c.offsetHeight > 0; })[0];
+    if (!org) { return B.kart.konsept(k, o); }
+    var c = org.cloneNode(true), oT = [org].concat([].slice.call(org.querySelectorAll('*'))), cT = [c].concat([].slice.call(c.querySelectorAll('*')));
+    /* Görsel: ilk <img> ya da arka plan görseli olan ilk öğe (hesaplanmış stil organik karttan okunur) */
+    var img = c.querySelector('img'), gorselOk = false;
+    if (img && k.gorsel) { img.src = url(k.gorsel); img.removeAttribute('srcset'); img.alt = ''; gorselOk = true; }
+    for (var i = 0; !gorselOk && k.gorsel && i < oT.length; i++) {
+      if (/url\(/.test(getComputedStyle(oT[i]).backgroundImage)) { cT[i].style.backgroundImage = 'url(\'' + url(k.gorsel) + '\')'; cT[i].style.backgroundSize = 'cover'; cT[i].style.backgroundPosition = 'center'; gorselOk = true; }
+    }
+    cT.forEach(function (e) {
+      ['id', 'data-kayit', 'data-slug', 'data-git', 'data-id', 'onclick', 'aria-describedby', 'aria-labelledby'].forEach(function (a) { e.removeAttribute(a); });
+    });
+    [].slice.call(c.querySelectorAll('*')).forEach(function (e) { if (e.isConnected !== false && c.contains(e) && atilirMi(e)) { e.remove(); } });
+    var bas = c.querySelector('h2,h3,h4,h5') || c.querySelector('b,strong');
+    if (bas) { var ba = bas.querySelector('a'); (ba || bas).textContent = k.baslik || ''; }
+    var p = [].filter.call(c.querySelectorAll('p'), function (e) { return !bas || !bas.contains(e); })[0];
+    if (p) { p.textContent = k.metin || ''; }
+    var cta = [].filter.call(c.querySelectorAll('[class*="go"],[class*="cta"],[class*="more"]'), function (e) { return e.children.length <= 1 && e.textContent.trim().length < 30; })[0];
+    if (cta) { cta.innerHTML = kac(k.cta || 'İncele') + ' ' + ik('fa-arrow-right'); }
+    /* Bağlar: hepsi kreatifin hedefine (B.bag: iç hedef aynı sekmede, dış hedef yeni sekmede, rel=sponsored) */
+    var ornek = document.createElement('template'); ornek.innerHTML = '<a ' + B.bag(k) + '></a>';
+    var ab = ornek.content.firstChild;
+    [c].concat([].slice.call(c.querySelectorAll('a'))).forEach(function (a) {
+      if (a.tagName !== 'A') { return; }
+      ['href', 'target', 'rel'].forEach(function (x) { a.removeAttribute(x); });
+      [].forEach.call(ab.attributes, function (x) { a.setAttribute(x.name, x.value); });
+    });
+    c.classList.add('rk-klon');
+    return B.susle(c.outerHTML, k, o);
+  }
+  var KART = { egzersiz: egzersiz, program: program, challenge: challenge, klon: klon };
   var native = function (k, o) { return (KART[k.kart] || B.native)(k, o); };
-  ['EK-FEED', 'PL-FEED', 'CM-FEED'].forEach(function (kod) { R.ciz(kod, native); });
+  ['EK-FEED', 'PL-FEED', 'CM-FEED', 'GN-FEED', 'AS-FEED', 'ED-FEED', 'SL-FEED', 'RT-FEED', 'AN-FEED', 'SB-FEED'].forEach(function (kod) { R.ciz(kod, native); });
 })();
