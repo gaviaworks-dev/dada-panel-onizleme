@@ -496,12 +496,14 @@
     if (!ban) return null;
     var kuyruk = [];
     for (var x = ban; x && x !== main; x = x.parentElement) { for (var n = x.nextElementSibling; n; n = n.nextElementSibling) kuyruk.push(n); }
-    var esik = main.clientWidth * 0.94, komsu = true, serit = null;
+    var esik = main.clientWidth * 0.94, komsu = true, serit = null, rekl = [];
     while (kuyruk.length) {
       var el = kuyruk.shift(), kutu = el.getBoundingClientRect();
       if (el.getClientRects().length === 0 || kutu.width < 1 || kutu.height < 1) continue;
       var cs = getComputedStyle(el);
       if (cs.position === 'absolute' || cs.position === 'fixed') continue;
+      /* hero ile gövde arasındaki reklam bandı dikişi kesmez: gövdenin başına alınır, gövde hero'ya yine biner (17 Ara 2026) */
+      if (komsu && el.matches('.rk-sar[data-rk-birim]')) { rekl.push(el); continue; }
       if (cs.position === 'sticky') { komsu = false; continue; }
       /* hero'nun dibindeki yüzen kart şeridi (dar ekranda tam-en olur) komşuluğu kesmez; gövdenin başına alınır */
       if (komsu && !serit && el.classList.contains('fit-band-panel')) { serit = el; continue; }
@@ -510,13 +512,21 @@
       if (!bg || bg === 'transparent' || /^rgba\([^)]*,\s*0\)$/.test(bg)) {
         kuyruk = [].slice.call(el.children).concat(kuyruk); komsu = false; continue;
       }
-      return { main: main, el: el, komsu: komsu, serit: serit };
+      return { main: main, el: el, komsu: komsu, serit: serit, rekl: rekl };
     }
     return { main: main, el: null };
   }
   function dikisKur() {
     var h = dikisHedef();
     if (!h) return;
+    if (h.rekl && h.rekl.length && h.komsu && !/flex|grid/.test(getComputedStyle(h.el).display)) {
+      var ilk = h.el.firstElementChild, ust = parseFloat(getComputedStyle(h.el).paddingTop) || 0, alt = ilk ? parseFloat(getComputedStyle(ilk).paddingTop) || 0 : 0;
+      h.rekl.reverse().forEach(function (r) {
+        r.classList.add('rk-govdede');
+        r.style.paddingTop = ust >= 24 ? '0px' : '28px'; r.style.paddingBottom = alt >= 24 ? '0px' : '28px';
+        h.el.insertBefore(r, h.el.firstChild);
+      });
+    }
     if (h.serit && h.el && h.komsu) { h.el.insertBefore(h.serit, h.el.firstChild); }
     [].forEach.call(h.main.querySelectorAll('.fit-seam'), function (x) {
       if (x !== h.el) x.classList.remove('fit-seam', 'is-onbanner');
@@ -860,6 +870,8 @@
     var m = d.querySelector('main'); if (!m) return;
     var A = 'rgb(255, 255, 255)', B = 'rgb(249, 249, 249)';
     var GOVDE = getComputedStyle(d.body).backgroundColor; if (GOVDE !== A) GOVDE = B;
+    /* Üst boşluğu bölümün kendisi değil ilk iç öğesi de taşıyabilir (bagli-uygulamalar .sec-head 74 px): dolgu iki kez eklenmesin */
+    function icDolgu(s) { var t = 0; for (var i = 0, e = s; e && i < 4; i++) { t += parseFloat(getComputedStyle(e).paddingTop) || 0; e = [].filter.call(e.children, function (x) { return x.offsetHeight > 0; })[0]; } return t; }
     function uygula() {
       var onceki = null;
       hepsi('section', m).forEach(function (s) {
@@ -869,11 +881,50 @@
         var bg = c.backgroundColor;
         if (bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') { if (s.getBoundingClientRect().width < m.clientWidth * 0.94 || s.querySelector(':scope > .lib-top, :scope > [class*="bant"]')) return; bg = GOVDE; }
         if (bg !== A && bg !== B) return;
-        if (onceki === bg) { var krem = bg === A; s.classList.add(krem ? 'zebra-krem' : 'zebra-beyaz'); if (parseFloat(c.paddingTop) < 40) s.classList.add('zebra-dolgu'); bg = krem ? B : A; }
+        if (onceki === bg) { var krem = bg === A; s.classList.add(krem ? 'zebra-krem' : 'zebra-beyaz'); if (icDolgu(s) < 40) s.classList.add('zebra-dolgu'); bg = krem ? B : A; }
         onceki = bg;
       });
     }
     uygula(); kok.addEventListener('load', function () { setTimeout(uygula, 300); });
+  }
+  /* YARIM SATIR YOK (17 Ara 2026): sayfalanmayan kart ızgarasında kart sayısı sütun sayısının katı değilse son satırın kartları satırı
+     eşit paylaşır; tek kart artıyorsa bir önceki satırla birlikte bölüşür (7 kart, 3 sütun: 3 + 2 + 2). Reklam açıkken boşluğu önce
+     native kart doldurur (reklam/fit-akis.js), burası yalnız kalanı düzeltir. Sayfalanan listenin son sayfası ve tek kart dışarıdadır. */
+  var IZ = [];
+  function izgaraKur() {
+    function gor(e) { return e.tagName !== 'TEMPLATE' && e.getClientRects().length > 0; }
+    function obeb(a, b) { return b ? obeb(b, a % b) : a; }
+    function birak(z) { z.g.style.gridTemplateColumns = z.eski; z.c.forEach(function (e) { e.style.gridColumn = ''; }); z.g.removeAttribute('data-izgara'); }
+    function sifirla() { IZ.forEach(function (z) { if (z.m) z.m.disconnect(); birak(z); }); IZ = []; }
+    function tamamla() {
+      sifirla();
+      var m = d.querySelector('main'); if (!m) return;
+      hepsi('*', m).forEach(function (g) {
+        if (g.hasAttribute('data-fit-pagi') || g.closest('[data-rk-birim],.rk-slot,dialog,[role="dialog"],table')) return;
+        var s = getComputedStyle(g); if (s.display !== 'grid' || /column/.test(s.gridAutoFlow) || !g.getClientRects().length) return;
+        var kol = s.gridTemplateColumns.split(' ').filter(function (x) { return x && x !== 'none'; }).map(parseFloat), k = kol.length;
+        if (k < 2 || k > 6 || Math.max.apply(0, kol) - Math.min.apply(0, kol) > 2) return;
+        var c = [].filter.call(g.children, gor), n = c.length, r = n % k, w = kol[0];
+        if (n < 2 || !r || c.some(function (e) { return e.offsetWidth > w + 3 || e.offsetHeight < 60 || !e.querySelector('h2,h3,h4,b,strong,i'); })) return;
+        var sat = Math.floor(n / k), boy = []; for (var i = 0; i < sat; i++) boy.push(k);
+        if (r === 1 && k >= 3) { boy.pop(); boy.push(Math.ceil((k + 1) / 2), Math.floor((k + 1) / 2)); } else boy.push(r);
+        var L = boy.reduce(function (a, b) { return a * b / obeb(a, b); }, 1), z = { g: g, c: c, eski: g.style.gridTemplateColumns }, j = 0;
+        if (parseFloat(s.columnGap) * (L - 1) > g.clientWidth * 0.8) return;
+        g.style.gridTemplateColumns = 'repeat(' + L + ',minmax(0,1fr))'; g.setAttribute('data-izgara', '');
+        boy.forEach(function (b) { for (var y = 0; y < b; y++) c[j++].style.gridColumn = 'span ' + L / b; });
+        /* süzgeç kart gizlerse düzen bırakılır ve yeniden kurulur */
+        z.m = new MutationObserver(function (q) { if (q.some(function (x) { return x.type === 'childList' ? x.target === g : x.target.parentElement === g; }) && [].filter.call(g.children, gor).length !== n) sonra(); });
+        z.m.observe(g, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+        IZ.push(z);
+      });
+    }
+    var t = 0; function sonra(ms) { clearTimeout(t); t = setTimeout(tamamla, ms > 0 ? ms : 120); }
+    kok.FIT_IZGARA = { sifirla: sifirla, kur: sonra };
+    /* Reklam açıksa önce native kartlar yerleşir (dg-reklam-degisti), sonra burası */
+    if (kok.dgReklam && kok.dgReklam.acik()) sonra(1500); else sonra(60);
+    d.addEventListener('dg-reklam-degisti', function () { sonra(350); });
+    kok.addEventListener('load', function () { sonra(kok.dgReklam && kok.dgReklam.acik() ? 1200 : 200); });
+    var gw = kok.innerWidth; kok.addEventListener('resize', function () { if (kok.innerWidth !== gw) { gw = kok.innerWidth; sifirla(); sonra(260); } });
   }
   /* HESAP EKRANLARI · DEMO: bu ekranlar boş bir hesabın sabit görüntüsüdür (motorları makette yüklü değil). Demo açıkken
      sayaçlar ve "katıldığın challenge" alanı, demo deposundaki kayıtlardan hesaplanıp doldurulur. ÖRNEK VERİ. */
@@ -952,7 +1003,7 @@
     var t; function sonra() { clearTimeout(t); t = setTimeout(olc, 120); }
     olc(); setTimeout(olc, 700); setTimeout(olc, 1800); kok.addEventListener('resize', sonra); kok.addEventListener('load', sonra); d.addEventListener('click', function () { setTimeout(olc, 200); });
   }
-  function kur() { kosulKur(); hesapDemoKur(); zebraKur(); boslukKur(); hizaKur(); molaKur(); takvimKur(); ufakKur(); mentorKur(); sohbetKur(); yuzenKur(); seritKur(); panelKur(); }
+  function kur() { kosulKur(); hesapDemoKur(); zebraKur(); izgaraKur(); boslukKur(); hizaKur(); molaKur(); takvimKur(); ufakKur(); mentorKur(); sohbetKur(); yuzenKur(); seritKur(); panelKur(); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', kur); else kur();
 })(window);
 /* ==== REVİZE 2 SON ==== */

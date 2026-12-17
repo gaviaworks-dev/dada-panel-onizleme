@@ -80,11 +80,10 @@ html :is(.rk-slot,.rk-std,.rk-sar,[data-rk-birim],[data-native-sponsor]){
 .rk-t1 .rk-t1-bag{position:relative;isolation:isolate;display:block;overflow:hidden;border:0;background:var(--rk-marka);color:var(--rk-yazi);text-decoration:none}
 .rk-t1-1200x240 .rk-t1-bag{aspect-ratio:1200/240}
 .rk-t1-728x90 .rk-t1-bag{aspect-ratio:auto}
-.rk-t1-sahne{position:absolute;top:0;right:0;bottom:0;width:54%;z-index:-1}
+.rk-t1-sahne{position:absolute;top:0;right:0;bottom:0;width:54%;z-index:-1;overflow:hidden}
 .rk-t1-728x90 .rk-t1-sahne{width:46%}
-.rk-t1-foto{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--yumusama,ease)}
+.rk-t1-foto{display:block;width:100%;height:100%;object-fit:cover}
 .rk-t1-sahne::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--rk-marka) 0%,color-mix(in srgb,var(--rk-marka) 55%,transparent) 30%,transparent 62%)}
-.rk-t1-bag:hover .rk-t1-foto{transform:scale(1.04)}
 .rk-t1-panel{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:24px;height:100%;box-sizing:border-box;padding:24px 32px}
 .rk-t1-logo{display:grid;place-items:center;width:120px;height:72px;padding:10px;box-sizing:border-box;background:#fff;border-radius:var(--rk-r-dugme)}
 .rk-t1-logo .rk-logo{width:100%;height:100%;max-height:none;object-fit:contain}
@@ -94,23 +93,24 @@ html :is(.rk-slot,.rk-std,.rk-sar,[data-rk-birim],[data-native-sponsor]){
 .rk-t1-teklif{display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:4px 10px;background:color-mix(in srgb,#fff 16%,transparent);border:1px solid color-mix(in srgb,#fff 30%,transparent);font-size:var(--yazi-12,12px);font-weight:700}
 .rk-t1-cta{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;background:#fff;color:var(--murekkep,#211E16);
   font-size:var(--yazi-15,15px);font-weight:700;white-space:nowrap;box-shadow:0 6px 18px #0002;transition:transform .15s var(--yumusama,ease)}
-.rk-t1-bag:hover .rk-t1-cta{transform:translateX(3px)}
 .rk-t1-bag:focus-visible{outline:3px solid var(--odak-renk,#0093D0);outline-offset:2px}
 /* 16 Ara, 3. tur (Beyar: "kalınlığını arttırıp tam yaydın"): ölçüler canlı dadagastro.com/tarifler .rk-serit-bag'den okundu —
-   genişlik ızgara/içerik kabı kadar, yükseklik 120 px, köşe 12 px, iç boşluk 24 px, logo kutusu 100×72 (köşe 8), başlık 20/700, alt 14, buton 48 px (köşe 12, 13/700) */
-.rk-t1-728x90 .rk-t1-bag{height:120px;border-radius:12px}
+   genişlik ızgara/içerik kabı kadar, yükseklik 120 px, köşe 12 px, iç boşluk 24 px, logo kutusu 100×72 (köşe 8), başlık 20/700, alt 14, buton 48 px (köşe 12, 13/700).
+   17 Ara: köşeler Fit kuralına çekildi (bant 14, düğme 10) */
+.rk-t1-728x90 .rk-t1-bag{height:120px;border-radius:var(--rk-r-kart)}
 .rk-t1-728x90 .rk-t1-panel{gap:20px;padding:24px}
 .rk-t1-728x90 .rk-t1-logo{width:100px;height:72px;padding:8px;border-radius:8px}
 .rk-t1-728x90 .rk-t1-metin{gap:2px;max-width:560px}
 .rk-t1-728x90 .rk-t1-metin b{font-size:20px;font-weight:700;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .rk-t1-728x90 .rk-t1-alt{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .rk-t1-728x90 .rk-t1-teklif{display:none}
-.rk-t1-728x90 .rk-t1-cta{min-height:48px;padding:0 18px;font-size:13px;font-weight:700;border-radius:12px!important}
+.rk-t1-728x90 .rk-t1-cta{min-height:48px;padding:0 18px;font-size:13px;font-weight:700;border-radius:var(--rk-r-dugme)!important}
 .rk-t1>.rk-etiket{font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
 @media (max-width:640px){
-  .rk-t1-728x90 .rk-t1-bag{height:auto;min-height:88px}
+  .rk-t1-728x90 .rk-t1-bag{display:grid;height:auto;min-height:88px}   /* panel bandın tamamını kaplar; içerik dikeyde ortalanır */
   .rk-t1-728x90 .rk-t1-panel{grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:12px}
   .rk-t1-728x90 .rk-t1-logo{width:64px;height:48px;padding:6px}
+  .rk-t1-728x90 .rk-t1-logo .rk-wordmark{font-size:clamp(8px,calc(74px / var(--wm-n,6)),15px)!important}   /* yazı markası levhadan taşmaz */
   .rk-t1-728x90 .rk-t1-metin b{font-size:15px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
   .rk-t1-728x90 .rk-t1-alt{display:none}
   .rk-t1-728x90 .rk-t1-cta{min-height:44px;padding:0 12px}
@@ -124,9 +124,14 @@ html :is(.rk-slot,.rk-std,.rk-sar,[data-rk-birim],[data-native-sponsor]){
 .rk-sar:has(>.rk-rectangle){display:flex;justify-content:center}
 .rk-sar>.rk-rectangle{width:100%;max-width:640px}
 
-/* Bölümler arası bant (rk-sar): Fit bölüm ritmi (bölümlerin kendi iç boşluğu var; bant onlara yapışmaz) */
-.wrap.rk-sar{padding-block:28px}
-@media (max-width:767px){.wrap.rk-sar{padding-block:20px}}
+[data-rk-yigin-gizli]{display:none!important}
+/* Bölümler arası reklam (17 Ara 2026): ayrı bant DEĞİL, komşu bölümün devamı. Zemin rengini ve dolguyu fit-akis.js `zeminKur` yazar;
+   tam genişlik boya box-shadow + clip-path ile (taşma üretmez). */
+.wrap.rk-sar{padding-block:32px;background:var(--rk-zemin,transparent);box-shadow:0 0 0 100vmax var(--rk-zemin,transparent);clip-path:inset(0 -100vmax)}
+.wrap.rk-sar.rk-govdede{background:none;box-shadow:none;clip-path:none}   /* gövdenin içinde: zemin gövdenin kendisi */
+.wrap.rk-sar>:is(.rk-slot,[data-rk-interaktif]){margin-block:0}
+
+.ev-card.rk-klon .disc-card-link .disc-meta:last-of-type{margin-top:0}   /* ayraç, komşu etkinlik kartınınkiyle aynı çizgide */
 
 /* Native kartlar: sol marka şeridi kartın köşesini izler; kimlik satırı kartın altında */
 [data-native-sponsor]{border-radius:var(--rk-r-kart);overflow:hidden}
@@ -136,8 +141,6 @@ html :is(.rk-slot,.rk-std,.rk-sar,[data-rk-birim],[data-native-sponsor]){
 [data-native-sponsor] .rk-native-wordmark{width:auto;max-width:55%;min-width:0;height:20px;overflow:hidden}
 [data-native-sponsor] .rk-native-wordmark img{height:20px}
 /* Egzersiz kartı: kaydet düğmesinin yeri boş; kimlik satırı gövdenin içinde, alt satırın üstünde */
-.ex-card[data-native-sponsor] .rk-native-kimlik,.pr-card[data-native-sponsor] .rk-native-kimlik{margin:10px 0 2px;padding-top:10px;border-top:1px solid var(--cizgi,#ececec)}
-.pr-card[data-native-sponsor] .pr-foot .meta{color:var(--rk-dugme);font-weight:600}
 /* Challenge kartı (fotoğraf zemin): Fit challenge kartı gibi koyu perde, metin beyaz */
 .cc-card.rk-cc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;background-size:cover;background-position:center;color:#fff;isolation:isolate}
 .cc-card.rk-cc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0000 0%,#0006 40%,color-mix(in srgb,var(--rk-katman) 30%,#000d) 100%)}
@@ -295,7 +298,7 @@ body.rk-altbar-gorunur .fit-mentor{translate:0 calc(-1 * var(--rk-altbar-kalk,0p
 .rk-ab-secenek{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:92px;padding:14px;border:1px solid var(--cizgi,#ececec);border-radius:var(--rk-r-dugme);background:#fff;
   color:var(--murekkep,#211E16);font:inherit;font-size:15px;font-weight:700;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
 .rk-ab-secenek i{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--rk-r-dugme);background:color-mix(in srgb,var(--rk-marka) 12%,#fff);color:var(--rk-dugme);font-size:16px}
-.rk-ab-secenek:hover{border-color:var(--rk-dugme);background:color-mix(in srgb,var(--rk-marka) 5%,#fff);transform:translateY(-1px)}
+.rk-ab-secenek:hover{border-color:var(--rk-dugme);background:color-mix(in srgb,var(--rk-marka) 5%,#fff)}
 .rk-ab-secenek:focus-visible{outline:3px solid var(--odak-renk,#0093D0);outline-offset:2px}
 .rk-ab-gorsel{position:relative;overflow:hidden;border-radius:var(--rk-r-kart);background:var(--rk-marka);min-height:220px}
 .rk-ab-gorsel[hidden]{display:none}
@@ -458,7 +461,6 @@ body.rk-altbar-gorunur .fit-mentor{translate:0 calc(-1 * var(--rk-altbar-kalk,0p
   .rk-salon{grid-template-columns:minmax(0,1fr)}
 }
 /* Genel yerleşim: sarılı birimler sayfa bölümleri arasında nefes alır */
-.rk-sar[data-rk-yer^="GN-"]{padding-block:28px}
 @media (prefers-reduced-motion:reduce){.rk-vt-ray{scroll-behavior:auto}.rk-nk-halka2{display:none}}
 /* Logo dosyası olmayan marka (Nike): yazı markası logo yuvasını doldurur; swoosh kopyalanmaz */
 :is(.rk-kombin-logo,.rk-vt-logo,.rk-std-logo,.rk-nk-logo,.rk-t1-logo,.rk-pano-logo) .rk-wordmark{font-size:22px;font-weight:900;font-style:italic;letter-spacing:-.03em;text-transform:uppercase;color:var(--murekkep,#111)}
@@ -467,7 +469,7 @@ body.rk-altbar-gorunur .fit-mentor{translate:0 calc(-1 * var(--rk-altbar-kalk,0p
 .rk-demo :is(.rk-etiket,.rk-std-etiket,.rk-native-hap):not(.rk-nk-etiket)::after,.rk-demo.rk-nk-sahne .rk-nk-etiket::after{content:"Demo";display:inline-block;margin-left:6px;padding:1px 6px;border-radius:4px;background:#FFE08A;color:#4A3500;font-size:10px;font-weight:800;letter-spacing:.04em;line-height:1.5;vertical-align:1px;text-transform:none}
 
 /* MACFit premium kulüp hero'su (16 Ara, 3. tur) — koyu sinematik zemin, tek kırmızı buton */
-.rk-salon-premium{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,520px) 1fr;min-height:460px;overflow:hidden;border-radius:20px;background:#0B0B0C;color:#fff}
+.rk-salon-premium{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,520px) 1fr;min-height:460px;overflow:hidden;border-radius:var(--rk-r-kart);background:#0B0B0C;color:#fff}
 .rk-sl-sahne{position:absolute;inset:0;z-index:-1}
 .rk-sl-kare{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 7s linear}
 .rk-sl-kare.rk-acik{opacity:1;transform:scale(1)}
@@ -486,7 +488,7 @@ body.rk-altbar-gorunur .fit-mentor{translate:0 calc(-1 * var(--rk-altbar-kalk,0p
 .rk-sl-bilgi b{font-size:15px;font-weight:700}
 .rk-sl-eylem{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:8px}
 .rk-sl-cta{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px!important;background:#DF1D2F;color:#fff;font-size:15px;font-weight:700;text-decoration:none;transition:background .2s ease,transform .2s ease}
-.rk-sl-cta:hover{background:#C3121F;transform:translateX(2px)}
+.rk-sl-cta:hover{background:#C3121F}
 .rk-sl-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .rk-sl-teklif{color:rgba(255,255,255,.86);font-size:14px}
 .rk-sl-konum{display:flex;align-items:center;gap:8px;margin:4px 0 0;color:rgba(255,255,255,.55);font-size:13px}
@@ -495,7 +497,7 @@ body.rk-altbar-gorunur .fit-mentor{translate:0 calc(-1 * var(--rk-altbar-kalk,0p
 .rk-sl-kucuk button[aria-pressed="true"]{opacity:1;border-color:#fff}
 .rk-sl-kucuk img{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:900px){
-  .rk-salon-premium{grid-template-columns:1fr;min-height:0;border-radius:16px}
+  .rk-salon-premium{grid-template-columns:1fr;min-height:0}
   .rk-sl-sahne{position:relative;inset:auto;z-index:0;aspect-ratio:16/10}
   .rk-sl-perde{background:linear-gradient(0deg,#0B0B0C 0%,transparent 45%)}
   .rk-sl-icerik{padding:20px 20px 24px;gap:12px}
@@ -510,6 +512,7 @@ body.rk-altbar-gorunur .fit-mentor{translate:0 calc(-1 * var(--rk-altbar-kalk,0p
 :is(.rk-kombin-logo,.rk-vt-logo,.rk-std-logo,.rk-nk-logo,.rk-t1-logo,.rk-pano-logo,.rk-sl-logo) .rk-wordmark.rk-wm-uzun{font-size:16px;letter-spacing:-.02em}
 .rk-sl-logo .rk-wordmark{font-size:20px;font-weight:900;font-style:italic;letter-spacing:-.03em;text-transform:uppercase;color:#111}
 .rk-t1-728x90 .rk-t1-sahne.rk-t1-urun{width:220px;right:150px;background:var(--rk-urun-zemin,#fff)}
+@media (min-width:641px){.rk-t1-728x90 .rk-t1-bag:has(.rk-t1-urun) .rk-t1-metin{margin-right:220px}}   /* başlık ürün görselinin altına girmez */
 .rk-t1-sahne.rk-t1-urun .rk-t1-foto{object-fit:contain;padding:8px;box-sizing:border-box}
 .rk-t1-sahne.rk-t1-urun::after{background:linear-gradient(90deg,var(--rk-marka) 0%,transparent 28%)}
 .rk-t1-728x90 .rk-t1-bag:has(.rk-t1-urun){background:linear-gradient(90deg,var(--rk-marka) 0 calc(100% - 370px),var(--rk-urun-zemin,#fff) calc(100% - 370px))}
@@ -587,9 +590,6 @@ html[data-secki] #libGrid>[data-rk-birim]{display:none!important}
 
 /* Native klon kart (16.12.2026): organik kartın verisi (partner rozeti, branş, konum, fiyat, açık/kapalı, foto sayısı, harita/rota/kaydet düğmeleri)
    sponsorlu kartta gösterilmez — sayfanın kendi kart betiği klona sonradan eklese de. Kimlik satırı kartın dolgulu gövdesinde, en altta. */
-[data-native-sponsor].rk-klon :is(.sk-meta,.mkl-actions,.disc-status,.sk-fiyat,.sk-foto,.salon-partner,.salon-brans,.salon-bilgi,.disc-cat,.coach-meta,.ex-tags){display:none!important}
-[data-native-sponsor] :is(.hub-body,.disc-card-link,.ex-body,.pr-body){display:flex;flex-direction:column}
-[data-native-sponsor] :is(.hub-body,.disc-card-link,.ex-body,.pr-body)>.rk-native-kimlik{margin-top:auto;padding-top:12px}
 [data-native-sponsor] .rk-native-kimlik .rk-wordmark{color:var(--rk-dugme)}
 .rk-klon-gorsel{background-size:cover!important;background-position:center!important}
 .rk-klon-gorsel>i{display:none}
@@ -629,9 +629,9 @@ html[data-secki] #libGrid>[data-rk-birim]{display:none!important}
 /* Vitrin düğmeleri = sitenin düğme yapısı (16.12.2026 · Beyar: "tüm ürünler bizim buton yapımıza uymuyor, o arrow buton da"):
    CTA .btn ölçüsünde (48 px, 14px 26px dolgu, 14,5 px kalın) marka renginde; oklar .btn-ghost gibi beyaz zemin, ince çizgi, 48 px kare; köşe 10 px */
 .rk-vitrin .rk-vt-cta{min-height:48px;padding:14px 26px;gap:10px;font-size:14.5px;font-weight:700;line-height:1.2;border-radius:10px!important;transition:background-color .25s,transform .25s}
-.rk-vitrin .rk-vt-cta:hover{background:color-mix(in srgb,var(--rk-dugme) 86%,#000);transform:translateY(-2px)}
+.rk-vitrin .rk-vt-cta:hover{background:color-mix(in srgb,var(--rk-dugme) 86%,#000)}
 .rk-vitrin .rk-vt-ok{width:48px;height:48px;border:1px solid var(--line,#ececec);background:var(--paper,#fff);color:var(--slate,#211E16);border-radius:10px!important;font-size:15px;transition:border-color .25s,transform .25s}
-.rk-vitrin .rk-vt-ok:not(:disabled):hover{border-color:var(--slate,#211E16);transform:translateY(-2px)}
+.rk-vitrin .rk-vt-ok:not(:disabled):hover{border-color:var(--slate,#211E16)}
 .rk-vitrin .rk-vt-oklar{gap:10px}
 
 /* Sözlük / soru-cevap sponsorlu satırı: organik satırın kalıbı, düğme yerine bağlantı */
@@ -642,13 +642,15 @@ html[data-secki] #libGrid>[data-rk-birim]{display:none!important}
 .rk-satir .rk-satir-metin span{font-size:13px;color:var(--metin-ikincil,#6b6b6b);line-height:1.45}
 .rk-satir .rk-satir-cta{flex:none;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--rk-dugme)}
 .rk-satir .sr-ltr,.rk-satir .qa-ico{color:var(--rk-dugme)}
-.rk-satir>.rk-native-hap{position:absolute;top:10px;right:12px;z-index:1}
-.rk-satir .rk-satir-bag{padding-right:150px}
-.rk-satir>.rk-native-kimlik{display:flex;align-items:center;gap:8px;padding:0 0 12px 54px}
+/* Marka adı metin satırında, etiket sağda tek satırda: satır organik satırla aynı yükseklikte kalır (17 Ara 2026) */
+.rk-satir>.rk-native-hap{position:absolute;top:50%;right:16px;transform:translateY(-50%);z-index:1}
+.rk-satir .rk-satir-bag{padding-right:148px}
+.rk-satir>.rk-native-kimlik{display:none}
+.rk-satir .rk-satir-metin strong{color:var(--rk-dugme);font-weight:700}
 @media (max-width:767px){
-  .rk-satir .rk-satir-bag{padding-right:0;padding-top:30px}
+  .rk-satir>.rk-native-hap{top:12px;transform:none}
+  .rk-satir .rk-satir-bag{padding-right:16px;padding-top:38px;align-items:flex-start}
   .rk-satir .rk-satir-cta{display:none}
-  .rk-satir>.rk-native-kimlik{padding-left:16px}
 }
 /* Rota kartı klonu: harita motifi yerine kreatifin görseli (organik iz/çizgi gizli) */
 .rt-motif.rk-klon-gorsel{background-size:cover;background-position:center}
@@ -666,3 +668,47 @@ html[data-secki] #libGrid>[data-rk-birim]{display:none!important}
   .rk-pano.rk-format-native_showcase .rk-pano-logo{width:auto;min-width:72px;height:40px;padding:0 10px;justify-self:start}
   .rk-pano.rk-format-native_showcase .rk-pano-bag .rk-pano-gorsel{width:104px;height:104px;align-self:center}
 }
+
+/* ── 17 Ara 2026 · akış bannerı ve hover ─────────────────────────────────────────────────────────────────────────────
+   Banner kart ızgarasının içinde tam satır kaplar (fit-akis.js): satır araları ızgaranın kendi boşluğudur, ek boşluk yok. */
+.rk-ara{grid-column:1/-1;width:100%;margin:0!important}
+:is(.sz-card,.qa-list)>.rk-ara{margin:12px 0!important}
+.sz-card>.rk-ara{width:auto;margin:16px!important}
+/* Hover yerleşimi değiştirmez: banner, fotoğraf ve düğme yerinde kalır; gölge koyulaşır, düğme oku içeride kayar */
+:is(.rk-gorsel-bag,.rk-serit-bag,.rk-pano-bag,.rk-rectangle-bag):hover{transform:none}
+:is(.rk-t1-bag,.rk-pano-bag,.rk-rectangle-bag):hover{box-shadow:0 10px 26px rgba(33,30,22,.16)}
+:is(.rk-t1-cta,.rk-serit-cta,.rk-pano-cta,.rk-rectangle-cta,.rk-vt-cta,.rk-sl-cta)>i{transition:transform .2s ease}
+:is(.rk-t1-bag:hover .rk-t1-cta,.rk-serit-bag:hover .rk-serit-cta,.rk-pano-bag:hover .rk-pano-cta,.rk-rectangle-bag:hover .rk-rectangle-cta,.rk-vt-cta:hover,.rk-sl-cta:hover)>i{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){:is(.rk-t1-cta,.rk-serit-cta,.rk-pano-cta,.rk-rectangle-cta,.rk-vt-cta,.rk-sl-cta)>i{transition:none}}
+
+/* ── 17 Ara 2026 · native kart = listenin kartı (sayfa/fit.js `klon`) ─────────────────────────────────────────────────
+   Yükseklik, görsel oranı ve dolgu organik kartın sınıflarından gelir. Burada yalnız satır sınırları: uzun reklam metni satırı büyütmez. */
+.rk-klon .rk-klon-bas{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.rk-klon .rk-klon-metin{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.rk-klon .rk-klon-ek{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted);font-weight:500}
+.rk-klon .rk-klon-ek+*{margin-top:12px}
+.rk-klon .coach-id .rk-klon-bas{white-space:normal}
+/* Kimlik satırında yalnız marka: "Sponsorlu" etiketi görselin üstünde zaten var */
+.rk-klon .rk-native-kimlik{display:flex;align-items:center;margin:0;padding:0;border:0;background:none;width:auto;grid-column:1/-1;flex:1 1 auto}
+.rk-klon .rk-native-kimlik .rk-native-kesfet{display:none}
+.rk-klon .rk-native-kimlik .rk-native-wordmark{max-width:100%}
+.rk-klon .rk-kim-satir>li{background:none;border:0;padding:0}
+/* 17 Ara 2026 · ortalı bloktaki sponsor şeridi ortalanır (hizayı sayfa/fit.js `hizala` başlıktan okur) */
+.rk-modul-sp.rk-orta{margin-inline:auto;justify-content:center}
+/* İnce şerit, telefon: levha ve eylem düğmesi T1 ile aynı ölçüde; eylem yazısı düğmesinden taşmaz */
+@media (max-width:640px){
+  .rk-slot.rk-ince-banner .rk-serit-bag{grid-template-columns:64px minmax(0,1fr) auto;gap:10px}
+  .rk-slot.rk-ince-banner .rk-serit-kimlik{width:64px;height:48px;padding:4px}
+  .rk-slot.rk-ince-banner .rk-serit-cta{max-width:104px;min-height:44px;padding:4px 10px;font-size:12px;line-height:15px;white-space:normal;text-align:center}
+  .rk-slot.rk-ince-banner .rk-serit-cta>i{display:none}
+  .rk-slot.rk-ince-banner .rk-serit-metin>span{display:none}
+}
+/* İtalik yazı markasının son harfi kutusunun dışına yatar; kırpılmasın (ERIKLI, SALCANO) */
+:is(.rk-std-logo,.rk-t1-logo,.rk-serit-kimlik,.rk-eslik-logo,.rk-pano-logo,.rk-sl-logo,.rk-nk-logo,.rk-vt-logo)>.rk-wordmark{padding-inline:.14em;box-sizing:border-box;max-width:none}
+/* Başlık üstü rozet satırı: yalnız metin, onay rengi yok */
+.rk-klon .fp-badge{padding-left:0;background:none;border-color:transparent;color:var(--muted)}
+/* Fotoğraf zeminli challenge klonu: marka adı süre satırında yazar, ayrıca kimlik satırı açılmaz */
+.cc-card.rk-klon .rk-native-kimlik{display:none!important}
+/* Vitrin kartı: üzerine gelince yerinden oynamaz (kaydırma kabı üst kenarı kırpıyordu); yalnız gölge */
+:is(.rk-slot,.rk-vt) .rk-vt-kart,:is(.rk-slot,.rk-vt) .rk-vt-kart:hover{transform:none!important}
+:is(.rk-slot,.rk-vt) .rk-vt-kart:hover :is(img,.hub-media){transform:none!important}

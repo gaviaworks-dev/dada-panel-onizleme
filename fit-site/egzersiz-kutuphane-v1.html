@@ -198,20 +198,6 @@
 .ex-foot .go i{transition:transform .2s var(--ease)}
 .ex-card:hover .ex-foot .go i{transform:translateX(3px)}
 
-/* ---- DAHA FAZLA YÜKLE ---- */
-/* ÖLÜ KURALLAR — R11/M6'da "Daha fazla yükle" bloğu kaldırıldı, yerine
-   kabuktaki gerçek sayfalama geldi. Kurallar SİLİNMEDİ (kabuk sözleşmesi:
-   ölü kural silinmez, kütüğe yazılır — kütük tasks/REVIZYON-11.md M6). */
-.lib-more{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:40px}
-.lib-more .btn-more{
-  display:inline-flex;align-items:center;gap:10px;font-family:inherit;font-size:14.5px;font-weight:700;
-  color:var(--slate);background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);
-  padding:14px 30px;cursor:pointer;transition:.22s var(--ease);
-}
-.lib-more .btn-more:hover{border-color:var(--fit);color:var(--fit-deep);transform:translateY(-2px)}
-.lib-more .btn-more i{color:var(--fit)}
-.lib-more .more-note{font-size:12.5px;font-weight:500;color:var(--muted)}
-
 /* boş durum (filtre eşleşmezse) */
 /* §D2 (Dalga 4) — bu sayfa kabuktaki `.lib-empty` kuralının ESKİ hâlinin
    birebir kopyasını taşıyordu ve kabuğu eziyordu. Kopya kaldırıldı; kit

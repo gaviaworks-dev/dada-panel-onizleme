@@ -190,17 +190,6 @@
 .pr-foot .go i{transition:transform .2s var(--ease)}
 .pr-card:hover .pr-foot .go i{transform:translateX(3px)}
 
-/* ---- DAHA FAZLA YÜKLE ---- */
-.lib-more{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:40px}
-.lib-more .btn-more{
-  display:inline-flex;align-items:center;gap:10px;font-family:inherit;font-size:14.5px;font-weight:700;
-  color:var(--slate);background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);
-  padding:14px 30px;cursor:pointer;transition:.22s var(--ease);
-}
-.lib-more .btn-more:hover{border-color:var(--fit);color:var(--fit-deep);transform:translateY(-2px)}
-.lib-more .btn-more i{color:var(--fit)}
-.lib-more .more-note{font-size:12.5px;font-weight:500;color:var(--muted)}
-
 /* boş durum (filtre eşleşmezse) */
 .lib-empty{display:none;flex-direction:column;align-items:center;text-align:center;padding:54px 20px}
 .lib-empty.show{display:flex}
@@ -689,11 +678,8 @@
       <button class="btn btn-fit" type="button" id="emptyReset"><i class="fa-solid fa-rotate-left"></i> Filtreyi sıfırla</button>
     </div>
 
-    <!-- DAHA FAZLA YÜKLE -->
-    <div class="lib-more" id="libMore">
-      <button class="btn-more" type="button" id="loadMore"><i class="fa-solid fa-circle-down"></i> Daha fazla program yükle</button>
-      <span class="more-note"><b id="moreSeen">9</b> / 40+ program gösteriliyor</span>
-    </div>
+    <!-- SAYFALAMA · kabuk bileşeni (fit-shell.css "SAYFALAMA", fit-shell.js FIT_PAGI) -->
+    <nav class="pagi" id="libPagi" aria-label="Program sayfaları"></nav>
 
   </div>
 </section>
@@ -714,11 +700,10 @@
   var grid=document.getElementById('libGrid');
   if(!grid)return;
   var cards=Array.prototype.slice.call(grid.querySelectorAll('.pr-card'));
+  var ilkSira=cards.slice();
   var filters=document.getElementById('libFilters');
   var countEl=document.getElementById('libCount');
-  var moreSeen=document.getElementById('moreSeen');
   var emptyEl=document.getElementById('libEmpty');
-  var moreWrap=document.getElementById('libMore');
  // aktif seçim: her grup için Set (all = filtre yok)
   var sel={kime:new Set(),hedef:new Set(),sure:new Set(),seviye:new Set(),ekipman:new Set()};
 
@@ -753,17 +738,18 @@
     return true;
   }
 
+  /* Süzülen listeyi hesaplar (süzgeç + arama + sıralama birlikte); ekrana basmayı sayfalayıcı yapar */
+  var searchInput=document.getElementById('libSearchInput');
+  var eslesen=cards.slice(),pagi=null;
   function apply(){
-    var shown=0;
-    cards.forEach(function(card){
-      var ok=matches(card);
-      card.style.display=ok?'':'none';
-      if(ok)shown++;
+    var q=searchInput?searchInput.value.trim().toLocaleLowerCase('tr'):'';
+    eslesen=cards.filter(function(card){
+      return matches(card)&&(!q||card.getAttribute('data-name').toLocaleLowerCase('tr').indexOf(q)>-1);
     });
-    countEl.textContent=shown;
-    if(moreSeen)moreSeen.textContent=shown;
-    emptyEl.classList.toggle('show',shown===0);
-    if(moreWrap)moreWrap.style.display=shown===0?'none':'';
+    countEl.textContent=eslesen.length;
+    emptyEl.classList.toggle('show',eslesen.length===0);
+    grid.style.display=eslesen.length?'':'none';
+    if(pagi)pagi.yenile();
   }
 
   filters.querySelectorAll('.fgroup').forEach(function(g){
@@ -778,6 +764,7 @@
     filters.querySelectorAll('.fgroup').forEach(function(g){
       g.querySelectorAll('.df-fchip').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-val')==='all');});
     });
+    if(searchInput)searchInput.value='';
     apply();
   }
   /* R5 · adresten ön seçim: ?kime=50|ara|durus|kadin|yeni */
@@ -796,50 +783,31 @@
         sortSeg.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
         b.classList.add('on');
         var mode=b.getAttribute('data-sort');
-        var arr=cards.slice();
+        var arr=ilkSira.slice();
         if(mode==='pop')arr.sort(function(a,c){return (+c.getAttribute('data-pop'))-(+a.getAttribute('data-pop'));});
         else if(mode==='yeni')arr.reverse();
         else if(mode==='sure')arr.sort(function(a,c){return (+a.getAttribute('data-sure'))-(+c.getAttribute('data-sure'));});
         arr.forEach(function(card){grid.appendChild(card);});
+        cards=arr;
+        apply();
       });
     });
   }
 
- // arama → kart adına göre süz (üst panel + filtre birlikte)
-  var searchInput=document.getElementById('libSearchInput');
-  if(searchInput){
-    searchInput.addEventListener('input',function(){
-      var q=searchInput.value.trim().toLocaleLowerCase('tr');
-      var shown=0;
-      cards.forEach(function(card){
-        var nameOk=!q || card.getAttribute('data-name').toLocaleLowerCase('tr').indexOf(q)>-1;
-        var ok=matches(card)&&nameOk;
-        card.style.display=ok?'':'none';
-        if(ok)shown++;
-      });
-      countEl.textContent=shown;
-      if(moreSeen)moreSeen.textContent=shown;
-      emptyEl.classList.toggle('show',shown===0);
-      if(moreWrap)moreWrap.style.display=shown===0?'none':'';
-    });
-  }
+  if(searchInput)searchInput.addEventListener('input',apply);
 
- // "daha fazla yükle" — mockup: aynı kartları klonlayıp ekler (gerçekte API sayfası)
-  var loadMore=document.getElementById('loadMore');
-  if(loadMore){
-    var loaded=false;
-    loadMore.addEventListener('click',function(){
-      if(loaded){loadMore.parentElement.style.display='none';return;}
-      cards.slice(0,6).forEach(function(card){
-        var clone=card.cloneNode(true);
-        grid.appendChild(clone);
-        cards.push(clone);
-      });
-      loaded=true;
-      apply();
-      loadMore.innerHTML='<i class="fa-solid fa-check"></i> Tüm programlar yüklendi';
-    });
-  }
+  pagi=FIT_PAGI({
+    kap:document.getElementById('libPagi'),
+    izgara:grid,
+    ust:document.querySelector('.lst-main')||grid,
+    sayfaBoy:12,
+    birim:'program',
+    liste:function(){return eslesen;},
+    ciz:function(gosterilecek){
+      cards.forEach(function(c){c.style.display='none';});
+      gosterilecek.forEach(function(c){c.style.display='';});
+    }
+  });
 
   apply();
 })();

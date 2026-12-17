@@ -23,7 +23,9 @@
   var A = 'df-reklam', bellek = null;
   var oku = function () { try { var v = localStorage.getItem(A); return v === null ? bellek : v; } catch (e) { return bellek; } };
   var yaz = function (v) { bellek = v; try { localStorage.setItem(A, v); return true; } catch (e) { return false; } };
-  var p = new URLSearchParams(location.search).get('reklam');
+  /* Bazı sayfa betikleri (challenge-merkezi, programlar-merkezi…) adresi bu dosyadan önce sadeleştirir; ilk açılış adresi gezinme kaydından okunur */
+  var ilkAdres = ''; try { ilkAdres = new URL(performance.getEntriesByType('navigation')[0].name).search; } catch (e) { /* eski tarayıcı */ }
+  var p = new URLSearchParams(location.search).get('reklam') || new URLSearchParams(ilkAdres).get('reklam');
   if ((p === '1' || p === '0') && yaz(p) && window.history && history.replaceState) {
     var u = new URL(location.href); u.searchParams.delete('reklam');
     history.replaceState(history.state, '', u.pathname + u.search + u.hash);
@@ -45,7 +47,7 @@
 
   /* ── 4 · İşaretler (ÜRETİLDİ: araclar/reklam/reklam_veri.py, kaynak yerlesim.json; elle düzenlemeyin) ── */
   /*<ISARETLER>*/
-  var ISARET = {"anasayfa":{"yol":"^(dadafit-hub-v1|index)$","hero":".df-top","isaretler":[{"kod":"AS-T1","sec":"#vitrin","yer":"sonra","sar":true},{"kod":"AS-KOMBIN","sec":"#donem","yer":"sonra","sar":true},{"kod":"AS-INT","sec":"#rotalar","yer":"sonra","sar":true},{"kod":"AS-VITRIN","sec":"#uygulama","yer":"once","sar":true},{"kod":"AS-FEED","liste":"#salonlar .hub-grid","sec":"#salonlar .hub-grid","yer":"sonra"}]},"egzersiz_kutuphanesi":{"yol":"^egzersiz-kutuphane-v1$","hero":".lib-top","isaretler":[{"kod":"EK-HERO","sec":".lib-top h1","yer":"sonra"},{"kod":"EK-T1","sec":"#libGrid","yer":"once"},{"kod":"EK-FILTER","sec":"#libEmpty","yer":"son"},{"kod":"EK-FEED","sec":"#libGrid","yer":"sonra","liste":"#libGrid"}]},"egzersiz_detayi":{"yol":"^egzersiz-detay-v1$","hero":".ed-top","isaretler":[{"kod":"ED-SB1","sec":".ed-alt","yer":"once","sar":true},{"kod":"ED-KOMBIN","sec":".ed-alt","yer":"sonra","sar":true},{"kod":"ED-END","sec":"#yorumlar","yer":"once","sar":true},{"kod":"ED-FEED","liste":"#edAltGrid","sec":"#edAltGrid","yer":"sonra"}]},"program_listesi":{"yol":"^program-liste-v1$","hero":".lib-top","isaretler":[{"kod":"PL-HERO","sec":".lib-top h1","yer":"sonra"},{"kod":"PL-T1","sec":"#libGrid","yer":"once"},{"kod":"PL-FEED","sec":"#libGrid","yer":"sonra","liste":"#libGrid"},{"kod":"PL-VITRIN","sec":".lib-body","yer":"sonra","sar":true}]},"program_detayi":{"yol":"^program-detay-v1$","hero":".pd-hero","isaretler":[{"kod":"PD-SB1","sec":"#genel-bakis","yer":"sonra","sar":true},{"kod":"PD-INT","sec":"#hafta-plani","yer":"sonra","sar":true},{"kod":"PD-END","sec":"#yorumlar","yer":"once","sar":true}]},"challenge_merkezi":{"yol":"^challenge-merkezi-v1$","hero":".lib-top","isaretler":[{"kod":"CM-HERO","sec":".lib-top h1","yer":"sonra"},{"kod":"CM-T1","sec":"#cmGrid","yer":"once"},{"kod":"CM-FEED","sec":"#cmGrid","yer":"sonra","liste":"#cmGrid"},{"kod":"CM-ONCESI","sec":"#cmBolum","yer":"once","sar":true}]},"salonlar":{"yol":"^salonlar-v1$","hero":".ke-top","isaretler":[{"kod":"SL-HERO","sec":".ke-top h1","yer":"sonra"},{"kod":"SL-T1","sec":"#slGrid","yer":"sonra","sar":true},{"kod":"SL-SALON","sec":"#paneSalon","yer":"ilk","sar":true},{"kod":"SL-FEED","liste":"#slGrid","sec":"#slGrid","yer":"sonra"}]},"rotalar":{"yol":"^rotalar-v1$","hero":".ke-top","isaretler":[{"kod":"RT-HERO","sec":".ke-top h1","yer":"sonra"},{"kod":"RT-INT","sec":"#ksPane","yer":"ilk"},{"kod":"RT-FEED","liste":"#ksGrid","sec":"#ksGrid","yer":"sonra"}]},"antrenorler":{"yol":"^antrenorler-v1$","hero":".lib-top","isaretler":[{"kod":"AN-T1","sec":".lib-body .wrap","yer":"ilk"},{"kod":"AN-KOMBIN","sec":".lib-body","yer":"sonra","sar":true},{"kod":"AN-FEED","liste":"#libGrid","sec":"#libGrid","yer":"sonra"}]},"salon_bul":{"yol":"^salon-bul-v1$","hero":".ke-top","isaretler":[{"kod":"SB-T1","sec":".ke-top","yer":"sonra","sar":true},{"kod":"SB-SALON","sec":".mb-sec","yer":"ilk","sar":true},{"kod":"SB-FEED","liste":"#sbGrid","sec":"#sbGrid","yer":"sonra"}]},"genel":{"yol":"^(?!(?:_ekranlar|index|fit\\-giris|fit\\-404|fit\\-bakim|fit\\-cevrimdisi|fit\\-hata\\-403|fit\\-hata\\-500|fit\\-oturum\\-suresi\\-doldu|pro\\-v1|pro\\-odeme\\-v1|pro\\-odeme\\-3d\\-v1|kocluk\\-odeme\\-v1|yasal\\-v1|saglik\\-bilgilendirme\\-v1|veri\\-islem\\-kaydi\\-v1|antrenman\\-ekrani\\-v1|mesajlarim\\-v1|destek\\-talebi\\-detay\\-v1|fit\\-hesabim|fit\\-odemelerim|fit\\-paketlerim|fit\\-planim\\-veri\\-izin\\-v1|reklam\\-ver\\-v1|stil\\-sayfasi\\-v1|hakkimizda\\-v1|iletisim\\-v1|fit\\-bildirimler|fit\\-cozum\\-merkezi|fit\\-hareket\\-profilim|isletme\\-ekle\\-v1|partner\\-ol\\-v1|fit\\-antrenor\\-ol|challenge\\-olustur\\-v1)$).+$","hero":null,"isaretler":[],"genel":true}};
+  var ISARET = {"anasayfa":{"yol":"^(dadafit-hub-v1|index)$","hero":".df-top","isaretler":[{"kod":"AS-T1","sec":"#vitrin","yer":"sonra","sar":true},{"kod":"AS-KOMBIN","sec":"#donem","yer":"sonra","sar":true},{"kod":"AS-INT","sec":"#rotalar","yer":"sonra","sar":true},{"kod":"AS-VITRIN","sec":"#uygulama","yer":"once","sar":true},{"kod":"AS-FEED","liste":"#salonlar .hub-grid","sec":"#salonlar .hub-grid","yer":"sonra"}]},"egzersiz_kutuphanesi":{"yol":"^egzersiz-kutuphane-v1$","hero":".lib-top","isaretler":[{"kod":"EK-HERO","sec":".lib-top h1","yer":"sonra"},{"kod":"EK-T1","sec":"#libGrid","yer":"once"},{"kod":"EK-FILTER","sec":"#libEmpty","yer":"son"},{"kod":"EK-FEED","sec":"#libGrid","yer":"sonra","liste":"#libGrid"}]},"egzersiz_detayi":{"yol":"^egzersiz-detay-v1$","hero":".ed-top","isaretler":[{"kod":"ED-SB1","sec":".ed-alt","yer":"once","sar":true},{"kod":"ED-KOMBIN","sec":".ed-alt","yer":"sonra","sar":true},{"kod":"ED-END","sec":"#yorumlar","yer":"once","sar":true},{"kod":"ED-FEED","liste":"#edAltGrid","sec":"#edAltGrid","yer":"sonra"}]},"program_listesi":{"yol":"^program-liste-v1$","hero":".lib-top","isaretler":[{"kod":"PL-HERO","sec":".lib-top h1","yer":"sonra"},{"kod":"PL-T1","sec":"#libGrid","yer":"once"},{"kod":"PL-FEED","sec":"#libGrid","yer":"sonra","liste":"#libGrid"},{"kod":"PL-VITRIN","sec":".lib-body","yer":"sonra","sar":true}]},"program_detayi":{"yol":"^program-detay-v1$","hero":".pd-hero","isaretler":[{"kod":"PD-SB1","sec":"#genel-bakis","yer":"sonra","sar":true},{"kod":"PD-INT","sec":"#hafta-plani","yer":"sonra","sar":true},{"kod":"PD-END","sec":"#yorumlar","yer":"once","sar":true}]},"challenge_merkezi":{"yol":"^challenge-merkezi-v1$","hero":".lib-top","isaretler":[{"kod":"CM-HERO","sec":".lib-top h1","yer":"sonra"},{"kod":"CM-T1","sec":"#cmGrid","yer":"once"},{"kod":"CM-FEED","sec":"#cmGrid","yer":"sonra","liste":"#cmGrid"},{"kod":"CM-ONCESI","sec":"#cmBolum","yer":"once","sar":true}]},"salonlar":{"yol":"^salonlar-v1$","hero":".ke-top","isaretler":[{"kod":"SL-HERO","sec":".ke-top h1","yer":"sonra"},{"kod":"SL-SALON","sec":"#paneSalon","yer":"ilk","sar":true},{"kod":"SL-FEED","liste":"#slGrid","sec":"#slGrid","yer":"sonra"}]},"rotalar":{"yol":"^rotalar-v1$","hero":".ke-top","isaretler":[{"kod":"RT-HERO","sec":".ke-top h1","yer":"sonra"},{"kod":"RT-INT","sec":"#ksPane","yer":"ilk"},{"kod":"RT-FEED","liste":"#ksGrid","sec":"#ksGrid","yer":"sonra"}]},"antrenorler":{"yol":"^antrenorler-v1$","hero":".lib-top","isaretler":[{"kod":"AN-T1","sec":".lib-body .wrap","yer":"ilk"},{"kod":"AN-KOMBIN","sec":".lib-body","yer":"sonra","sar":true},{"kod":"AN-FEED","liste":"#libGrid","sec":"#libGrid","yer":"sonra"}]},"salon_bul":{"yol":"^salon-bul-v1$","hero":".ke-top","isaretler":[{"kod":"SB-T1","sec":".ke-top","yer":"sonra","sar":true},{"kod":"SB-SALON","sec":".mb-sec","yer":"ilk","sar":true},{"kod":"SB-FEED","liste":"#sbGrid","sec":"#sbGrid","yer":"sonra"}]},"genel":{"yol":"^(?!(?:_ekranlar|index|fit\\-giris|fit\\-404|fit\\-bakim|fit\\-cevrimdisi|fit\\-hata\\-403|fit\\-hata\\-500|fit\\-oturum\\-suresi\\-doldu|pro\\-v1|pro\\-odeme\\-v1|pro\\-odeme\\-3d\\-v1|kocluk\\-odeme\\-v1|yasal\\-v1|saglik\\-bilgilendirme\\-v1|veri\\-islem\\-kaydi\\-v1|antrenman\\-ekrani\\-v1|mesajlarim\\-v1|destek\\-talebi\\-detay\\-v1|fit\\-hesabim|fit\\-odemelerim|fit\\-paketlerim|fit\\-planim\\-veri\\-izin\\-v1|reklam\\-ver\\-v1|stil\\-sayfasi\\-v1|hakkimizda\\-v1|iletisim\\-v1|fit\\-bildirimler|fit\\-cozum\\-merkezi|fit\\-hareket\\-profilim|isletme\\-ekle\\-v1|partner\\-ol\\-v1|fit\\-antrenor\\-ol|challenge\\-olustur\\-v1)$).+$","hero":null,"isaretler":[],"genel":true}};
   /*</ISARETLER>*/
 
   function sayfaIsaret() {
@@ -83,10 +85,12 @@
   function izgara() {
     var kap = d.querySelector('main') || d.body;
     var aday = kap.querySelectorAll('[class*="grid"], [id*="Grid"], [class*="list"], [class*="cards"]');
+    var tek = window.innerWidth < 768; /* telefonda ızgara tek sütuna iner: kart sınıfıyla tanınır (17 Ara 2026: telefonda listeler reklamsız kalıyordu) */
     for (var i = 0; i < aday.length; i++) {
       var g = aday[i], st = getComputedStyle(g), w = g.clientWidth;
       if (!w || !(/grid/.test(st.display) || (/flex/.test(st.display) && st.flexWrap === 'wrap')) || g.closest('[data-rk-birim],.rk-sar,.header,.drawer,footer,.footer,form,nav')) { continue; }
-      var c = [].filter.call(g.children, function (e) { return e.tagName !== 'TEMPLATE' && e.offsetHeight > 120 && e.offsetWidth < w * 0.6 && e.querySelector('h2,h3,h4,b,strong'); });
+      if (tek && g.querySelector(':scope > [class*="span-"]')) { continue; } /* farklı genişlikte panellerden oluşan pano (test sonucu) liste değildir */
+      var c = [].filter.call(g.children, function (e) { return e.tagName !== 'TEMPLATE' && e.offsetHeight > 120 && (e.offsetWidth < w * 0.6 || (tek && e.matches('article,a,[class*="card"],[class*="kart"]'))) && e.querySelector('h2,h3,h4,b,strong'); });
       if (c.length >= 3) { return g; }
     }
     return null;
@@ -107,15 +111,17 @@
     S[0].el.setAttribute('data-rk-hero', '');
     sablon('GN-T1', S[0].el, 'sonra', S[0].sar);
     /* Pano (native) her sayfada: ≥3 blokta son bloktan sonra; 2 blokta da gövdenin sonunda, creative'in ardından */
-    if (n >= 2) { sablon('GN-END', S[n - 1].el, 'sonra', S[n - 1].sar); }
-    if (n >= 2) { var o = S[n >= 3 ? Math.max(1, Math.floor((n - 1) / 2)) : 1]; sablon('GN-KRE', o.el, 'sonra', o.sar); }
+    /* Creative bölüm başlığından hemen sonra gelmez (başlığı listesinden koparır) ve panoyla bitişmez (17 Ara 2026) */
+    var baslikMi = function (e) { return e.matches('.sec-head,[class*="-head"],[class*="-bas"],[class*="baslik"]') || (e.offsetHeight < 150 && e.querySelector('h2,h3') && !e.querySelector('article,li,[class*="card"]')); };
+    var io = n >= 3 ? Math.max(1, Math.floor((n - 1) / 2)) : n - 1;
+    while (io < n - 1 && baslikMi(S[io].el)) { io++; }
+    if (n >= 2) { sablon('GN-KRE', S[io].el, 'sonra', S[io].sar); }
+    if (n >= 2 && io < n - 1) { sablon('GN-END', S[n - 1].el, 'sonra', S[n - 1].sar); }
     var g = izgara();
     /* Kart ızgarası yoksa satır listesi (sözlük terimleri .sz-card, soru-cevap .qa-list): sponsorlu satır, seyrek (16.12.2026 ·
        Beyar: "hareket sözlüğünde native yok, Gastro'da diyette var") */
     var sl = !g && (d.querySelector('main .sz-card') || d.querySelector('main .qa-list'));
     if (sl) {
-      var cok = sl.children.length > 20;
-      sl.setAttribute('data-rk-adim', cok ? '12' : '3'); sl.setAttribute('data-rk-ilk', cok ? '4' : '3'); sl.setAttribute('data-rk-en-cok', cok ? '2' : '1');
       g = sl;
     }
     if (g) { g.setAttribute('data-rk-genel-liste', ''); sablon('GN-FEED', g, 'sonra', false, '[data-rk-genel-liste]'); }
@@ -170,54 +176,6 @@
     if (d.getElementById('keToast')) { return; }
     d.body.insertAdjacentHTML('beforeend', '<div class="rk-fit-bildirim" id="keToast" role="status" aria-live="polite"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span id="keToastMsg"></span></div>');
   }
-
-  /* ── 4b · Satır tamamlayıcı (16 Ara, 3. tur; Beyar: "sitede böyle eksik boşluk kalmayacak", "burası eksik olmayacak") ──
-     Sayfalanmayan kart ızgaralarında son satır yarım kalırsa (görünür kart sayısı sütun sayısının katı değilse) eksik yer
-     native kartla (GN-FEED havuzu, sayfadaki kartın klonu) doldurulur; en çok 2 kart. Sayfalanan listeleri FIT_PAGI düzeltir
-     (data-fit-pagi). Reklamlar kapalıysa ya da sayfa reklamsızsa dokunulmaz. */
-  function satirTamamla() {
-    [].forEach.call(d.querySelectorAll('[data-rk-tamamla]'), function (e) { e.remove(); });
-    var R = window.dgReklam, V = window.DG_REKLAM_VERI, du = R && R.durum && R.durum();
-    if (!R || !R.acik() || !V || !du || !du.sayfa || !window.dgFitNative) { return; }
-    var havuz = [].concat(V.alanlar['GN-FEED'] || []).filter(function (x) { return !window.dgReklamIzinli || window.dgReklamIzinli(x); }), mk = du.markalar || [];
-    if (window.dgReklamTercih) { havuz = window.dgReklamTercih('GN-FEED', havuz); }
-    /* sıralama kararlı: sayfa tercihi korunur, sayfada zaten basılmış markalar öne alınır (marka tavanı) */
-    havuz = havuz.map(function (x, i) { return { x: x, i: i }; }).sort(function (a, b) { return ((mk.indexOf(b.x.marka) >= 0) - (mk.indexOf(a.x.marka) >= 0)) || a.i - b.i; }).map(function (o) { return o.x; });
-    var kok = d.getElementById('pageMain') || d.querySelector('main') || d.body;
-    [].forEach.call(kok.querySelectorAll('*'), function (g) {
-      if (g.hasAttribute('data-fit-pagi') || g.closest('[data-rk-birim],.rk-sar,.rk-slot,header,footer,nav,dialog,[hidden]') || !g.getClientRects().length) { return; }
-      var s = getComputedStyle(g);
-      if (!/grid/.test(s.display)) { return; }
-      var k = s.gridTemplateColumns.split(' ').filter(function (x) { return x && x !== 'none'; }).length;
-      if (k < 2) { return; }
-      var w = g.clientWidth, c = [].filter.call(g.children, function (e) { return e.tagName !== 'TEMPLATE' && e.getClientRects().length && e.offsetWidth < w * 0.9; });
-      var kart = c.filter(function (e) { return !e.hasAttribute('data-rk-birim') && e.offsetHeight > 100 && e.offsetWidth < w * 0.6 && e.querySelector('h2,h3,h4,b,strong'); });  /* cc-card başlığı <b> (16.12.2026) */
-      if (kart.length < 2 || kart.length < c.length - 2) { return; }
-      var r = c.length % k, eksik = r ? k - r : 0;
-      if (!eksik || eksik > 2) { return; }
-      var kullan = [].map.call(d.querySelectorAll('[data-rk-kreatif]'), function (e) { return e.getAttribute('data-rk-kreatif'); });
-      for (var i = 0; i < eksik; i++) {
-        /* Aynı ızgarada aynı marka iki kez çıkmaz; sayfada hiç görünmeyen marka önce gelir (16.12.2026) */
-        var gm = [].map.call(g.querySelectorAll('[data-rk-marka]'), function (e) { return e.getAttribute('data-rk-marka'); });
-        var sm = [].map.call(d.querySelectorAll('[data-rk-marka]'), function (e) { return e.getAttribute('data-rk-marka'); });
-        var aday = havuz.filter(function (h) { return kullan.indexOf(h.id) < 0 && gm.indexOf(h.marka) < 0; });
-        var x = aday.filter(function (h) { return sm.indexOf(h.marka) < 0; })[0] || aday[0];
-        if (!x) { break; }
-        kullan.push(x.id);
-        var t = d.createElement('template');
-        t.innerHTML = String(window.dgFitNative(x, { kod: 'GN-FEED', liste: g, sira: c.length + i }) || '').trim();
-        var el = t.content.firstElementChild;
-        if (!el) { break; }
-        el.setAttribute('data-rk-birim', 'GN-FEED'); el.setAttribute('data-rk-tamamla', '');
-        if ((V.markalar[x.marka] || {}).demo) { el.classList.add('rk-demo'); }  /* R.ciz sonrası eklenir: Demo etiketi burada konur */
-        g.appendChild(el);
-      }
-    });
-  }
-  var stBek = 0;
-  var stSonra = function () { clearTimeout(stBek); stBek = setTimeout(satirTamamla, 250); };
-  d.addEventListener('dg-reklam-degisti', stSonra);
-  window.addEventListener('resize', stSonra);
 
   /* ── 5 · Çekirdek ── */
   function cekirdek() {

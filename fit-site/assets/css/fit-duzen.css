@@ -49,10 +49,13 @@
 
 /* ---- 5. Sihirbaz kuralı (bütün sihirbazlar: programını bul, antrenman oluşturucu, antrenör bul, salon bul) ---- */
 :is(.pb-opts,.wg-opts,.pick-grid){display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+/* 17 Ara 2026: sayıya göre sütun yalnız masaüstünde; :has() kuralı dar ekran kurallarını yeniyordu (telefonda 5 seçenek 57 px'lik sütunlarda üst üste biniyordu) */
+@media(min-width:1025px){
 :is(.pb-opts,.wg-opts,.pick-grid):has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr)) !important}
 :is(.pb-opts,.wg-opts,.pick-grid):has(> :nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr)) !important}
 :is(.pb-opts,.wg-opts,.pick-grid):has(> :nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr)) !important}
 :is(.pb-opts,.wg-opts,.pick-grid):has(> :nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+}
 :is(.pb-opt,.wg-opt,.pick){position:relative;display:flex !important;flex-direction:column;align-items:flex-start !important;gap:8px !important;padding:14px !important;min-height:44px;height:100%}
 :is(.pb-opt,.wg-opt,.pick) :is(.ico,.pk-ico){width:32px !important;height:32px !important;font-size:14px}
 :is(.pb-opt,.wg-opt,.pick) b{font-size:14px !important;line-height:1.3}

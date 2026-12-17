@@ -1784,7 +1784,7 @@ body.pf-public[data-roles~="antrenor"] .pf-atband.pf-rl-at{display:flex !importa
 .pf-at-pane .sec-head .eyebrow,.pf-at-pane .see-all{color:var(--c-green-deep)}
 
 
-/* ---- antrenör MODALLARI (#atApt*/#atMsg*): apt-* shared CSS nane → --c-green override (SCOPED) ---- */
+/* ---- antrenör MODALLARI (#atApt, #atMsg): apt-* shared CSS nane → --c-green override (SCOPED) ---- */
 #atAptModal .apt-close:hover,#atMsgModal .apt-close:hover{border-color:var(--c-green);color:var(--c-green)}
 
 #atAptModal .apt-lbl i,#atMsgModal .apt-lbl i{color:var(--c-green)}
@@ -2243,9 +2243,7 @@ body[data-roles~="antrenor"] .pf-actions > .pf-panel{
             </div>
           </article>
         </div>
-        <div style="text-align:center;margin-top:34px">
-          <button class="btn btn-ghost" type="button"><i class="fa-solid fa-rotate"></i> Daha Fazla Hareket Yükle</button>
-        </div>
+        <nav class="pagi" data-pf-pagi="hareket" aria-label="Hareket sayfaları"></nav>
       </div>
       <div class="pf-empty" hidden>
         <span class="pe-ico"><i class="fa-solid fa-book-open"></i></span>
@@ -3092,7 +3090,6 @@ body[data-roles~="antrenor"] .pf-actions > .pf-panel{
           </div>
         </article>
           </div>
-          <div class="rev-more"><button class="btn btn-ghost" type="button"><i class="fa-solid fa-arrow-down"></i> Daha fazla yorum (209)</button></div>
         </div>
       </div>
     </div>
@@ -3784,17 +3781,22 @@ body[data-roles~="antrenor"] .pf-actions > .pf-panel{
   // durum filtresi (Hareketleri/İpuçları) — data-status'a göre kart süzme; etiketsiz=yayinda
   document.querySelectorAll('.pf-status').forEach(function(grp){
     var pane=grp.closest('.pf-pane'); if(!pane)return;
+    /* 17 Ara 2026: süzgeç ile sayfalama birlikte çalışır; çip sayıları karttan hesaplanır ("daha fazla yükle" düğmesi ölüydü) */
+    var kart=[].slice.call(pane.querySelectorAll('.r-card, .puf-card')), st='all', kap=pane.querySelector('.pagi');
+    function uyan(d){ return kart.filter(function(k){ return d==='all'||(k.getAttribute('data-status')||'yayinda')===d; }); }
+    function goster(l){ kart.forEach(function(k){ k.style.display=l.indexOf(k)>-1?'':'none'; }); }
+    var pagi=kap&&window.FIT_PAGI?window.FIT_PAGI({ kap:kap, izgara:kart[0]&&kart[0].parentElement, ust:grp, sayfaBoy:12, birim:kap.getAttribute('data-pf-pagi'), adres:false, liste:function(){ return uyan(st); }, ciz:goster }):null;
     grp.querySelectorAll('.chip').forEach(function(c){
+      var say=c.querySelector('.cnt'); if(say) say.textContent=uyan(c.getAttribute('data-st')).length;
+      c.setAttribute('aria-pressed',c.classList.contains('active')?'true':'false');
       c.addEventListener('click',function(){
-        grp.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active')});
-        c.classList.add('active');
-        var st=c.getAttribute('data-st');
-        pane.querySelectorAll('.r-card, .puf-card').forEach(function(card){
-          var cs=card.getAttribute('data-status')||'yayinda';
-          card.style.display=(st==='all'||cs===st)?'':'none';
-        });
+        grp.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active');x.setAttribute('aria-pressed','false')});
+        c.classList.add('active'); c.setAttribute('aria-pressed','true');
+        st=c.getAttribute('data-st');
+        if(pagi) pagi.ayarla(1); else goster(uyan(st));
       });
     });
+    if(pagi) pagi.ayarla(1);
   });
 
   // takipçi/takip modalı

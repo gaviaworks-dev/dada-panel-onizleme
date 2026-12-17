@@ -76,7 +76,6 @@
 .ik-govde span{display:block;font-size:12.5px;color:var(--muted);font-weight:500;margin-top:3px;line-height:1.5}
 .ik-amac{display:inline-flex;align-items:center;gap:6px;margin-top:7px;font-size:11.5px;font-weight:700;color:var(--slate-2);background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm);padding:4px 9px}
 .ik-zaman{flex:none;text-align:right;font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap}
-.ik-daha{display:flex;justify-content:center;margin-top:18px}
 .ik-bos{padding:44px 24px;text-align:center}
 .ik-bos .pe-ico{width:58px;height:58px;margin:0 auto 14px;border-radius:var(--radius-md);background:var(--fit-wash);color:var(--fit-deep);display:flex;align-items:center;justify-content:center;font-size:22px}
 .ik-bos h3{font-size:15.5px;margin-bottom:5px}
@@ -171,9 +170,7 @@
             <p>Seçtiğin erişim türünde son 90 günde hiçbir işlem kaydedilmemiş.</p>
           </div>
 
-          <div class="ik-daha" id="ikDahaKap">
-            <button class="btn btn-ghost" type="button" id="ikDaha"><i class="fa-solid fa-chevron-down"></i> Daha Fazla Göster</button>
-          </div>
+          <nav class="pagi" id="ikPagi" aria-label="İşlem kaydı sayfaları"></nav>
         </div>
         <div class="pc-foot">
           <span class="note">Kayıtlar silinemez. Tanımadığın bir erişim görürsen destek talebi açman gerekir.</span>
@@ -221,7 +218,7 @@
  Kayıtlar sayfanın kendi dizisinden gelir (Fit'te sunucu yok). Ekrana
  sayfa sayfa basılır: sözleşme §1.2'nin ORTAK ŞERHİ "satırlar silinmez,
  ekranda basılan satır sayısı sınırlıdır" diyor — sonsuz liste basılmaz,
- "Daha Fazla Göster" ile açılır.
+ sayfalama ile gezilir.
  ⚠ `?bos=1` boş durumu gösterir (deponun `?empty=1` deyiminin bu sayfadaki
  karşılığı; süzgeç boş kaldığında da aynı kutu basılır).
  ===================================================================== */
@@ -243,11 +240,10 @@
     ['yonetim','fa-solid fa-shield-halved','DadaFit Destek','Fatura kaydını görüntüledi','Faturalandırma sorusunun yanıtlanması','18 Ağu 2026, 11:05'],
     ['ben','fa-regular fa-user','Sen','Kayıtlı ödeme yöntemini görüntüledin','Kendi kaydını okuma','15 Ağu 2026, 09:16']
   ];
-  var SAYFA=6;
+  var SAYFA=6;   /* ortak sayfalama bileşeni: fit-shell.js FIT_PAGI (17 Ara 2026, önce "daha fazla" düğmesiydi) */
 
-  var liste=document.getElementById('ikListe'), bos=document.getElementById('ikBos'),
-      daha=document.getElementById('ikDaha'), dahaKap=document.getElementById('ikDahaKap');
-  var suzgec='hepsi', gosterilen=SAYFA;
+  var liste=document.getElementById('ikListe'), bos=document.getElementById('ikBos');
+  var suzgec='hepsi';
   var bosMod=new URLSearchParams(location.search).get('bos')==='1';
 
   function esc(t){ return String(t).replace(/[&<>"]/g,function(c){
@@ -258,8 +254,8 @@
     return suzgec==='hepsi' ? KAYIT : KAYIT.filter(function(k){ return k[0]===suzgec; });
   }
 
-  function boya(){
-    var k=suzulmus(), parca=k.slice(0,gosterilen), h='';
+  function boya(parca){
+    var k=suzulmus(), h='';
     parca.forEach(function(r){
       h+='<div class="ik-satir" data-kim="'+r[0]+'">'+
          '<span class="ik-ico" aria-hidden="true"><i class="'+r[1]+'"></i></span>'+
@@ -270,7 +266,7 @@
     liste.innerHTML=h;
     liste.hidden = k.length===0;
     bos.hidden = k.length>0;
-    dahaKap.hidden = gosterilen>=k.length;
+    document.getElementById('ikPagi').hidden = k.length===0;
     document.getElementById('ikSayiHepsi').textContent=bosMod?0:KAYIT.length;
   }
 
@@ -280,11 +276,12 @@
         x.classList.remove('active'); x.setAttribute('aria-pressed','false');
       });
       c.classList.add('active'); c.setAttribute('aria-pressed','true');
-      suzgec=c.getAttribute('data-kim'); gosterilen=SAYFA; boya();
+      suzgec=c.getAttribute('data-kim'); pagi.yenile();
     });
   });
-  daha.addEventListener('click',function(){ gosterilen+=SAYFA; boya(); });
-  boya();
+  var pagi=window.FIT_PAGI({ kap:document.getElementById('ikPagi'), izgara:liste, ust:document.getElementById('ikSuzgec'),
+    sayfaBoy:SAYFA, birim:'kayıt', liste:suzulmus, ciz:boya });
+  pagi.yenile();
 })();
 </script>
 </body>

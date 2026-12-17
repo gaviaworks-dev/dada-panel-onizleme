@@ -80,6 +80,7 @@
     return /-FEED$/.test(kod) ? a.concat(k.filter(function (x) { return a.indexOf(x) < 0; })) : a;
   }
   window.dgReklamTercih = tercihUygula;
+  window.dgReklamTercihMarka = sayfaTercihi;
   function alan(kod, s) {
     var k = window.DG_REKLAM_VERI.alanlar[kod];
     if (k) { if (Array.isArray(k)) { k = k.filter(sayfadaIzinli); if (!k.length) { k = null; } } else if (!sayfadaIzinli(k)) { k = null; } }
@@ -139,7 +140,7 @@
       return betik('bilesen');
     }).then(function () {
       var s = sayfaBul();
-      return Promise.all([betik('interaktif'), betik('nokta'), s && s.betik ? betik('sayfa/' + s.betik) : null, araclar(s)]);
+      return Promise.all([betik('interaktif'), betik('nokta'), betik('fit-akis'), s && s.betik ? betik('sayfa/' + s.betik) : null, araclar(s)]);
     });
   }
   /* reklam-interaktif (11 Kas): sayfadaki işaretlerin kreatiflerinde (havuz dahil) `arac` varsa ortak kabuk + araç betikleri ve ek stil
@@ -177,7 +178,7 @@
 
   /* Bir işaretin yerine birimi koyar. İşaret <template> olarak yerinde kalır (kapat/aç döngüsünde yeniden kullanılır) */
   function isaretiDoldur(t, kod, havuz, s) {
-    if (t.dataset.rkListe) { liste(t, kod, havuz); return; }
+    if (t.dataset.rkListe) { liste(t, kod); return; }
     var k = havuz[0], fn = CIZ[kod] || varsayilan(k);
     if (!fn) { return; }
     var o = { kod: kod, isaret: t, sayfa: s, temizle: function (f) { sokulecek.push(f); } };
@@ -191,6 +192,7 @@
       el = sar;
     }
     birim(el, kod);
+    if (k.id) { el.setAttribute('data-rk-kreatif', k.id); }
     /* reklam-yapiskan: kreatifin markası birimde (çizici logosunu geç basabilir); yapışkan seçimi bunu hariç tutar */
     el.setAttribute('data-rk-govde-marka', [k.marka].concat(k.markalar || []).filter(Boolean).join(' '));
     t.before(el);
@@ -205,130 +207,17 @@
     if (k.bicim === 'nokta' && window.dgReklamNokta) { window.dgReklamNokta.kur(el); }
   }
 
-  /* ── Native liste (FEED): organik kartların arasına ara öğe; en üst, her N satırda bir (N × sütun kart), en alt. Organik sıra,
-     sayı ve sayfalama değişmez; aynı reklam listede tekrarlanmaz (havuz bitince kalan yerler boş). Liste yeniden çizilince
-     (süzgeç, sayfa, görünüm) yeniden yerleşir: yalnız yabancı değişiklik gözcüyü tetikler. YerlesimKurali::yerler birebir ── */
-  /* reklam-duzeltici (11 Kas; REKLAM-YERLESIM "Native liste yeri", "Tekrar kuralı"):
-     - G1: sayfada görünür bir liste üstü şerit (*-T1, ML-T1 interaktif dahil) varsa en üst native ilk satırın SONUNA kayar (gerçek sütun
-       sayısı ızgaradan okunur; tek sütunda ilk organik karttan sonra). Tam satır kaplayan native (noktalı görsel) satır sınırına oturur.
-     - Tekrar: organik kartın kaydı (`data-slug` / `data-kayit`) kreatifin kaydıyla (`kayit` ya da `mekan`) aynıysa o kreatif basılmaz,
-       sıradaki havuz öğesine geçilir.
-     - Kısa liste: en alt yer yalnız bir önceki yerden en az bir tam satır (sütun sayısı kadar organik) sonra; native sayısı organik kart
-       sayısını geçmez.
-     - Liste kökü: `data-rk-liste-kok` verilirse liste kabı her çizimde kökün içinde `data-rk-liste` seçicisiyle yeniden bulunur (Mekân Bul:
-       sonuç grupları her aramada yeniden basılır); gözcü kökü alt ağacıyla izler. */
-  var listeler = [];
-  /* Liste yeniden yerleşince (Mekân Bul sonuçları sihirbazdan sonra gelir) yapışkanın markası yeniden seçilir: akıştaki markalar değişti */
+  /* ── Native liste (FEED) ve akış bannerları (17 Ara 2026): yerleşimin tamamı fit-akis.js'te. Buradaki eski `liste()` (native'i her
+     N satırda bir organiklerin ARASINA, ayrıca en alta koyan kod) ile fit-baslat.js'teki satır tamamlayıcı birbirini görmeden kart
+     ekliyor, aralarda delik bırakıyordu; ikisi de kalktı ── */
+  var kayitKimligi = function (x) { return x && (x.kayit || x.mekan) || null; };
+  /* Akış yeniden yerleşince yapışkanın markası yeniden seçilir */
   var stdKur = null, stdKare = 0;
   var stdSonra = function () { if (stdKur && !stdKare) { stdKare = requestAnimationFrame(function () { stdKare = 0; if (stdKur) { stdKur(); } }); } };
-  function kolonSay(kap, yedek) {
-    var s = getComputedStyle(kap);
-    var n = kap.getClientRects().length && /grid/.test(s.display) ? s.gridTemplateColumns.split(' ').filter(function (x) { return x && x !== 'none'; }).length : 0;
-    return n || yedek;
+  function liste(t, kod) {
+    var el = document.querySelector(t.dataset.rkListe);
+    if (el) { window.dgReklamAkis.ekle(el, { kod: kod, banner: true, uzat: true }); }
   }
-  function ustSerit() {
-    return [].some.call(document.querySelectorAll('[data-rk-birim]'), function (e) {
-      /* Kabın kendisi gizliyse (Mekân Bul sonuç bölümü sihirbazda gizli) şerit yine basılı sayılır; şeridin kendisi gizli ya da kapatılmışsa değil */
-      var ic = e.classList.contains('rk-sar') ? e.firstElementChild : e;
-      return /-T1$/.test(e.getAttribute('data-rk-birim')) && !e.hidden && !(ic && ic.hidden) && !e.hasAttribute('data-rk-kapatildi') && !(ic && ic.hasAttribute('data-rk-kapatildi'));
-    });
-  }
-  var kayitKimligi = function (x) { return x && (x.kayit || x.mekan) || null; };
-  function liste(t, kod, havuz) {
-    var V = window.DG_REKLAM_VERI, kok0 = t.dataset.rkListeKok ? document.querySelector(t.dataset.rkListeKok) : null;
-    var bul = function () { return (kok0 || document).querySelector(t.dataset.rkListe); };
-    if (!kok0 && !bul()) { return; }
-    var sutun = +(t.dataset.rkSutun || V.kurallar.sutun), N = +(t.dataset.rkSatir || V.kurallar.nativeSatir);
-    var fn = CIZ[kod] || window.dgReklamBilesen.native;
-    var bizim = function (d) { return d.nodeType === 1 && d.hasAttribute('data-rk-birim'); };
-    var sok1 = function () { [].slice.call((kok0 || bul() || document).querySelectorAll('[data-rk-birim="' + kod + '"]')).forEach(function (e) { e.remove(); }); };
-    var sonKolon = 0;
-    var tamSatir = function (e, kap, kolon) { return kolon > 1 && e.getBoundingClientRect().width > kap.clientWidth * 0.9; };
-    var duzen = function () {
-      sok1();
-      var kap = bul();
-      if (!kap) { return; }
-      /* Fit (16 Ara, 3. tur · "sonraki sayfa varken yarım satır yok"): sayfalanan listede yerler GÖRÜNÜR organiklere göre hesaplanır
-         (gizli sayfadaki kartların arasına native düşmez). Kap gizliyse eski davranış: tüm çocuklar */
-      var org0 = [].slice.call(kap.children).filter(function (c) { return c.tagName !== 'TEMPLATE' && !bizim(c); });
-      var org = kap.getClientRects().length ? org0.filter(function (c) { return c.getClientRects().length; }) : org0;
-      var n = org.length, kolon = sonKolon = kolonSay(kap, sutun);
-      if (!n) { yogunlukSonra(); return; }
-      var adim = N * sutun, yer = [0];
-      /* Satır listesi (sözlük, soru-cevap; tek sütun) seyrek: kap `data-rk-adim` / `data-rk-ilk` / `data-rk-en-cok` taşır */
-      var lAdim = +kap.getAttribute('data-rk-adim') || 0;
-      if (lAdim) {
-        var ilk = Math.min(n, +kap.getAttribute('data-rk-ilk') || lAdim), enCok = +kap.getAttribute('data-rk-en-cok') || 2;
-        yer = [];
-        for (var li = ilk; li <= n && yer.length < enCok; li += lAdim) { yer.push(li); }
-      } else {
-      for (var i = adim; i < n; i += adim) { yer.push(i); }
-      if (n - yer[yer.length - 1] >= sutun) { yer.push(n); }
-      if (ustSerit()) { yer[0] = Math.min(n, Math.max(1, kolon - 1)); }
-      }
-      yer = yer.filter(function (y, j, d) { return d.indexOf(y) === j; }).sort(function (a, b) { return a - b; });
-      var orgKayit = org.map(function (c) { return c.getAttribute('data-kayit') || c.getAttribute('data-slug'); }).filter(Boolean);
-      var uygun = havuz.filter(function (x) { var k = kayitKimligi(x); return !k || orgKayit.indexOf(k) < 0; });
-      var not = kod + ': tekrar kuralı (' + (havuz.length - uygun.length) + ' kreatif organikte var)';
-      if (uygun.length < havuz.length && durum.dusen.indexOf(not) < 0) { durum.dusen.push(not); }
-      /* reklam-marka (11 Kas): tekrar kuralıyla düşen kreatif `organikEk` taşıyorsa ve sayfa çizicisi `KOD:organik` kayıtlıysa sponsorluk
-         organik kartın İÇİNE ince şerit olarak eklenir (Etkinlikler: "Biletler Biletix ile" bilet sponsoru). Kayıt yine bir kez görünür;
-         organik sıra, sayı ve kart gövdesi değişmez. Şerit `data-rk-birim` + `data-rk-organik-ek` taşır, kapanınca ve her yerleşimde söker */
-      var ekFn = CIZ[kod + ':organik'];
-      if (ekFn) {
-        havuz.forEach(function (x) {
-          var kid = kayitKimligi(x);
-          if (!x.organikEk || !kid) { return; }
-          var kart = org.filter(function (c) { return (c.getAttribute('data-kayit') || c.getAttribute('data-slug')) === kid; })[0];
-          var el = kart && ekFn(x, { kod: kod, isaret: t, kart: kart, liste: kap });
-          if (el) { el.setAttribute('data-rk-birim', kod); el.setAttribute('data-rk-organik-ek', ''); }
-        });
-      }
-      yer.slice(0, Math.min(uygun.length, n)).forEach(function (y, i) {
-        var el = dugum(fn(uygun[i], { kod: kod, isaret: t, sira: y, liste: kap }));
-        if (!el) { return; }
-        el.setAttribute('data-rk-birim', kod);
-        el.setAttribute('data-rk-liste-yer', y);
-        if (y === 0) { org[0].before(el); } else { org[y - 1].after(el); }
-      });
-      hizala(kap, kolon);
-      stdSonra();
-      yogunlukSonra();
-    };
-    /* Tam satır native satır sınırına: önündeki kart sayısı sütun sayısının katı değilse kat olana dek sonraki organiklerin ardına.
-       Ek stil (tam satır kuralı) çizimden sonra yüklenebilir: kap boyu değişince (ResizeObserver) yeniden bakılır */
-    var hizala = function (kap, kolon) {
-      [].slice.call(kap.children).filter(bizim).forEach(function (el) {
-        if (!tamSatir(el, kap, kolon)) { return; }
-        var poz = 0;
-        for (var s = el.previousElementSibling; s; s = s.previousElementSibling) {
-          if (s.tagName === 'TEMPLATE' || !s.getClientRects().length) { continue; }
-          if (tamSatir(s, kap, kolon)) { break; }
-          poz++;
-        }
-        var eksik = poz % kolon ? kolon - poz % kolon : 0, son = el;
-        for (var j = el.nextElementSibling; j && eksik > 0; j = j.nextElementSibling) { if (!bizim(j) && j.tagName !== 'TEMPLATE') { son = j; eksik--; } }
-        if (son !== el) { son.after(el); }
-      });
-    };
-    var yabanci = function (d) { return d.nodeType === 1 ? !d.hasAttribute('data-rk-birim') : d.nodeType === 3 && d.textContent.trim() !== ''; };
-    var g = new MutationObserver(function (kayit) {
-      var kap = bul();
-      if (kayit.some(function (r) { return (!kok0 || r.target === kok0 || r.target === kap) && ([].some.call(r.addedNodes, yabanci) || [].some.call(r.removedNodes, yabanci)); })) { duzen(); }
-    });
-    g.observe(kok0 || bul(), { childList: true, subtree: !!kok0 });
-    gozculer.push(g);
-    duzen();
-    var kayit = { duzen: duzen, kolon: function () { var kap = bul(); return kap ? kolonSay(kap, sutun) : sonKolon; }, son: function () { return sonKolon; } };
-    listeler.push(kayit);
-    /* Kap görünür olunca ya da kırılımda sütun sayısı değişince yeniden kur (gizliyken ölçülen sütun sayısı yedek değerdir) */
-    var ro = 'ResizeObserver' in window ? new ResizeObserver(function () { if (kayit.kolon() !== sonKolon) { duzen(); } else { var kap = bul(); if (kap) { hizala(kap, sonKolon); } } }) : null;
-    if (ro) { ro.observe(kok0 || bul()); }
-    sokulecek.push(function () { if (ro) { ro.disconnect(); } sok1(); listeler.splice(listeler.indexOf(kayit), 1); });
-  }
-
-  /* Fit: sayfalayıcı (FIT_PAGI) sayfa değiştirince native yerleri görünür kartlara göre yeniden kurulur */
-  document.addEventListener('fit-liste-cizildi', function () { listeler.forEach(function (l) { l.duzen(); }); });
 
   /* ── Yerleştirme: öncelik → bütçe → marka tavanı ── */
   function yerlestir() {
@@ -362,8 +251,10 @@
       havuz.forEach(function (x) { if (!listeMi && kayitKimligi(x)) { kayitlar.push(kayitKimligi(x)); } if (!listeMi && basilanMarka.indexOf(x.marka) < 0) { basilanMarka.push(x.marka); } });
       isaretler.filter(function (t) { return t.dataset.rkYer === kod; }).forEach(function (t) { isaretiDoldur(t, kod, havuz, s); });
     });
-    /* G1: liste üstü şerit listeden SONRA basıldığı için (öncelik: FEED önce) native yerleri şeritler yerleşince yeniden kurulur */
-    listeler.forEach(function (l) { l.duzen(); });
+    /* Sabit birimler basıldıktan sonra akış kurulur: banner seçimi sayfada görünen markaları bilir */
+    window.dgReklamAkis.kur();
+    window.dgReklamAkis.bitir();
+    stdSonra();
     if (s.standart) { standart(s); }
     yogunlukSonra();
     bildir();
@@ -433,15 +324,18 @@
     var ana = document.getElementById('pageMain') || document.querySelector('main') || document.body;
     var gorunur = function (n) { return n.checkVisibility ? n.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) : n.offsetHeight > 0; };
     var birimler = [].slice.call(document.querySelectorAll('[data-rk-birim]')).filter(function (n) {
-      return !n.parentElement.closest('[data-rk-birim]') && !n.querySelector('[data-rk-bicim="popup"]') && n.getAttribute('data-rk-bicim') !== 'popup' && gorunur(n);
+      return !n.parentElement.closest('[data-rk-birim]') && !n.querySelector('[data-rk-bicim="popup"]') && n.getAttribute('data-rk-bicim') !== 'popup' && gorunur(n) && !(n.hasAttribute('data-native-sponsor') && n.offsetWidth < n.parentElement.clientWidth * 0.9);
     });
     var yuk = function (n) { return n.getBoundingClientRect().height; };
     var toplam = birimler.reduce(function (t, n) { return t + yuk(n); }, 0), sinir = ana.scrollHeight * V.kurallar.mobilYuzde / 100;
-    for (var i = birimler.length - 1; i >= 0 && toplam > sinir; i--) {
-      toplam -= yuk(birimler[i]);
-      birimler[i].setAttribute('data-rk-yogunluk-gizli', '');
-      durum.gizlenen.push(birimler[i].getAttribute('data-rk-birim'));
-    }
+    /* Önce sayfa sonundaki büyük birimler (sondan başa) gider; liste içindeki akış bantları en son (17 Ara 2026: eskiden yalnız listeler reklamsız kalıyordu) */
+    var ara = function (n) { return n.getAttribute('data-rk-birim') === 'GN-ARA'; };
+    birimler.filter(ara).concat(birimler.filter(function (n) { return !ara(n); })).reverse().forEach(function (n) {
+      if (toplam <= sinir) { return; }
+      toplam -= yuk(n);
+      n.setAttribute('data-rk-yogunluk-gizli', '');
+      durum.gizlenen.push(n.getAttribute('data-rk-birim'));
+    });
   }
 
   /* ── Standart katman (bütçe dışı; REKLAM-YERLESIM "Standart katmanın uygulandığı yollar"): yapışkan side çifti (Gastro geometrisi, aşağıda reklam-yapiskan; hero ve
@@ -727,6 +621,7 @@
   }
 
   function sok(hepsi) {
+    if (window.dgReklamAkis) { window.dgReklamAkis.sok(); }
     gozculer.forEach(function (g) { g.disconnect(); }); gozculer = [];
     zamanlar.forEach(clearTimeout); zamanlar = [];
     sokulecek.reverse().forEach(function (s) { if (typeof s === 'function') { s(); } else if (s && s.remove) { s.remove(); } }); sokulecek = [];
@@ -745,9 +640,6 @@
     yukle().then(function () {
       if (!acik || bu !== kusak) { return; }
       dinle(window, 'resize', yogunlukSonra);
-      /* reklam-duzeltici: ızgaranın sütun sayısı değişince (kırılım) native yerleri (G1, tam satır) yeniden kurulur */
-      var kKare = 0;
-      dinle(window, 'resize', function () { if (!kKare) { kKare = requestAnimationFrame(function () { kKare = 0; listeler.forEach(function (l) { if (l.kolon() !== l.son()) { l.duzen(); } }); }); } });
       dinle(window, 'load', yogunlukSonra);
       yerlestir();
     });

@@ -2503,20 +2503,32 @@ document.querySelectorAll('.r-save, .p-fav, .feat-save').forEach(function(btn){
   });
 })();
 
-// ---- HESAP / EKLE dropdown (header sağ blok, login-state) tıkla-aç ----
-document.querySelectorAll('.acct-item').forEach(function(it){
-  var trigger=it.querySelector('.icon-btn,.acct-btn');
-  if(!trigger||!it.querySelector('.acct-menu'))return;
-  trigger.addEventListener('click',function(e){
-    e.preventDefault();
-    var wasOpen=it.classList.contains('open');
-    document.querySelectorAll('.acct-item.open').forEach(function(o){o.classList.remove('open')});
-    if(!wasOpen)it.classList.add('open');
+// ---- HESAP / EKLE dropdown (header sağ blok, login-state) ----
+// 17 Ara 2026 · tek davranış: tıklayınca açılır; Esc, dışarı tıklama ve odağın menüden çıkması kapatır. Üstüne gelince AÇILMAZ
+// (imleç menüdeyken Esc kapatamıyordu). Biçim ve hiza: fit-ortak.css "HESAP MENÜSÜ".
+(function(){
+  var hepsi=Array.prototype.slice.call(document.querySelectorAll('.acct-item')).filter(function(it){return it.querySelector('.acct-menu')&&it.querySelector('.icon-btn,.acct-btn');});
+  function dugme(it){return it.querySelector('.icon-btn,.acct-btn');}
+  function durum(it,ac){it.classList.toggle('open',ac);dugme(it).setAttribute('aria-expanded',ac?'true':'false');}
+  function kapat(haric){hepsi.forEach(function(it){if(it!==haric&&it.classList.contains('open'))durum(it,false);});}
+  hepsi.forEach(function(it,i){
+    var t=dugme(it),m=it.querySelector('.acct-menu');
+    if(!m.id)m.id='acctMenu'+(i||'');
+    t.setAttribute('aria-haspopup','true');t.setAttribute('aria-controls',m.id);t.setAttribute('aria-expanded','false');
+    t.addEventListener('click',function(e){
+      e.preventDefault();
+      var ac=!it.classList.contains('open');
+      kapat(it);durum(it,ac);
+    });
+    it.addEventListener('focusout',function(e){if(e.relatedTarget&&!it.contains(e.relatedTarget))durum(it,false);});
   });
-});
-document.addEventListener('click',function(e){
-  if(!e.target.closest('.acct-item'))document.querySelectorAll('.acct-item.open').forEach(function(o){o.classList.remove('open')});
-});
+  document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.acct-item'))kapat();});
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    var a=hepsi.filter(function(it){return it.classList.contains('open');})[0];
+    if(a){durum(a,false);dugme(a).focus();}
+  });
+})();
 
 // ---- LG-GATE (giriş kapısı) — logged-out mikro-aksiyon kapısı ----
 (function(){
@@ -4771,7 +4783,9 @@ setTimeout(function(){
    Kullanım (sayfa tarafından çağrılır):
      var pagi = FIT_PAGI({
        kap:     document.getElementById('libPagi'),   // <nav> kabı
-       sayfaBoy:12,
+       izgara:  document.getElementById('libGrid'),   // kart ızgarası (reklam akışı bununla eşleşir)
+       ust:     document.querySelector('.lib-body'),  // sayfa değişince kaydırılacak yer
+       sayfaBoy:12,                                   // 12'nin katı: 4/3/2/1 sütunda satır tamamlanır
        birim:   'hareket',                            // özet satırındaki ad
        liste:   function(){ return gorunurKartlar },  // O ANKİ süzülmüş dizi
        ciz:     function(gosterilecek, hepsi){ ... }  // sayfayı ekrana bas
@@ -4790,29 +4804,30 @@ setTimeout(function(){
    ===================================================================== */
 window.FIT_PAGI = function(cfg){
   var kap = cfg.kap;
-  if(!kap) return { yenile:function(){}, git:function(){}, ciz:function(){} };
-  var boy   = cfg.sayfaBoy || 12;
+  if(!kap) return { yenile:function(){}, git:function(){}, ciz:function(){}, sayfaSayisi:function(){ return 1; } };
+  /* 17 Ara 2026 · sayfa boyu SABİT (12: 4, 3, 2 ve 1 sütunda da satır tamamlanır). Reklam açıkken sayfada bir hücre native'e
+     ayrılır (fit-akis.js `pay`), ama yalnız sayfa SAYISINI değiştirmiyorsa. Eski hâl görünen sponsor kartlarını sayıp sayfa boyunu
+     düşürüyordu: 8 antrenör 6 + 2 diye iki sayfaya bölünüyordu. Özet satırı hep organik kayıtları sayar. */
+  var boy0  = cfg.sayfaBoy || 12;
   var birim = cfg.birim || 'kayıt';
-  var sayfa = 1;
+  var AD    = cfg.adres === false ? null : (cfg.adres || 'sayfa');
+  var izgara = cfg.izgara || cfg.ust;
+  var sayfa = adresten(), cizildi = false;
 
-  function toplamSayfa(n){ return Math.max(1, Math.ceil(n / boy)); }
-
-  var boy0 = boy, kolonSon = 0;
-  function izgara(){ var g = cfg.ust; if(!g || !g.getClientRects().length) return null; var s = getComputedStyle(g);
-    var k = /grid/.test(s.display) ? s.gridTemplateColumns.split(' ').filter(function(x){ return x && x !== 'none'; }).length : 0; return k > 1 ? { g: g, k: k } : null; }
-  /* Sütun sayısı ve görünür native sayısından sayfa boyunu düzeltir; değiştiyse true (bir kez yeniden çizilir) */
-  function tamSatir(n){
-    var z = izgara(); if(!z) return false;
-    kolonSon = z.k;
-    var a = [].filter.call(z.g.children, function(c){ return c.hasAttribute('data-rk-birim') && c.getClientRects().length && c.getBoundingClientRect().width < z.g.clientWidth * 0.9; }).length;
-    var yeni = Math.max(z.k, Math.ceil((boy0 + a) / z.k) * z.k - a);
-    if (yeni === boy || n <= yeni) { if (yeni !== boy) { boy = yeni; } return false; }
-    boy = yeni; return true;
+  function adresten(){ if(!AD) return 1; var n = parseInt(new URLSearchParams(location.search).get(AD), 10); return n > 0 ? n : 1; }
+  /* ?sayfa=N: bağlantı paylaşılabilir, geri düğmesi bir önceki sayfaya döner. 1. sayfada parametre yazılmaz. */
+  function adrese(ekle){
+    if(!AD || !window.history || !history.pushState) return;
+    var u = new URL(location.href);
+    if(sayfa > 1) u.searchParams.set(AD, sayfa); else u.searchParams.delete(AD);
+    if(u.href === location.href) return;
+    try { history[ekle ? 'pushState' : 'replaceState'](history.state, '', u.pathname + u.search + u.hash); } catch(e){ /* bazı tarayıcılar file:// adresinde izin vermez */ }
   }
-  if (cfg.ust) { cfg.ust.setAttribute('data-fit-pagi', ''); }
-  /* Reklamlar sayfa çizildikten SONRA yerleşir: yerleşince sayfa boyu bir kez daha denetlenir */
-  var cizildi = false; document.addEventListener('dg-reklam-degisti', function(){ if (cizildi) { boy = boy0; ciz(); } });
-  var rz = 0; window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(function(){ var z = izgara(); if (z && z.k !== kolonSon) { boy = boy0; ciz(); } }, 200); });
+  function boyu(n){ var A = window.dgReklamAkis; return boy0 - (izgara && A ? A.pay(izgara, n, boy0) : 0); }
+  function toplamSayfa(n){ return Math.max(1, Math.ceil(n / boyu(n))); }
+
+  if(izgara){ izgara.setAttribute('data-fit-pagi', ''); }
+  if(!kap.getAttribute('aria-label') && !kap.getAttribute('aria-labelledby')) kap.setAttribute('aria-label', 'Sayfalama');
 
   /* gösterilecek sayfa numaraları — aktifin iki yanı + ilk + son */
   function pencere(aktif, son){
@@ -4836,22 +4851,17 @@ window.FIT_PAGI = function(cfg){
     if(opt.label) b.setAttribute('aria-label', opt.label);
     if(opt.aktif){ b.classList.add('active'); b.setAttribute('aria-current','page'); }
     if(opt.kapali) b.disabled = true;
-    else if(opt.git) b.addEventListener('click', function(){ git(opt.git); });
+    else if(opt.git) b.addEventListener('click', function(){ git(opt.git, true); });
     return b;
   }
 
   function ciz(){
     cizildi = true;
-    var hepsi = cfg.liste() || [];
-    var son   = toplamSayfa(hepsi.length);
+    var hepsi = cfg.liste() || [], boy = boyu(hepsi.length), son = toplamSayfa(hepsi.length);
     if(sayfa > son) sayfa = son;
-
     var bas = (sayfa - 1) * boy;
     cfg.ciz(hepsi.slice(bas, bas + boy), hepsi);
-    /* 16 Ara, 3. tur (Beyar: "satır bitmeden diğer sayfalar var"): sonraki sayfa varken hiçbir satır yarım kalmaz.
-       Izgaradaki native reklamlar da sayılır; sayfa boyu sütun sayısına göre ayarlanır (yalnız son sayfa eksik kalabilir). */
-    document.dispatchEvent(new CustomEvent('fit-liste-cizildi'));
-    if (tamSatir(hepsi.length)) { son = toplamSayfa(hepsi.length); if (sayfa > son) sayfa = son; bas = (sayfa - 1) * boy; cfg.ciz(hepsi.slice(bas, bas + boy), hepsi); document.dispatchEvent(new CustomEvent('fit-liste-cizildi')); }
+    document.dispatchEvent(new CustomEvent('fit-liste-cizildi', { detail: { izgara: izgara } }));
 
     kap.innerHTML = '';
     /* tek sayfalık sonuçta ray gösterilmez — ama özet satırı KALIR
@@ -4890,18 +4900,30 @@ window.FIT_PAGI = function(cfg){
     kap.appendChild(not);
   }
 
-  function git(n){
-    var son = toplamSayfa((cfg.liste() || []).length);
-    sayfa = Math.min(Math.max(1, n), son);
-    ciz();
+  function git(n, tikla){
+    sayfa = Math.min(Math.max(1, n), toplamSayfa((cfg.liste() || []).length));
+    ciz(); adrese(true); if(cfg.degisti) cfg.degisti(sayfa);
+    /* düğmeler yeniden basıldı: klavye odağı etkin sayfada kalır */
+    if(tikla){ var a = kap.querySelector('.pg.active'); if(a) a.focus({ preventScroll:true }); }
     /* sayfa değişince listenin başına dön — kullanıcı ortada kalmasın */
     if(cfg.ust){
       var y = cfg.ust.getBoundingClientRect().top + window.scrollY - 120;
       window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
     }
   }
+  window.addEventListener('popstate', function(){ if(cizildi && AD){ sayfa = adresten(); ciz(); } });
+  /* Reklam açılıp kapanınca native hücresi değişir: aynı sayfada yeniden çizilir */
+  document.addEventListener('dg-reklam-degisti', function(){ if(cizildi) ciz(); });
 
-  return { yenile: function(){ sayfa = 1; ciz(); }, git: git, ciz: ciz };
+  var api = {
+    /* süzgeç/sıralama değişince 1. sayfa; sayfa açılırken (adresten gelen süzgeç dahil) ?sayfa korunur */
+    yenile: function(){ sayfa = document.readyState === 'complete' ? 1 : adresten(); ciz(); if(document.readyState === 'complete') adrese(false); },
+    /* adresi sayfanın kendi motoru yazıyorsa (fit-kesif.js): sayfayı kaydırmadan kurar, geçerli sayfayı döndürür */
+    ayarla: function(n){ sayfa = Math.max(1, n || 1); ciz(); return sayfa; },
+    git: git, ciz: ciz, sayfaSayisi: function(){ return toplamSayfa((cfg.liste() || []).length); }
+  };
+  if(izgara) izgara.fitPagi = api;
+  return api;
 };
 
 

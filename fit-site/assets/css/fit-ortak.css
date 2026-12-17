@@ -70,6 +70,19 @@ body.is-pro .btn-pro,body.is-pro .drawer-pro{display:none}
 .acct-menu>a.acct-id-link .acct-ava i{width:auto;margin:0;color:inherit;font-size:inherit}
 .da-ava.ava-notr{font-size:var(--yazi-17)}
 
+/* ── HESAP MENÜSÜ (17 Ara 2026) ───────────────────────────────────────
+   Avatarın hemen altında (8 px), sağ kenarı düğmeyle aynı hizada, her sayfada 272 px. Kabuk CSS'inin kopyasını taşıyan sayfalar
+   (fit-*.html, antrenor-detay) farklı genişlik ve ara veriyordu; seçici o kopyaları da geçer. Kaydırılan kutu ::before okunu
+   kırptığı için ok kapsayıcıda çizilir ve avatarın ortasını gösterir. */
+.header .acct-item .acct-menu{top:calc(50% + 30px);right:0;left:auto;width:272px;min-width:0;max-width:calc(100vw - 24px);
+  max-height:calc(100dvh - 130px);opacity:0;visibility:hidden;transform:translateY(4px)}
+.header .acct-item.open .acct-menu{opacity:1;visibility:visible;transform:none}
+.header .acct-item .acct-menu::before{display:none}
+.header .acct-item.open::after{content:"";position:absolute;z-index:81;top:calc(50% + 24.5px);left:15px;width:12px;height:12px;background:#fff;
+  border:solid var(--line);border-width:1px 0 0 1px;transform:rotate(45deg)}
+.acct-menu .acct-id .acct-ava{display:grid;place-items:center;flex:none}
+.acct-menu .acct-id .acct-ava i{display:block;width:auto;margin:0;line-height:1}
+
 /* ── A4 · Seri + puan — header'daki birleşik rozet ───────────────────
    Yalnız oturum açıkken. İçi fit-ortak.js'ten; boşsa tek cümle basılır
    ("Seriyi başlat") — sıfır sayısı gösterilmez (brif · boş durum). */
@@ -1111,3 +1124,22 @@ main section.zebra-dolgu{padding-top:var(--sec-pad,74px) !important}
 .sl-cubuk2,.sl-cubuk2 i{border-radius:6px!important}
 /* Rota vitrini: etkin şehrin arkasında kayan gösterge de düğme köşesinde (16.12.2026, hap kalıyordu) */
 .rv-sehir .rv-gosterge{border-radius:10px!important}
+
+/* ── KART ALT SATIRI (17 Ara 2026) ────────────────────────────────────
+   Aynı satırdaki kartlarda özet farklı uzunlukta olunca alt satır (bilgi · eylem) farklı yükseklikte kalıyordu: hep kartın dibinde. */
+:is(.hub-body,.ex-body,.pr-body)>:is(.hub-foot,.ex-foot,.pr-foot){margin-top:auto}
+:is(.hub-body,.ex-body,.pr-body)>:has(+:is(.hub-foot,.ex-foot,.pr-foot)){margin-bottom:16px}
+
+/* ── SAYFA SONU VE BELİREN KARTLAR (17 Ara 2026) ─────────────────────
+   1) Telefondaki alt çubuk payını altbilgi zaten taşıyor (.footer.orange alt dolgusu); <main> ayrıca 94 px bırakınca gövde ile altbilgi
+      arasında boş gri bant oluşuyordu. Altbilgisi olan sayfada pay bir kez sayılır.
+   2) `.reveal` kartlar kaydırma gözlemcisi görene kadar görünmezdi: hızlı kaydırınca ızgarada boş kutu (delik) kalıyordu. Artık hep görünür. */
+main.page-main:has(~ .footer){padding-bottom:0}
+html.reveal-ready .reveal{opacity:1!important;transform:none!important}
+@media (max-width:1024px){body[data-salon] .lst-layout{padding-bottom:24px}}
+/* Bildirim satırı: telefonda metin, simgenin yanındaki bütün satırı alır; görsel ve işlemler alta iner (metin 38 px'e sıkışıyordu) */
+@media (max-width:640px){body .bildirim-satir .bs-metin{flex:1 1 calc(100% - 51px)}}
+/* İki kolon / yığın: ızgaraya dönen yığında dikey marj kart hizasını bozuyordu; bütün kutuları gizli durum kabı boş hücre açıyordu */
+.iki-kolon:not(.esit):not(.eylem-once)>.yigin:last-child:not(:first-child)>*{margin-top:0}
+.yigin>.r2:has(>.kutu[hidden]):not(:has(>.kutu:not([hidden]))){display:none}
+.iki-kolon>*>.kutu[hidden]:first-child+.kutu{margin-top:0}

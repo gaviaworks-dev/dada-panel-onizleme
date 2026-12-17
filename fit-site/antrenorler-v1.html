@@ -825,10 +825,8 @@
  filtre → sonuç sayısı + sıralama → kart ızgarası → numaralı sayfalama.
  R12/R18 · Beyar: "burdaki pagination tutarlı değil önceki sonraki diyor ne
  alaka … burdaki gibi yap [egzersiz-kutuphane]". Elle yazılan renderPager()/go()
- KALKTI; sayfalama artık kabuk motoruna (fit-shell.js → FIT_PAGI) devrediliyor,
- aynı kalıp egzersiz-kutuphane-v1.html'de kullanılıyor. Bununla birlikte eski
- ?sayfa=N derin bağlantısı da kalktı — FIT_PAGI (ve referans aldığı
- egzersiz-kutuphane) bunu desteklemiyor, motoru değiştirmeden eklenemez. */
+ KALKTI; sayfalama kabuk motorunda (fit-shell.js → FIT_PAGI).
+ 17 Ara 2026 · sayfa boyu 12 (program ve egzersiz listesiyle aynı); ?sayfa=N motorda. */
 (function(){
   var grid=document.getElementById('libGrid');
   if(!grid)return;
@@ -932,11 +930,12 @@
 
   /* R12/R18 · kabuk sayfalama motoru — biçim fit-shell.css "SAYFALAMA",
      davranış fit-shell.js "SAYFALAMA MOTORU" (FIT_PAGI); dokunulmadı.
-     ust: sayfa değişince kaydırma hedefi, eskisi gibi .lib-body. */
+     ust: sayfa değişince kaydırma hedefi. */
   window.ANT_PAGI=FIT_PAGI({
     kap: document.getElementById('libPagi'),
-    ust: document.querySelector('.lib-body'),
-    sayfaBoy: 6,
+    izgara: grid,
+    ust: document.querySelector('.lst-main') || grid,
+    sayfaBoy: 12,
     birim: 'antrenör',
     liste: function(){ return eslesen; },
     ciz: function(gosterilecek){

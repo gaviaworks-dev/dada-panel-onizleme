@@ -160,7 +160,7 @@ body[data-kesif="rota-liste"] .rt-sahne-liste{width:240px !important}
 .ks-hap.active{background:var(--tomato);color:#fff}.ks-hap.active i{color:#fff}
 .ks-hap [data-n]{font-size:12px;font-weight:700;color:var(--muted)}.ks-hap.active [data-n]{color:rgba(255,255,255,.75)}
 .ks-hap.sifir{opacity:.5}
-.ks-bolge{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px;margin-bottom:18px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--paper)}
+.ks-bolge{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:5px;margin-bottom:18px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--paper)}
 .ks-bolge button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 12px;border:0;border-radius:var(--radius-md);background:transparent;font:inherit;font-size:16px;font-weight:700;color:var(--slate-2);cursor:pointer;white-space:nowrap;transition:background .2s var(--ease),color .2s var(--ease)}
 .ks-bolge button i{color:var(--muted)}.ks-bolge button [data-n]{font-size:13px;font-weight:700;color:var(--muted)}
 .ks-bolge button.on{background:var(--tomato);color:#fff}.ks-bolge button.on i{color:#fff}.ks-bolge button.on [data-n]{color:rgba(255,255,255,.75)}

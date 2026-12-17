@@ -136,7 +136,7 @@ body.pg-kesfet .ke-top{min-height:calc(100vh + 22px);min-height:calc(100svh + 22
 .ke-cta-split b{color:#bfe6f6;font-weight:700}
 .ke-head .lead{font-size:15.5px;color:#e7edf1;font-weight:500;margin-top:10px;max-width:600px;text-shadow:0 1px 14px rgba(0,0,0,.3)}
 
-.disc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:start}
+.disc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:stretch}
 .disc-card{cursor:pointer}
 .disc-fig{position:relative;aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--sh-sm)}
 .disc-fig .bg{width:100%;height:100%;background-size:cover;background-position:center;transition:.5s var(--ease);background-color:var(--bg-cream)}

@@ -543,8 +543,7 @@
     var liste = API.getir(tur, slug);
     var o     = API.ozet(tur, slug);
     var limit = parseInt(kap.getAttribute('data-yorum-limit'), 10) || API.SINIR.listeLimit;
-    var gosterilen = liste.slice(0, limit);
-    var kalan = Math.max(0, liste.length - gosterilen.length);
+    var sayfali = typeof window.FIT_PAGI === 'function';   /* uzun liste ortak sayfalama bileşeniyle gezilir (17 Ara 2026) */
     var girisli = document.body.classList.contains('is-auth');
     var h = '';
 
@@ -611,12 +610,9 @@
       h += '</div>';
       h += '<div class="fy-bos" data-yorum-bos hidden><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Bu filtreye uyan yorum yok.</div>';
       h += '<div class="rev-list fy-liste" data-yorum-liste>';
-      for (var k = 0; k < gosterilen.length; k++) h += kartHtml(gosterilen[k], sahip);
+      for (var k = 0; k < liste.length; k++) h += kartHtml(liste[k], sahip);
       h += '</div>';
-      if (kalan > 0) {
-        h += '<div class="fy-more"><button class="btn btn-ghost" type="button" data-yorum-devam>';
-        h += '<i class="fa-solid fa-plus" aria-hidden="true"></i> Daha Fazla Yorum Göster <small>· ' + kalan + ' yorum daha</small></button></div>';
-      }
+      if (sayfali && liste.length > limit) h += '<nav class="pagi" data-yorum-pagi aria-label="Yorum sayfaları"></nav>';
     } else {
       /* Gastro .rev-empty-first — boş ekran bir davettir (kit §9). */
       h += '<div class="fp-card fpx-bos fy-ilk"><span class="pe-ico"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></span>';
@@ -746,29 +742,21 @@
       var cipler = [].slice.call(kap.querySelectorAll('[data-yorum-filtre]'));
       var kartlar = [].slice.call(kap.querySelectorAll('.fy-item'));
       var bos = kap.querySelector('[data-yorum-bos]');
+      var secili = kartlar, pk = kap.querySelector('[data-yorum-pagi]');
+      var goster = function (l) { kartlar.forEach(function (k) { k.hidden = l.indexOf(k) < 0; }); };
+      var pagi = pk ? window.FIT_PAGI({ kap: pk, izgara: kap.querySelector('[data-yorum-liste]'), ust: kap.querySelector('.fy-filtre'), sayfaBoy: parseInt(kap.getAttribute('data-yorum-limit'), 10) || API.SINIR.listeLimit, birim: 'yorum', adres: false, liste: function () { return secili; }, ciz: goster }) : null;
+      if (pagi) pagi.ayarla(1);
       cipler.forEach(function (c) {
         c.addEventListener('click', function () {
           cipler.forEach(function (x) { x.classList.remove('is-on'); x.setAttribute('aria-pressed', 'false'); });
           c.classList.add('is-on'); c.setAttribute('aria-pressed', 'true');
           var f = c.getAttribute('data-yorum-filtre'), gorunen = 0;
-          kartlar.forEach(function (k) {
-            var p = k.getAttribute('data-puan');
-            var ac = f === 'hepsi' || (f === 'dusuk' && parseInt(p, 10) <= 3) || f === p;
-            k.hidden = !ac;
-            if (ac) gorunen++;
-          });
+          secili = kartlar.filter(function (k) { var p = k.getAttribute('data-puan'); return f === 'hepsi' || (f === 'dusuk' && parseInt(p, 10) <= 3) || f === p; });
+          gorunen = secili.length;
+          if (pagi) pagi.ayarla(1); else goster(secili);
           if (bos) bos.hidden = gorunen > 0;
         });
       });
-
-      /* --- daha fazla: listeyi tam uzunlukta yeniden bas -------------- */
-      var devam = kap.querySelector('[data-yorum-devam]');
-      if (devam) {
-        devam.addEventListener('click', function () {
-          kap.setAttribute('data-yorum-limit', '1000000');
-          ciz();
-        });
-      }
     }
 
     ciz();
