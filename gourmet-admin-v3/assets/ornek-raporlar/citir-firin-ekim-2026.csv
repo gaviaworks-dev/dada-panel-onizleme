@@ -1,0 +1,74 @@
+﻿Reklam veren;Çıtır Fırın
+Kampanya;Fırın Sabahları
+Kampanya kodu;KAMP-GOURMET-DEMO-07
+Dönem;01.10.2026 – 31.10.2026
+Karşılaştırma;31.08.2026 – 30.09.2026
+ÖRNEK VERİ;"Demo kampanya; gerçek ölçüm değildir."
+
+Bölüm;Ad;Ayrıntı;Sunulan;Görünür gösterim;Döngü gösterimi;Tıklama;CTR %
+Toplam;Dönem;;11149;7347;1029;80;1,09
+Toplam;Önceki dönem;;9830;6478;907;66;1,02
+Yerleşim;Ana sayfa · Şerit 1;ana-sayfa.serit.1;5358;3348;469;33;0,99
+Yerleşim;Etkinlikler listesi · Liste arası kart;etkinlik-liste.liste-arasi;4072;2697;378;31;1,15
+Yerleşim;Etkinlik detayı · Kenar kutusu 1;etkinlik-detay.kenar.1;1719;1302;182;16;1,23
+Sayfa türü;Ana sayfa;;5358;3348;469;33;0,99
+Sayfa türü;Etkinlikler;;4072;2697;378;31;1,15
+Sayfa türü;Etkinlik detay;;1719;1302;182;16;1,23
+Etkinlik;Uluslararası Helal Ekspo / Dünya Helal Zirvesi 2026;;;404;;5;1,24
+Etkinlik;Urla Hasat Şenliği;;;286;;4;1,40
+Etkinlik;Kahve Festivali;;;234;;3;1,28
+Cihaz;Mobil;;7960;5246;735;57;1,09
+Cihaz;Masaüstü;;2765;1822;255;20;1,10
+Cihaz;Tablet;;424;279;39;3;1,08
+Web ve uygulama;Web;;7804;5143;720;56;1,09
+Web ve uygulama;Uygulama · iOS;;1895;1249;175;14;1,12
+Web ve uygulama;Uygulama · Android;;1450;955;134;10;1,05
+Dil;Türkçe;;9477;6245;875;70;1,12
+Dil;İngilizce;;1226;808;113;7;0,87
+Dil;Almanca;;446;294;41;3;1,02
+Konum;İstanbul;Türkiye;4683;3086;432;36;1,17
+Konum;İzmir;Türkiye;2118;1396;195;15;1,07
+Konum;Ankara;Türkiye;1561;1028;144;11;1,07
+Konum;Antalya;Türkiye;1115;735;103;7;0,95
+Konum;Bursa;Türkiye;669;441;62;5;1,13
+Konum;Diğer;;1003;661;93;6;0,91
+Üyelik;Misafir;;7581;4996;700;51;1,02
+Üyelik;Ücretsiz üye;;3568;2351;329;29;1,23
+Kreatif;Fırın sabahları şeridi;Ana sayfa · Şerit 1 · AS-M1;5358;3348;469;33;0,99
+Kreatif;Fırın sabahları kartı;Etkinlikler listesi · Liste arası kart · EL-FEED;4072;2697;378;31;1,15
+Kreatif;Fırın sabahları kutusu;Etkinlik detayı · Kenar kutusu 1 · ED-SB1;1719;1302;182;16;1,23
+Elenen;Bot imzası ve hız kuralı (olay);39
+Elenen;Gösterimsiz tıklama (olay);18
+
+Gün;Sunulan;Görünür gösterim;Döngü gösterimi;Tıklama;CTR %;Günlük tekil
+2026-10-01;334;220;31;2;0,91;157
+2026-10-02;343;226;32;3;1,33;161
+2026-10-03;390;257;36;3;1,17;184
+2026-10-04;413;272;38;3;1,10;194
+2026-10-05;334;220;31;2;0,91;157
+2026-10-06;310;204;28;2;0,98;146
+2026-10-07;335;221;31;2;0,90;158
+2026-10-08;317;209;29;2;0,96;149
+2026-10-09;381;251;35;3;1,20;179
+2026-10-10;366;241;34;3;1,24;172
+2026-10-11;429;283;40;3;1,06;202
+2026-10-12;320;211;29;2;0,95;151
+2026-10-13;335;221;31;2;0,90;158
+2026-10-14;354;233;33;2;0,86;166
+2026-10-15;366;241;34;3;1,24;172
+2026-10-16;355;234;33;3;1,28;167
+2026-10-17;422;278;39;3;1,08;199
+2026-10-18;411;271;38;3;1,11;194
+2026-10-19;310;204;28;2;0,98;146
+2026-10-20;322;212;30;2;0,94;151
+2026-10-21;347;229;32;3;1,31;164
+2026-10-22;335;221;31;3;1,36;158
+2026-10-23;366;241;34;3;1,24;172
+2026-10-24;417;275;38;3;1,09;196
+2026-10-25;414;273;38;3;1,10;195
+2026-10-26;334;220;31;2;0,91;157
+2026-10-27;325;214;30;2;0,93;153
+2026-10-28;320;211;29;2;0,95;151
+2026-10-29;360;237;33;3;1,27;169
+2026-10-30;355;234;33;3;1,28;167
+2026-10-31;429;283;40;3;1,06;202

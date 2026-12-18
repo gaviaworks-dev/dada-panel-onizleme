@@ -1,0 +1,95 @@
+﻿Reklam veren;Pin Drinks
+Kampanya;Sofranın Limonatası
+Kampanya kodu;PIN-2026-LIMONATA
+Dönem;01.10.2026 – 31.10.2026
+Karşılaştırma;31.08.2026 – 30.09.2026
+ÖRNEK VERİ;"Demo kampanya; gerçek ölçüm değildir."
+
+Bölüm;Ad;Ayrıntı;Sunulan;Görünür gösterim;Döngü gösterimi;Tıklama;CTR %
+Toplam;Dönem;;875247;613991;18286;7001;1,14
+Toplam;Önceki dönem;;770209;540310;16247;5751;1,06
+Yerleşim;Tarif sayfası · Yanında ne iyi gider?;tarif-detay.eslik;361733;268400;8035;4766;1,78
+Yerleşim;Tarif sayfası · Kenar kutusu 1;tarif-detay.kenar.1;169884;112302;3389;834;0,74
+Yerleşim;Ana sayfa · Öne çıkan kart;ana-sayfa.one-cikan-kart;103636;84155;2503;768;0,91
+Yerleşim;Tarif listesi · Alt şerit;tarif-liste.alt;133897;78599;2336;371;0,47
+Yerleşim;Kategori sayfası · Alt şerit;kategori.alt;77409;44182;1304;163;0,37
+Yerleşim;Tüm sayfalar · Alt yapışkan bar;genel.yapiskan-alt;28688;26353;719;99;0,38
+Sayfa türü;Tarif detay;;560305;407055;12143;5699;1,40
+Sayfa türü;Ana sayfa;;103636;84155;2503;768;0,91
+Sayfa türü;Tarif listesi;;133897;78599;2336;371;0,47
+Sayfa türü;Kategori;;77409;44182;1304;163;0,37
+Tarif;Etli Kuru Fasulye;;;57191;;817;1,43
+Tarif;İrmik Helvası;;;50467;;707;1,40
+Tarif;Yunan Usulü Çoban Salatası;;;47096;;663;1,41
+Tarif;Kuzu Tandır;;;43738;;618;1,41
+Tarif;Dana Rosto;;;40368;;560;1,39
+Tarif;Tas Kebabı;;;37001;;513;1,39
+Tarif;İzmir Köfte;;;33635;;471;1,40
+Tarif;Adana Kebabı;;;30273;;422;1,39
+Tarif;Terbiyeli Sulu Köfte;;;26914;;377;1,40
+Tarif;İçli Köfte;;;23544;;328;1,39
+Cihaz;Mobil;;624964;438416;13057;5040;1,15
+Cihaz;Masaüstü;;217069;152275;4535;1728;1,13
+Cihaz;Tablet;;33214;23300;694;233;1,00
+Web ve uygulama;Web;;875247;613991;18286;7001;1,14
+Dil;Türkçe;;819226;574692;17115;6670;1,16
+Dil;İngilizce;;34157;23961;714;229;0,96
+Dil;Almanca;;14868;10430;311;74;0,71
+Dil;Rusça;;6996;4908;146;28;0,57
+Konum;Türkiye;Şehir bilinmiyor;303718;213060;6345;2538;1,19
+Konum;İstanbul;Türkiye;273071;191561;5705;2261;1,18
+Konum;Ankara;Türkiye;91016;63848;1902;728;1,14
+Konum;İzmir;Türkiye;77871;54627;1627;597;1,09
+Konum;Bursa;Türkiye;40259;28242;841;286;1,01
+Konum;Antalya;Türkiye;34144;23952;713;237;0,99
+Konum;Almanya;;22781;15981;476;130;0,81
+Konum;Diğer;;32387;22720;677;224;0,99
+Üyelik;Misafir;;635434;445761;13276;5182;1,16
+Üyelik;Ücretsiz üye;;239813;168230;5010;1819;1,08
+Kreatif;Limonata · Klasik;Tarif sayfası · Yanında ne iyi gider? · PIN-01;248908;184686;5529;2996;1,62
+Kreatif;Limonata · Naneli;Tarif sayfası · Yanında ne iyi gider? · PIN-02;112825;83714;2506;1770;2,11
+Kreatif;Limonata · Klasik;Tarif sayfası · Kenar kutusu 1 · PIN-03;116903;77279;2332;522;0,68
+Kreatif;Limonata · Klasik;Ana sayfa · Öne çıkan kart · PIN-05;71312;57907;1722;486;0,84
+Kreatif;Limonata · Klasik;Tarif listesi · Alt şerit · PIN-07;92135;54084;1607;219;0,40
+Kreatif;Limonata · Naneli;Tarif sayfası · Kenar kutusu 1 · PIN-04;52981;35023;1057;312;0,89
+Kreatif;Limonata · Klasik;Kategori sayfası · Alt şerit · PIN-09;53269;30404;897;112;0,37
+Kreatif;Limonata · Naneli;Ana sayfa · Öne çıkan kart · PIN-06;32324;26248;781;282;1,07
+Kreatif;Limonata · Naneli;Tarif listesi · Alt şerit · PIN-08;41762;24515;729;152;0,62
+Kreatif;Limonata · Klasik;Tüm sayfalar · Alt yapışkan bar · PIN-11;19744;18137;495;65;0,36
+Kreatif;Limonata · Naneli;Kategori sayfası · Alt şerit · PIN-10;24140;13778;407;51;0,37
+Kreatif;Limonata · Naneli;Tüm sayfalar · Alt yapışkan bar · PIN-12;8944;8216;224;34;0,41
+Elenen;Bot imzası ve hız kuralı (olay);3255
+Elenen;Gösterimsiz tıklama (olay);1587
+
+Gün;Sunulan;Görünür gösterim;Döngü gösterimi;Tıklama;CTR %;Günlük tekil
+2026-10-01;23986;16832;501;184;1,09;8209
+2026-10-02;27405;19223;572;213;1,11;9375
+2026-10-03;30384;21315;635;242;1,14;10395
+2026-10-04;33762;23683;705;241;1,02;11550
+2026-10-05;24517;17197;512;175;1,02;8387
+2026-10-06;23828;16713;498;184;1,10;8151
+2026-10-07;25198;17676;526;191;1,08;8620
+2026-10-08;24577;17244;514;171;0,99;8410
+2026-10-09;27515;19303;575;201;1,04;9414
+2026-10-10;30799;21604;643;232;1,07;10536
+2026-10-11;34582;24263;723;260;1,07;11833
+2026-10-12;23878;16748;499;186;1,11;8168
+2026-10-13;24643;17292;515;198;1,15;8433
+2026-10-14;23799;16692;497;168;1,01;8140
+2026-10-15;25171;17645;526;203;1,15;8605
+2026-10-16;27885;19564;583;233;1,19;9541
+2026-10-17;33854;23756;707;295;1,24;11585
+2026-10-18;37547;26334;784;300;1,14;12843
+2026-10-19;25446;17851;532;198;1,11;8706
+2026-10-20;23989;16826;501;211;1,25;8206
+2026-10-21;26918;18881;562;226;1,20;9208
+2026-10-22;26292;18444;549;227;1,23;8995
+2026-10-23;30881;21667;645;273;1,26;10567
+2026-10-24;33619;23591;703;271;1,15;11505
+2026-10-25;34755;24381;726;300;1,23;11890
+2026-10-26;25775;18086;539;215;1,19;8820
+2026-10-27;25553;17921;534;216;1,21;8740
+2026-10-28;27276;19135;570;231;1,21;9332
+2026-10-29;27986;19633;585;226;1,15;9575
+2026-10-30;30081;21100;628;251;1,19;10290
+2026-10-31;33346;23391;697;279;1,19;11407

@@ -1,0 +1,83 @@
+﻿Reklam veren;Bosch
+Kampanya;Bosch Buzdolapları
+Kampanya kodu;KAMP-DEMO-19
+Dönem;01.11.2026 – 30.11.2026
+Karşılaştırma;02.10.2026 – 31.10.2026
+ÖRNEK VERİ;"Demo kampanya; gerçek ölçüm değildir."
+
+Bölüm;Ad;Ayrıntı;Sunulan;Görünür gösterim;Döngü gösterimi;Tıklama;CTR %
+Toplam;Dönem;;597;426;213;7;1,64
+Toplam;Önceki dönem;;536;383;192;7;1,83
+Yerleşim;Tarif sayfası · Yan alan;tarif-detay.yan;258;184;92;3;1,63
+Yerleşim;Ana sayfa · Şerit 1;ana-sayfa.serit.1;199;142;71;2;1,41
+Yerleşim;Mega menü · Dolap kartı;menu.dolap-karti;140;100;50;2;2,00
+Sayfa türü;Tarif detay;;258;184;92;3;1,63
+Sayfa türü;Ana sayfa;;199;142;71;2;1,41
+Sayfa türü;Dolap;;140;100;50;2;2,00
+Tarif;Etli Kuru Fasulye;;;26;;0;0,00
+Tarif;İrmik Helvası;;;23;;0;0,00
+Tarif;Yunan Usulü Çoban Salatası;;;21;;0;0,00
+Tarif;Kuzu Tandır;;;20;;0;0,00
+Tarif;Dana Rosto;;;18;;0;0,00
+Tarif;Tas Kebabı;;;17;;0;0,00
+Tarif;İzmir Köfte;;;15;;0;0,00
+Tarif;Adana Kebabı;;;14;;0;0,00
+Tarif;Terbiyeli Sulu Köfte;;;12;;0;0,00
+Tarif;İçli Köfte;;;11;;0;0,00
+Cihaz;Mobil;;426;304;152;5;1,64
+Cihaz;Masaüstü;;148;106;53;2;1,89
+Cihaz;Tablet;;23;16;8;0;0,00
+Web ve uygulama;Web;;513;366;183;6;1,64
+Web ve uygulama;Uygulama · iOS;;48;34;17;1;2,94
+Web ve uygulama;Uygulama · Android;;36;26;13;0;0,00
+Dil;Türkçe;;559;399;199;7;1,75
+Dil;İngilizce;;23;17;8;0;0,00
+Dil;Almanca;;10;7;4;0;0,00
+Dil;Rusça;;5;3;2;0;0,00
+Konum;İstanbul;Türkiye;203;145;72;2;1,38
+Konum;Türkiye;Şehir bilinmiyor;131;94;47;2;2,13
+Konum;Ankara;Türkiye;71;51;26;1;1,96
+Konum;İzmir;Türkiye;54;38;19;1;2,63
+Konum;Bursa;Türkiye;30;21;11;0;0,00
+Konum;Antalya;Türkiye;27;19;10;0;0,00
+Konum;Almanya;;18;13;6;0;0,00
+Konum;Diğer;;63;45;22;1;2,22
+Üyelik;Misafir;;430;307;153;5;1,63
+Üyelik;Ücretsiz üye;;167;119;60;2;1,68
+Kreatif;Bosch Serie 6;Tarif sayfası · Yan alan · TD-B1;258;184;92;3;1,63
+Kreatif;Bosch Serie 6;Ana sayfa · Şerit 1 · AS-HERO;199;142;71;2;1,41
+Kreatif;Bosch dolabı;Mega menü · Dolap kartı · DN-P1;140;100;50;2;2,00
+Elenen;Bot imzası ve hız kuralı (olay);38
+Elenen;Gösterimsiz tıklama (olay);2
+
+Gün;Sunulan;Görünür gösterim;Döngü gösterimi;Tıklama;CTR %;Günlük tekil
+2026-11-01;24;17;9;1;5,88;13
+2026-11-02;18;13;7;0;0,00;10
+2026-11-03;17;12;6;0;0,00;9
+2026-11-04;18;13;7;0;0,00;10
+2026-11-05;18;13;7;0;0,00;10
+2026-11-06;20;14;7;0;0,00;11
+2026-11-07;21;15;8;0;0,00;12
+2026-11-08;24;17;9;1;5,88;13
+2026-11-09;17;12;6;0;0,00;9
+2026-11-10;17;12;6;0;0,00;9
+2026-11-11;20;14;7;0;0,00;11
+2026-11-12;20;14;7;1;7,14;11
+2026-11-13;20;14;7;0;0,00;11
+2026-11-14;22;16;8;1;6,25;12
+2026-11-15;25;18;9;1;5,56;14
+2026-11-16;20;14;7;0;0,00;11
+2026-11-17;18;13;6;0;0,00;10
+2026-11-18;20;14;7;0;0,00;11
+2026-11-19;18;13;6;0;0,00;10
+2026-11-20;20;14;7;0;0,00;11
+2026-11-21;22;16;8;0;0,00;12
+2026-11-22;22;16;8;1;6,25;12
+2026-11-23;17;12;6;0;0,00;9
+2026-11-24;18;13;6;0;0,00;10
+2026-11-25;20;14;7;0;0,00;11
+2026-11-26;18;13;6;0;0,00;10
+2026-11-27;19;14;7;0;0,00;11
+2026-11-28;22;16;8;0;0,00;12
+2026-11-29;24;17;8;1;5,88;13
+2026-11-30;18;13;6;0;0,00;10

@@ -1,0 +1,783 @@
+{
+ "_aciklama": "Modül kaydı (tek kaynak). Yan menü ve üst bar buradan üretilir: python3 -I araclar/menu_yaz.py",
+ "surum": 1,
+ "proje": "dadagourmet-isletme",
+ "proje_adi": "DadaGourmet",
+ "tema": "tema/dadagourmet.css",
+ "site_adresi": "https://dadagourmet.com/",
+ "yakinda_sayfasi": "cekirdek/yakinda.html",
+ "menu": {
+  "katlanir": true,
+  "etkin_grup_acik": true,
+  "durumu_hatirla": true,
+  "daraltma": "ikon"
+ },
+ "roller": [
+  {
+   "id": "super",
+   "ad": "İşletme Yetkilisi",
+   "seviye": 100,
+   "izin_gruplari": [
+    "*"
+   ]
+  }
+ ],
+ "rol_degistirici": [
+  "super"
+ ],
+ "etkilesim": {
+  "satir": "sayfa",
+  "kucuk_tanim": "cekmece",
+  "onay": "pencere"
+ },
+ "izin_gruplari": [
+  {
+   "id": "ai-maliyet",
+   "ad": "Maliyet ve Token",
+   "aciklama": "AI ve kaynak maliyeti, token sayıları"
+  },
+  {
+   "id": "cron-saglik",
+   "ad": "Cron ve Sistem Sağlığı",
+   "aciklama": "Cron, kuyruk, entegrasyon hataları"
+  },
+  {
+   "id": "icerik",
+   "ad": "İçerik",
+   "aciklama": "Haber ve multimedya oluşturma, düzenleme, yayınlama"
+  },
+  {
+   "id": "vitrin",
+   "ad": "Vitrin ve Son Dakika",
+   "aciklama": "Manşet ve son dakika"
+  },
+  {
+   "id": "yorum",
+   "ad": "Yorum Moderasyonu",
+   "aciklama": "Yorum onay, gizleme, yanıt"
+  },
+  {
+   "id": "ai-havuz",
+   "ad": "AI Haber Havuzu",
+   "aciklama": "AI taslaklarını onaylama ve reddetme"
+  },
+  {
+   "id": "spor",
+   "ad": "Spor Verisi",
+   "aciklama": "Kulüp, lig, maç ve veri düzeltme"
+  },
+  {
+   "id": "sosyal",
+   "ad": "Sosyal Medya",
+   "aciklama": "Gönderi, takvim, hesaplar"
+  },
+  {
+   "id": "bulten-push",
+   "ad": "Bülten ve Push",
+   "aciklama": "E-bülten ve anlık bildirim"
+  },
+  {
+   "id": "rapor",
+   "ad": "Raporlar",
+   "aciklama": "Rapor görüntüleme ve dışa aktarım"
+  },
+  {
+   "id": "program",
+   "ad": "Program ve Test",
+   "aciklama": "Programlar, oluşturucu, Programını Bul, fit testleri, challenge ve rozetler"
+  },
+  {
+   "id": "kesif",
+   "ad": "Keşif",
+   "aciklama": "Etkinlikler, rotalar ve spor salonları"
+  },
+  {
+   "id": "antrenor",
+   "ad": "Antrenör",
+   "aciklama": "Antrenör profilleri ve başvuruları"
+  },
+  {
+   "id": "satis",
+   "ad": "Satış",
+   "aciklama": "Hizmetler, paketler, paket alımları ve kuponlar"
+  },
+  {
+   "id": "finans",
+   "ad": "Ödeme ve Fatura",
+   "aciklama": "Ödeme kayıtları, iadeler ve fatura tutarları"
+  },
+  {
+   "id": "uye",
+   "ad": "Üye",
+   "aciklama": "Üye hesapları, moderasyon, formlar ve bildirimler"
+  },
+  {
+   "id": "destek",
+   "ad": "Destek",
+   "aciklama": "Destek talepleri ve yanıtları"
+  },
+  {
+   "id": "site",
+   "ad": "Site Yönetimi",
+   "aciklama": "Medya, menü, SSS, reklam, arama, yönlendirme, çeviri ve görevler"
+  },
+  {
+   "id": "sistem",
+   "ad": "Sistem",
+   "aciklama": "Kullanıcılar, roller, ayarlar, entegrasyonlar, denetim izi ve sistem sağlığı"
+  }
+ ],
+ "dogrulama": {
+  "yontem": "eposta-kodu",
+  "giriste_sorulmayan_roller": [
+   "super"
+  ],
+  "hassas_islemler": [
+   "rol-degistir",
+   "api-anahtari",
+   "toplu-silme",
+   "bakim-modu-ac",
+   "sifre-degistir"
+  ]
+ },
+ "gruplar": [
+  {
+   "id": "panel",
+   "ad": null,
+   "sira": 1
+  },
+  {
+   "id": "mekan",
+   "ad": "Mekân Sayfası",
+   "sira": 2
+  },
+  {
+   "id": "menu",
+   "ad": "Menü ve Etkinlikler",
+   "sira": 3
+  },
+  {
+   "id": "talep",
+   "ad": "Rezervasyon ve Yorumlar",
+   "sira": 4
+  },
+  {
+   "id": "isletme",
+   "ad": "İşletme",
+   "sira": 6
+  },
+  {
+   "id": "hesap",
+   "ad": "Hesap ve Destek",
+   "sira": 7
+  }
+ ],
+ "sosyal_baglantilar": {
+  "platformlar": []
+ },
+ "moduller": [
+  {
+   "id": "kontrol-paneli",
+   "ad": "Genel Bakış",
+   "cekirdek": false,
+   "acik": true,
+   "grup": "panel",
+   "sira": 1,
+   "klasor": "genel-bakis/",
+   "roller": [
+    "super"
+   ],
+   "bagimli": [],
+   "bilesenler": [
+    "veri-tablosu",
+    "kart",
+    "kpi",
+    "durum-rozeti",
+    "bos-durum"
+   ],
+   "sayfalar": [
+    {
+     "id": "ana",
+     "baslik": "Genel Bakış",
+     "ikon": "fa-gauge-high",
+     "dosya": "genel-bakis/index.html",
+     "hazir": true,
+     "menude": true
+    }
+   ]
+  },
+  {
+   "id": "mekan",
+   "ad": "Mekân Sayfası",
+   "cekirdek": false,
+   "acik": true,
+   "grup": "mekan",
+   "sira": 2,
+   "klasor": "mekan/",
+   "roller": [
+    "super"
+   ],
+   "bagimli": [],
+   "bilesenler": [
+    "veri-tablosu",
+    "kart",
+    "kpi",
+    "durum-rozeti",
+    "bos-durum"
+   ],
+   "sayfalar": [
+    {
+     "id": "bilgiler",
+     "baslik": "Mekân Bilgileri",
+     "ikon": "fa-store",
+     "dosya": "mekan/index.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "konum",
+     "baslik": "Adres ve İletişim",
+     "ikon": "fa-location-dot",
+     "dosya": "mekan/konum.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "fotograflar",
+     "baslik": "Fotoğraflar",
+     "ikon": "fa-images",
+     "dosya": "mekan/fotograflar.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "saatler",
+     "baslik": "Çalışma Saatleri",
+     "ikon": "fa-clock",
+     "dosya": "mekan/saatler.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "ozel-gunler",
+     "baslik": "Tatil ve Özel Günler",
+     "ikon": "fa-calendar-xmark",
+     "dosya": "mekan/ozel-gunler.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "ozel-gun",
+     "baslik": "Özel Gün",
+     "ikon": "fa-calendar-xmark",
+     "dosya": "mekan/ozel-gun.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "ozellikler",
+     "baslik": "Mekân Özellikleri",
+     "ikon": "fa-list-check",
+     "dosya": "mekan/ozellikler.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "subeler",
+     "baslik": "Şubeler",
+     "ikon": "fa-code-branch",
+     "dosya": "mekan/subeler.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "sube",
+     "baslik": "Şube",
+     "ikon": "fa-code-branch",
+     "dosya": "mekan/sube.html",
+     "hazir": true,
+     "menude": false,
+     "acik": false,
+     "_not": "isletme2: şube düzenleme formu canlı işletme panelinde yok (şube CRUD yönetimde) — kural 4, sayfa kapatıldı"
+    },
+    {
+     "id": "degisiklik-talepleri",
+     "baslik": "Değişiklik Talepleri",
+     "ikon": "fa-pen-ruler",
+     "dosya": "mekan/degisiklik-talepleri.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "degisiklik-talebi",
+     "baslik": "Değişiklik Talebi",
+     "ikon": "fa-pen-ruler",
+     "dosya": "mekan/degisiklik-talebi.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "yayin",
+     "baslik": "Yayın ve Açıklık Durumu",
+     "ikon": "fa-toggle-on",
+     "dosya": "mekan/yayin.html",
+     "hazir": true,
+     "menude": true
+    }
+   ]
+  },
+  {
+   "id": "menu",
+   "ad": "Menü ve Etkinlikler",
+   "cekirdek": false,
+   "acik": true,
+   "grup": "menu",
+   "sira": 3,
+   "klasor": "menu/",
+   "roller": [
+    "super"
+   ],
+   "bagimli": [],
+   "bilesenler": [
+    "veri-tablosu",
+    "kart",
+    "kpi",
+    "durum-rozeti",
+    "bos-durum"
+   ],
+   "sayfalar": [
+    {
+     "id": "menu",
+     "baslik": "Menü",
+     "ikon": "fa-utensils",
+     "dosya": "menu/index.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "menu-kalemi",
+     "baslik": "Menü Kalemi",
+     "ikon": "fa-utensils",
+     "dosya": "menu/kalem.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "rezervasyon-ayarlari",
+     "baslik": "Rezervasyon Ayarları",
+     "ikon": "fa-sliders",
+     "dosya": "menu/rezervasyon-ayarlari.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "etkinlikler",
+     "baslik": "Etkinlikler",
+     "ikon": "fa-calendar-days",
+     "dosya": "menu/etkinlikler.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "etkinlik",
+     "baslik": "Etkinlik",
+     "ikon": "fa-calendar-days",
+     "dosya": "menu/etkinlik.html",
+     "hazir": true,
+     "menude": false
+    }
+   ]
+  },
+  {
+   "id": "talep",
+   "ad": "Rezervasyon ve Yorumlar",
+   "cekirdek": false,
+   "acik": true,
+   "grup": "talep",
+   "sira": 4,
+   "klasor": "talep/",
+   "roller": [
+    "super"
+   ],
+   "bagimli": [],
+   "bilesenler": [
+    "veri-tablosu",
+    "kart",
+    "kpi",
+    "durum-rozeti",
+    "bos-durum"
+   ],
+   "sayfalar": [
+    {
+     "id": "rezervasyonlar",
+     "baslik": "Rezervasyonlar",
+     "ikon": "fa-calendar-check",
+     "dosya": "talep/index.html",
+     "hazir": true,
+     "menude": true,
+     "rozet": "talep"
+    },
+    {
+     "id": "rezervasyon",
+     "baslik": "Rezervasyon Detayı",
+     "ikon": "fa-calendar-check",
+     "dosya": "talep/rezervasyon.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "yorumlar",
+     "baslik": "Değerlendirmeler",
+     "ikon": "fa-star",
+     "dosya": "talep/yorumlar.html",
+     "hazir": true,
+     "menude": true,
+     "rozet": "yorum"
+    },
+    {
+     "id": "yorum",
+     "baslik": "Değerlendirme",
+     "ikon": "fa-star",
+     "dosya": "talep/yorum.html",
+     "hazir": true,
+     "menude": false
+    }
+   ]
+  },
+  {
+   "id": "isletme",
+   "ad": "İşletme",
+   "cekirdek": false,
+   "acik": true,
+   "grup": "isletme",
+   "sira": 6,
+   "klasor": "isletme/",
+   "roller": [
+    "super"
+   ],
+   "bagimli": [],
+   "bilesenler": [
+    "veri-tablosu",
+    "kart",
+    "kpi",
+    "durum-rozeti",
+    "bos-durum"
+   ],
+   "sayfalar": [
+    {
+     "id": "basvurular",
+     "baslik": "Başvurular",
+     "ikon": "fa-file-signature",
+     "dosya": "isletme/basvurular.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "basvuru",
+     "baslik": "Başvuru",
+     "ikon": "fa-file-signature",
+     "dosya": "isletme/basvuru.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "istatistik",
+     "baslik": "Sayfa İstatistikleri",
+     "ikon": "fa-chart-line",
+     "dosya": "isletme/index.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "belgeler",
+     "baslik": "İşletme Belgeleri",
+     "ikon": "fa-file-shield",
+     "dosya": "isletme/belgeler.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "belge",
+     "baslik": "İşletme Belgesi",
+     "ikon": "fa-file-shield",
+     "dosya": "isletme/belge.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "sirket",
+     "baslik": "Şirket ve Fatura Bilgileri",
+     "ikon": "fa-building-columns",
+     "dosya": "isletme/sirket.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "banka-hesabi",
+     "baslik": "Banka Hesabı",
+     "ikon": "fa-building-columns",
+     "dosya": "isletme/banka-hesabi.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "abonelik",
+     "baslik": "Listeleme Paketi",
+     "ikon": "fa-crown",
+     "dosya": "isletme/abonelik.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "faturalar",
+     "baslik": "Faturalar",
+     "ikon": "fa-file-invoice",
+     "dosya": "isletme/faturalar.html",
+     "hazir": true,
+     "menude": true
+    }
+   ]
+  },
+  {
+   "id": "destek",
+   "ad": "Destek",
+   "cekirdek": false,
+   "acik": true,
+   "grup": "hesap",
+   "sira": 7,
+   "klasor": "destek/",
+   "roller": [
+    "super"
+   ],
+   "bagimli": [],
+   "bilesenler": [
+    "veri-tablosu",
+    "kart",
+    "kpi",
+    "durum-rozeti",
+    "bos-durum"
+   ],
+   "sayfalar": [
+    {
+     "id": "liste",
+     "baslik": "Destek Talepleri",
+     "ikon": "fa-life-ring",
+     "dosya": "destek/index.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "talep",
+     "baslik": "Destek Talebi",
+     "ikon": "fa-life-ring",
+     "dosya": "destek/talep.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "sss",
+     "baslik": "Sıkça Sorulan Sorular",
+     "ikon": "fa-circle-question",
+     "dosya": "destek/sss.html",
+     "hazir": true,
+     "menude": true
+    }
+   ]
+  },
+  {
+   "id": "kimlik-yetki",
+   "ad": "Hesap",
+   "cekirdek": false,
+   "acik": true,
+   "grup": "hesap",
+   "sira": 8,
+   "klasor": "hesap/",
+   "roller": [
+    "super"
+   ],
+   "bagimli": [],
+   "bilesenler": [
+    "veri-tablosu",
+    "kart",
+    "kpi",
+    "durum-rozeti",
+    "bos-durum"
+   ],
+   "sayfalar": [
+    {
+     "id": "profil",
+     "baslik": "Hesap Ayarları",
+     "ikon": "fa-user-gear",
+     "dosya": "hesap/profil.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "bildirim-tercihleri",
+     "baslik": "Bildirim Tercihleri",
+     "ikon": "fa-bell",
+     "dosya": "hesap/bildirim-tercihleri.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "bildirimler",
+     "baslik": "Bildirimler",
+     "ikon": "fa-bell",
+     "dosya": "hesap/bildirimler.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "oturumlar",
+     "baslik": "Aktif Oturumlar",
+     "ikon": "fa-laptop",
+     "dosya": "hesap/oturumlar.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "hareketler",
+     "baslik": "Hesap Hareketleri",
+     "ikon": "fa-clock-rotate-left",
+     "dosya": "hesap/hareketler.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "giris",
+     "baslik": "Giriş",
+     "ikon": "fa-right-to-bracket",
+     "dosya": "hesap/giris.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "sifremi-unuttum",
+     "baslik": "Şifremi Unuttum",
+     "ikon": "fa-key",
+     "dosya": "hesap/sifremi-unuttum.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "yeni-sifre",
+     "baslik": "Yeni Şifre",
+     "ikon": "fa-key",
+     "dosya": "hesap/yeni-sifre.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "dogrulama",
+     "baslik": "E-posta Doğrulama",
+     "ikon": "fa-shield",
+     "dosya": "hesap/dogrulama.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "basvuru-durumu",
+     "baslik": "Başvuru Durumu",
+     "ikon": "fa-clipboard-check",
+     "dosya": "hesap/basvuru-durumu.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "cikis",
+     "baslik": "Oturum Sonlandırıldı",
+     "ikon": "fa-right-from-bracket",
+     "dosya": "hesap/cikis.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "baglanti-gecersiz",
+     "baslik": "Bağlantı Geçersiz",
+     "ikon": "fa-link-slash",
+     "dosya": "hesap/baglanti-gecersiz.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "yetki-yok",
+     "baslik": "Yetkisiz Erişim",
+     "ikon": "fa-lock",
+     "dosya": "hesap/403.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "bulunamadi",
+     "baslik": "Sayfa Bulunamadı",
+     "ikon": "fa-circle-question",
+     "dosya": "hesap/404.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "500",
+     "baslik": "Sunucu Hatası",
+     "ikon": "fa-triangle-exclamation",
+     "dosya": "hesap/500.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "bakim",
+     "baslik": "Bakım Modu",
+     "ikon": "fa-screwdriver-wrench",
+     "dosya": "hesap/bakim.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "cevrimdisi",
+     "baslik": "Bağlantı Yok",
+     "ikon": "fa-wifi",
+     "dosya": "hesap/cevrimdisi.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "basarili",
+     "baslik": "İşlem Tamamlandı",
+     "ikon": "fa-circle-check",
+     "dosya": "hesap/basarili.html",
+     "hazir": true,
+     "menude": false
+    }
+   ]
+  }
+ ],
+ "_menu_ust_aciklama": "Menüde olmayan sayfa (alt, detay, düzenleme) → seçili görünecek menü maddesi. null: sol menüde karşılığı yok (hesap menüsü, yardım, hata, giriş akışı). Bağlantılardan ve sayfa başlığındaki geri düğmesinden türetildi; menu_yaz.py body'ye data-menu-ust yazar, --kontrol eksik/yanlış eşlemeyi sorun sayar.",
+ "menu_ust": {
+  "destek.talep": "destek.liste",
+  "isletme.banka-hesabi": "isletme.sirket",
+  "isletme.belge": "isletme.belgeler",
+  "kimlik-yetki.500": null,
+  "kimlik-yetki.baglanti-gecersiz": null,
+  "kimlik-yetki.bakim": null,
+  "kimlik-yetki.basarili": null,
+  "kimlik-yetki.basvuru-durumu": null,
+  "kimlik-yetki.bildirimler": "kimlik-yetki.bildirim-tercihleri",
+  "kimlik-yetki.bulunamadi": null,
+  "kimlik-yetki.cevrimdisi": null,
+  "kimlik-yetki.cikis": null,
+  "kimlik-yetki.dogrulama": null,
+  "kimlik-yetki.giris": null,
+  "kimlik-yetki.oturumlar": "kimlik-yetki.profil",
+  "kimlik-yetki.sifremi-unuttum": null,
+  "kimlik-yetki.yeni-sifre": null,
+  "kimlik-yetki.yetki-yok": null,
+  "mekan.degisiklik-talebi": "mekan.degisiklik-talepleri",
+  "mekan.ozel-gun": "mekan.ozel-gunler",
+  "mekan.sube": "mekan.subeler",
+  "menu.etkinlik": "menu.etkinlikler",
+  "menu.menu-kalemi": "menu.menu",
+  "talep.rezervasyon": "talep.rezervasyonlar",
+  "talep.yorum": "talep.yorumlar",
+  "isletme.basvuru": "isletme.basvurular"
+ }
+}

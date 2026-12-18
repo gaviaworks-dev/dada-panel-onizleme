@@ -1,0 +1,68 @@
+{
+ "_aciklama": "Panel kabuğunun örnek verisi. Gerçek kişi ya da anahtar içermez.",
+ "simdi": {
+  "tarih": "2026-12-12",
+  "gun": "Cumartesi",
+  "saat": "09.30"
+ },
+ "personalar": {
+  "super": {
+   "ad": "Kerem Aydın",
+   "bas_harf": "KA",
+   "unvan": "Kıyı Balık Lokantası · İşletme Yetkilisi",
+   "eposta": "kerem.aydin@dadagourmet.ornek"
+  }
+ },
+ "rozetler": {
+  "talep": 4,
+  "mesaj": 0,
+  "yorum": 2
+ },
+ "bildirimler": [
+  {
+   "saat": "08.40",
+   "ikon": "fa-calendar-check",
+   "tur": "warm",
+   "baslik": "Yeni rezervasyon talebi",
+   "metin": "Elif Şahin · 4 kişi · Cuma 20.00",
+   "hedef": "talep.rezervasyonlar",
+   "okunmadi": true
+  },
+  {
+   "saat": "08.12",
+   "ikon": "fa-star",
+   "tur": "info",
+   "baslik": "Yeni değerlendirme",
+   "metin": "Deniz Yıldız 4 puan verdi",
+   "hedef": "talep.yorumlar",
+   "okunmadi": true
+  },
+  {
+   "saat": "9 Ara",
+   "ikon": "fa-pen-ruler",
+   "tur": "info",
+   "baslik": "Değişiklik talebi onaylandı",
+   "metin": "Evcil hayvan rozeti güncellendi",
+   "hedef": "mekan.degisiklik-talepleri",
+   "okunmadi": true
+  },
+  {
+   "saat": "Dün",
+   "ikon": "fa-circle-check",
+   "tur": "ok",
+   "baslik": "Fotoğraf onaylandı",
+   "metin": "Teras · 2 fotoğraf yayında",
+   "hedef": "mekan.fotograflar",
+   "okunmadi": false
+  },
+  {
+   "saat": "1 Ara",
+   "ikon": "fa-file-invoice",
+   "tur": "ok",
+   "baslik": "Fatura kesildi",
+   "metin": "Listeleme Paketi · Aralık 2026",
+   "hedef": "isletme.faturalar",
+   "okunmadi": false
+  }
+ ]
+}

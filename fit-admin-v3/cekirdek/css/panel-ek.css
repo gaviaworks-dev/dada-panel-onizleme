@@ -1,0 +1,84 @@
+/* Fit Admin'e özgü küçük ekler; ortak bileşen stilleri burada ezilmez */
+.kb-liste-panel{padding:0}
+.kb-liste-panel>*+*{margin-top:16px}
+.kb-birimli{display:flex;align-items:center;gap:8px}
+.kb-birimli>.finput{flex:1 1 auto;min-width:0}
+.kb-birimli>span{color:var(--muted);font-size:var(--fs-13);white-space:nowrap}
+/* sayfa düzeyi bölüm seçici (aynı cinsten birden çok liste) */
+.kb-segment{display:flex;gap:4px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:4px;margin:0 0 16px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--paper)}
+.kb-segment .sa-form-tab{margin:0;padding:8px 14px;min-height:36px;border:0;border-radius:10px}
+.kb-segment .sa-form-tab.is-on{background:rgba(var(--acc-rgb),.14)}
+@media(max-width:640px){.kb-segment{width:100%}.kb-segment .sa-form-tab{min-height:44px}}
+/* görseli olmayan kayıtta küçük görsel yerine ikon */
+.rcp-thumb:has(>i){display:grid;place-items:center;color:var(--acc);font-size:var(--fs-16)}
+/* tek satırlık tekrar (madde, seçenek, hareket satırı): sütunlar sayfada --sat ile verilir */
+.kb-sat-ust.is-serbest,.kb-sat-etk.is-serbest{grid-template-columns:28px var(--sat) auto}
+.kb-sat-etk.is-serbest{grid-template-columns:28px var(--sat) 36px;margin-bottom:6px}
+.kb-sbt{display:block;min-width:0}
+.kb-sat-ust .frow{min-width:0;margin:0}
+.kbl-govde .kb-sat+.kb-sat{margin-top:8px}
+.ftext.kb-tek-satir{min-height:40px;height:auto;field-sizing:content;resize:none;padding-block:9px;line-height:1.5}
+@media(max-width:760px){.kb-arac[data-kip="2"] .kb-arac-yazi{display:none}}
+@media(max-width:760px){.kb-sat-ust.is-serbest{display:flex;flex-wrap:wrap;gap:8px}.kb-sat-ust.is-serbest>.kb-sbt,.kb-sat-ust.is-serbest>.frow{flex:1 1 130px}.kb-sat-ust.is-serbest>.kb-sbt:nth-child(2),.kb-sat-ust.is-serbest>.frow:nth-child(2){flex:1 1 calc(100% - 90px)}.kb-sat-ust.is-serbest>.kbl-eylem{margin-left:auto}}
+/* bildirim ve sosyal medya sekmesi: önizleme formun yanında */
+.kb-iletim{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+.form-sec:has(>.kb-iletim){padding:0}
+.kb-iletim-onizle{border-top:0;border-left:1px solid var(--line)}
+@media(max-width:1180px){.kb-iletim{grid-template-columns:minmax(0,1fr)}.kb-iletim-onizle{border-left:0;border-top:1px solid var(--line)}}
+/* blok içi ikinci başlık ve bölüm üstü ekleme düğmesi */
+.kb-alt-bas{display:flex;align-items:center;gap:10px;margin:16px 0 10px;font-size:var(--fs-13)}
+.kb-seg-ust{display:flex;justify-content:flex-end;margin-bottom:12px}
+.kb-degerler:has(>div:only-child){grid-template-columns:minmax(0,1fr)}
+.kb-degerler:has(>div:nth-child(2):last-child){grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.kb-degerler:has(>div:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:640px){.kb-degerler:has(>div:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}}
+.form-layout.kb-tek-sutun{grid-template-columns:minmax(0,1fr)}
+/* Gelişmiş (G81) */
+.kb-gelismis{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.kb-gelismis>summary{display:inline-flex;align-items:center;gap:8px;min-height:36px;cursor:pointer;list-style:none;font-size:var(--fs-13);font-weight:var(--fw-kalin);color:var(--slate-2)}
+.kb-gelismis>summary::-webkit-details-marker{display:none}
+.kb-gelismis>summary i:last-child{font-size:11px;transition:transform .16s}
+.kb-gelismis[open]>summary i:last-child{transform:rotate(180deg)}
+.kb-gel-govde{margin-top:14px}
+/* belge satırı ve geçmiş listesi */
+.kb-belgeler{display:grid;gap:8px}
+.kb-belge{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;flex-wrap:wrap}
+.kb-belge-ad{flex:1 1 180px;min-width:0}
+.kb-belge-ad b{display:block;font-size:var(--fs-13-5);overflow-wrap:anywhere}
+.kb-belge-ad small{color:var(--muted);font-size:var(--fs-12)}
+.kb-belge-durum{flex:0 0 170px}
+.kb-gecmis{list-style:none;margin:0;padding:0}
+.kb-gecmis li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:var(--fs-13)}
+.kb-gecmis li:last-child{border-bottom:0}
+.kb-gecmis b{font-weight:var(--fw-orta,500)}
+.kb-gecmis span{color:var(--muted);text-align:right;flex:0 1 auto}
+@media(max-width:640px){.kb-gecmis li{flex-direction:column;gap:2px}.kb-gecmis span{text-align:left}.kb-belge-durum{flex:1 1 130px}}
+.kb-eylem-sira{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.kb-bol-not{display:block;margin:0 0 12px}
+.rcp-thumb.kb-harf{display:grid;place-items:center;background:var(--acc-soft,#e3eff5);font-size:var(--fs-12);font-weight:var(--fw-kalin);color:var(--slate-2);border-radius:10px;width:40px;height:40px;flex:0 0 40px}
+/* karar verilmiş kayıtta Onayla ve Reddet gizlenir */
+tr:is([data-durum=onaylandi],[data-durum=reddedildi],[data-durum=yayinda],[data-durum=red],[data-durum=cop],[data-durum=kaldirildi],[data-durum=uyari-verildi],[data-durum=asilsiz],[data-durum=kapandi],[data-durum=cozuldu],[data-durum=tamamlandi],[data-durum=karar-verildi],[data-durum=duzeltme],[data-durum=devredildi]) .kb-karar{display:none}
+.ia-btn.kb-onayla{color:var(--ok)}
+.kk-durum .kk-iz{font-size:inherit;margin-left:4px}
+.kb-altyazi{margin-top:14px}
+/* telefonda değerin yanındaki ikinci bilgi bitişik görünmesin */
+@media(max-width:760px){.kb-kisa+.kb-alt-not,.kb-tarih+.kb-alt-not{margin-left:6px}}
+/* destek yazışması */
+.kb-yazisma{display:grid;gap:10px}
+.kb-mesaj{max-width:min(640px,92%);padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.kb-mesaj.is-ekip{justify-self:end;background:rgba(var(--acc-rgb),.08);border-color:rgba(var(--acc-rgb),.22)}
+.kb-mesaj.is-not{justify-self:stretch;max-width:none;border-style:dashed}
+.kb-mesaj header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px;font-size:var(--fs-13)}
+.kb-mesaj time{margin-left:auto;color:var(--muted);font-size:var(--fs-12)}
+.kb-mesaj p{margin:0;font-size:var(--fs-14);line-height:1.55;overflow-wrap:anywhere}
+/* sayaçların altında tek satır ek bilgi */
+.kb-ust-not{margin:0 0 16px;color:var(--muted);font-size:var(--fs-13)}
+.kb-ust-not b{color:var(--ink);font-weight:var(--fw-kalin)}
+.kb-alt-not.kb-gec{color:var(--danger,#b42318)}
+/* e-posta ve adres alanı telefonda dar sütuna sıkışmaz */
+@media(max-width:760px){:is(.kb-ikili,.kb-uclu,.kb-dortlu)>.frow:has(>input:is([type=email],[type=url])){grid-column:1/-1}}
+/* Gelen Kayıtlar penceresi: mesaj tam genişlikte, bölümler arasında boşluk */
+.fit-kayit{display:grid;gap:16px}
+.fit-kayit .kb-degerler{margin:0}
+.fit-kayit>.kb-degerler:first-child{grid-template-columns:1fr}
+.fit-kayit [data-alan=mesaj]{white-space:pre-line;font-weight:400}

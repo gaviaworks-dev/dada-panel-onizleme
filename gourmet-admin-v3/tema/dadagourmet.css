@@ -1,0 +1,66 @@
+/* =====================================================================
+   TEMA · DadaGourmet — YALNIZCA RENK VE LOGO. Yazı tipi, köşe, boşluk ve bileşen dili
+   burada DEĞİL, cekirdek/css/kabuk.css içindedir (Dada Haber paneliyle aynı çekirdek).
+   ===================================================================== */
+:root{
+  /* marka — DadaGourmet Pantone 259 C #742982 (kanon/markalar/gourmet.css --marka; beyazda 8,82:1, dolu zeminde doğrudan kullanılır). 500 = kanondaki --marka-koyu (%82,2 koyu). Skala bu renkten türetildi. */
+  --marka-10:#F9F6FA; --marka-25:#F1EAF2; --marka-50:#E0D0E4; --marka-100:#C7A9CD; --marka-200:#A06DAA;
+  --marka-300:#742982; --marka-400:#742982; --marka-500:#5F226B; --marka-600:#4F1C58; --marka-700:#3C1544;
+  --marka-800:#270E2C; --marka-900:#140716;
+  --acc:var(--marka-400);
+  --acc-deep:var(--marka-500);
+  --acc-rgb:116,41,130;
+  --acc-ink:var(--marka-500);
+  --on-acc:#FFFFFF;
+
+  --btn-bg:var(--marka-400);
+  --btn-fg:#FFFFFF;
+  --btn-bg-hover:var(--marka-500);
+
+  /* nötrler */
+  --ink:#121212;
+  --slate:#121212;
+  --slate-2:#494949;
+  --muted:#6B6B6B;
+  --line:#ECECEC;
+  --line-2:#DEDEDE;
+  --paper:#FFFFFF;
+  --bg:#F7F7F7;
+  --golge-rgb:18,18,18;
+  --perde:rgba(18,18,18,.5);
+
+  /* anlamsal (rozet, uyarı, delta) */
+  --ok:#19750A;       --ok-tint:#E6F3E2;
+  --warn:#9A5B00;     --warn-tint:#FFF1D6;
+  --danger:#C8102E;   --danger-tint:#FBE7EA; --danger-deep:#A30D25;
+  --info:#0D6B8A;     --info-tint:#E2F1F6;
+
+  /* yan menü (koyu) */
+  --menu-bg:#141414;
+  --menu-glow:rgba(var(--acc-rgb),.10);
+  --on-menu:rgba(255,255,255,.80);
+  --on-menu-mut:rgba(255,255,255,.52);
+  --on-menu-faint:rgba(255,255,255,.40);
+  --menu-hair:rgba(255,255,255,.09);
+  --menu-hover:rgba(255,255,255,.06);
+  --menu-hover-fg:#FFFFFF;
+  --menu-active-bg:var(--acc);
+  --menu-active-fg:#FFFFFF;
+  --menu-active-icon:#FFFFFF;
+  --menu-active-cnt-bg:#FFFFFF;
+  --menu-active-cnt-fg:var(--acc);
+  --menu-accent:var(--marka-200);
+  --menu-cnt-bg:var(--acc);
+  --menu-cnt-fg:#FFFFFF;
+  --sig-filter:brightness(0) invert(1);
+
+}
+
+/* logo — sitenin kelime işareti (kanon/varlik/dadagourmet-kelime.svg · oran ≈ 5.68) */
+:root{--logo-oran:5.68}
+.kb-logo{background-image:url("dadagourmet.svg")}
+.kb-logo-isaret{background-image:url("dadagourmet.svg")}
+.kb-logo-acik{background-image:url("dadagourmet-koyu.svg")}
+
+/* dokunma hedefi (bütün sayfalar tema dosyasını yükler): tablet ve telefonda düğmeler en az 44 px */
+@media(max-width:1024px){.pnl-main .btn{min-height:44px}}

@@ -1,0 +1,114 @@
+/* DadaFit panel · Reklam ve Sponsorluk modülü (moduller/reklam/*, moduller/site/reklam*.html) · 16.12.2026
+   Yalnız modüle özgü parçalar: bölüm gezintisi, tür rozeti, tür seçim kartları, kombin noktası önizlemesi ve nokta tipi, marka rengi.
+   Ölçü kuralı: rozet 6px, düğme ve denetim 10px, kart 14px; hap ya da yuvarlak düğme yok. Renk tema değişkenlerinden. */
+
+/* ---- bölüm gezintisi: tek satır, sığmayan sekmeler yatay kaydırılır (16.12.2026 · "Tek satır slider olacak"); masaüstü ve telefonda aynı ---- */
+.frk-bolum-kap{margin:0 0 4px;min-width:0}
+.sa-form-tabs.frk-bolumler{flex-wrap:nowrap;padding:0}
+.frk-bolumler .sa-form-tab{padding:12px 12px 10px;text-decoration:none}
+.frk-bolumler .sa-form-tab .ch-cnt{font-size:var(--fs-11);font-weight:var(--fw-kalin);color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;line-height:1.4}
+.frk-bolum-sec{display:none;position:relative}
+.frk-bolum-btn{border-radius:10px;width:100%;justify-content:space-between;min-height:44px}
+.frk-bolum-btn span{flex:1;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frk-bolum-menu{min-width:260px;max-height:70vh;overflow-y:auto}
+.frk-bolum-menu a{display:flex;align-items:center;gap:10px;text-decoration:none}
+.frk-bolum-menu a.is-sec{font-weight:var(--fw-kalin);color:var(--slate)}
+@media(max-width:640px){
+  .frk-bolum-menu{left:0;right:0;min-width:0}
+}
+
+/* ---- tür rozeti: Standart (nötr çerçeve), Native (vurgu tonu), Creative (koyu) — durum rozetinin renkleriyle karışmaz ---- */
+.frk-tur{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-11-5);font-weight:var(--fw-kalin);padding:3px 8px;border-radius:6px;white-space:nowrap;border:1px solid transparent;line-height:1.35}
+.frk-tur i{font-size:var(--fs-11)}
+.frk-tur-standart{background:var(--paper);color:var(--slate-2);border-color:var(--line)}
+.frk-tur-native{background:rgba(var(--acc-rgb),.10);color:var(--acc-ink);border-color:rgba(var(--acc-rgb),.28)}
+.frk-tur-creative,.frk-tur-creative i{background:#1f2937;color:#fff!important;border-color:#1f2937}
+.frk-turler{display:inline-flex;flex-wrap:wrap;gap:4px}
+.frk-kod{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:var(--fs-12);font-weight:var(--fw-kalin);color:var(--slate);letter-spacing:.01em}
+
+/* ---- marka rengi kutusu ---- */
+.frk-renk{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.12);vertical-align:-2px;margin-right:6px;flex:none}
+.frk-renk[data-marka="nike"]{background:#111111}
+.frk-renk[data-marka="decathlon"]{background:#3643BA}
+.frk-renk[data-marka="macfit"]{background:#DF1D2F}
+.frk-renk[data-marka="asics"]{background:#001E62}
+.frk-renk[data-marka="proteinocean"]{background:#1A1A1A}
+.frk-renk[data-marka="garmin"]{background:#0A0A0A}
+.frk-renk[data-marka="erikli"]{background:#0067B1}
+.frk-renk[data-marka="bauerfeind"]{background:#00539F}
+.frk-renk[data-marka="therabody"]{background:#111111}
+.frk-renk[data-marka="solgar"]{background:#7A5C1E}
+
+/* ---- kreatif formu: tür seçimi (üç kart) ve creative çeşidi ---- */
+.frk-tur-sec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.frk-tur-sec .kb-secenek-kart{align-items:flex-start;height:100%;margin:0;padding:14px;border-radius:14px}
+.frk-tur-sec .kb-secenek-kart b{display:flex;align-items:center;gap:8px}
+.frk-tur-sec .kb-secenek-kart b i{color:var(--acc-ink)}
+.frk-tur-sec .kb-secenek-kart small{line-height:1.4;margin-top:4px}
+@media(max-width:900px){.frk-tur-sec{grid-template-columns:minmax(0,1fr)}}
+/* seçilen tür ve çeşide göre bölümler (betiksiz) */
+.frk-etk{display:none}
+[data-form]:has(#frkTurS:checked) .frk-creative-tur,
+[data-form]:has(#frkTurN:checked) .frk-creative-tur{display:none}
+[data-form]:has(#frkTurS:checked) .frk-etk-yok,
+[data-form]:has(#frkTurN:checked) .frk-etk-yok,
+[data-form]:has(#frkTurC:checked):has(#frkCKombin:checked) .frk-etk-kombin,
+[data-form]:has(#frkTurC:checked):has(#frkCBulucu:checked) .frk-etk-bulucu,
+[data-form]:has(#frkTurC:checked):has(#frkCPlan:checked) .frk-etk-plan,
+[data-form]:has(#frkTurC:checked):has(#frkCVitrin:checked) .frk-etk-vitrin,
+[data-form]:has(#frkTurC:checked):has(#frkCOncesi:checked) .frk-etk-oncesi,
+[data-form]:has(#frkTurC:checked):has(#frkCSalon:checked) .frk-etk-salon{display:block}
+
+/* ---- kombin noktaları: görsel önizleme + nokta listesi ---- */
+.frk-nokta-duzen{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:16px}
+@media(max-width:900px){.frk-nokta-duzen{grid-template-columns:minmax(0,1fr)}}
+.frk-nokta-gorsel{position:relative;margin:0;max-width:320px;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg);line-height:0}
+.frk-nokta-gorsel img{display:block;width:100%;height:auto}
+.frk-nokta-marka{position:absolute;left:10px;top:10px;padding:4px 8px;border-radius:6px;background:var(--slate);color:var(--paper);font-size:var(--fs-11-5);font-weight:var(--fw-kalin);line-height:1.3}
+.frk-nokta-etiket{position:absolute;right:10px;top:10px;padding:3px 7px;border-radius:6px;background:rgba(255,255,255,.92);color:var(--slate);font-size:var(--fs-11);font-weight:var(--fw-kalin);line-height:1.3}
+.frk-nokta{position:absolute;transform:translate(-50%,-50%);min-width:28px;height:28px;padding:0 6px;box-sizing:border-box;display:grid;grid-auto-flow:column;gap:5px;place-items:center;border-radius:6px;background:var(--paper);color:var(--slate);font-size:var(--fs-12-5);font-weight:var(--fw-kalin);line-height:1;box-shadow:0 0 0 3px rgba(255,255,255,.5),0 2px 8px rgba(0,0,0,.28)}
+.frk-nokta.is-sec{background:var(--slate);color:var(--paper)}
+/* nokta tipi (sitede nokta.js: fiyat etiketi, ikon, bilgi, nabız; yoksa artı) */
+.frk-nokta i{font-size:var(--fs-11)}
+.frk-nokta small{font-size:var(--fs-11-5);font-weight:var(--fw-kalin);white-space:nowrap}
+.frk-nokta-nabiz{box-shadow:0 0 0 3px rgba(var(--acc-rgb),.55),0 0 0 7px rgba(var(--acc-rgb),.22),0 2px 8px rgba(0,0,0,.28)}
+.frk-tip{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-11-5);font-weight:var(--fw-kalin);padding:3px 8px;border-radius:6px;white-space:nowrap;border:1px solid var(--line);background:var(--paper);color:var(--slate);line-height:1.35}
+.frk-tip i{font-size:var(--fs-11);color:var(--acc-ink)}
+.frk-tip-fiyat{background:var(--slate);color:var(--paper);border-color:var(--slate)}
+.frk-tip-fiyat i{color:inherit}
+/* konum: binde değer / 10, sayfada --x / --y olarak verilir (sitenin kreatif verisinden) */
+.frk-nokta{left:var(--x,50%);top:var(--y,50%)}
+.frk-nokta-yan{min-width:0;display:flex;flex-direction:column;gap:12px}
+.frk-no{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--slate);font-size:var(--fs-11-5);font-weight:var(--fw-kalin);margin-right:8px}
+
+/* ---- formül ve küçük açıklama blokları ---- */
+.frk-formul{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:var(--fs-12-5);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--slate);line-height:1.6;overflow-wrap:anywhere}
+.frk-alt-tablo{margin-top:12px}
+.frk-alt-tablo .ptable{min-width:560px}
+.frk-mini{display:block;width:56px;height:42px;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:var(--bg)}
+.frk-sayfa-butce{display:flex;flex-wrap:wrap;gap:6px}
+.frk-iki-kart{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+@media(max-width:1024px){.frk-iki-kart{grid-template-columns:minmax(0,1fr)}}
+/* 16.12.2026 · Gastro alt sekmeleri (Reklam verenler | Sektörler | Arşiv · Bölüm sponsorlukları | Kanal markaları ve komisyon defteri) */
+.frk-alt-sekme{display:flex;flex-wrap:nowrap;gap:8px;margin:-4px 0 18px;overflow-x:auto;scrollbar-width:none}.frk-alt-sekme::-webkit-scrollbar{display:none}.frk-alt-sekme>*{flex:none}
+.frk-alt-sekme .chip{text-decoration:none}
+/* Kampanyalar: ad sütunu sıkışmaz (Pages'te 32 px'e düşüyordu). Gastro'daki gibi Yerleşim ve Gösterim dar ekranda varsayılan gizli */
+.ptable th.kb-ana,.ptable td.kb-ana{min-width:200px}
+@media (max-width:1679px){.ptable th.frk-genis,.ptable td.frk-genis{display:none}}
+
+/* ---- kombin noktası sürükle-bırak (medya.js) · 16.12.2026 ---- */
+.frk-nokta[role=slider]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.frk-nokta[role=slider]:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px var(--slate)}
+.frk-nokta.is-surukle{cursor:grabbing;z-index:6;transform:translate(-50%,-50%) scale(1.12);box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.frk-nokta-gorsel.is-surukle{cursor:grabbing}
+.frk-nokta-gorsel.is-surukle img{pointer-events:none}
+.frk-xy{display:inline-flex;gap:6px;flex:none}
+.frk-xy label{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-12);font-weight:var(--fw-kalin);color:var(--muted)}
+.frk-xy .finput{width:68px;min-height:34px;padding:4px 8px;font-variant-numeric:tabular-nums}
+.km-satir.frk-xy-sec{border-color:var(--slate);box-shadow:0 0 0 1px var(--slate) inset}
+/* x / y kutuları her ekranda metnin altında ayrı satır: ürün adı sıkışmaz */
+.km-satir:has(.frk-xy){flex-wrap:wrap;row-gap:8px}
+.km-satir:has(.frk-xy) .frk-xy{order:10;flex-basis:100%;padding-left:34px}
+.km-satir:has(.frk-xy) .km-yazi small{white-space:normal}
+.frk-xy .finput{border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.frk-nokta-yan .km-satir.is-duzenle .km-yazi{grid-template-columns:1fr}

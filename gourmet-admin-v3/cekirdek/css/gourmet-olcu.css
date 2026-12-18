@@ -1,0 +1,78 @@
+/* =====================================================================
+   ÖLÇÜ KATMANI · DadaGourmet — yalnız köşe yarıçapı.
+   Kural (Ekip, 15 Ara 2026): etiket 6px · düğme 10px · kart 14px · yuvarlak (hap/daire) DÜĞME YOK.
+   Fit çekirdeği (kabuk.css, bilesen.css, fit-ek.css, dis.css) DEĞİŞTİRİLMEDİ; bu dosya en son yüklenir ve
+   yalnız radius ezer. Nokta, avatar, anahtar (toggle), ilerleme halkası düğme değildir; dokunulmadı.
+   ===================================================================== */
+:root{ --r-etiket:6px; --r-dugme:10px; --r-kart:14px; }
+
+/* düğmeler ve düğme gibi davranan öğeler
+   Sekme (.sa-form-tab) BURADA YOK: aktif çizgisi alt kenar (border-bottom); köşe verilince çizgi hilale döner (Ekip revize 7). */
+.btn,.btn-sm,.btn-acc,.btn-ghost,.btn-danger,.ia-btn,.pg-btn,.row-acts button,.row-acts a,
+.pnl-menu .kt-hizli-ust button,.ksp-ys .ksp-dk-dug,.serp-fav,.kb-eposta-dugme,
+.pnl-search,.pnl-me,.pnl-bell,.sa-mlink,.sa-msec,button.chip{ border-radius:var(--r-dugme) !important; }
+.finput,.ftext,select.finput,textarea.ftext{ border-radius:var(--r-dugme) !important; }
+
+/* etiketler, rozetler, sayaçlar */
+.pstat,.chip,.pl-cnt,.pnl-empty .pe-tag,.kb-platform-diger .kb-say,.etiket,.rozet{ border-radius:var(--r-etiket) !important; }
+
+/* kartlar ve kart gibi kaplar */
+.pnl-card,.kpi-card,.kb-pencere,.ft-pencere,.sa-toast,.kb-cekmece-kart{ border-radius:var(--r-kart) !important; }
+
+/* ---------------------------------------------------------------------
+   MOBİL (≤640 px) · Ekip şartı (15 Ara 2026): her ekran 390 px'te kullanılabilir.
+   Fit kabuğunun mobil düzeni (çekmece menü, tablo sütun gizleme, form tek sütun) korunur; burada yalnız
+   390 px ölçümünde çıkan kullanılabilirlik açıkları kapatılır.
+   --------------------------------------------------------------------- */
+@media (max-width:640px){
+  /* iOS odakta yakınlaştırmasın: form alanı yazısı en az 16 px */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,.finput,.ftext{ font-size:16px !important; }
+  /* dokunma alanı: süzgeç çipleri ve düğmeler en az 32 px */
+  .chip,button.chip,a.chip{ min-height:32px; }
+  .btn,.btn-sm,.ia-btn,.pg-btn{ min-height:32px; min-width:32px; }
+  /* etiket içindeki "Kaldır" çarpısı: görünür boyut aynı, dokunma alanı 32 px */
+  .kb-cip > button{ position:relative; }
+  .kb-cip > button::after{ content:""; position:absolute; inset:-6px; }
+  /* açılır seçim listesi ekrandan taşmasın */
+  .kb-secim-liste{ max-width:calc(100vw - 32px); }
+  /* bildirim menüsü: metinler "…" ile kısalır, menü ekrandan taşmaz (Gourmet bildirimleri Fit'tekilerden uzun) */
+  .kb-bildirim{ max-width:calc(100vw - 16px); }
+  /* araç çubuğunun sağ grubu taşınca sola kaçmasın, alt satıra insin (Fit'te de taşıyor: raporlar/site).
+     Sol grup daraltılmaz: Fit'in araç çubuğu dar ekranda sekmeleri kendisi "Diğer"e toplar (is-ikon). */
+  .kb-arac-sag{ flex-wrap:wrap; justify-content:flex-start; }
+  .filter-bar.kb-arac{ height:auto; min-height:64px; padding-top:10px; padding-bottom:10px; flex-wrap:wrap; }
+}
+
+/* hesap düğmesi mobilde yalnız avatardan oluşuyor: yuvarlak düğme olmasın */
+.pnl-me .pm-ava{ border-radius:var(--r-dugme) !important; }
+
+
+/* Daraltılmış menüde marka işareti: Gourmet kelime logosu geniş (5,68), 48 px kutuda okunmuyordu; 76 px rayda 62 px. */
+html[data-daraltma="ikon"].kb-dar .sa-menu-head .kb-logo-isaret{ width:62px; height:36px; }
+
+/* Tarama (15 Ara): hap/daire kalan etiket ve düğmeler. Etiket 6 px, düğme ve seçim 10 px, açılır pencere 14 px.
+   Nokta, avatar, anahtar (toggle) ve ilerleme çubuğu düğme olmadığından dokunulmaz. */
+.dp-marka-ek,.dp-adim-no{ border-radius:var(--r-etiket) !important; }
+.kb-isaret,.kb-rol-btn,.kb-ekle-btn,.kb-kapat,.sa-modal-kapat,.kb-secenek,.kb-dil,.kb-onizle-sec,.pnl-search input,.pnl-top input{ border-radius:var(--r-dugme) !important; }
+.pnl-menu{ border-radius:var(--r-kart) !important; }
+
+/* TABLO SÜTUNLARI · Ekip revize 1·3·5: Fit revize.css + satir.js sütun sınıflandırması (kb-metin/kb-dar/kb-url) temel.
+   Ek (Gourmet metinleri daha uzun): "kısa" sayılan sütundaki boşluklu metin kendi boyunda kalır ama 200 px'i geçmez, kelimeden
+   2 satıra kırılır; ana sütun masaüstünde 120 px'in altına ezilmez (dil-ceviri'de 44 px'e iniyordu). */
+@media (min-width:641px){
+  .ptable :is(th,td).kb-ana{ min-width:120px; }
+  .ptable td.kb-dar .kb-kisa{ white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; width:max-content; max-width:200px; overflow-wrap:normal; word-break:normal; }
+}
+
+/* KAYDET ÇUBUĞU · "Sil" iki adımlı onayı (yalnız Gourmet sayfalarında kullanılıyor) 390'da ekrandan taşıyordu */
+@media (max-width:640px){
+  .kb-kaydet .kk-sag [data-kayit-sil]{ flex:0 0 auto; }
+  .kb-kaydet .kk-sag .btn{ min-width:max-content; }  /* 4 düğmeli çubukta yazı kesilmez, sığmayan alt satıra iner */
+  .kb-kaydet .kk-sag [data-kayit-sil].is-onay{ flex:1 1 100%; order:-1; }
+}
+
+/* SATIR AYRINTISI PENCERESİ · Ekip revize (15 Ara): 390'da alttan açılan tam genişlik sayfa; kart 14 px (yalnız üst köşeler) */
+@media (max-width:640px){
+  .ft-pencere-ov:not(.fm-havuz-ov){ place-items:end stretch; padding:0; }
+  .ft-pencere-ov:not(.fm-havuz-ov)>.ft-pencere{ width:100%; max-width:none; max-height:92vh; border-radius:var(--r-kart) var(--r-kart) 0 0 !important; border-bottom:0; }
+}

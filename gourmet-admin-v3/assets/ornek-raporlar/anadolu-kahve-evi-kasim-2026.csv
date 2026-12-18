@@ -1,0 +1,73 @@
+﻿Reklam veren;Anadolu Kahve Evi
+Kampanya;Kahve Molası Kartı
+Kampanya kodu;KAMP-GOURMET-DEMO-02
+Dönem;01.11.2026 – 30.11.2026
+Karşılaştırma;02.10.2026 – 31.10.2026
+ÖRNEK VERİ;"Demo kampanya; gerçek ölçüm değildir."
+
+Bölüm;Ad;Ayrıntı;Sunulan;Görünür gösterim;Döngü gösterimi;Tıklama;CTR %
+Toplam;Dönem;;17336;10600;1484;123;1,16
+Toplam;Önceki dönem;;15666;9579;1341;113;1,18
+Yerleşim;Mekânlar listesi · Liste arası kart;mekan-liste.liste-arasi;11656;6900;966;84;1,22
+Yerleşim;Mekân detayı · Kenar kutusu 1;mekan-detay.kenar.1;5680;3700;518;39;1,05
+Sayfa türü;Mekânlar;;11656;6900;966;84;1,22
+Sayfa türü;Mekân detay;;5680;3700;518;39;1,05
+Mekân;Levan;;;263;;3;1,14
+Mekân;Zeferan Restaurant;;;196;;2;1,02
+Mekân;Bebek Balıkçı;;;181;;2;1,10
+Mekân;Avlu Restaurant;;;174;;2;1,15
+Mekân;Sky Safran;;;167;;2;1,20
+Mekân;Narımor Urla;;;155;;2;1,29
+Cihaz;Mobil;;12378;7568;1060;89;1,18
+Cihaz;Masaüstü;;4299;2629;368;30;1,14
+Cihaz;Tablet;;659;403;56;4;0,99
+Web ve uygulama;Web;;12135;7420;1039;85;1,15
+Web ve uygulama;Uygulama · iOS;;2947;1802;252;22;1,22
+Web ve uygulama;Uygulama · Android;;2254;1378;193;16;1,16
+Dil;Türkçe;;14736;9010;1262;108;1,20
+Dil;İngilizce;;1907;1166;163;11;0,94
+Dil;Almanca;;693;424;59;4;0,94
+Konum;İstanbul;Türkiye;7281;4452;623;55;1,24
+Konum;İzmir;Türkiye;3294;2014;282;24;1,19
+Konum;Ankara;Türkiye;2427;1484;208;17;1,15
+Konum;Antalya;Türkiye;1734;1060;148;11;1,04
+Konum;Bursa;Türkiye;1040;636;89;7;1,10
+Konum;Diğer;;1560;954;134;9;0,94
+Üyelik;Misafir;;11788;7208;1009;79;1,10
+Üyelik;Ücretsiz üye;;5548;3392;475;44;1,30
+Kreatif;Kahve molası kartı;Mekânlar listesi · Liste arası kart · ML-FEED;11656;6900;966;84;1,22
+Kreatif;Kahve molası kutusu;Mekân detayı · Kenar kutusu 1 · MD-SB1;5680;3700;518;39;1,05
+Elenen;Bot imzası ve hız kuralı (olay);56
+Elenen;Gösterimsiz tıklama (olay);28
+
+Gün;Sunulan;Görünür gösterim;Döngü gösterimi;Tıklama;CTR %;Günlük tekil
+2026-11-01;685;419;59;5;1,19;299
+2026-11-02;494;302;42;3;0,99;216
+2026-11-03;545;333;47;4;1,20;238
+2026-11-04;567;347;49;4;1,15;248
+2026-11-05;536;328;46;4;1,22;234
+2026-11-06;567;347;48;4;1,15;248
+2026-11-07;607;371;52;4;1,08;265
+2026-11-08;617;377;53;5;1,33;269
+2026-11-09;509;311;43;4;1,29;222
+2026-11-10;489;299;42;3;1,00;214
+2026-11-11;527;322;45;4;1,24;230
+2026-11-12;546;334;47;4;1,20;239
+2026-11-13;571;349;49;4;1,15;249
+2026-11-14;669;409;57;4;0,98;292
+2026-11-15;646;395;55;4;1,01;282
+2026-11-16;510;312;44;4;1,28;223
+2026-11-17;505;309;43;4;1,29;221
+2026-11-18;581;355;50;4;1,13;254
+2026-11-19;523;320;45;4;1,25;229
+2026-11-20;628;384;54;5;1,30;274
+2026-11-21;654;400;56;4;1,00;286
+2026-11-22;643;393;55;5;1,27;281
+2026-11-23;574;351;49;4;1,14;251
+2026-11-24;504;308;43;4;1,30;220
+2026-11-25;514;314;44;3;0,96;224
+2026-11-26;590;361;50;4;1,11;258
+2026-11-27;617;377;53;4;1,06;269
+2026-11-28;703;430;60;5;1,16;307
+2026-11-29;639;391;55;5;1,28;279
+2026-11-30;576;352;49;4;1,14;251
