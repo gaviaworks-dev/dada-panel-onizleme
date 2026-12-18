@@ -1,0 +1,1 @@
+window.KB_KAYITLAR={"b":"","a":"","w":[],"r":{"yogurt-buzdolabi":{"a":"Yoğurt","b":"Süt ürünleri","t":["Süt ürünleri","Buzdolabı","Paketli","5 gün","Editör notu","23.11.2026 15.20"],"k":{"Saklama yeri":"Buzdolabı","Takip":"Paketli","Açık raf":"5 gün","Kaynak":"Editör notu","Son güncelleme":"23.11.2026 15.20"},"s":"Yoğurt · Buzdolabı Yoğurt Buzdolabı Paketli Editör notu"}}};

@@ -1,0 +1,1 @@
+window.KB_KAYITLAR={"b":"barbunya-289","a":"","w":[],"r":{"barbunya-289":{"a":"Barbunya","b":"","t":["0","Alerjen yok","Yüksek FODMAP","Öneri · onay bekliyor","23.11.2026 15.20"],"k":{"Tarif":"0","Nitelikler":"Alerjen yok","Kuyrukta":"Öneri · onay bekliyor","Son güncelleme":"23.11.2026 15.20"},"s":"Barbunya Alerjen yok Yüksek FODMAP"}}};

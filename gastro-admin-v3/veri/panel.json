@@ -1,0 +1,126 @@
+{
+ "_aciklama": "Panel kabuğunun örnek verisi (üst bar bildirimleri, personalar, menü rozetleri). Gerçek kişi ya da anahtar içermez.",
+ "simdi": {
+  "tarih": "2026-12-15",
+  "gun": "Salı",
+  "saat": "09.30"
+ },
+ "personalar": {
+  "satis": {
+   "ad": "Selin Aksoy",
+   "bas_harf": "SA",
+   "unvan": "Şef ve Satış Sorumlusu",
+   "eposta": "selin.aksoy@ornek.dadagastro.test"
+  },
+  "destek": {
+   "ad": "Elif Şahin",
+   "bas_harf": "EŞ",
+   "unvan": "Destek Uzmanı",
+   "eposta": "elif.sahin@ornek.dadagastro.test"
+  },
+  "finans": {
+   "ad": "Burak Demir",
+   "bas_harf": "BD",
+   "unvan": "Finans Sorumlusu",
+   "eposta": "burak.demir@ornek.dadagastro.test"
+  },
+  "super": {
+   "ad": "Selin Aydemir",
+   "bas_harf": "SA",
+   "unvan": "Süper Admin",
+   "eposta": "selin.aydemir@ornek.dadagastro.test"
+  },
+  "gyy": {
+   "ad": "Ayşe Yıldız",
+   "bas_harf": "AY",
+   "unvan": "İçerik Müdürü",
+   "eposta": "ayse.yildiz@ornek.dadagastro.test"
+  },
+  "editor": {
+   "ad": "Mehmet Koçak",
+   "bas_harf": "MK",
+   "unvan": "Tarif Editörü",
+   "eposta": "mehmet.kocak@ornek.dadagastro.test"
+  },
+  "kat-ed": {
+   "ad": "Burak Tan",
+   "bas_harf": "BT",
+   "unvan": "Kategori Editörü",
+   "eposta": "burak.tan@ornek.dadagastro.test"
+  },
+  "sosyal": {
+   "ad": "Ece Demirel",
+   "bas_harf": "ED",
+   "unvan": "Sosyal Medya Uzmanı",
+   "eposta": "ece.demirel@ornek.dadagastro.test"
+  },
+  "analist": {
+   "ad": "Kerem Aksoy",
+   "bas_harf": "KA",
+   "unvan": "Analist",
+   "eposta": "kerem.aksoy@ornek.dadagastro.test"
+  }
+ },
+ "rozetler": {
+  "onay_bekleyen": 1,
+  "destek_acik": 1,
+  "moderasyon_acik": 4,
+  "sosyal_hata": 1
+ },
+ "bildirimler": [
+  {
+   "saat": "09.24",
+   "ikon": "fa-clipboard-check",
+   "tur": "warm",
+   "baslik": "İçerik onayı bekliyor",
+   "metin": "Yeni tarif editör onayına düştü",
+   "hedef": "uye.icerik-onaylari",
+   "okunmadi": true
+  },
+  {
+   "saat": "09.10",
+   "ikon": "fa-life-ring",
+   "tur": "info",
+   "baslik": "Yeni destek talebi",
+   "metin": "Tarif kaydet düğmesi çalışmıyor",
+   "hedef": "uye.destek",
+   "okunmadi": true
+  },
+  {
+   "saat": "08.45",
+   "ikon": "fa-user-check",
+   "tur": "info",
+   "baslik": "Şef başvurusu",
+   "metin": "Naz Erdem başvuru belgelerini tamamladı",
+   "hedef": "sef.sefler",
+   "okunmadi": true
+  },
+  {
+   "saat": "08.02",
+   "ikon": "fa-credit-card",
+   "tur": "ok",
+   "baslik": "Paket alımı tamamlandı",
+   "metin": "Elif Şahin · Pro paketi",
+   "hedef": "sef.paket-alimlari",
+   "okunmadi": false
+  },
+  {
+   "saat": "07.30",
+   "ikon": "fa-heart-pulse",
+   "tur": "ok",
+   "baslik": "Gece görevleri tamamlandı",
+   "metin": "Yedekleme ve arama dizini güncellendi",
+   "hedef": "sistem-sagligi.ana",
+   "okunmadi": false
+  },
+  {
+   "saat": "Dün",
+   "ikon": "fa-scale-balanced",
+   "tur": "info",
+   "baslik": "Yasal metin sürümü yayımlandı",
+   "metin": "Gizlilik Politikası yeni sürümü yürürlükte",
+   "hedef": "yasal-metinler.liste",
+   "okunmadi": false
+  }
+ ]
+}
