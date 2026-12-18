@@ -161,7 +161,6 @@
   });
 
   /* ---- dönem çipleri (istatistik) ---- */
-  her('.dp-donem', function(D){ her('.chip', function(c){ c.addEventListener('click', function(){ her('.chip', function(x){ x.classList.toggle('is-on', x === c); x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); }, D); bildir(c.textContent.trim() + ' dönemi gösteriliyor'); }); }, D); });
 
   /* ---- şube seçici: seçim saklanır, şubeye göre değişen alanlar doldurulur ---- */
   her('[data-dp-sube]', function(B){
@@ -569,26 +568,15 @@
     if (o.baslik) window.kbOnay({ baslik: o.baslik, metin: o.metin, evet: o.evet, tehlike: !!o.tehlike, ikon: o.tehlike ? 'fa-user-xmark' : 'fa-check', evetIs: yap }); else yap();
   });
 
-  /* ---- istatistik dönemi: sayaçlar seçilen döneme göre yazılır; kaydı olmayan dönem "—" görünür ---- */
-  her('[data-dp-donem-sec]', function(D){
-    D.addEventListener('click', function(e){
-      var c = e.target.closest('[data-donem]'); if (!c) return; var k = c.getAttribute('data-donem');
-      her('[data-donem]', function(x){ x.classList.toggle('is-on', x === c); x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); }, D);
-      her('.kpi-num[data-d30]', function(n){
-        var a = n.getAttribute('data-d30'), b = n.getAttribute('data-d90') || '', v = n.getAttribute('data-' + k) || (b.split('|')[0] === a.split('|')[0] ? b : '—|Bu dönem için kayıt yok'); v = v.split('|');
-        n.textContent = v[0]; var y = n.parentNode.querySelector('.kpi-delta'); if (y) y.textContent = v[1] || '';
-      });
-    });
-  });
   /* açık rapor sekmesini tablo dosyası olarak indirir */
   document.addEventListener('click', function(e){
     if (!(e.target.closest && e.target.closest('[data-dp-rapor-indir]'))) return;
-    var P = document.querySelector('.sa-form-panel:not([hidden])'), S = [], t = function(x){ return (x ? x.textContent : '').replace(/\s+/g, ' ').trim(); }, dn = document.querySelector('[data-donem].is-on'), ad = t(document.querySelector('.sa-form-tab.is-on'));
+    var P = document.querySelector('.sa-form-panel:not([hidden])'), S = [], t = function(x){ return (x ? x.textContent : '').replace(/\s+/g, ' ').trim(); }, dn = document.querySelector('[data-donem-sec].is-on'), ad = t(document.querySelector('.sa-form-tab.is-on'));
     S.push(['Rapor', ad], ['Dönem', t(dn)], []); her('.kpi-card', function(k){ S.push([t(k.querySelector('.kpi-lbl')), t(k.querySelector('.kpi-num')), t(k.querySelector('.kpi-delta'))]); }, P);
-    her('.dp-cubuklar', function(c){ S.push([], [t(c.closest('.pnl-card').querySelector('.pc-title'))]); her('.dp-cubuk', function(x){ S.push([t(x.querySelector('span')), t(x.querySelector('b'))]); }, c); }, P);
-    her('[data-liste]', function(L){ S.push([]); S.push(Array.prototype.slice.call(L.querySelectorAll('thead th'), 0, -1).map(t)); her('tr[data-satir]', function(r){ S.push(Array.prototype.slice.call(r.children, 0, -1).map(t)); }, L); }, P);
+    her('.dp-cubuklar', function(c){ S.push([], [t(c.closest('.pnl-card').querySelector('.pc-title'))]); her('.dp-cubuk', function(x){ S.push([t(x.querySelector('span')), t(x.querySelector('b'))]); }, c); if (c.querySelector('.pe-veri-yok')) S.push(['Veri yok']); }, P);
+    her('[data-liste]', function(L){ S.push([]); S.push(Array.prototype.slice.call(L.querySelectorAll('thead th'), 0, -1).map(t)); her('tr[data-satir]', function(r){ S.push(Array.prototype.slice.call(r.children, 0, -1).map(function(h){ var n = h.querySelector('.rcp-name'), y = h.querySelector('.rcp-by'); return n ? [t(n), t(y)].filter(Boolean).join(' · ') : t(h); })); }, L); }, P);
     var m = S.map(function(r){ return r.map(function(v){ return '"' + String(v).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n'), a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['\ufeff' + m], { type: 'text/csv;charset=utf-8' })); a.download = 'istatistik-' + slug(ad) + '.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000); bildir(ad + ' raporu indirildi');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + m], { type: 'text/csv;charset=utf-8' })); a.download = 'istatistik-' + slug(ad) + (dn ? '-' + slug(t(dn)) : '') + '.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000); bildir(ad + ' raporu indirildi');
   });
 
   /* ---- davet gönderilince üye listeye "Onay bekliyor" olarak düşer ---- */
