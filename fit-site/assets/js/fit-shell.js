@@ -281,10 +281,9 @@ var FOOTER_CORP = [
      Destek hub'ının footer girişi kaybolmadı: hesap menüsündeki
      "Destek Merkezi" kalemi `destek-v1.html`e iniyor (§7.6). */
   {label:'Çözüm Merkezi',                 href:'fit-cozum-merkezi.html'},
-  {label:'Öneri ve Şikâyet',              href:'iletisim-v1.html#conForm'},
-  {label:'İş Birliği',                    href:'reklam-ver-v1.html#isbirligi'},
-  {label:'Reklam ve Marka İş Birlikleri', href:'reklam-ver-v1.html#reklam'},
-  {label:'Sponsorlar ve Partnerler',      href:'hakkimizda-v1.html#partnerler'}
+  /* Beyar kararı, 2026-12-18: satır BEŞ kalem. Öneri ve Şikâyet · İş Birliği · Reklam ve Marka
+     İş Birlikleri · Sponsorlar ve Partnerler kalktı; yerlerine tek marka sayfası. Canlıyla aynı. */
+  {label:'Marka ve Sponsorluk İş Birlikleri', href:'marka-is-birlikleri.html'}
 ];
 
 /* ============================================================
