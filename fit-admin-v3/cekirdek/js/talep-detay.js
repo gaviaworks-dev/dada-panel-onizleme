@@ -44,10 +44,11 @@
     var b = e.target.closest && e.target.closest('[data-td-onizle],[data-td-indir]'); if (!b) return;
     e.preventDefault(); e.stopPropagation();
     var dosya = b.getAttribute('data-dosya'), ad = b.getAttribute('data-ad'), bilgi = b.getAttribute('data-bilgi') || '';
-    if (b.hasAttribute('data-td-indir')) return indir(dosya, ad);
+    var gr = b.hasAttribute('data-gorsel') ? GORSEL[+b.getAttribute('data-gorsel')] : null;
+    if (b.hasAttribute('data-td-indir')) { if (!gr) return indir(dosya, ad); var h = atob(gr.slice(gr.indexOf(',') + 1)), u8 = new Uint8Array(h.length); for (var i = 0; i < h.length; i++) u8[i] = h.charCodeAt(i); return kaydet(new Blob([u8], { type:gr.slice(5, gr.indexOf(';')) }), dosya); }
     var t = $('#tdBelge') || D.body.appendChild(Object.assign(D.createElement('template'), { id:'tdBelge' })), r = resimMi(dosya);
     t.setAttribute('data-baslik', ad); t.setAttribute('data-alt', dosya + (bilgi ? ' · ' + bilgi : ''));
-    t.innerHTML = '<div class="kb-kap-govde"><div class="kb-belge-onizleme td-onizleme' + (r ? ' is-resim' : '') + '">' + (r ? '<div class="td-resim">' + ik('fa-image') + '<b>Örnek görsel</b><span>' + es(dosya) + '</span></div>' : '<div class="kbo-sayfa"><b class="kbo-baslik">' + es(ad) + '</b><span class="kbo-tarih">' + es(dosya) + '</span><span class="td-cizgi"></span><span class="td-cizgi"></span><span class="td-cizgi kisa"></span><span class="td-cizgi"></span><span class="td-cizgi kisa"></span><span class="kbo-alt"><span>Örnek belge</span><span>' + es(dosya.split('.').pop().toUpperCase()) + '</span></span></div>') + '</div></div><div class="kb-kap-alt-cubuk"><button type="button" class="btn btn-acc btn-sm" data-td-indir data-dosya="' + es(dosya) + '" data-ad="' + es(ad) + '">' + ik('fa-download') + 'İndir</button></div>';
+    t.innerHTML = '<div class="kb-kap-govde"><div class="kb-belge-onizleme td-onizleme' + (r ? ' is-resim' : '') + '">' + (gr ? '<img class="td-buyuk" src="' + gr + '" alt="' + es(ad) + '">' : r ? '<div class="td-resim">' + ik('fa-image') + '<b>Örnek görsel</b><span>' + es(dosya) + '</span></div>' : '<div class="kbo-sayfa"><b class="kbo-baslik">' + es(ad) + '</b><span class="kbo-tarih">' + es(dosya) + '</span><span class="td-cizgi"></span><span class="td-cizgi"></span><span class="td-cizgi kisa"></span><span class="td-cizgi"></span><span class="td-cizgi kisa"></span><span class="kbo-alt"><span>Örnek belge</span><span>' + es(dosya.split('.').pop().toUpperCase()) + '</span></span></div>') + '</div></div><div class="kb-kap-alt-cubuk"><button type="button" class="btn btn-acc btn-sm" data-td-indir data-dosya="' + es(dosya) + '" data-ad="' + es(ad) + '">' + ik('fa-download') + 'İndir</button></div>';
     window.kbAc('tdBelge');
   }, true);
 
@@ -143,8 +144,11 @@
     var x = para(a), y = para(b); if (x != null && y != null) { var f = y - x; return es(yeni ? b : a) + (yeni && x ? '<span class="td-para">' + ik(f > 0 ? 'fa-arrow-up' : 'fa-arrow-down') + sayi(Math.abs(f)) + ' ₺ ' + (f > 0 ? 'artış' : 'indirim') + ' · %' + (Math.abs(f) / x * 100).toLocaleString('tr-TR', { maximumFractionDigits:1 }) + '</span>' : ''); }
     return metinFarki(a, b, yeni);
   }
+  /* gerçek görsel: yalnız gömülü resim adresi; düğme GORSEL dizisindeki sırasını taşır */
+  var GORSEL = []; function gomulu(u){ return typeof u === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(u); }
   function farkHucre(v){
     if (v == null || v === '') return '<span class="td-yok">Yok</span>';
+    if (typeof v === 'object' && gomulu(v.url)) { var no = GORSEL.push(v.url) - 1, g = ' data-gorsel="' + no + '"'; return '<button type="button" class="td-mini is-gercek' + (v.tur === 'logo' ? ' is-kare' : '') + '" style="background-image:url(&quot;' + v.url + '&quot;)" data-td-onizle data-dosya="' + es(v.dosya) + '" data-ad="' + es(v.ad) + '" data-bilgi="' + es(v.bilgi || '') + '"' + g + ' aria-label="Büyüt: ' + es(v.ad) + '"></button><span class="td-fark-dosya">' + ik('fa-image') + '<span><b>' + es(v.ad) + '</b><small>' + es(v.dosya + (v.bilgi ? ' · ' + v.bilgi : '')) + '</small></span></span>' + belgeDug(v).replace(/ data-dosya=/g, g + ' data-dosya='); }
     if (typeof v === 'object') return (v.dosya && resimMi(v.dosya) ? '<button type="button" class="td-mini" data-td-onizle data-dosya="' + es(v.dosya) + '" data-ad="' + es(v.ad) + '" data-bilgi="' + es(v.bilgi || '') + '" aria-label="Önizle: ' + es(v.ad) + '">' + ik(v.ikon || 'fa-image') + '<span>Örnek görsel</span></button>' : '') + '<span class="td-fark-dosya">' + ik(v.ikon || 'fa-image') + '<span><b>' + es(v.ad) + '</b><small>' + es(v.dosya + (v.bilgi ? ' · ' + v.bilgi : '')) + '</small></span></span>' + belgeDug(v);
     return es(v);
   }
@@ -188,6 +192,8 @@
     var satir = [bas, t + ' · ' + kisi, [em, g, n ? 'Not: ' + n : ''].filter(Boolean).join(' · ')], e = oku(ANAHTAR)[id] || {};
     K.durum = d; if (o && o.hasAttribute('data-kapanir')) K.sonuc = { tarih:t, kisi:kisi, gerekce:g, gerekceAd:o.getAttribute('data-gerekce'), not:n };
     K.gecmis = [satir].concat(K.gecmis || []); $$('.kb-gecmis').forEach(function(l){ if (l.closest('[data-td-blok="gecmis"]')) l.insertAdjacentHTML('afterbegin', gecmisSatir(satir)); });
+    /* kaydı kendi tutan sayfa td-karar olayını alıp preventDefault der; karar o zaman oturuma ayrıca yazılmaz */
+    if (D.dispatchEvent(new CustomEvent('td-karar', { cancelable:true, detail:{ id:id, deger:o ? o.getAttribute('data-deger') : '', gerekce:g, istek:em, kisi:kisi, satir:satir, sonuc:K.sonuc || null, alanlar:veri } })))
     yaz(ANAHTAR, id, { durum:d, sonuc:K.sonuc || null, gecmis:[satir].concat(e.gecmis || []), kapali:!!K.sonuc, alanlar:Object.assign({}, e.alanlar, veri) });
     if (o && o.hasAttribute('data-obur-kapat')) (K.cakisan || []).forEach(function(h){ var k = V.kayitlar[h], ob = JSON.parse(o.getAttribute('data-obur-kapat')); if (k.sonuc || (oku(ANAHTAR)[h] || {}).kapali) return; var mt = K.kisi + ' adlı kişinin talebi onaylandı.'; yaz(ANAHTAR, h, { durum:ob, sonuc:{ tarih:t, kisi:'Sistem', gerekce:mt, gerekceAd:'Ret gerekçesi' }, gecmis:[[ob[1], t + ' · Sistem', mt]], kapali:true }); $$('[data-td-kol="' + h + '"] .pstat').forEach(function(p){ p.outerHTML = pstat(ob); }); });
     if (KR) secimYaz(KR, ''); if (GA) GA.value = ''; if (NT) NT.value = ''; gerekceKur(); durumYaz(); sonucYaz(); if (window.kbPasifGuncelle) window.kbPasifGuncelle();

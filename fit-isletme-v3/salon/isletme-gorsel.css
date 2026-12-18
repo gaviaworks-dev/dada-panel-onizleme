@@ -16,3 +16,4 @@
 .kb-secim-btn.ig-var>.ks-ikon{display:none}.kb-secim-btn.ig-var>.ig-mini{margin-right:0}
 .act-ico.ig-ico{border:1px solid var(--line);background:var(--white,#fff) center/cover no-repeat}.act-ico.ig-ico>i{display:none}
 @media(max-width:760px){.ig-ikili{grid-template-columns:minmax(0,1fr);gap:12px}.ig-git .btn{width:100%;min-height:44px;justify-content:center}.ft-medya[data-alan-id="kapak"] .kg-acts .btn,.ft-medya[data-alan-id="logo"] .kg-acts .btn{min-height:44px}}
+.ig-hal{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font-size:var(--fs-13);color:var(--slate-2)}.ig-hal[hidden]{display:none}.ig-hal>span:last-child{min-width:0;overflow-wrap:anywhere}
