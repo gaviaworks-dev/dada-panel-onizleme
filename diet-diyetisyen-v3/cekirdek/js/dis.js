@@ -159,9 +159,6 @@
     guncelle();
   });
 
-  /* ---- dönem çipleri (istatistik) ---- */
-  her('.dp-donem', function(D){ her('.chip', function(c){ c.addEventListener('click', function(){ her('.chip', function(x){ x.classList.toggle('is-on', x === c); x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); }, D); bildir(c.textContent.trim() + ' dönemi gösteriliyor'); }); }, D); });
-
   /* ---- şube seçici: seçim saklanır, şubeye göre değişen alanlar doldurulur ---- */
   her('[data-dp-sube]', function(B){
     var alanlar = {}; try { alanlar = JSON.parse(B.getAttribute('data-alanlar') || '{}'); } catch (e) {}

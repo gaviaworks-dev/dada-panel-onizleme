@@ -58,17 +58,21 @@
       $$('tbody tr', t).filter(function(r){ return gorunur(r) && !r.querySelector('.pnl-empty'); }).forEach(function(r){ satirlar.push($$(':scope > td', r).filter(function(x, i){ return kullan[i]; }).map(metin)); });
     } else { /* tablosuz rapor: görünür kartların satırları (bölüm · kalem · değer) */
       satirlar.push(['Bölüm', 'Kalem', 'Değer']);
+      $$('.kpi-card', b.closest('main') || document).filter(gorunur).forEach(function(k){ var l = k.querySelector('.kpi-lbl'), s = k.querySelector('.kpi-num'), d = k.querySelector('.kpi-delta'); if (l && s) satirlar.push(['Özet', l.textContent, s.textContent + (d ? ' · ' + d.textContent : '')]); });
       $$('.pnl-card', b.closest('main') || document).filter(gorunur).forEach(function(k){
         var bas = k.querySelector('.pc-title'), ad = bas ? bas.innerText.trim() : '';
         $$('.act-row', k).filter(gorunur).forEach(function(r){ var p = r.innerText.split('\n').map(function(x){ return x.trim(); }).filter(Boolean); satirlar.push([ad, p[0] || '', p.slice(1).join(' · ')]); });
         $$('.kb-ozet-dl dt', k).filter(gorunur).forEach(function(dt){ satirlar.push([ad, dt.innerText, dt.nextElementSibling ? dt.nextElementSibling.innerText : '']); });
+        $$('.dp-cubuk', k).filter(gorunur).forEach(function(c){ satirlar.push([ad, c.querySelector('span').textContent, c.querySelector('b').textContent]); });
+        $$('.pe-veri-yok', k).filter(gorunur).forEach(function(){ satirlar.push([ad, '', 'Veri yok']); });
       });
     }
     var n = satirlar.length - 1;
     if (n < 1) { bildir('İndirilecek kayıt yok', null, 'uyari'); return; }
     var csv = satirlar.map(function(r){ return r.map(hucre).join(';'); }).join('\r\n');
     var etk = (document.querySelector('.sa-form-tab.is-on') || {}).innerText;
-    var ad = (b.getAttribute('data-ce-csv') || 'disa-aktarim') + (etk && !t ? '-' + etk.trim().toLocaleLowerCase('tr').replace(/[^a-z0-9çğıöşü]+/g, '-') : '') + '-' + new Date().toISOString().slice(0, 10) + '.csv';
+    var dnm = document.querySelector('.dp-donem[data-donem] .chip.is-on');
+    var ad = (b.getAttribute('data-ce-csv') || 'disa-aktarim') + (dnm ? '-' + dnm.textContent.trim().toLowerCase().replace(/ü/g, 'u').replace(/\s+/g, '-') : '') + (etk && !t ? '-' + etk.trim().toLocaleLowerCase('tr').replace(/[^a-z0-9çğıöşü]+/g, '-') : '') + '-' + new Date().toISOString().slice(0, 10) + '.csv';
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' })); a.download = ad;
     document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.parentNode && a.parentNode.removeChild(a); }, 500);
     window.kbSonCsv = { ad: ad, satir: n, metin: csv };

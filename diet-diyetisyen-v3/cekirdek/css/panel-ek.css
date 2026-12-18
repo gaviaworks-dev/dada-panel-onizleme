@@ -55,6 +55,7 @@ tr[data-deger-alternatif=""] .pe-alt,tr:not([data-deger-alternatif]) .pe-alt{dis
 @media(max-width:640px){.pc-head:has(.pe-hafta-git){flex-wrap:wrap}.pe-hafta-git{width:100%;margin-left:0}.pe-hafta-git>.btn{flex:1;justify-content:center;padding:0 8px}.pe-hafta-git .chips{width:100%}.pe-hafta-git .chips .chip{flex:1;justify-content:center}}
 /* istatistik ve kazanç */
 .pe-kars{font-size:var(--fs-12-5);color:var(--muted);align-self:center}
+.pe-veri-yok{margin:0;padding:10px 0;font-size:var(--fs-13);color:var(--muted)}.kpi-num.is-yok{color:var(--muted)}
 .pe-kart-not{margin:0;padding:0 22px 16px;font-size:var(--fs-12-5);color:var(--muted)}
 .dp-cubuklar.pe-para .dp-cubuk{grid-template-columns:minmax(70px,120px) minmax(0,1fr) 84px}.dp-cubuklar.pe-para .dp-cubuk b{white-space:nowrap}
 .pe-sekmeli .sa-form-panel>.pnl-card+.pnl-card{margin-top:16px}
@@ -86,3 +87,22 @@ td>.toggle:has(input:disabled){opacity:.5}
 
 /* form içindeki listede telefonda kartın bütün alanları görünür (ölçümde bel, kalemde miktar ve enerji) */
 @media(max-width:640px){.form-sec section.pnl-card[data-liste][data-v3-liste] tr[data-satir]>td.m-alt{display:block!important}}
+/* telefonda liste başında iki düğme varsa yalnız simge kalır (ad okunur); yoksa "Tümü" sekmesinin üstüne biniyordu */
+@media(max-width:760px){.kb-arac .pe-sag{flex-wrap:nowrap}.kb-arac .pe-sag .btn:not(:only-child){width:44px;padding:0;gap:0;justify-content:center;font-size:0}.kb-arac .pe-sag .btn:not(:only-child) i{font-size:var(--fs-14,14px);margin:0}.pe-kart-not{padding-left:16px;padding-right:16px}}
+/* plan kurucu, telefon: besin ve tarif tablosu kutuya sığar; gün toplamları iki satıra iner (Karb., Yağ, Lif ekran dışında kalıyordu) */
+@media(max-width:700px){
+  .ptable-wrap .ptable:has(>[data-plan-besinler],>[data-plan-tarifler]) :is(th,td):is(:first-child,:last-child,*){padding-left:8px!important;padding-right:8px!important}
+  .ptable:has(>[data-plan-toplam]){display:block}
+  .ptable:has(>[data-plan-toplam]) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .ptable>[data-plan-toplam]{display:block}
+  .ptable>[data-plan-toplam]>tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 8px;border-bottom:1px solid var(--line);align-items:center}
+  .ptable>[data-plan-toplam]>tr:last-child{border-bottom:0}
+  .ptable-wrap .ptable>[data-plan-toplam]>tr>td{display:block;padding:0!important;border:0;width:auto;min-width:0;white-space:normal}
+  .ptable>[data-plan-toplam]>tr>td:nth-child(2){text-align:right}
+  .ptable>[data-plan-toplam]>tr>td:nth-child(3){grid-column:span 2;text-align:right}
+  .ptable>[data-plan-toplam]>tr>td:nth-child(n+4)::before{display:block;font-size:var(--fs-12);color:var(--muted)}
+  .ptable>[data-plan-toplam]>tr>td:nth-child(4)::before{content:"Protein"}
+  .ptable>[data-plan-toplam]>tr>td:nth-child(5)::before{content:"Karb."}
+  .ptable>[data-plan-toplam]>tr>td:nth-child(6)::before{content:"Yağ"}
+  .ptable>[data-plan-toplam]>tr>td:nth-child(7)::before{content:"Lif"}
+}

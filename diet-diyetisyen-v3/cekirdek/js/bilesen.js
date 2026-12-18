@@ -1009,7 +1009,8 @@
       else { suzEk[k] = v; SY.sayfa = 1; uygula(); }
       L.querySelectorAll('[data-gez-suz="' + k + '"]').forEach(function(x){ var on = x.dataset.v === v && v !== ''; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
     };
-    L._kbSay = function(k, v){ return satirlar.filter(function(r){ return gorunur(r) && r.dataset.durum !== 'cop' && (!v || ('|' + (r.dataset[k] || '') + '|').indexOf('|' + v + '|') > -1); }).length; };
+    function suzDeger(r, k){ return (k.indexOf('-') > -1 ? r.getAttribute('data-' + k) : r.dataset[k]) || ''; } /* tireli süzgeç adı dataset'ten okunmaz */
+    L._kbSay = function(k, v){ return satirlar.filter(function(r){ return gorunur(r) && r.dataset.durum !== 'cop' && (!v || ('|' + suzDeger(r, k) + '|').indexOf('|' + v + '|') > -1); }).length; };
     L.addEventListener('click', function(e){
       var b = e.target.closest('[data-gez-suz]'); if(!b || b.closest('[data-gez-kapsam]')) return;
       var k = b.dataset.gezSuz, v = b.classList.contains('is-on') ? '' : b.dataset.v, s = L.querySelector('.kb-secim[data-suz="' + k + '"]');
@@ -1041,7 +1042,7 @@
       function gec(r){ /* arama ve süzgeçlerden geçiyor mu (sekmeden bağımsız) */
         if(ark){ var gn = gunu(r); if(!gn || (aralik.bas && gn < aralik.bas) || (aralik.bit && gn > aralik.bit)) return false; }
         if(v && tr(r.dataset.ara).indexOf(v) < 0) return false;
-        return Object.keys(sz).every(function(k){ var rv = r.dataset[k] || '', istek = sz[k].split('|'); return istek.some(function(x){ return coklu[k] || rv.indexOf('|') > -1 ? ('|' + rv + '|').indexOf('|' + x + '|') > -1 : rv === x; }); });
+        return Object.keys(sz).every(function(k){ var rv = suzDeger(r, k), istek = sz[k].split('|'); return istek.some(function(x){ return coklu[k] || rv.indexOf('|') > -1 ? ('|' + rv + '|').indexOf('|' + x + '|') > -1 : rv === x; }); });
       }
       satirlar.forEach(function(r){
         var d = r.dataset.durum, g = gorunur(r) && (sekme === 'hepsi' ? d !== 'cop' : d === sekme) && gec(r);
