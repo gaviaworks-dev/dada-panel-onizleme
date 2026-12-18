@@ -349,11 +349,27 @@
     }
     return l;
   }
+  /* Plan Şablonlarım'da kaydedilen planlar (dadaProgram:diet): son hâli gelir, kapalı öğün alınmaz */
+  function kayitliSablonlar(){
+    var D; try { D = JSON.parse(localStorage.getItem('dadaProgram:diet') || '{}'); } catch (e) {} if (!D || typeof D !== 'object' || Array.isArray(D)) return [];
+    function yazi(v){ return typeof v === 'number' ? bicim(v, 2).replace(/\./g, '') : v == null ? '' : String(v); }
+    return Object.keys(D).map(function(id){
+      var r = D[id] || {}, a = r.alan || {}, l = [], ad = String(a.ad || '').replace(/\s+/g, ' ').trim(), gunler = Array.isArray(r.gunler) ? r.gunler : []; if (!ad) return null;
+      gunler.forEach(function(d, i){ (d.ogunler || []).forEach(function(o){ var og = o.ogun === 'ara' ? 'ara1' : o.ogun; if (!OGUN.some(function(x){ return x.id === og; })) return; (o.kalemler || []).forEach(function(x){
+        var k = { gun: String(+d.gun || i + 1), ogun: og, saat: String(o.saat || ''), tur: TUR_AD[x.tur] ? x.tur : 'serbest' }; ['ad', 'miktar', 'olcu', 'kcal', 'protein', 'karb', 'yag', 'lif', 'alternatif', 'not'].forEach(function(y){ k[y] = yazi(x[y]); }); l.push(k); }); }); });
+      var n = gunler.length || 7; return { id: id, ad: ad, kcal: +a['ozel_hedef-kcal'] || 0, gun: n, alt: n + ' gün · Kendi şablonun', kalemler: l };
+    }).filter(Boolean);
+  }
   function kendiSablonlar(){
     var l = [];
-    /* Plan Şablonlarım listesi (program/index.html) */
-    [['dengeli-baslangic', 'Dengeli Başlangıç Planı', 1600, 7, 0], ['surdurulebilir-kilo', 'Sürdürülebilir Kilo Yönetimi', 1500, 14, 1], ['akdeniz-7', 'Akdeniz Tipi 7 Günlük Plan', 1800, 7, 2], ['sporcu', 'Sporcu Beslenmesi Planı', 2400, 14, 0], ['ofis', 'Ofis Çalışanı Öğün Düzeni', 1700, 7, 1], ['emzirme', 'Emzirme Dönemi Beslenme Planı', 2200, 14, 2]]
-      .forEach(function(x){ l.push({ id: x[0], ad: x[1], kcal: x[2], gun: x[3], alt: x[3] + ' gün · Kendi şablonun', kalemler: kalipKalemler(x[3], x[2], x[4]) }); });
+    /* Plan Şablonlarım listesi (program/index.html); günler plan-ornek.js'ten, 14 günlük planda ilk hafta yinelenir */
+    [['dengeli-baslangic-plani', 'Dengeli Başlangıç Planı', 1600, 7, 0], ['surdurulebilir-kilo-yonetimi', 'Sürdürülebilir Kilo Yönetimi', 1500, 7, 1], ['akdeniz-tipi-7-gunluk-plan', 'Akdeniz Tipi 7 Günlük Plan', 1800, 7, 2], ['sporcu-beslenmesi-plani', 'Sporcu Beslenmesi Planı', 2400, 14, 0], ['ofis-calisani-ogun-duzeni', 'Ofis Çalışanı Öğün Düzeni', 1700, 7, 1], ['emzirme-donemi-beslenme-plani', 'Emzirme Dönemi Beslenme Planı', 2200, 14, 2]]
+      .forEach(function(x){
+        var o = (window.DADA_PLAN_ORNEK || {})[x[0]], k = [], h;
+        if (!o) k = kalipKalemler(x[3], x[2], x[4]); else for (h = 0; h < x[3]; h += 7) o.forEach(function(r){ var y = JSON.parse(JSON.stringify(r)); y.gun = String(+r.gun + h); k.push(y); });
+        l.push({ id: x[0], ad: x[1], kcal: x[2], gun: x[3], alt: x[3] + ' gün · Kendi şablonun', kalemler: k });
+      });
+    kayitliSablonlar().forEach(function(s){ var i = l.map(function(x){ return x.id; }).indexOf(s.id); if (i > -1) l[i] = s; else l.unshift(s); });
     oku(SKEY).forEach(function(s){ l.unshift({ id: s.id, ad: s.ad, kcal: s.kcal, gun: s.gun, alt: s.gun + ' gün · bu tarayıcıda kaydettiğin şablon', kalemler: s.kalemler }); });
     return l;
   }
@@ -362,8 +378,8 @@
       .map(function(x){ return { id: x[0], ad: x[1], kcal: x[2], gun: x[3], alt: x[3] + ' gün · yayındaki program, besin ve gram ile', kalemler: kalipKalemler(x[3], x[2], x[4]) }; });
   }
   function sablonAc(){
-    var kendi = kendiSablonlar(), hazir = hazirSablonlar();
-    function grup(ad, l){ return '<div class="frow kb-tam"><span class="flabel">' + esc(ad) + '</span><div class="kb-secenek-grup is-alt-alta" role="radiogroup" aria-label="' + esc(ad) + '">' + l.map(function(s){ return '<label class="kb-secenek kb-secenek-kart"><input type="radio" name="pkSablon" value="' + esc(s.id) + '"><span><b>' + esc(s.ad) + ' · ' + bicim(s.kcal) + ' kcal</b><small>' + esc(s.alt) + '</small></span></label>'; }).join('') + '</div></div>'; }
+    var kendi = kendiSablonlar().filter(function(s){ return s.kalemler.length; }), hazir = hazirSablonlar(); /* günleri yazılmamış şablon listede çıkmaz */
+    function grup(ad, l){ return '<div class="frow kb-tam"><span class="flabel">' + esc(ad) + '</span><div class="kb-secenek-grup is-alt-alta" role="radiogroup" aria-label="' + esc(ad) + '">' + l.map(function(s){ return '<label class="kb-secenek kb-secenek-kart"><input type="radio" name="pkSablon" value="' + esc(s.id) + '"><span><b>' + esc(s.ad) + (s.kcal ? ' · ' + bicim(s.kcal) + ' kcal' : '') + '</b><small>' + esc(s.alt) + '</small></span></label>'; }).join('') + '</div></div>'; }
     var hedefOps = [['plan', 'Bütün plan']].concat(gunOps(false).map(function(x){ return [x[0], 'Yalnız ' + x[1]]; }));
     var g = '<div class="form-grid kb-iki-sutun">' + secim('kapsam', 'Doldurulacak yer', hedefOps, 'plan', true) + grup('Kendi şablonlarım', kendi) + grup('Hazır şablonlar', hazir) + '</div>';
     sablon('pkSablon', 'Şablondan doldur', 'Hazır ya da kendi şablonun', g, '<button type="button" class="btn btn-ghost btn-sm" data-kapat>Vazgeç</button><button type="button" class="btn btn-acc btn-sm" data-pk="sablon-uygula">' + ik('fa-layer-group') + 'Uygula</button>');
@@ -673,6 +689,15 @@
     for (g = 8; g <= n; g++) s.forEach(function(r){ if (gun(r) !== (g - 1) % 7 + 1) return; var k = kalem(r), y; k.gun = String(g); if ((y = satirEkle(k))) e.push(y); });
     return e;
   }
+  /* her şablonun kendi örnek günleri (plan-ornek.js); sayfada yazılı satırlar başka plana aitse değişir */
+  var GUNLER = window.DADA_PLAN_ORNEK || {};
+  (function(){
+    var Q = new URLSearchParams(location.search), b = document.querySelector('.kb-secim-btn[aria-label="Plan şablonu"]'), id = b ? b.closest('.kb-secim').dataset.deger : Q.get('id') || L.getAttribute('data-ornek-plan'), OZGU = window.DADA_ATAMA_ORNEK || {}, kisi = b && Object.prototype.hasOwnProperty.call(OZGU, Q.get('id')) ? OZGU[Q.get('id')] : null; /* atamada danışana özel yazılmış günler şablonun önüne geçer */
+    if (Q.get('yeni') === '1' || !L.hasAttribute('data-ornek-plan') || !(kisi || Object.prototype.hasOwnProperty.call(GUNLER, id))) return;
+    ((window.DADA_PLAN_KAPALI || {})[id] || []).forEach(function(o){ ogun(o).acik = false; });
+    if (!kisi && L.getAttribute('data-ornek-plan') === id) return;
+    satirlar().forEach(function(r){ r.remove(); }); (kisi || GUNLER[id]).forEach(function(k){ satirEkle(k).removeAttribute('data-sf-yeni'); }); yenile(true);
+  })();
   if (sureSecim() && new URLSearchParams(location.search).get('yeni') !== '1') yinele(gunSayisi()).forEach(function(r){ r.removeAttribute('data-sf-yeni'); });
   sablonOgunleri(); ozetCiz();
   function gunYaz(n){ L.setAttribute('data-gun-sayisi', n); sablonOgunleri(); ozetCiz(); }

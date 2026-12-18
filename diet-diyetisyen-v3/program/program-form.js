@@ -105,6 +105,11 @@
   /* kaydı olmayan hazır planın sitedeki hâli: ilk değişiklikte onayli olarak yazılır, yönetim eski ve yeniyi yan yana görür */
   var ILK = null;
   window.addEventListener('load', function(){ setTimeout(function(){ if (!KAYIT && hazirYayinda() && window.kbPlanSatir && !C.classList.contains('is-kirli')) ILK = JSON.parse(JSON.stringify({ alan: topla(), gunler: window.kbPlanSatir.cikar(), zaman: '' })); }, 0); });
+  /* yayındaki planda hiçbir şey değişmediyse Güncelle planı onaya göndermez */
+  var SON = null;
+  function anlik(){ return JSON.stringify([topla(), window.kbPlanSatir ? [window.kbPlanSatir.cikar(), window.kbPlanSatir.duzen()] : 0, ozelMi()]); }
+  window.addEventListener('load', function(){ setTimeout(function(){ if (!C.classList.contains('is-kirli')) SON = anlik(); }, 0); });
+  function degismedi(){ return SON !== null && !ozelMi() && !(KAYIT && KAYIT.ozel) && temelDurum() === 'yayinda' && SON === anlik() && !(window.dadaKapak && window.dadaKapak.degisti()); }
   function temelDurum(){ return KAYIT ? KAYIT.durum : hazirYayinda() ? 'yayinda' : 'taslak'; }
   function ozelMi(){ return !!(OZEL && OZEL.checked); }
   function yeniKimlik(ad){ var k = adres(ad) || 'plan', i = 2, y = k, d = depo(), v = {}; try { v = JSON.parse(($('[data-kayitlar]') || {}).textContent || '{}'); } catch (e) {} while (Object.prototype.hasOwnProperty.call(d, y) || Object.prototype.hasOwnProperty.call(v, y) || y === 'dengeli-baslangic-plani') y = k + '-' + i++; return y; }
@@ -114,6 +119,7 @@
     var eski = temelDurum();
     if (ozelMi()) return taslak ? 'taslak' : 'yayinda';
     if (gonder) return 'onay-bekliyor';
+    if (degismedi()) return eski;
     if (taslak) return 'taslak';
     if (KAYIT && !KAYIT.ozel && (eski === 'onay-bekliyor' || eski === 'duzeltme-istendi' || eski === 'yayindan-kaldirildi')) return eski;
     return sitedeVar() ? 'onay-bekliyor' : 'taslak';
@@ -129,11 +135,12 @@
     KAYIT = r; if (!KIMLIK) { KIMLIK = id; history.replaceState(null, '', 'sablon.html?id=' + encodeURIComponent(id)); $('.pnl-page-head h1').textContent = 'Plan Şablonunu Düzenle'; $$('[data-yeni-gizle]').forEach(function(x){ x.hidden = false; }); $$('[data-pf-atama] dd').forEach(function(x, i){ x.textContent = i ? '—' : 'Henüz atanmadı'; }); }
     $('.pnl-page-head .ph-sub').textContent = a.ad || 'Adsız plan'; $$('[data-pf-ata]').forEach(function(x){ x.href = 'atama.html?yeni=1&sablon=' + encodeURIComponent(KIMLIK); });
     if (window.dadaKapak) window.dadaKapak.kaydet(id); /* önce plan, sonra kapak */
-    kartCiz(); return true;
+    SON = anlik(); kartCiz(); return true;
   }
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('[data-kaydet]'); if (!b || !C.contains(b)) return;
     if (C.classList.contains('is-kirli') || $('.frow.has-error', F)) { gonder = false; return; }
+    if (!gonder && degismedi()) return;
     yaz(b.dataset.kaydetTur === 'taslak'); gonder = false;
   });
 
@@ -206,7 +213,11 @@
     $$('[data-pf-ata]').forEach(function(x){ if (KIMLIK) x.href = 'atama.html?yeni=1&sablon=' + encodeURIComponent(KIMLIK); });
     if (window.dadaKapak) window.dadaKapak.doldur(KIMLIK);
     kartCiz();
-    window.addEventListener('storage', function(e){ if (e.key !== ANAHTAR || !KIMLIK || C.classList.contains('is-kirli')) return; var r = al(KIMLIK); if (r) { KAYIT = r; kartCiz(); } });
+    /* onay kararı başka sekmede verilince kart yenilenir; WebKit storage olayını kaçırabildiği için sekmeye dönünce de okunur */
+    function kararOku(){ if (!KIMLIK || C.classList.contains('is-kirli')) return; var r = al(KIMLIK); if (r && JSON.stringify(r) !== JSON.stringify(KAYIT)) { KAYIT = r; kartCiz(); } }
+    window.addEventListener('storage', function(e){ if (e.key === ANAHTAR) kararOku(); });
+    window.addEventListener('focus', kararOku);
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden) kararOku(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else setTimeout(basla, 0);
 })();

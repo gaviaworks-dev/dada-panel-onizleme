@@ -236,7 +236,7 @@
   }
   var BILDIRIM = [['push-baslik', 'Bildirim başlığı'], ['push-metin', 'Bildirim metni'], ['bildirim-telefon', 'Telefon bildirimi'], ['bildirim-web', 'Web bildirimi'], ['bildirim-gorseli', 'Bildirim görseli'], ['bildirim-zamani', 'Bildirim zamanı'], ['bildirim-tarihi', 'Bildirim tarihi']];
   /* tarih yalnız "zamanla" seçiliyken anlamlıdır */
-  function bildirimOku(A, k){ var v = al(A, k); if (k === 'bildirim-tarihi' && al(A, 'bildirim-zamani') !== 'zamanla') return ''; return k === 'bildirim-zamani' ? { hemen: 'Onaylanınca', zamanla: 'Zamanlı' }[v] || tz(v) : goster(null, v); }
+  function bildirimOku(A, k){ var v = al(A, k); if (k === 'bildirim-tarihi') return al(A, 'bildirim-zamani') === 'zamanla' ? tz(v).replace(/^(\d{4})-(\d\d)-(\d\d)/, '$3.$2.$1') : ''; return k === 'bildirim-zamani' ? { hemen: 'Onaylanınca', zamanla: 'Zamanlı' }[v] || tz(v) : goster(null, v); }
   function bildirimYaz(B, A){ if (!B) return; function kutu(i, v){ if (!i || typeof v !== 'boolean') return; i.checked = v; i.toggleAttribute('checked', v); }
     var K = $$('.kb-secenek-grup input[type=checkbox]', B), R = $$('input[type=radio][name="bZaman"]', B), z = $('#bZamanSec', B), s = A['bildirim-zamani'] === 'zamanla'; kutu(K[0], A['bildirim-telefon']); kutu(K[1], A['bildirim-web']); kutu($('input[aria-label="Bildirim görseli"]', B), A['bildirim-gorseli']);
     if (R.length === 2) { kutu(R[0], !s); kutu(R[1], s); if (z) z.hidden = !s; } var T = $('.kb-tarih-sec', B); if (T && s) T.setAttribute('data-deger', tz(A['bildirim-tarihi'])); }

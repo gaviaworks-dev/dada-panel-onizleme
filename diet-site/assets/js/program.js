@@ -111,7 +111,8 @@
     if (!k) return o ? sun(id, o) : null;
     if (k.ozel || k.durum === 'yayindan-kaldirildi') return null;
     if (k.durum === 'yayinda') return sun(id, k);
-    const s = k.onayli ? nesne(k.onayli) : o;
+    /* onaylı hâli olmayan plan sitede değildir; onayliKapak yalnız sitede duran planda yazılır */
+    const s = k.onayli ? nesne(k.onayli) : var_(k, 'onayliKapak') ? o : null;
     if (!s || s.ozel) return null;
     return sun(id, s.sahip ? s : Object.assign({}, s, { sahip: k.sahip }));
   }
