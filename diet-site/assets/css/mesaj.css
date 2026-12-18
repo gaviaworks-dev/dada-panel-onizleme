@@ -80,7 +80,7 @@
 .mj-msj.is-ortam :is(.mj-metin,.mj-meta,.mj-ek-bilgi,.mj-durum){margin-left:5px;margin-right:5px}
 .mj-msj.is-isaret{box-shadow:0 0 0 3px color-mix(in srgb,var(--mj-v) 45%,transparent)}
 .mj-metin{margin:0;font-size:14px;white-space:pre-wrap}
-.mj-metin::after{content:"";display:inline-block;width:74px;height:1px}
+.mj-metin:has(+.mj-meta)::after{content:"";display:inline-block;width:74px;height:1px}
 .mj-meta{float:right;display:inline-flex;align-items:center;gap:5px;margin:-17px 0 0 10px;color:var(--mj-s);font-size:11.5px;line-height:17px;font-variant-numeric:tabular-nums}
 .mj-msj>:is(.mj-ses,.mj-belge,.mj-ortam,.mj-durum,.mj-ek-bilgi,.mj-deger)+.mj-meta{margin-top:2px}
 .mj-tik{display:inline-flex;font-size:11px;color:var(--mj-s)}

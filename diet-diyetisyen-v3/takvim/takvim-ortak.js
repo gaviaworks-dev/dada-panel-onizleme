@@ -4,6 +4,7 @@
         hafta() → {sure, bosluk, yer, gunler:[{aralik:[[bas,bit]], acik:[[bas,bit,tur]]} ×7]}   (gün 0 = Pazartesi, saat "10.00")
         dilimler(gun) → [{gun, bas, bit, tur}]   süre ve boşluk ayarından üretilen saat kutuları; tur: online | yuz | ikisi | "" (kapalı)
         tk() → takvim sayfasının (takvim.js) veri biçimi
+        bosKutular(tarih) → o gün randevuya açık kalan kutular (dilimler biçiminde)
         seanslar() → [{id, tarih:"2026-12-14", bas, bit, tur, ad, tam, danisan, konu, durum}]
    2) Saat alanı        "Saat" / "Yeni saat" alanı başlangıç–bitiş olur; bitiş süreye göre dolar, çakışan ya da müsait olmayan saat uyarılır.
    3) Seans listesi     kaydedilen ve yeni eklenen seanslar listede görünür. */
@@ -70,6 +71,11 @@
       var h = hafta(), M = []; h.gunler.forEach(function(G, g){ G.aralik.forEach(function(a){ G.acik.forEach(function(x){ var b = Math.max(dk(a[0]), dk(x[0])), t = Math.min(dk(a[1]), dk(x[1])), r = etkin(h, x[2]); if (b < t && r) M.push({ gun: g, bas: saat(b), bit: saat(t), tur: r }); }); }); });
       return { seans: seanslar().map(function(s){ return { id: s.id, tarih: s.tarih, bas: s.bas, bit: s.bit, ad: s.ad, yer: s.tur === 'yuz' ? 'yuz-yuze' : 'online', durum: s.durum }; }), musait: M.sort(function(a, b){ return a.gun - b.gun || dk(a.bas) - dk(b.bas); }), kapali: (K.kapali || []).map(function(x){ return { bas: x[0], bit: x[1], ad: x[2] }; }) };
     },
+    /* bir günün boş saat kutuları: kapalı gün boş döner, seansın değdiği kutu satılamaz sayılır (Müsaitlik sayacıyla aynı kural) */
+    bosKutular: function(tarih){
+      if ((K.kapali || []).some(function(x){ return tarih >= x[0] && tarih <= x[1]; })) return []; var S = seanslar().filter(function(s){ return s.tarih === tarih && yerTutar(s); });
+      return this.dilimler(haftaGunu(tarih)).filter(function(x){ return x.tur && !S.some(function(s){ return dk(s.bas) < dk(x.bit) && dk(s.bit) > dk(x.bas); }); });
+    },
     etkin: etkin,
     form: function(d){ if (!d) return kopya(KAYIT.form || {}); KAYIT.form = kopya(d); },
     haftaYaz: function(h){ KAYIT.hafta = kopya(h); sakla(); },
@@ -102,10 +108,10 @@
   function cevir(kok){
     $$('.kb-tarih-sec[data-yalniz-saat]', kok).forEach(function(b){
       var r = b.closest('.frow'); if (!r || b.closest('.sa-aralik') || !/^(Saat|Yeni saat)$/.test(etiket(r))) return;
-      var w = document.createElement('div'); w.className = 'sa-aralik'; b.parentNode.insertBefore(w, b); w.appendChild(b); w.insertAdjacentHTML('beforeend', '<span aria-hidden="true">–</span>');
+      var w = document.createElement('div'); w.className = 'sa-aralik'; w.setAttribute('role', 'group'); w.setAttribute('aria-label', etiket(r) + ': başlangıç ve bitiş'); b.parentNode.insertBefore(w, b); w.appendChild(b); w.insertAdjacentHTML('beforeend', '<span aria-hidden="true">–</span>');
       var t = b.cloneNode(true), bt = $('.kb-tarih-btn', t), mn = $('.kb-tarih-menu', t), bb = $('.kb-tarih-btn', b), bm = $('.kb-tarih-menu', b); b.setAttribute('data-sa', 'bas'); t.setAttribute('data-sa', 'bit');
       if (t.id) t.id += 'Bit'; if (bt.id) bt.id += 'Bit'; mn.id += 'Bit'; bt.setAttribute('data-acilir', mn.id);
-      [[bb, bm, 'Başlangıç saati'], [bt, mn, 'Bitiş saati']].forEach(function(x){ x[0].setAttribute('aria-label', x[2]); x[1].setAttribute('aria-label', x[2] + ' seç'); });
+      [[bb, bm, bb.getAttribute('aria-label') || 'Saat'], [bt, mn, 'Bitiş saati']].forEach(function(x){ x[0].setAttribute('aria-label', x[2]); x[1].setAttribute('aria-label', x[2] + ' seç'); });
       b.setAttribute('data-bos', 'Başlangıç'); t.setAttribute('data-bos', 'Bitiş'); if (t.hasAttribute('data-zorunlu')) t.setAttribute('data-zorunlu-metin', 'Bitiş saati zorunlu.');
       if (t.hasAttribute('data-ce-ad')) t.setAttribute('data-ce-ad', 'bit'); if (t.hasAttribute('data-alan-id')) t.setAttribute('data-alan-id', /^yeni/.test(b.getAttribute('data-alan-id')) ? 'yeni-bit' : 'bit');
       w.appendChild(t); r.insertAdjacentHTML('afterend', '<div class="kb-bant sa-uyari" role="status" hidden></div>');
@@ -190,17 +196,25 @@
   }
   if (!YENI) acilis(); window.addEventListener('load', function(){ setTimeout(acilis, 30); if (YENI) setTimeout(acilis, 350); /* panelin kendi adres doldurmasından sonra bir kez daha */ });
 
-  /* ---------- 3) seans listesi: kaydedilen ve yeni seanslar ---------- */
+  /* ---------- 3) seans listesi: kaydedilen ve yeni seanslar (Seanslar/Randevular sayfası ve Takvim'deki Liste sekmesi) ---------- */
   (function(){
-    var tb = $('#lSeanslar tbody[data-satirlar], #rnListe tbody[data-satirlar], #rnListe tbody'), S = KAYIT.seans || {}; if (!tb || !Object.keys(S).length) return;
-    var R = $$('tr[data-satir]', tb), th = $$('thead th', tb.closest('table')).map(function(x){ return tz(x.textContent); });
-    Object.keys(S).forEach(function(id){
-      var s = seans(id), r = R.filter(function(x){ return x.getAttribute('data-satir') === id; })[0], yeni = !r, es = R.filter(function(x){ return x.getAttribute('data-danisan') === s.danisan; })[0], ik = th.indexOf('Paket'), g = haftaGunu(s.tarih), t = s.tarih.split('-'), pz = new Date(+t[0], +t[1] - 1, +t[2] - g), ad = trTarih(s.tarih) + ' ' + yaz(s.bas, s.bit), du = DURUM[s.durum] || DURUM.planlandi;
-      if (yeni) { var o = R.filter(function(x){ return x.getAttribute('data-durum') === s.durum; })[0] || R[0], eski = o.getAttribute('data-satir'); r = o.cloneNode(true); r.innerHTML = r.innerHTML.split(eski).join(id).split(o.getAttribute('data-baslik')).join(esc(ad)); tb.insertBefore(r, tb.firstChild); if (ik > 0) r.cells[ik].innerHTML = es ? es.cells[ik].innerHTML : '<span class="kb-kisa">—</span>'; }
-      var h = r.getAttribute('data-href') || ''; r.setAttribute('data-satir', id); r.setAttribute('data-href', h.replace(/id=.*/, 'id=' + id)); r.setAttribute('data-durum', s.durum); r.setAttribute('data-danisan', s.danisan); if (r.hasAttribute('data-danisan-ad')) r.setAttribute('data-danisan-ad', s.tam); r.setAttribute('data-yer', s.tur === 'yuz' ? 'yuz-yuze' : 'online'); r.setAttribute('data-baslik', ad);
-      if (r.hasAttribute('data-hafta')) r.setAttribute('data-hafta', pz.getFullYear() + '-' + ('0' + (pz.getMonth() + 1)).slice(-2) + '-' + ('0' + pz.getDate()).slice(-2));
-      r.setAttribute('data-ara', [ad, GUN[g], s.konu, s.tam, TUR[s.tur], du[0]].join(' ')); var n = $('.rcp-name', r), a = $('.rcp-by, .kb-alt-not', r), c = function(x){ return r.cells[th.indexOf(x)]; }; n.textContent = n.title = ad; if (a) a.textContent = GUN[g] + ' · ' + s.konu;
-      $('.kb-kisa', c('Danışan')).textContent = s.ad; $('.kb-kisa', c('Yer')).textContent = TUR[s.tur]; var p = $('.pstat', c('Durum')); p.textContent = du[0]; p.className = 'pstat ' + du[1];
+    var S = KAYIT.seans || {}; if (!Object.keys(S).length) return;
+    $$('#lSeanslar tbody, #rnListe tbody, #lHafta tbody, [data-hf-liste] tbody').forEach(function(tb){
+      var R = $$('tr[data-satir]', tb), th = $$('thead th', tb.closest('table')).map(function(x){ return tz(x.textContent); }); if (!R.length) return;
+      Object.keys(S).forEach(function(id){
+        var s = seans(id), r = R.filter(function(x){ return x.getAttribute('data-satir') === id; })[0], g = haftaGunu(s.tarih), t = s.tarih.split('-'), pz = new Date(+t[0], +t[1] - 1, +t[2] - g), ad = trTarih(s.tarih) + ' ' + yaz(s.bas, s.bit), du = DURUM[s.durum] || DURUM.planlandi, ik = th.indexOf('Paket');
+        function durumu(x){ return x.getAttribute('data-durum') || tz(($('.pstat', x) || {}).textContent) === du[0] && s.durum; } function kim(x){ return x.getAttribute('data-danisan') || tz(($('.kb-kisa', x) || {}).textContent) === s.ad && s.danisan; }
+        if (!r) {
+          var o = R.filter(function(x){ return durumu(x) === s.durum; })[0] || R[0], es = R.filter(function(x){ return kim(x) === s.danisan; })[0]; r = o.cloneNode(true); r.innerHTML = r.innerHTML.split(o.getAttribute('data-satir')).join(id).split(esc(o.getAttribute('data-baslik'))).join(esc(ad));
+          var sonra = R.filter(function(x){ return x.getAttribute('data-satir').split('-').slice(0, 3).reverse().join('-') > s.tarih; })[0]; if (tb.closest('#lHafta, [data-hf-liste]')) tb.insertBefore(r, sonra || null); else tb.insertBefore(r, tb.firstChild);
+          if (ik > 0) r.cells[ik].innerHTML = es ? es.cells[ik].innerHTML : '<span class="kb-kisa">—</span>';
+        }
+        function koy(a, v){ if (r.hasAttribute(a)) r.setAttribute(a, v); }
+        koy('data-href', (r.getAttribute('data-href') || '').replace(/id=.*/, 'id=' + id)); r.setAttribute('data-satir', id); r.setAttribute('data-baslik', ad); koy('data-durum', s.durum); koy('data-danisan', s.danisan); koy('data-danisan-ad', s.tam); koy('data-yer', s.tur === 'yuz' ? 'yuz-yuze' : 'online');
+        koy('data-hafta', pz.getFullYear() + '-' + ('0' + (pz.getMonth() + 1)).slice(-2) + '-' + ('0' + pz.getDate()).slice(-2)); koy('data-gunu', s.tarih); koy('data-hf-tarih', s.tarih); koy('data-ara', [ad, GUN[g], s.konu, s.tam, TUR[s.tur], du[0]].join(' '));
+        var n = $('.rcp-name', r), a = $('.rcp-by, .kb-alt-not', r), c = function(x){ return r.cells[th.indexOf(x)]; }; n.textContent = n.title = ad; if (a) a.textContent = GUN[g] + ' · ' + s.konu;
+        if (c('Danışan')) $('.kb-kisa', c('Danışan')).textContent = s.ad; if (c('Yer')) $('.kb-kisa', c('Yer')).textContent = TUR[s.tur]; var p = c('Durum') && $('.pstat', c('Durum')); if (p) { p.textContent = du[0]; p.className = 'pstat ' + du[1]; }
+      });
     });
   })();
 })();

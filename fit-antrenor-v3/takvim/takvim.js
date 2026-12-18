@@ -1,5 +1,5 @@
 /* Takvim sayfası (Fit antrenör ve Diet diyetisyen panelinde birebir aynı; kaynak: fit-antrenor-v3).
-   Veri sayfadaki [data-tk-veri] bloğundadır:
+   Veri window.kbTakvim.tk()'den gelir (veri/takvim.js + takvim-ortak.js); yoksa sayfadaki [data-tk-veri] bloğu okunur:
      seans  : {id, tarih:"2026-12-14", bas:"08.00", bit:"09.00", ad, yer:"online|yuz-yuze", durum}
      musait : {gun:0 (Pazartesi), bas, bit, tur:"online|yuz|ikisi"}     kapali : {bas, bit, ad}
    Takvim ve Liste aynı dönemi gösterir. Sekme, görünüm ve tarih adreste durur: ?sekme=liste&gorunum=ay&tarih=2026-12-16
@@ -8,9 +8,9 @@
   'use strict';
   var T = document.querySelector('[data-tk]'); if (!T) return;
   var $ = function(s, k){ return (k || document).querySelector(s); }, $$ = function(s, k){ return Array.prototype.slice.call((k || document).querySelectorAll(s)); };
-  var VERI = JSON.parse($('[data-tk-veri]', T).textContent), KAP = $('.tk-kap', T), IZ = $('[data-tk-izgara]', T);
+  var ORTAK = window.kbTakvim && window.kbTakvim.tk, VERI = ORTAK ? ORTAK() : JSON.parse($('[data-tk-veri]', T).textContent), KAP = $('.tk-kap', T), IZ = $('[data-tk-izgara]', T);
   var AY = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'], GN = ['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'], GK = ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
-  var TUR = { online: 'Online', yuz: 'Yüz yüze', ikisi: 'İkisi de' }, BOSALAN = { 'iptal-edildi': 1 };
+  var TUR = { online: 'Online', yuz: 'Yüz yüze', ikisi: 'İkisi de' }, BOSALAN = { 'iptal-edildi': 1, ertelendi: 1 };
   var SOZ = T.getAttribute('data-tk-soz') || 'seans', DETAY = T.getAttribute('data-tk-detay'), q = new URLSearchParams(location.search);
   var dar = window.matchMedia('(max-width:640px)'), dokun = window.matchMedia('(max-width:1024px), (pointer:coarse)');
   function iki(n){ return ('0' + n).slice(-2); }
@@ -166,7 +166,7 @@
   });
 
   /* ---- Onay ve Talepler: sekmedeki sayı bekleyen satır kadardır; karar verilince takvim de değişir ---- */
-  var ONAY = $('#onay .act-list', T), KAYIT = {}; VERI.seans.forEach(function(s){ KAYIT[s.id] = { durum: s.durum, bas: s.bas, bit: s.bit }; });
+  var ONAY = $('#onay .act-list', T), KAYIT = {}; function kayitAl(){ KAYIT = {}; VERI.seans.forEach(function(s){ KAYIT[s.id] = { durum: s.durum, bas: s.bas, bit: s.bit }; }); } kayitAl();
   function idsi(r){ var a = $('a[href*="id="]', r), m = a && /[?&]id=([^&]+)/.exec(a.getAttribute('href')); return m && m[1]; }
   function onaySay(){
     var n = $$('.act-row', ONAY).filter(function(r){ return !r.hidden && $('.row-acts:not([hidden])', r); }).length, s = $('[data-tk-onay-say]', T), bo = $('[data-tk-onay-bos]', T);
@@ -175,16 +175,19 @@
   var sonKarar = {}, satirlar = ONAY ? $$('.act-row', ONAY).map(function(r){ return { r: r, id: idsi(r), talep: r.getAttribute('data-tk-talep') }; }) : [];
   if (ONAY) {
     ONAY.addEventListener('click', function(e){ var b = e.target.closest('.row-acts .btn'); if (b) sonKarar[idsi(b.closest('.act-row'))] = b.classList.contains('danger') ? 'ret' : 'kabul'; }, true);
-    new MutationObserver(function(){
+    var esle = function(){
       satirlar.forEach(function(x){
         var s = VERI.seans.filter(function(v){ return v.id === x.id; })[0], k = KAYIT[x.id], acts = $('.row-acts', x.r), bitti = !x.r.isConnected || x.r.hidden || (acts && acts.hidden), kr = bitti && sonKarar[x.id]; if (!s) return;
         s.durum = k.durum; s.bas = k.bas; s.bit = k.bit;
         if (kr && x.talep) { if (kr === 'kabul') { s.bas = x.talep.split('-')[0]; s.bit = x.talep.split('-')[1]; } } else if (kr) s.durum = kr === 'kabul' ? 'planlandi' : 'iptal-edildi';
       });
       onaySay(); ciz();
-    }).observe(ONAY, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    };
+    new MutationObserver(esle).observe(ONAY, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
     onaySay();
   }
+  /* müsaitlik ya da seans başka sekmede değişince takvim de yenilenir */
+  if (ORTAK) document.addEventListener('kb-takvim', function(){ VERI = ORTAK(); kayitAl(); if (esle) esle(); else ciz(); });
   var bekle; window.addEventListener('resize', function(){ clearTimeout(bekle); bekle = setTimeout(function(){ if (sekme() === 'takvim') izgaraCiz(); }, 120); });
   setTimeout(function(){ ciz(); adres(); }, 0);
   window.addEventListener('load', function(){ if (sekme() === 'takvim') izgaraCiz(); }); /* yazı tipi gelince üst yükseklik değişebilir */

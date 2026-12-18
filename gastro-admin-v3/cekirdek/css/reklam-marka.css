@@ -20,11 +20,11 @@
 .rkm-secim b{display:block;font-size:var(--fs-13-5);font-weight:var(--fw-kalin);color:var(--ink)}
 .rkm-secim small{display:block;margin-top:2px;font-size:var(--fs-12-5);color:var(--muted)}
 @media(max-width:640px){.rkm-secim{grid-template-columns:minmax(0,1fr)}.rkm-kapsam-bas{flex-direction:column;align-items:flex-start}}
-/* süzgeç satırı başlık hizasından başlar (listenin kendi araç satırı hariç) */
-.pnl-main .filter-bar.kb-arac:not([data-liste] .filter-bar)>.kb-arac-sol:not(:has(.chips)){display:none}
-.pnl-main .filter-bar.kb-arac:not([data-liste] .filter-bar)>.kb-arac-sag{flex:1 1 auto;flex-wrap:wrap;justify-content:flex-start}
-.pnl-main .filter-bar.kb-arac:not([data-liste] .filter-bar){height:auto;min-height:0;margin:0 0 16px;padding:0;border:0;justify-content:flex-start}
-.pnl-main .pnl-card .filter-bar.kb-arac:not([data-liste] .filter-bar){margin-bottom:12px}
+/* süzgeç satırı başlık hizasından başlar (listenin kendi araç satırı hariç); yalnız reklam sayfaları, :where ağırlığı değiştirmez */
+:where(body[data-sayfa*="reklam"]) .pnl-main .filter-bar.kb-arac:not([data-liste] .filter-bar)>.kb-arac-sol:not(:has(.chips)){display:none}
+:where(body[data-sayfa*="reklam"]) .pnl-main .filter-bar.kb-arac:not([data-liste] .filter-bar)>.kb-arac-sag{flex:1 1 auto;flex-wrap:wrap;justify-content:flex-start}
+:where(body[data-sayfa*="reklam"]) .pnl-main .filter-bar.kb-arac:not([data-liste] .filter-bar){height:auto;min-height:0;margin:0 0 16px;padding:0;border:0;justify-content:flex-start}
+:where(body[data-sayfa*="reklam"]) .pnl-main .pnl-card .filter-bar.kb-arac:not([data-liste] .filter-bar){margin-bottom:12px}
 /* sayfadaki alanlar */
 .rkm-alanlar{margin-top:16px}
 .rkm-alanlar .pc-head{display:flex;align-items:center;justify-content:space-between;gap:12px}

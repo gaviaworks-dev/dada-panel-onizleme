@@ -1,0 +1,4 @@
+/* Kapanmış ayların kendi toplamı ve bu ayın hesap bilgisi (gerçek sistemde sunucudan gelir). Okuyan: veri/seans-ozet.js
+   kapanan: hakediş listesindeki aylar, hizmet payı düşülmüş · ek: bu ay hariç kapanmış ayların online, gelmedi ve iptal toplamı (90: son iki ay, 12: hepsi)
+   ucret: paket fiyatı / paketteki seans. Online pakette seans ücreti yoktur. */
+window.KB_DONEM = {"bugun": "2026-12-12", "ay": "2026-12", "ad": "Aralık", "birim": "randevu", "tablo": "isDn", "pay": 10, "ucret": {"melis-karaca": 937.5, "ceren-duman": 937.5, "gizem-yalcin": 937.5, "tuna-erdogan": 750, "burak-celik": 750, "deniz-yildiz": 800}, "kapanan": [{"ad": "Temmuz", "adet": 24, "net": 15030}, {"ad": "Ağustos", "adet": 22, "net": 13545}, {"ad": "Eylül", "adet": 28, "net": 17910}, {"ad": "Ekim", "adet": 33, "net": 20925}, {"ad": "Kasım", "adet": 31, "net": 19530}], "ek": {"90": {"online": 42, "gelmedi": 1, "iptal": 4}, "12": {"online": 89, "gelmedi": 4, "iptal": 8}}};
