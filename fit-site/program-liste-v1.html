@@ -364,7 +364,7 @@
       
       
       
-      <!-- R2:kime --><div class="fgroup" data-group="kime" role="group" aria-label="Kime göre filtresi" id="r5"> <span class="lbl">Kime göre</span> <button class="df-fchip on" type="button" data-val="all">Tümü</button> <button class="df-fchip" type="button" data-val="yeni">Yeni başlayan</button> <button class="df-fchip" type="button" data-val="ara">Uzun aradan sonra</button> <button class="df-fchip" type="button" data-val="50">50 yaş üstü</button> <button class="df-fchip" type="button" data-val="durus">Duruş ve bel</button> <button class="df-fchip" type="button" data-val="kadin">Kadın sağlığı</button> </div><!-- /R2:kime -->
+      <!-- R2:kime --><div class="fgroup" data-group="kime" role="group" aria-label="Kime göre filtresi" id="r5"> <span class="lbl">Kime göre</span> <button class="df-fchip on" type="button" data-val="all">Tümü</button> <button class="df-fchip" type="button" data-val="yeni">Yeni başlayan</button> <button class="df-fchip" type="button" data-val="ara">Uzun aradan sonra</button> <button class="df-fchip" type="button" data-val="50">50 yaş üstü</button> <button class="df-fchip" type="button" data-val="kadin">Kadın sağlığı</button> </div><!-- /R2:kime -->
       <div class="fgroup" data-group="hedef" role="group" aria-label="Hedef filtresi">
         <span class="lbl">Hedef</span>
         <button class="df-fchip on" type="button" data-val="all">Tümü</button>
@@ -372,11 +372,13 @@
         <button class="df-fchip" type="button" data-val="kilo"><i class="fa-solid fa-scale-balanced"></i> Kilo Yönetimi</button>
         <button class="df-fchip" type="button" data-val="mobilite"><i class="fa-solid fa-child-reaching"></i> Mobilite</button>
         <button class="df-fchip" type="button" data-val="dayaniklilik"><i class="fa-solid fa-heart-pulse"></i> Dayanıklılık</button>
+        <button class="df-fchip" type="button" data-val="durus"><i class="fa-solid fa-person-praying"></i> Duruş ve Bel</button>
       </div>
       <div class="fgroup" data-group="sure" role="group" aria-label="Süre filtresi">
         <span class="lbl">Süre</span>
         <button class="df-fchip on" type="button" data-val="all">Tümü</button>
         <button class="df-fchip" type="button" data-val="4">4 hafta</button>
+        <button class="df-fchip" type="button" data-val="6">6 hafta</button>
         <button class="df-fchip" type="button" data-val="8">8 hafta</button>
         <button class="df-fchip" type="button" data-val="12">12 hafta</button>
       </div>
@@ -390,9 +392,23 @@
       <div class="fgroup" data-group="ekipman" role="group" aria-label="Ekipman filtresi">
         <span class="lbl">Ekipman</span>
         <button class="df-fchip on" type="button" data-val="all">Tümü</button>
-        <button class="df-fchip" type="button" data-val="vucut"><i class="fa-solid fa-person"></i> Ekipmansız</button>
+        <button class="df-fchip" type="button" data-val="ekipmansiz"><i class="fa-solid fa-person"></i> Ekipmansız</button>
         <button class="df-fchip" type="button" data-val="dambil"><i class="fa-solid fa-dumbbell"></i> Dambıl</button>
-        <button class="df-fchip" type="button" data-val="bant"><i class="fa-solid fa-grip-lines"></i> Bant</button>
+        <button class="df-fchip" type="button" data-val="halter"><i class="fa-solid fa-dumbbell"></i> Halter</button>
+        <button class="df-fchip" type="button" data-val="kettlebell"><i class="fa-solid fa-weight-hanging"></i> Kettlebell</button>
+        <button class="df-fchip" type="button" data-val="direncbandi"><i class="fa-solid fa-grip-lines"></i> Direnç bandı</button>
+        <button class="df-fchip" type="button" data-val="kablo"><i class="fa-solid fa-link"></i> Kablo</button>
+        <button class="df-fchip" type="button" data-val="sabitmakine"><i class="fa-solid fa-gear"></i> Sabit makine</button>
+        <button class="df-fchip" type="button" data-val="askibandi"><i class="fa-solid fa-grip-lines-vertical"></i> Askı bandı</button>
+        <button class="df-fchip" type="button" data-val="sagliktopu"><i class="fa-solid fa-circle"></i> Sağlık topu</button>
+        <button class="df-fchip" type="button" data-val="pilatestopu"><i class="fa-solid fa-circle"></i> Pilates topu</button>
+        <button class="df-fchip" type="button" data-val="step"><i class="fa-solid fa-stairs"></i> Step</button>
+        <button class="df-fchip" type="button" data-val="bench"><i class="fa-solid fa-couch"></i> Bench</button>
+        <button class="df-fchip" type="button" data-val="barfiksbari"><i class="fa-solid fa-minus"></i> Barfiks barı</button>
+        <button class="df-fchip" type="button" data-val="atlamaipi"><i class="fa-solid fa-rotate"></i> Atlama ipi</button>
+        <button class="df-fchip" type="button" data-val="foamroller"><i class="fa-solid fa-scroll"></i> Foam roller</button>
+        <button class="df-fchip" type="button" data-val="evesyasi"><i class="fa-solid fa-chair"></i> Ev eşyası</button>
+        <button class="df-fchip" type="button" data-val="mat"><i class="fa-solid fa-rug"></i> Mat</button>
         <button class="fclear" type="button" id="fClear"><i class="fa-solid fa-rotate-left"></i> Filtreyi sıfırla</button>
       </div>
     </div>
@@ -431,7 +447,7 @@
 
     <!-- PROGRAM GRID -->
     <div class="lib-grid" id="libGrid"><!-- R2:kartlar -->
-      <div class="pr-card" data-kime="50 yeni" data-hedef="mobilite" data-sure="6" data-seviye="1" data-ekipman="vucut" data-pop="60" data-name="50 yaş üstü: güç ve denge">
+      <div class="pr-card" data-kime="50 yeni" data-hedef="mobilite" data-sure="6" data-seviye="1" data-ekipman="ekipmansiz" data-pop="60" data-name="50 yaş üstü: güç ve denge">
         <div class="pr-media" data-demo-gorsel style="background-image:url('https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
           <span class="pr-goal">50 yaş üstü</span>
           <span class="pr-level lv1"><span class="pr-pips"><i></i><i></i><i></i></span>Başlangıç</span>
@@ -446,7 +462,7 @@
         </div>
       </div>
 
-      <div class="pr-card" data-kime="ara yeni" data-hedef="guc" data-sure="4" data-seviye="1" data-ekipman="vucut" data-pop="60" data-name="Uzun aradan sonra: 4 haftada geri dön">
+      <div class="pr-card" data-kime="ara yeni" data-hedef="guc" data-sure="4" data-seviye="1" data-ekipman="ekipmansiz" data-pop="60" data-name="Uzun aradan sonra: 4 haftada geri dön">
         <div class="pr-media" data-demo-gorsel style="background-image:url('https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
           <span class="pr-goal">Geri dönüş</span>
           <span class="pr-level lv1"><span class="pr-pips"><i></i><i></i><i></i></span>Başlangıç</span>
@@ -461,7 +477,7 @@
         </div>
       </div>
 
-      <div class="pr-card" data-kime="durus yeni" data-hedef="mobilite" data-sure="4" data-seviye="1" data-ekipman="vucut" data-pop="60" data-name="Duruş ve bel sağlığı">
+      <div class="pr-card" data-kime="yeni" data-hedef="mobilite durus" data-sure="4" data-seviye="1" data-ekipman="ekipmansiz" data-pop="60" data-name="Duruş ve bel sağlığı">
         <div class="pr-media" data-demo-gorsel style="background-image:url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
           <span class="pr-goal">Duruş ve bel</span>
           <span class="pr-level lv1"><span class="pr-pips"><i></i><i></i><i></i></span>Başlangıç</span>
@@ -476,7 +492,7 @@
         </div>
       </div>
 
-      <div class="pr-card" data-kime="kadin" data-hedef="mobilite" data-sure="12" data-seviye="1" data-ekipman="vucut" data-pop="60" data-name="Hamilelik: trimester programları">
+      <div class="pr-card" data-kime="kadin" data-hedef="mobilite" data-sure="12" data-seviye="1" data-ekipman="ekipmansiz" data-pop="60" data-name="Hamilelik: trimester programları">
         <div class="pr-media" data-demo-gorsel style="background-image:url('https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
           <span class="pr-goal">Kadın sağlığı</span>
           <span class="pr-level lv1"><span class="pr-pips"><i></i><i></i><i></i></span>Başlangıç</span>
@@ -491,7 +507,7 @@
         </div>
       </div>
 
-      <div class="pr-card" data-kime="kadin" data-hedef="guc" data-sure="8" data-seviye="1" data-ekipman="vucut" data-pop="60" data-name="Doğum sonrası dönüş">
+      <div class="pr-card" data-kime="kadin" data-hedef="guc" data-sure="8" data-seviye="1" data-ekipman="ekipmansiz" data-pop="60" data-name="Doğum sonrası dönüş">
         <div class="pr-media" data-demo-gorsel style="background-image:url('https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
           <span class="pr-goal">Kadın sağlığı</span>
           <span class="pr-level lv1"><span class="pr-pips"><i></i><i></i><i></i></span>Başlangıç</span>
@@ -506,7 +522,7 @@
         </div>
       </div>
 
-      <div class="pr-card" data-kime="kadin" data-hedef="guc" data-sure="8" data-seviye="1" data-ekipman="vucut" data-pop="60" data-name="Menopoz döneminde güç">
+      <div class="pr-card" data-kime="kadin" data-hedef="guc" data-sure="8" data-seviye="1" data-ekipman="ekipmansiz" data-pop="60" data-name="Menopoz döneminde güç">
         <div class="pr-media" data-demo-gorsel style="background-image:url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
           <span class="pr-goal">Kadın sağlığı</span>
           <span class="pr-level lv1"><span class="pr-pips"><i></i><i></i><i></i></span>Başlangıç</span>
@@ -538,7 +554,7 @@
         </div>
       </div>
 
-      <div class="pr-card" data-hedef="kilo" data-sure="4" data-seviye="2" data-ekipman="vucut" data-pop="94" data-name="Evde HIIT">
+      <div class="pr-card" data-hedef="kilo" data-sure="4" data-seviye="2" data-ekipman="ekipmansiz" data-pop="94" data-name="Evde HIIT">
         <button class="kyt-btn" type="button" data-kaydet aria-pressed="false" data-tur="program" data-slug="evde-hiit-4-hafta" data-ad="Evde HIIT" data-href="program-detay-v1.html?slug=evde-hiit-4-hafta" data-gorsel="https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=700&amp;q=80&amp;auto=format&amp;fit=crop&amp;exp=7&amp;gam=6&amp;sat=-12" data-meta="Kilo Yönetimi · 4 hafta"><i class="fa-regular fa-bookmark"></i></button>
         <div class="pr-media" style="background-image:url('https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
           <span class="pr-goal">Kilo Yönetimi</span>
@@ -554,7 +570,7 @@
         </div>
       </div>
 
-      <div class="pr-card" data-hedef="guc" data-sure="4" data-seviye="1" data-ekipman="vucut" data-pop="91" data-name="Yeni Başlayan 4 Hafta">
+      <div class="pr-card" data-hedef="guc" data-sure="4" data-seviye="1" data-ekipman="ekipmansiz" data-pop="91" data-name="Yeni Başlayan 4 Hafta">
         <button class="kyt-btn" type="button" data-kaydet aria-pressed="false" data-tur="program" data-slug="yeni-baslayan-4-hafta" data-ad="Yeni Başlayan 4 Hafta" data-href="program-detay-v1.html?slug=yeni-baslayan-4-hafta" data-gorsel="https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=700&amp;q=80&amp;auto=format&amp;fit=crop&amp;exp=7&amp;gam=6&amp;sat=-12" data-meta="Başlangıç · 4 hafta"><i class="fa-regular fa-bookmark"></i></button>
         <div class="pr-media" style="background-image:url('https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
           <span class="pr-goal">Başlangıç</span>
@@ -570,7 +586,7 @@
         </div>
       </div>
 
-      <div class="pr-card" data-hedef="mobilite" data-sure="4" data-seviye="1" data-ekipman="vucut" data-pop="86" data-name="Mobilite & Esneklik">
+      <div class="pr-card" data-hedef="mobilite" data-sure="4" data-seviye="1" data-ekipman="ekipmansiz" data-pop="86" data-name="Mobilite & Esneklik">
         <button class="kyt-btn" type="button" data-kaydet aria-pressed="false" data-tur="program" data-slug="mobilite-esneklik-4-hafta" data-ad="Mobilite &amp; Esneklik" data-href="program-detay-v1.html?slug=mobilite-esneklik-4-hafta" data-gorsel="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=700&amp;q=80&amp;auto=format&amp;fit=crop&amp;exp=7&amp;gam=6&amp;sat=-12" data-meta="Mobilite · 4 hafta"><i class="fa-regular fa-bookmark"></i></button>
         <div class="pr-media" style="background-image:url('https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
           <span class="pr-goal">Mobilite</span>
@@ -586,7 +602,7 @@
         </div>
       </div>
 
-      <div class="pr-card" data-hedef="dayaniklilik" data-sure="8" data-seviye="1" data-ekipman="vucut" data-pop="81" data-name="Düşük Tempo Kondisyon">
+      <div class="pr-card" data-hedef="dayaniklilik" data-sure="8" data-seviye="1" data-ekipman="ekipmansiz" data-pop="81" data-name="Düşük Tempo Kondisyon">
         <button class="kyt-btn" type="button" data-kaydet aria-pressed="false" data-tur="program" data-slug="dusuk-tempo-kondisyon-8-hafta" data-ad="Düşük Tempo Kondisyon" data-href="program-detay-v1.html?slug=dusuk-tempo-kondisyon-8-hafta" data-gorsel="https://images.unsplash.com/photo-1486218119243-13883505764c?w=700&amp;q=80&amp;auto=format&amp;fit=crop&amp;exp=7&amp;gam=6&amp;sat=-12" data-meta="Dayanıklılık · 8 hafta"><i class="fa-regular fa-bookmark"></i></button>
         <div class="pr-media" style="background-image:url('https://images.unsplash.com/photo-1486218119243-13883505764c?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
           <span class="pr-goal">Dayanıklılık</span>
@@ -602,7 +618,7 @@
         </div>
       </div>
 
-      <div class="pr-card" data-hedef="mobilite" data-sure="12" data-seviye="2" data-ekipman="bant" data-pop="76" data-name="Dik Duruş Programı">
+      <div class="pr-card" data-hedef="mobilite durus" data-sure="12" data-seviye="2" data-ekipman="direncbandi" data-pop="76" data-name="Dik Duruş Programı">
         <button class="kyt-btn" type="button" data-kaydet aria-pressed="false" data-tur="program" data-slug="dik-durus-12-hafta" data-ad="Dik Duruş Programı" data-href="program-detay-v1.html?slug=dik-durus-12-hafta" data-gorsel="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=700&amp;q=80&amp;auto=format&amp;fit=crop&amp;exp=7&amp;gam=6&amp;sat=-12" data-meta="Mobilite · 12 hafta"><i class="fa-regular fa-bookmark"></i></button>
         <div class="pr-media" style="background-image:url('https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
           <span class="pr-goal">Mobilite</span>
@@ -635,7 +651,7 @@
         </div>
       </div>
 
-      <div class="pr-card" data-hedef="dayaniklilik" data-sure="12" data-seviye="3" data-ekipman="vucut" data-pop="68" data-name="Koşuya Hazırlık 12 Hafta">
+      <div class="pr-card" data-hedef="dayaniklilik" data-sure="12" data-seviye="3" data-ekipman="ekipmansiz" data-pop="68" data-name="Koşuya Hazırlık 12 Hafta">
         <button class="kyt-btn" type="button" data-kaydet aria-pressed="false" data-tur="program" data-slug="kosuya-hazirlik-12-hafta" data-ad="Koşuya Hazırlık 12 Hafta" data-href="program-detay-v1.html?slug=kosuya-hazirlik-12-hafta" data-gorsel="https://images.unsplash.com/photo-1502904550040-7534597429ae?w=700&amp;q=80&amp;auto=format&amp;fit=crop&amp;exp=7&amp;gam=6&amp;sat=-12" data-meta="Dayanıklılık · 12 hafta"><i class="fa-regular fa-bookmark"></i></button>
         <div class="pr-media" style="background-image:url('https://images.unsplash.com/photo-1502904550040-7534597429ae?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
           <span class="pr-goal">Dayanıklılık</span>
@@ -692,6 +708,7 @@
 <!-- DadaFit ortak kabuk JS (tek kaynak): markup + davranis -->
 <script src="assets/js/fit-shell.js"></script>
 <script src="assets/js/fit-ortak.js"></script>
+<script src="assets/js/fit-program-veri.js"></script>
 <script src="assets/js/fit-mesaj.js"></script>
 <script src="assets/js/fit-kayit.js"></script>
 <script>
@@ -701,6 +718,15 @@
   if(!grid)return;
   var cards=Array.prototype.slice.call(grid.querySelectorAll('.pr-card'));
   var ilkSira=cards.slice();
+  /* Kartın süresi, seviyesi, ekipmanı ve haftalık günü program kaydından gelir (fit-program-veri.js).
+     Kaydı olmayan örnek kartlar kendi değerini korur. */
+  cards.forEach(function(c){
+    var kb=c.querySelector('[data-kaydet]'), p=kb&&window.FIT_PROGRAMLAR?FIT_PROGRAMLAR.bul(kb.getAttribute('data-slug')):null; if(!p)return;
+    c.setAttribute('data-sure',p.hafta); c.setAttribute('data-seviye',{'Başlangıç':1,'Orta':2,'İleri':3}[p.seviye]); c.setAttribute('data-ekipman',p.ekipmanlar.kodlar.join(' '));
+    var t=c.querySelectorAll('.pr-tag')[1], g=c.querySelector('.pr-plan');
+    if(t){var i=t.querySelector('i'); t.textContent=' '+p.ekipmanlar.etiket; if(i){i.className='fa-solid fa-'+(p.ekipmanlar.kodlar[0]==='ekipmansiz'?'person':'dumbbell'); t.insertBefore(i,t.firstChild);}}
+    if(g)g.innerHTML='<i class="fa-solid fa-calendar-week"></i> '+p.hafta+' hafta · haftada '+p.gunHafta+' gün · '+p.antrenman+' antrenman';
+  });
   var filters=document.getElementById('libFilters');
   var countEl=document.getElementById('libCount');
   var emptyEl=document.getElementById('libEmpty');
@@ -725,16 +751,13 @@
   }
 
   function matches(card){
-    var h=card.getAttribute('data-hedef');
-    var su=card.getAttribute('data-sure');
-    var s=card.getAttribute('data-seviye');
-    var e=card.getAttribute('data-ekipman');
-    /* R5 · Kime göre: kart birden çok kitleye ait olabilir; “Yeni başlayan” başlangıç seviyesini de kapsar */
-    if(sel.kime.size){ var km=(card.getAttribute('data-kime')||'').split(' '); if(s==='1')km.push('yeni'); var kok=false; sel.kime.forEach(function(v){ if(km.indexOf(v)>-1)kok=true; }); if(!kok)return false; }
-    if(sel.hedef.size && !sel.hedef.has(h))return false;
-    if(sel.sure.size && !sel.sure.has(su))return false;
-    if(sel.seviye.size && !sel.seviye.has(s))return false;
-    if(sel.ekipman.size && !sel.ekipman.has(e))return false;
+    /* Grup içinde "ya da", gruplar arasında "ve". Kart bir grupta birden çok değer taşıyabilir. */
+    for(var g in sel){
+      if(!sel[g].size)continue;
+      var d=(card.getAttribute('data-'+g)||'').split(' ');
+      if(g==='kime'&&card.getAttribute('data-seviye')==='1')d.push('yeni');   /* "Yeni başlayan" başlangıç seviyesini de kapsar */
+      if(!d.some(function(v){return sel[g].has(v);}))return false;
+    }
     return true;
   }
 
@@ -759,6 +782,14 @@
     });
   });
 
+  /* Hiç programı olmayan seçenek gizlenmez, soluk durur ve seçilemez */
+  filters.querySelectorAll('.df-fchip:not([data-val="all"])').forEach(function(b){
+    var g=b.closest('.fgroup').getAttribute('data-group'), v=b.getAttribute('data-val');
+    if(cards.some(function(c){return (c.getAttribute('data-'+g)||'').split(' ').indexOf(v)>-1;}))return;
+    b.disabled=true; b.classList.add('bos'); b.title='Bu seçenekte henüz program yok';
+    b.insertAdjacentHTML('beforeend','<small>Program yok</small>');
+  });
+
   function resetAll(){
     Object.keys(sel).forEach(function(g){sel[g].clear();});
     filters.querySelectorAll('.fgroup').forEach(function(g){
@@ -767,9 +798,9 @@
     if(searchInput)searchInput.value='';
     apply();
   }
-  /* R5 · adresten ön seçim: ?kime=50|ara|durus|kadin|yeni */
-  var kimeQ=/[?&]kime=([a-z0-9]+)/.exec(location.search);
-  if(kimeQ){ var kb=filters.querySelector('.fgroup[data-group="kime"] .df-fchip[data-val="'+kimeQ[1]+'"]'); if(kb)chipClick('kime',kb); }
+  /* Adresten ön seçim: ?kime=50 · ?hedef=durus · ?ekipman=dambil … (eski ?kime=durus bağlantısı Hedef'e gider) */
+  var AQ=new URLSearchParams(location.search.replace('kime=durus','hedef=durus'));
+  Object.keys(sel).forEach(function(g){ (AQ.get(g)||'').split(',').forEach(function(v){ var b=/^[a-z0-9]+$/.test(v)&&v!=='all'&&filters.querySelector('.fgroup[data-group="'+g+'"] .df-fchip[data-val="'+v+'"]'); if(b&&!b.disabled)chipClick(g,b); }); });
   var fClear=document.getElementById('fClear');
   if(fClear)fClear.addEventListener('click',resetAll);
   var emptyReset=document.getElementById('emptyReset');

@@ -106,7 +106,7 @@
 /* tablo hücresinde ikinci satır */
 .kb-alt-sat{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--muted,#6b6b6b)}
 /* yan kartı olmayan form tam genişlikte */
-.form-layout:not(:has(.side-card,.pnl-side .pnl-card)){display:block}
+.form-layout:not(.dash-row):not(:has(.side-card,.pnl-side .pnl-card)){display:block}
 /* çeviri metinleri sarar, anahtar sütunu görünür kalır */
 @media(min-width:701px){.kb-metin-liste .ptable td.kb-ana{width:200px;min-width:200px}.kb-metin-liste .ptable td .kb-kisa{white-space:normal;max-width:none}.kb-metin-liste .ptable td:nth-child(3),.kb-metin-liste .ptable td:nth-child(4){min-width:190px;white-space:normal}}
 @media(max-width:700px){#gpP-sira .ptable th,#gpP-sira .ptable td{padding-left:8px;padding-right:8px;white-space:normal;min-width:0!important}}
@@ -148,3 +148,19 @@
 .sf-not{margin:12px 0 0}
 .gorus-alan dd>.sf-secenek{justify-content:flex-start;gap:6px}
 .sf-kural dd{display:block}
+
+/* sihirbaz seçenekleri: bayrak, satır ikonu */
+.kb-bayrak{display:inline-block;width:26px;height:19px;border-radius:4px;background:center/cover no-repeat;box-shadow:0 0 0 1px var(--line)}
+.kb-ikon-sec .kb-secim-liste>button i.kb-bayrak{width:28px;height:20px}
+.kb-ikon-sec .kb-secim-btn .ks-ikon.kb-bayrak{width:24px;height:17px}
+.kb-bayrak-tr{background-image:url(../../assets/bayrak/tr.svg)}.kb-bayrak-it{background-image:url(../../assets/bayrak/it.svg)}.kb-bayrak-fr{background-image:url(../../assets/bayrak/fr.svg)}.kb-bayrak-es{background-image:url(../../assets/bayrak/es.svg)}.kb-bayrak-gr{background-image:url(../../assets/bayrak/gr.svg)}.kb-bayrak-lb{background-image:url(../../assets/bayrak/lb.svg)}.kb-bayrak-in{background-image:url(../../assets/bayrak/in.svg)}.kb-bayrak-cn{background-image:url(../../assets/bayrak/cn.svg)}.kb-bayrak-jp{background-image:url(../../assets/bayrak/jp.svg)}.kb-bayrak-kr{background-image:url(../../assets/bayrak/kr.svg)}.kb-bayrak-mx{background-image:url(../../assets/bayrak/mx.svg)}.kb-bayrak-us{background-image:url(../../assets/bayrak/us.svg)}
+.kb-secim.kb-ikon-sec{display:block}
+.kb-alt-liste .pager,.kb-alt-liste .kb-sayfala{display:none}
+.kb-kisa[data-eslesme-ozet]{display:block;min-width:min(260px,40vw)}
+.sa-form-panel>.pnl-card[data-liste]+.pnl-card[data-liste]{margin-top:18px}
+
+/* Rezervasyon takvimi: üst süzgeç satırı soldan başlar; göz ve kalem sütunu (revizyon 36, 54e ve 60) */
+.pnl-main>.filter-bar.kb-arac:has(+.rk-lejant){justify-content:flex-start;height:auto;min-height:0}
+.pnl-main>.filter-bar.kb-arac:has(+.rk-lejant)>.kb-arac-sol{display:none}
+.pnl-main>.filter-bar.kb-arac:has(+.rk-lejant)>.kb-arac-sag{margin-left:0;justify-content:flex-start;flex-wrap:wrap}
+/* rk-takvim son */

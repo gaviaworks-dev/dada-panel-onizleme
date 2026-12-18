@@ -131,6 +131,7 @@
     inp.addEventListener('change', function(){ var fs = Array.prototype.slice.call(inp.files); inp.value = ''; al(fs, kapsam); });
     surukle(K, al);
     K._kbKoy = function(g){ if (g) koy(g); else { D = { web: null, mobil: null }; durum(); } }; /* kayit-doldur.js ve marka bilgisinden dolan alanlar */
+    K.kbGorselKoy = K._kbKoy; /* g = { ad, bilgi, url }; boş: kaldırır */
     K.kbGorselYaz = function(url){ if (D.web) { D.web.url = url; ['web', 'mobil'].forEach(function(h){ Array.prototype.forEach.call(kutular(h), function(x){ bas(x, D.web); }); }); } };
     var o = K.getAttribute('data-ornek'); if (o && !YENI) { var h = havuzdan(o), ou = K.getAttribute('data-ornek-url') || (h && h[3]) || ''; koy({ ad: o, bilgi: (h ? 'Havuzdan · ' + h[2] : olcu || '') || 'kayıtlı görsel', url: ou }); }
   });

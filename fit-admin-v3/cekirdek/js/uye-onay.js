@@ -18,7 +18,7 @@
 
   /* ---------- görünüm ---------- */
   var st = document.createElement('style');
-  st.textContent = '.sa-modal:has(.uo-ek){max-height:calc(100dvh - 32px);overflow:auto}.sa-modal:has(.uo-ek)>p{margin-bottom:12px;color:var(--ink);font-weight:600}.sa-modal:has(.uo-ek)>p:empty{display:none}.uo-ek{margin-bottom:20px}'
+  st.textContent = '.sa-modal:has(.uo-ek){max-height:calc(100dvh - 32px);overflow:auto}.sa-modal:has(.uo-ek)>p{margin-bottom:12px;color:var(--ink);font-weight:600}.sa-modal:has(.uo-ek)>p:empty{display:none}.uo-ek{margin-bottom:20px}body:has(.sa-modal-ov.open .uo-ek) .sa-toast-wrap{visibility:hidden}'
     + '.uo-liste{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}.uo-liste>div{padding:10px 14px}.uo-liste>div+div{border-top:1px solid var(--line)}.uo-liste dt{font-size:12.5px;color:var(--muted)}.uo-liste dd{margin:2px 0 0;font-size:14px;font-weight:600;overflow-wrap:anywhere}.uo-liste dd i{margin:0 8px;font-size:11px;color:var(--muted)}.uo-liste .uo-metin dd{font-weight:400}'
     + '.uo-ek .frow{margin:14px 0 0}.uo-ek .ftext{width:100%;min-height:84px}.sc-field.has-error .ftext[data-uye-gerekce]{border-color:var(--danger)}.sc-field:not(.has-error)>.ferr{display:none}.sc-field.has-error>.ferr{display:flex}';
   document.head.appendChild(st);

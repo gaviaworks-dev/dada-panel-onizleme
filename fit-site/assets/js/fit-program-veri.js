@@ -232,7 +232,20 @@
     p.plan = function () { return plan(p); };
     KAT[p.slug] = p;
   });
+  /* Ekipman: hareketlerin ekipmanı egzersiz kütüphanesi kartlarıyla aynıdır; adlar canlıdaki 17 kalemlik listedir.
+     Kütüphanede kaydı olmayan hareketin (yürüyüş, esneme…) ekipmanı bilinmez, sayılmaz. */
+  var EKIPMAN = { ekipmansiz: 'Ekipmansız', dambil: 'Dambıl', halter: 'Halter', kettlebell: 'Kettlebell', direncbandi: 'Direnç bandı', kablo: 'Kablo', sabitmakine: 'Sabit makine', askibandi: 'Askı bandı', sagliktopu: 'Sağlık topu', pilatestopu: 'Pilates topu', step: 'Step', bench: 'Bench', barfiksbari: 'Barfiks barı', atlamaipi: 'Atlama ipi', foamroller: 'Foam roller', evesyasi: 'Ev eşyası', mat: 'Mat' };
+  var HAREKET_EKIPMAN = { 'goblet-squat': 'dambil', 'hava-squat': 'ekipmansiz', 'plank': 'ekipmansiz', 'burpee': 'ekipmansiz', 'dambil-kurek': 'dambil', 'dag-tirmanisi': 'ekipmansiz', 'barfiks': 'barfiksbari', 'sinav': 'ekipmansiz', 'hamle': 'ekipmansiz', 'dambil-gogus-press': 'dambil', 'dambil-omuz-press': 'dambil', 'yan-plank': 'ekipmansiz', 'sehpa-dips': 'ekipmansiz', 'dambil-biceps': 'dambil', 'dead-bug': 'ekipmansiz', 'bulgar-split-squat': 'ekipmansiz', 'kettlebell-swing': 'kettlebell', 'dambil-romanya': 'dambil', 'ters-sinav': 'ekipmansiz', 'bant-cekme': 'direncbandi', 'superman': 'ekipmansiz', 'kopru': 'ekipmansiz', 'tek-bacak-kopru': 'ekipmansiz', 'bant-yana-acma': 'direncbandi', 'yuzucu': 'ekipmansiz' };
+  function ekipman(p) {   /* → {kodlar, etiket}; etiket kuralı canlıdakiyle aynı: temel + en çok iki ek, 20 karakter */
+    var temel = ''; Object.keys(EKIPMAN).forEach(function (k) { if (EKIPMAN[k] === p.ekipman) temel = k; });
+    var say = {}; p.sablon.forEach(function (s) { s.ex.forEach(function (e) { var k = HAREKET_EKIPMAN[e[0]]; if (k && k !== 'ekipmansiz' && k !== temel) say[k] = (say[k] || 0) + 1; }); });
+    var ek = Object.keys(say).sort(function (a, b) { return say[b] - say[a]; }), bos = !temel || temel === 'ekipmansiz', ad = ek.map(function (k) { return EKIPMAN[k]; });
+    var kodlar = (bos ? [] : [temel]).concat(ek); if (!kodlar.length) kodlar = ['ekipmansiz'];
+    var t = p.ekipman; if (temel && ek.length) { var on = bos ? 'Az ekipman: ' : EKIPMAN[temel] + ' + '; t = on + ad.join(', '); if (ek.length > 2 || t.length > 20) t = bos ? 'Az ekipman' : on + ek.length + ' ekipman'; }
+    return { kodlar: kodlar, etiket: t };
+  }
+  P.forEach(function (p) { p.ekipmanlar = ekipman(p); });
   /* eski bağlantılar: ad → slug (listede kart adı ile açılan program uyuşsun diye) */
   var AD = {}; P.forEach(function (p) { AD[p.ad.toLocaleLowerCase('tr')] = p.slug; });
-  window.FIT_PROGRAMLAR = { liste: P, bul: function (s) { return KAT[s] || null; }, adla: function (a) { return KAT[AD[String(a || '').toLocaleLowerCase('tr').replace(/&amp;|&/g, 've').replace(/\s+/g, ' ').trim()]] || null; }, EGZ: EGZ };
+  window.FIT_PROGRAMLAR = { liste: P, bul: function (s) { return KAT[s] || null; }, adla: function (a) { return KAT[AD[String(a || '').toLocaleLowerCase('tr').replace(/&amp;|&/g, 've').replace(/\s+/g, ' ').trim()]] || null; }, EGZ: EGZ, EKIPMAN: EKIPMAN };
 })();

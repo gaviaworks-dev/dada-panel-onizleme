@@ -320,6 +320,32 @@ window.PANEL = {
     "kat-ed"
    ]
   },
+  "tarif.tercih-sihirbazi": {
+   "baslik": "Tercih Sihirbazı Adımı",
+   "ikon": "fa-wand-magic-sparkles",
+   "modul_ad": "Tarif Merkezi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
+  "tarif.ne-pisirsem-adim": {
+   "baslik": "Tarif Ara Adımı",
+   "ikon": "fa-wand-magic-sparkles",
+   "modul_ad": "Tarif Merkezi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
   "tarif.yemek-modu-eksen": {
    "baslik": "Eşleşme Ekseni",
    "ikon": "fa-sliders",
@@ -2042,6 +2068,28 @@ window.PANEL = {
   "site.menu": {
    "baslik": "Menü ve Navigasyon",
    "ikon": "fa-bars-staggered",
+   "modul_ad": "Site Yönetimi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "site.capraz-kartlar": {
+   "baslik": "Çapraz Marka Kartları",
+   "ikon": "fa-shuffle",
+   "modul_ad": "Site Yönetimi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "site.capraz-kart": {
+   "baslik": "Çapraz Marka Kartı",
+   "ikon": "fa-shuffle",
    "modul_ad": "Site Yönetimi",
    "hazir": true,
    "acik": true,

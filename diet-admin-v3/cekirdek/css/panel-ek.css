@@ -239,3 +239,41 @@ header+.dd-izin-satir{border-top:0}
   .sa-form-panel .ptable-wrap:not([data-liste] .ptable-wrap) .ptable :is(th,td).kb-ana{min-width:0;width:auto;max-width:none}
   .sa-form-panel .ptable-wrap:not([data-liste] .ptable-wrap) .ptable td.kb-ana :is(.rcp-name,.rcp-by){white-space:normal}
 }
+
+/* Ana Sayfa Sırası: liste boşken tek satır açıklama */
+.dd-sira-bos{display:none;margin:0 0 12px}
+.kb-madde:not(:has(.km-satir)) + .dd-sira-bos{display:block}
+
+/* Adım formları: adım listesi, blok ikonu, eşleşme durumu */
+.dd-adimlar{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.dd-adimlar a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:var(--radius-md);color:var(--slate);text-decoration:none;font-size:var(--fs-13-5)}
+.dd-adimlar a>span{flex:none;min-width:26px;height:26px;display:grid;place-items:center;border-radius:var(--r-etk);background:var(--bg);color:var(--slate-2);font-size:var(--fs-12);font-weight:var(--fw-kalin)}
+.dd-adimlar a>b{font-weight:inherit;min-width:0;overflow-wrap:anywhere}
+.dd-adimlar a:hover{background:var(--bg)}
+.dd-adimlar a[aria-current]{background:rgba(var(--acc-rgb),.08);font-weight:var(--fw-kalin);color:var(--acc-ink)}
+.dd-adimlar a[aria-current]>span{background:rgba(var(--acc-rgb),.14);color:var(--acc-ink)}
+.dd-blok-ikon{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:var(--r-etk);background:var(--bg);color:var(--acc-ink);font-size:14px}
+.dd-af-secenekler{margin-top:18px}
+.dd-af-secenekler>.flabel{display:block;margin-bottom:10px}
+.dd-af-durum{display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 14px;border-radius:var(--radius-md);background:var(--bg);color:var(--slate-2);font-size:var(--fs-13)}
+.dd-af-durum[hidden]{display:none}
+.dd-af-durum i{flex:none;color:var(--acc-ink)}
+[data-af-kural].is-pasif{opacity:.5}
+.form-sec>.kb-degerler+.form-grid,.kbl-govde>.form-grid+.kb-degerler{margin-top:16px}
+.af-hatali>.ferr,.af-hatali>.kbl-govde>.ferr{display:flex;margin-top:8px}
+.af-hatali.dd-af-durum,.af-hatali .dd-af-durum{color:var(--danger)}
+.af-hatali.dd-af-durum i,.af-hatali .dd-af-durum i{color:var(--danger)}
+.kb-blok.af-hatali{border-color:var(--danger)}
+.dd-af-alt{margin-bottom:16px}
+.dd-af-ust{margin-top:16px}
+
+/* Rezervasyon takvimi: üst süzgeç satırı soldan başlar; göz ve kalem sütunu (revizyon 36, 54e ve 60) */
+.pnl-main>.filter-bar.kb-arac:has(+.rk-lejant){justify-content:flex-start;height:auto;min-height:0}
+.pnl-main>.filter-bar.kb-arac:has(+.rk-lejant)>.kb-arac-sol{display:none}
+.pnl-main>.filter-bar.kb-arac:has(+.rk-lejant)>.kb-arac-sag{margin-left:0;justify-content:flex-start;flex-wrap:wrap}
+.pnl-card.rk-takvim.rk-takvim .ptable :is(th,td).rk-tk-eylem{display:table-cell;box-shadow:none;width:92px!important;padding:8px 14px 8px 8px}
+.pnl-card.rk-takvim.rk-takvim .ptable td.rk-tk-eylem>.row-acts{display:flex;gap:6px;justify-content:flex-end;padding:0;overflow:visible}
+.rk-alt-bas{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 12px}
+.rk-alt-bas h2{margin:0;font-size:var(--fs-16);font-weight:var(--fw-kalin)}
+@media(max-width:760px){.pnl-card.rk-takvim.rk-takvim .ptable :is(th,td).rk-tk-eylem{width:56px!important;padding:8px 8px 8px 4px}.pnl-card.rk-takvim.rk-takvim .ptable td.rk-tk-eylem>.row-acts{flex-direction:column;align-items:center}}
+/* rk-takvim son */

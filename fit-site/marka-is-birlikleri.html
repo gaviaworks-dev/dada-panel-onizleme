@@ -2048,7 +2048,7 @@
                                 <div class="fk-field" data-vt-alan-kutusu="eposta"><label class="fk-label" for="vtEposta">İş e-postası<span class="req" aria-hidden="true">*</span></label><input id="vtEposta" name="eposta" type="email" class="fk-input" placeholder="ad@marka.com" maxlength="190" required aria-required="true" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" value="" aria-describedby="vtEpostaHata vtEpostaOneri"  data-vt-eposta-gorunen><input type="hidden" id="vtEpostaTam" data-vt-eposta data-vt-eposta-alanlari="[&quot;gmail.com&quot;,&quot;hotmail.com&quot;,&quot;hotmail.com.tr&quot;,&quot;outlook.com&quot;,&quot;outlook.com.tr&quot;,&quot;live.com&quot;,&quot;msn.com&quot;,&quot;yahoo.com&quot;,&quot;yahoo.com.tr&quot;,&quot;ymail.com&quot;,&quot;icloud.com&quot;,&quot;me.com&quot;,&quot;yandex.com&quot;,&quot;yandex.com.tr&quot;,&quot;mynet.com&quot;,&quot;windowslive.com&quot;,&quot;proton.me&quot;,&quot;protonmail.com&quot;,&quot;aol.com&quot;,&quot;mail.com&quot;,&quot;gmx.com&quot;,&quot;gmx.de&quot;,&quot;web.de&quot;]" data-vt-hata-bos="E-posta adresini yaz." data-vt-hata-bicim="Geçerli bir e-posta adresi yaz (ör. ad@marka.com)."><span class="fk-err" id="vtEpostaHata" data-vt-hata="eposta"  hidden >Geçerli bir e-posta adresi yaz (ör. ad@marka.com).</span><span class="fk-help vt-oneri" id="vtEpostaOneri" data-vt-eposta-oneri aria-live="polite" hidden><span data-vt-eposta-oneri-metin></span> <button type="button" class="vt-oneri-btn" data-vt-eposta-duzelt>Düzelt</button></span></div>
             </div>
             <div class="fk-grid c2 vt-ff">
-                                <div class="fk-field"><label class="fk-label" for="vtTelefon">Telefon <span class="vt-istege">(isteğe bağlı)</span></label><input id="vtTelefon" name="telefon" type="tel" class="fk-input" inputmode="tel" autocomplete="tel-national" placeholder="5__ ___ __ __" maxlength="24" value=""  data-tel-mask="" data-vt-telefon></div>
+                                <div class="fk-field"><label class="fk-label" for="vtTelefon">Telefon <span class="vt-istege">(isteğe bağlı)</span></label><div class="fk-tel" data-cc-kok><button class="fk-cc" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="fk-cc-flag"></span><span class="fk-cc-dial"></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><input id="vtTelefon" name="telefon" type="tel" class="fk-input" inputmode="tel" autocomplete="tel-national" placeholder="5__ ___ __ __" maxlength="24" value="" aria-describedby="vtTelefonHata" data-vt-telefon><input type="hidden" name="telefon_ulke" value="TR" data-vt-telefon-ulke><div class="fk-cc-pop" role="dialog" aria-label="Ülke kodu seç" hidden><div class="fk-cc-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="text" placeholder="Ülke ara" aria-label="Ülke ara" autocomplete="off"></div><ul class="fk-cc-list" role="listbox" tabindex="-1" aria-label="Ülkeler"></ul><p class="fk-cc-bos" hidden>Eşleşen ülke yok.</p></div></div><span class="fk-err" id="vtTelefonHata" data-vt-hata="telefon" hidden>Telefonu 5 ile başlayan 10 hane olarak yaz ya da boş bırak.</span></div>
                 <div class="fk-field"><label class="fk-label" for="vtSure">Süre</label><select id="vtSure" name="sure" class="fk-select" data-vt-sure-sec><option value="6" selected>6 ay</option><option value="12" >12 ay</option></select></div>
             </div>
             <div class="fk-grid c2 vt-ff">
@@ -2082,7 +2082,7 @@
     <p>Ekibimiz inceleyip <b data-vt-on-eposta></b> adresine dönüş yapacak.</p>
   </div>
   <dl class="vt-tesekkur-ozet"></dl>
-  <p class="fk-help">Burası önizleme sitesi: istek kaydedilmedi. Gerçek teklif için canlı sayfayı kullan.</p>
+  <p class="fk-help">Burası önizleme sitesi: isteğin gönderilmedi. Gerçek teklif için canlı sayfayı kullan.</p>
   <a class="btn btn-ghost vt-tesekkur-yeni" href="marka-is-birlikleri.html?yeni=1#teklif" data-vt-yeni-teklif><i class="fa-solid fa-rotate-right" aria-hidden="true"></i>Yeni teklif iste</a>
 </div></template>
 
@@ -2092,6 +2092,8 @@
 <script src="assets/js/fit-shell.js"></script>
 <script src="assets/js/fit-ortak.js"></script>
 <script src="assets/js/fit-mesaj.js"></script>
+<script src="assets/js/fit-ulke.js"></script>
+<script>FIT_ULKE.kur();</script>
 <script src="assets/js/marka-is-birlikleri.js"></script>
 <script src="assets/js/marka-is-birlikleri-onizleme.js"></script>
 </body>

@@ -82,3 +82,94 @@ tr:is([data-durum=onaylandi],[data-durum=reddedildi],[data-durum=yayinda],[data-
 .fit-kayit .kb-degerler{margin:0}
 .fit-kayit>.kb-degerler:first-child{grid-template-columns:1fr}
 .fit-kayit [data-alan=mesaj]{white-space:pre-line;font-weight:400}
+/* Hareket Merkezi (Revizyon 36; davranışlar: cekirdek/js/hareket-ek.js) */
+.hr-tur.is-bolmeli::before{background:var(--acc);border-color:var(--acc)}
+.hr-tur.is-bolmeli>label:has(input:checked){color:#fff;font-weight:var(--fw-kalin)}
+.hr-sure{display:flex;align-items:center;min-height:40px;font-size:var(--fs-13-5);color:var(--slate-2)}
+.hr-sure.is-uyari{min-height:0;margin-bottom:6px;color:var(--warn)}
+.hr-gizli-cerceve{position:fixed;left:-9999px;width:200px;height:200px;border:0;visibility:hidden}
+.hr-bant{display:flex;flex-wrap:wrap;gap:8px}
+.hr-bant .kb-secenek{white-space:nowrap}
+.hr-bant-ek{display:flex;align-items:center;gap:8px;font-size:var(--fs-13);color:var(--muted)}
+.hr-bant-ek .finput{width:84px}
+.hr-bant-hata{display:none}.hr-bant-hata.is-acik{display:flex}
+textarea.ftext.hr-oto{min-height:44px;height:44px;resize:vertical;overflow:hidden;line-height:1.5;padding-block:10px}
+/* anatomi haritası: görsel eşleme */
+.hr-uyari{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:12px 16px;border:1px solid var(--warn);border-radius:14px;background:var(--warn-tint);font-size:var(--fs-13-5)}
+.hr-uyari[hidden],.hr-sec[hidden],.hr-iki[hidden]{display:none}
+.hr-uyari>i{color:var(--warn)}.hr-uyari b{flex:1;font-weight:var(--fw-yari)}
+.hr-say{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:8px;padding:0 5px;border-radius:6px;background:var(--warn);color:#fff;font-size:var(--fs-11)}.hr-say[hidden]{display:none}
+.hr-ust{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.hr-seg{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.hr-seg button{min-width:76px;min-height:36px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--slate-2);font:inherit;font-size:var(--fs-13);font-weight:var(--fw-yari);cursor:pointer}
+.hr-seg button.is-on{background:var(--acc);color:#fff}
+.hr-lejant{display:flex;gap:16px;margin-left:auto;font-size:var(--fs-12-5);color:var(--slate-2)}
+.hr-lejant span{display:flex;align-items:center;gap:6px}
+:is(.hr-lejant,.hr-liste) i{flex:none;width:14px;height:14px;border:1.5px solid var(--acc);border-radius:4px;background:rgba(var(--acc-rgb),.32)}
+:is(.hr-lejant,.hr-liste) .is-bagsiz i,.hr-lejant i.is-bagsiz{border:1.5px dashed var(--warn);background:var(--warn-tint)}
+.hr-lejant i.is-secili{background:var(--acc)}
+.hr-alan{display:grid;grid-template-columns:minmax(280px,460px) minmax(0,1fr);gap:28px;padding:20px;align-items:start}
+.hr-sahne{border-radius:14px;background:var(--bg)}
+.hr-svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.hr-alan>.hr-sahne{position:sticky;top:84px;padding:12px}
+.hr-alan>.hr-sahne .hr-svg{max-height:calc(100dvh - 190px)}
+.hr-bolge{fill:transparent;stroke:transparent;stroke-width:1.5px;vector-effect:non-scaling-stroke;cursor:pointer;outline:none;transition:fill .14s}
+.hr-bolge:is(.is-bagli){fill:rgba(var(--acc-rgb),.32);stroke:rgba(var(--acc-rgb),.75)}
+.hr-bolge.is-bagsiz{fill:color-mix(in srgb,var(--warn) 42%,transparent);stroke:var(--warn);stroke-dasharray:4 3}
+.hr-bolge.is-baska{fill:rgba(var(--acc-rgb),.07);stroke:rgba(var(--acc-rgb),.35)}
+.hr-bolge.is-bu{fill:rgba(var(--acc-rgb),.8);stroke:var(--acc)}
+@media(hover:hover){.hr-bolge:hover{fill:rgba(var(--acc-rgb),.55)}.hr-bolge.is-bagsiz:hover{fill:color-mix(in srgb,var(--warn) 65%,transparent)}}
+.hr-bolge.is-secili{fill:rgba(var(--acc-rgb),.85);stroke:var(--ink);stroke-width:2px;stroke-dasharray:none}
+.hr-bolge.is-secili.is-bagsiz{fill:color-mix(in srgb,var(--warn) 85%,transparent)}
+.hr-bolge:focus-visible{stroke:var(--ink);stroke-width:3px;stroke-dasharray:none}
+.hr-sec{padding:18px;border:1px solid var(--line);border-radius:14px;margin-bottom:20px;scroll-margin:84px}
+.hr-sec h3{margin:0;font-size:var(--fs-18,18px);font-weight:var(--fw-kalin)}
+.hr-yer{margin:2px 0 14px;color:var(--muted);font-size:var(--fs-13)}
+.hr-cumle{margin:0 0 8px;font-size:var(--fs-13-5)}
+.hr-sec .kb-secim,.hr-sec .kb-secim-btn{width:100%}.hr-sec .kb-secim-btn .ks-deger{max-width:none;flex:1;text-align:left}
+.hr-not{margin:8px 0 0;font-size:var(--fs-13);color:var(--slate-2)}.hr-not.is-uyari,.hr-mini-durum.is-uyari{color:var(--warn);font-weight:var(--fw-yari)}
+.hr-iki{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;font-size:var(--fs-13);cursor:pointer}.hr-iki input{width:16px;height:16px;margin:0;accent-color:var(--acc)}
+.hr-eylem{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.hr-eylem:not(:has(>:not([hidden]))){display:none}
+.hr-ipucu{margin:0 0 14px;color:var(--muted);font-size:var(--fs-13-5)}
+.hr-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 12px}
+.hr-liste button{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:6px 10px;border:1px solid transparent;border-radius:10px;background:none;font:inherit;font-size:var(--fs-13);text-align:left;color:var(--ink);cursor:pointer}
+.hr-liste button:hover{background:var(--bg)}
+.hr-liste button.is-secili{border-color:var(--acc);background:rgba(var(--acc-rgb),.08)}
+.hr-liste b{display:block;font-weight:var(--fw-yari)}.hr-liste small{display:block;color:var(--muted);font-size:var(--fs-12)}.hr-liste .is-bagsiz small{color:var(--warn)}
+@media(max-width:1100px){.hr-alan{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}}
+@media(max-width:760px){.hr-ust{padding:14px}.hr-seg{flex:1}.hr-seg button{flex:1;min-width:0;min-height:44px}.hr-lejant{width:100%;margin:0}.hr-alan{grid-template-columns:minmax(0,1fr);padding:14px}.hr-alan>.hr-sahne{position:static}.hr-alan>.hr-sahne .hr-svg{max-height:68dvh}.hr-liste button{min-height:44px}.hr-uyari{flex-wrap:wrap}.hr-uyari b{flex:1 1 70%}}
+/* kas formundaki mini harita */
+.hr-mini-harita{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px}
+.hr-iki-harita{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hr-iki-harita figure{margin:0}.hr-iki-harita figcaption{margin-top:6px;text-align:center;font-size:var(--fs-12-5);color:var(--muted)}
+.hr-mini-durum{margin:0 0 10px;font-size:var(--fs-13-5)}
+.hr-mini-cip{display:grid;gap:6px;margin-bottom:10px}
+.hr-mini-cip span{padding:8px 12px;border-radius:10px;background:rgba(var(--acc-rgb),.1);font-size:var(--fs-12-5);color:var(--slate-2)}.hr-mini-cip b{display:block;font-size:var(--fs-13-5);color:var(--ink)}
+.hr-mini-yan .btn{margin-top:12px}
+@media(max-width:640px){.hr-mini-harita{grid-template-columns:minmax(0,1fr)}}
+/* Rehber Ana Sayfası */
+.hr-kart-anahtar{display:flex;align-items:center;gap:14px;margin-left:auto}
+.kb-blok.is-gizli-kart .kbl-yazi,.kb-blok.is-gizli-kart .rcp-thumb{opacity:.55}
+.hr-kart-rozet[hidden]{display:none}
+.hr-onizle{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.hr-onizle article{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.hr-k-gorsel{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:rgba(var(--acc-rgb),.1);color:var(--acc);font-size:26px}
+.hr-k-gorsel img{width:100%;height:100%;object-fit:cover}
+.hr-k-gorsel span{position:absolute;left:10px;top:10px;padding:4px 8px;border-radius:6px;background:var(--paper);color:var(--ink);font-size:var(--fs-12);font-weight:var(--fw-yari)}
+.hr-onizle h3{margin:14px 14px 6px;font-size:var(--fs-14);font-weight:var(--fw-kalin)}
+.hr-onizle p{margin:0 14px 12px;font-size:var(--fs-13);line-height:1.5;color:var(--slate-2)}
+.hr-onizle small{margin:auto 14px 14px;color:var(--muted);font-size:var(--fs-12)}
+/* Taksonomi */
+.hr-tak-not{margin:0;padding:10px 16px;font-size:var(--fs-13);color:var(--muted)}.hr-tak-not[hidden]{display:none}
+[data-liste].is-sirasiz tbody .kb-tutamac{display:none}
+
+/* Rezervasyon takvimi: üst süzgeç satırı soldan başlar; göz ve kalem sütunu (revizyon 36, 54e ve 60) */
+.pnl-main>.filter-bar.kb-arac:has(+.rk-lejant){justify-content:flex-start;height:auto;min-height:0}
+.pnl-main>.filter-bar.kb-arac:has(+.rk-lejant)>.kb-arac-sol{display:none}
+.pnl-main>.filter-bar.kb-arac:has(+.rk-lejant)>.kb-arac-sag{margin-left:0;justify-content:flex-start;flex-wrap:wrap}
+.pnl-card.rk-takvim.rk-takvim .ptable :is(th,td).rk-tk-eylem{display:table-cell;box-shadow:none;width:92px!important;padding:8px 14px 8px 8px}
+.pnl-card.rk-takvim.rk-takvim .ptable td.rk-tk-eylem>.row-acts{display:flex;gap:6px;justify-content:flex-end;padding:0;overflow:visible}
+.rk-alt-bas{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 12px}
+.rk-alt-bas h2{margin:0;font-size:var(--fs-16);font-weight:var(--fw-kalin)}
+@media(max-width:760px){.pnl-card.rk-takvim.rk-takvim .ptable :is(th,td).rk-tk-eylem{width:56px!important;padding:8px 8px 8px 4px}.pnl-card.rk-takvim.rk-takvim .ptable td.rk-tk-eylem>.row-acts{flex-direction:column;align-items:center}}
+/* rk-takvim son */

@@ -2165,6 +2165,28 @@ window.PANEL = {
     "gyy"
    ]
   },
+  "site.capraz-kartlar": {
+   "baslik": "Çapraz Marka Kartları",
+   "ikon": "fa-shuffle",
+   "modul_ad": "Site Yönetimi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "site.capraz-kart": {
+   "baslik": "Çapraz Marka Kartı",
+   "ikon": "fa-shuffle",
+   "modul_ad": "Site Yönetimi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
   "site.sss": {
    "baslik": "Sıkça Sorulan Sorular",
    "ikon": "fa-circle-question",

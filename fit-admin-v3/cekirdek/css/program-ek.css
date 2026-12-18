@@ -1,0 +1,44 @@
+/* Fit Admin · program, rozet ve kademe ekranlarının ekleri */
+/* süre satırı: dört alan, hiçbiri ötekinin üstüne binmez */
+.pe-sure{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px;align-items:start}
+.pe-sure>.frow{margin:0;min-width:0}
+.pe-toplam{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--bg);color:var(--slate);font-size:var(--fs-15);font-weight:var(--fw-kalin);font-variant-numeric:tabular-nums}
+@media(max-width:900px){.pe-sure{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* hafta seçici ve haftanın başlığı */
+.pe-hafta{margin-bottom:12px}
+.pe-sekmeler{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.pe-sekme{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.pe-sekme b{font-size:var(--fs-13);font-weight:var(--fw-kalin)}
+.pe-sekme small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:var(--fs-12)}
+.pe-sekme:hover{border-color:var(--acc)}
+.pe-sekme:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pe-sekme.is-on{border-color:var(--acc);background:rgba(var(--acc-rgb),.12)}
+.pe-sekme.is-disi{border-style:dashed}
+.pe-hafta-bas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.pe-hafta-ad{flex:1 1 150px;min-width:0}
+.pe-hafta-ad b{display:block;font-size:var(--fs-15);font-weight:var(--fw-kalin);color:var(--ink)}
+.pe-hafta-ad span{color:var(--muted);font-size:var(--fs-12)}
+.pe-hafta-evre{display:flex;align-items:center;gap:10px;flex:0 1 240px;min-width:0}
+.pe-hafta-evre .flabel{margin:0;font-size:var(--fs-13);font-weight:var(--fw-kalin);color:var(--slate)}
+.pe-evre.frow{flex:1 1 auto;min-width:0;margin:0}
+.pe-evre .kb-secim,.pe-evre .kb-secim-btn{width:100%}
+@media(max-width:640px){.pe-sekmeler{gap:6px}.pe-sekme{padding:8px 6px 8px 8px}.pe-hafta-evre{flex:1 1 100%}.pe-hafta-bas>.btn{flex:1 1 100%;justify-content:center}}
+/* egzersiz satırı: sitedeki rozetin önizlemesi */
+.pe-ipucu{margin:-4px 0 10px}
+.pe-onizle{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;color:var(--muted);font-size:var(--fs-12)}
+.pe-rozet{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:6px;background:var(--bg);color:var(--slate);font-weight:var(--fw-kalin);font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+  .kb-sat-ust.is-serbest:has(>.pe-onizle)>.kb-sbt{flex:1 1 64px}
+  .kb-sat-ust.is-serbest:has(>.pe-onizle)>.kb-sbt:nth-child(2){flex:1 1 calc(100% - 90px)}
+  .kb-sat-ust.is-serbest:has(>.pe-onizle)>.kb-sbt:nth-child(5){flex:1 1 92px}
+  .kb-sat-ust.is-serbest:has(>.pe-onizle){align-items:flex-end}
+  .kb-sat-ust.is-serbest:has(>.pe-onizle)>.kb-sbt:nth-child(n+3)::before{display:block;margin-bottom:4px;color:var(--muted);font-size:var(--fs-11-5);font-weight:var(--fw-kalin)}
+  .kb-sat-ust.is-serbest:has(>.pe-onizle)>.kb-sbt:nth-child(3)::before{content:"Set"}
+  .kb-sat-ust.is-serbest:has(>.pe-onizle)>.kb-sbt:nth-child(4)::before{content:"Tekrar / süre"}
+  .kb-sat-ust.is-serbest:has(>.pe-onizle)>.kb-sbt:nth-child(5)::before{content:"Birim"}
+  .kb-sat-ust.is-serbest:has(>.pe-onizle)>.kb-sbt:nth-child(6)::before{content:"Dinlenme (sn)"}
+  .kb-sat-ust.is-serbest>.pe-onizle{flex:1 1 100%;order:9}
+}
+/* kademe penceresi: koşul cümlesi */
+.pe-kosul{display:flex;gap:10px;align-items:flex-start;margin:0 0 18px;padding:12px 14px;border-radius:10px;background:rgba(var(--acc-rgb),.08);color:var(--ink);font-size:var(--fs-13);line-height:1.5}
+.pe-kosul>i{margin-top:3px;color:var(--acc)}

@@ -50,13 +50,20 @@
       <span class="cur">Antrenman</span>
     </nav>
     <span class="eyebrow"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i> Antrenman ekranı</span>
-    <h1>Goblet Squat</h1>
-    <p class="lib-sub">Hareket, set girişi ve dinlenme tek ekranda. Giriş alanı hareket tipine göre değişir.</p>
+    <h1 id="antBaslik">Antrenman</h1>
+    <p class="lib-sub" id="antAlt">Setini bitir, dinlenme kendiliğinden başlasın; sonunda özetini gör.</p>
     
   </div>
 </section>
 
-<section class="sec sec-fit " style="background:var(--bg-white)" data-durum-kap>
+<!-- GERÇEK EKRAN: kayıt bu tarayıcıda (assets/js/fit-antrenman.js). Aşağıdaki bölümler tasarım durumlarıdır; ?durum=… ya da ?inceleme=1 ile açılır. -->
+<section class="sec sec-fit" style="background:var(--bg-white)" id="antCanliBolum"><div class="wrap">
+  <p class="sr-only" id="antDuyuru" role="status" aria-live="polite"></p>
+  <div id="antCanli" hidden></div>
+  <div class="hr-note" style="margin-top:var(--bosluk-20)"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i><p>Ağrı, baş dönmesi ya da nefes darlığı hissedersen dur. Bu içerik kişisel tıbbi tavsiye değildir. <a href="saglik-bilgilendirme-v1.html">Sağlık Bilgilendirme</a></p></div>
+</div></section>
+
+<section class="sec sec-fit " style="background:var(--bg-white)" data-durum-kap data-goster-on="hareket dinlenme degistir yarim agirlik tekrar sure mesafe">
   <div class="wrap">
     
     <div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Durum</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="hareket" aria-selected="true">Hareket sırasında</button><button class="fit-tab" type="button" role="tab" data-durum="dinlenme" aria-selected="false">Dinlenme</button><button class="fit-tab" type="button" role="tab" data-durum="degistir" aria-selected="false">Hareket değiştir paneli</button><button class="fit-tab" type="button" role="tab" data-durum="yarim" aria-selected="false">Yarım kalan oturuma dönüş</button></div></div><div class="kutu"><div class="kutu-bas"><h3>Hareket 3/6 · Goblet Squat</h3><span class="sira"><span class="fp-badge ok"><i class="fa-regular fa-clock" aria-hidden="true"></i> 12:40</span><label class="anahtar"><input type="checkbox" checked> Sesli yönlendirme</label></span></div><div class="olcer " role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Antrenman ilerlemesi" style="--o:50"><i></i></div><p class="kucuk">Yeni Başlayan 4 Hafta · Seans 5/12 <span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></p></div><div style="height:var(--bosluk-20)"></div><div class="iki-kolon esit" data-d="hareket">
@@ -125,6 +132,11 @@
 <script src="assets/js/fit-shell.js"></script>
 <script src="assets/js/fit-ortak.js"></script>
 <script src="assets/js/fit-mesaj.js"></script>
+<script src="assets/js/fit-program-veri.js"></script>
+<script src="assets/js/fit-plan-kayit.js"></script>
+<script src="assets/js/fit-antrenman.js"></script>
+<script>if(/[?&]durum=/.test(location.search)) document.getElementById('antCanliBolum').remove();</script>
+<script src="assets/js/fit-antrenman-ekrani.js"></script>
 
 </body>
 </html>

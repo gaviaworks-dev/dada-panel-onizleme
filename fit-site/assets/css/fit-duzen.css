@@ -801,4 +801,69 @@ body:not(.is-auth) .sl-katki{display:none !important}
 #challenge[data-gecis-bandi] .df-chal .ornek-veri+.ornek-veri,#challenge[data-gecis-bandi] .df-chal-side .ornek-veri{display:none}
 .sl-cubuk2 i{gap:3px}
 @media(max-width:640px){.sl-kart.s1{order:-1}.sl-ad small{display:none}.sl-g-liste li.ben .sl-ad{color:#e8833a}.sl-g-bas{flex-direction:column;gap:2px}}
-@media(max-width:400px){.ed-set-row .ed-rpe{padding:0 12px 0 0 !important;font-size:12.5px !important;background-position:right 2px center !important}}
+.ed-alan input::placeholder{text-align:center;color:var(--muted);opacity:.8}
+@media(max-width:400px){
+  .ed-set-row{grid-template-columns:22px minmax(0,1fr) minmax(0,1fr) 62px 44px 22px !important;gap:5px !important}
+  .ed-set-no{width:22px !important;height:22px !important}
+  .ed-set-row .ed-rpe{width:100% !important;min-width:0 !important;padding:0 2px !important;font-size:12.5px !important;background-image:none !important}
+}
+
+/* ---- 60. Challenge davet kartı: iki düğme alt alta, tam genişlik (Revizyon 36) ---- */
+.davet-eylem{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:var(--bosluk-16,16px)}
+.davet-eylem>.btn{width:100%;min-width:0;min-height:48px;justify-content:center;white-space:normal;text-align:center}
+
+/* ---- 61. Set takibi: zorluk ipucu, dinlenme kaynağı, Mentör düğmesi takibin üstüne binmez (Revizyon 36) ---- */
+.ed-ipucu{margin:10px 2px 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.ed-ipucu b{color:var(--slate)}
+.ed-rest-kaynak{display:block;margin-top:2px;font-size:11.5px;font-weight:500;color:var(--muted)}
+body.ed-calisiyor .mentor-fab{display:none}
+@media(max-width:1024px){body.ed-takipte .mentor-fab{display:none}}
+
+/* ---- 62. Antrenman ekranı ve özeti (Revizyon 36) ---- */
+.ant-ust{margin-bottom:20px}
+.ant-onay{margin-bottom:20px;border-color:var(--fit)}
+.ant-saat{font-variant-numeric:tabular-nums;flex:none}
+@media(min-width:1025px){.iki-kolon.ant-govde{display:grid !important;grid-template-columns:minmax(0,5fr) minmax(0,6fr) !important;gap:20px !important}}
+.ant-hareket .sira{flex-wrap:wrap !important}
+.ant-hareket p a{color:var(--fit-deep);font-weight:700}
+.ant-alan{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ant-alan.iki{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ant-alan .fk-field{margin:0;min-width:0}
+.ant-alan .fk-input,.ant-alan .fk-select{width:100%;min-width:0;font-size:16px;font-weight:700}
+.ant-mola{text-align:center}
+.ant-mola .adim-no{color:var(--koyu-aksan)}
+.ant-mola .sira{justify-content:center}
+.ant-mola .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.ant-tut{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--fit-tint)}
+.ant-tut b{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--slate)}
+.ant-orta{justify-content:center}
+.sayi-karo b small{font-size:.6em;font-weight:600;color:var(--muted)}
+.oz-hrk .son{max-width:38%;text-align:right}
+@media(max-width:1024px){.iki-kolon.ant-govde{display:flex !important;flex-direction:column-reverse;gap:20px}.iki-kolon.ant-govde>.yigin{width:100%}}
+@media(max-width:640px){
+  .ant-hareket .sira.ant-gez,.ant-mola .sira{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .ant-gez>.btn,.ant-mola .sira>.btn{width:100% !important}
+  .ant-gez>.btn:last-child,.ant-mola .sira>.btn:last-child{grid-column:1/-1}
+  .ant-alan{gap:8px}
+}
+.ant-ust .kutu-bas{flex-wrap:nowrap !important}
+.ant-ust .kutu-bas h3{min-width:0}
+.ant-govde .satir{flex-wrap:nowrap !important}
+.ant-govde .satir .son{width:auto !important;margin:0 !important}
+.ant-govde .satir .son .btn{width:auto !important;min-height:44px;padding:0 14px !important}
+/* Programı olmayan süzgeç seçeneği */
+.df-fchip.bos{opacity:.5;cursor:not-allowed}
+.df-fchip.bos small{margin-left:auto;font-size:12px;font-weight:500}
+.ff-pop .df-fchip.bos::after{display:none}
+/* Dar ekranda süzgeç çekmecesi alt menünün üstünde açılır ("Sonuçları gör" görünür kalır); seçenekler site yazısıyla */
+.df-fchip{font-family:inherit}
+.ff-pop .df-fchip i{width:20px;text-align:center}
+@media(max-width:1024px){
+  :is(.fit-seam,.lib-body):has(.ff-sheet.open){z-index:96 !important}
+  /* dinlenme sayacı setlerin üstünde sabit kalır, kaydırınca kaybolmaz */
+  .ed-track{overflow:clip !important}
+  .ed-rest{position:sticky;top:62px;z-index:3}
+}
+/* Program ayrıntısı: dar ekranda hafta sekmeleri kendi içinde kayar, başlık ekrana sığar */
+#hafta-plani .sec-head>*{min-width:0;max-width:100%}
+@media(max-width:900px){#hafta-plani .sec-head{display:block}#hafta-plani .pd-wtabs{margin-top:16px}}

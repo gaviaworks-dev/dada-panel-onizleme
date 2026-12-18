@@ -352,7 +352,7 @@
         ALAN_ADLARI.forEach(function (a) { var u = uzaklik(p[1], a); if (u <= (a.length <= 8 ? 1 : 2) && u < az) { iyi = a; az = u; } });
         return iyi ? p[0] + '@' + iyi : null;
     }
-    var ZORUNLU = { ad: '#vtAd', soyad: '#vtSoyad', marka: '#vtMarka', kvkk: '#vtKvkk' };
+    var ZORUNLU = { ad: '#vtAd', soyad: '#vtSoyad', marka: '#vtMarka', telefon: '#vtTelefon', kvkk: '#vtKvkk' };
     function hataYaz(ad, var_, metin) {
         var g = ad === 'eposta' ? epGorunen : $(ZORUNLU[ad], teklif), h = $('[data-vt-hata="' + ad + '"]', teklif);
         if (g) { if (var_) g.setAttribute('aria-invalid', 'true'); else g.removeAttribute('aria-invalid'); }
@@ -370,6 +370,12 @@
         oneriYaz(hata || !v ? null : epostaOneri(v));
         return hata;
     }
+    /* Telefon isteğe bağlı; yazıldıysa Türkiye'de 5 ile başlayan 10 hane, öbür ülkelerde 6–14 hane */
+    function telefonHatasi(g) {
+        var r = g.value.replace(/\D/g, ''), u = $('[data-vt-telefon-ulke]', teklif); if (!r) return null;
+        if (!u || u.value === 'TR') return /^5\d{9}$/.test(r) ? null : 'Telefonu 5 ile başlayan 10 hane olarak yaz ya da boş bırak.';
+        return r.length >= 6 && r.length <= 14 ? null : 'Telefonu 6–14 hane olarak yaz ya da boş bırak.';
+    }
     function denetle() {
         var ilk = null;
         ['ad', 'soyad', 'marka'].forEach(function (ad) {
@@ -377,6 +383,8 @@
             hataYaz(ad, bos); if (bos && !ilk) ilk = g;
         });
         if (epostaDenetle(true) && !ilk) ilk = epGorunen;
+        var tel = $(ZORUNLU.telefon, teklif), telHata = telefonHatasi(tel);
+        hataYaz('telefon', !!telHata, telHata); if (telHata && !ilk) ilk = tel;
         var onay = $(ZORUNLU.kvkk, teklif), onaysiz = !onay.checked;
         hataYaz('kvkk', onaysiz); if (onaysiz && !ilk) ilk = onay;
         if (ilk) ilk.focus();

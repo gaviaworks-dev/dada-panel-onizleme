@@ -8,7 +8,7 @@
   'use strict';
   var K = 'dm_fit_demo_v1', LS;
   try { LS = window.localStorage; LS.getItem(K); } catch (e) { return; }
-  var q = location.search, SIL = ['dm_fit', 'dm_fit_challenge_v1', 'dm_fit_su_v1', 'dm_fit_kayit_v1', 'dm_fit_test_v1', 'dm_fit_rozet_v1', 'dm_fit_planlar_v1'];
+  var q = location.search, SIL = ['dm_fit', 'dm_fit_challenge_v1', 'dm_fit_su_v1', 'dm_fit_kayit_v1', 'dm_fit_test_v1', 'dm_fit_rozet_v1', 'dm_fit_planlar_v1', 'dm_fit_seans_v1'];
   if (/[?&]demo=0/.test(q)) { if (LS.getItem(K) === '1') SIL.forEach(function (a) { LS.removeItem(a); }); LS.setItem(K, '0'); return; }
   if (/[?&]demo=1/.test(q)) { SIL.forEach(function (a) { LS.removeItem(a); }); LS.removeItem(K); }
   if (LS.getItem(K)) return;
@@ -27,7 +27,7 @@
     if (!s0.bugun) s0.bugun = { tarih: null, dk: 0, kcal: 0, tamam: false, su: 0, gunSonu: null };
     S.write(s0);
     GUNLER.forEach(kayit);
-    S.programBasla({ slug: '12-hafta-guc-temeli', ad: 'Yeni Başlayan 4 Hafta', toplam: 12, baslangic: anahtar(gun(5)), gunler: [1, 3, 5], saat: '19:00' });
+    S.programBasla({ slug: 'yeni-baslayan-4-hafta', ad: 'Yeni Başlayan 4 Hafta', toplam: 12, baslangic: anahtar(gun(5)), gunler: [1, 3, 5], saat: '19:00' });
     SON.forEach(function (n, i) { kayit(n, GUNLER.length + i); });
     if (S.randevuAl && !s0.randevular.length) { var r = gun(-3); S.randevuAl({ antrenor: 'Derya Yıldız', slug: 'derya-yildiz', hizmet: 'Birebir online seans', fiyat: null, tarih: anahtar(r), saat: '19:00', durum: 'onaylandi' }); }
     LS.setItem('dm_fit_challenge_v1', JSON.stringify({ surum: 1, katilim: {
@@ -40,7 +40,7 @@
     LS.setItem('dm_fit_kayit_v1', JSON.stringify({ surum: 1, kayitlar: [
       { tur: 'hareket', slug: 'goblet-squat', ad: 'Goblet Squat', href: 'egzersiz-detay-v1.html?slug=goblet-squat', gorsel: U + '1574680096145-d05b474e2155' + F, meta: 'Bacak · Dambıl / Kettlebell', tarih: gun(2).toISOString() },
       { tur: 'hareket', slug: 'hava-squat', ad: 'Hava Squat (Bodyweight Squat)', href: 'egzersiz-detay-v1.html?slug=hava-squat', gorsel: U + '1605296867304-46d5465a13f1' + F, meta: 'Bacak · Ekipmansız', tarih: gun(6).toISOString() },
-      { tur: 'program', slug: '12-hafta-guc-temeli', ad: 'Yeni Başlayan 4 Hafta', href: 'program-detay-v1.html?slug=12-hafta-guc-temeli', gorsel: '', meta: 'Program', tarih: gun(5).toISOString() },
+      { tur: 'program', slug: 'yeni-baslayan-4-hafta', ad: 'Yeni Başlayan 4 Hafta', href: 'program-detay-v1.html?slug=yeni-baslayan-4-hafta', gorsel: '', meta: 'Program', tarih: gun(5).toISOString() },
       { tur: 'challenge', slug: 'hareket-aliskanligi', ad: '30 Günde Hareket Alışkanlığı', href: 'challenge-v1.html?slug=hareket-aliskanligi', gorsel: '', meta: 'Alışkanlık', tarih: gun(12).toISOString() },
       { tur: 'antrenor', slug: 'derya-yildiz', ad: 'Derya Yıldız', href: 'antrenor-detay-v1.html?slug=derya-yildiz', gorsel: '', meta: 'Mobilite & Pilates', tarih: gun(9).toISOString() } ] }));
     LS.setItem(K, '1');
@@ -583,6 +583,8 @@
       else if (++deneme > 40) clearInterval(bekle);
     }, 150);
   }
+  /* Tarih ve saat alanları: sitenin kendi seçicisi (fit-tarih-sec.js) her sayfada hazır */
+  if (!kok.FIT_TARIH_SEC && !d.querySelector('script[src*="fit-tarih-sec.js"]')) { var ts = d.createElement('script'); ts.src = KOK_JS + 'fit-tarih-sec.js'; d.head.appendChild(ts); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', kur); else kur();
 })(window);
 /* ==== REVİZE 2 BAŞ ==== */

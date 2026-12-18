@@ -570,16 +570,17 @@
 
         <div class="ed-track-body">
           <div class="ed-set-head">
-            <span>Set</span><span>Tekrar</span><span>Kg</span><span>RPE</span><span>Bitti</span><span></span>
+            <span>Set</span><span>Tekrar</span><span>Kg</span><span>Zorluk</span><span>Bitti</span><span></span>
           </div>
           <div id="edSetList">
             <!-- set satırları JS ile render edilir -->
           </div>
           <button type="button" class="ed-set-add" id="edSetAdd"><i class="fa-solid fa-plus"></i> Set ekle</button>
+          <p class="ed-ipucu" id="edZorlukIpucu"><b>Zorluk:</b> set bitince kaç tekrar daha yapabilirdin? 10/10 hiç · 9/10 bir · 8/10 iki · 7/10 üç · 6/10 dört ve üstü.</p>
 
           <!-- dinlenme süresi tercihi -->
           <div class="ed-restset">
-            <span><i class="fa-solid fa-hourglass-half"></i> Set arası dinlenme</span>
+            <span><i class="fa-solid fa-hourglass-half"></i> <span>Set arası dinlenme<small class="ed-rest-kaynak" id="edRestKaynak"></small></span></span>
             <div class="ed-restpick" role="group" aria-label="Dinlenme süresi">
               <button type="button" data-rest="45">45sn</button>
               <button type="button" class="on" data-rest="60">60sn</button>
@@ -591,7 +592,7 @@
           <!-- canlı toplam (Σ tekrar×ağırlık = hacim) + önceki antrenman kıyası -->
           <div class="ed-sum">
             <div class="ed-sum-row"><span>Tamamlanan set</span><b id="edDoneSets">0<small>/ 4</small></b></div>
-            <div class="ed-sum-row"><span>Toplam tekrar</span><b id="edTotalReps">0</b></div>
+            <div class="ed-sum-row"><span id="edTekrarAd">Toplam tekrar</span><b id="edTotalReps">0</b></div>
             <div class="ed-sum-row total"><span>Toplam hacim</span><b id="edVolume">0<small>kg</small></b></div>
             <div class="ed-sum-row cmp"><span>Önceki antrenman</span><b id="edPrev">—</b></div>
           </div>
@@ -621,7 +622,7 @@
 
           <button class="btn btn-line" type="button" id="edResetSets"><i class="fa-solid fa-rotate-left"></i> Setleri sıfırla</button>
         </div>
-        <div class="ed-track-note"><i class="fa-solid fa-circle-info"></i><span>Hacim = Σ (tekrar × ağırlık). Girdiğin değerler bu tarayıcıda saklanır; sonraki antrenmanda kıyas için kullanılır.</span></div>
+        <div class="ed-track-note"><i class="fa-solid fa-circle-info"></i><span>Hacim, bitti işaretlediğin setlerin tekrar × ağırlık toplamıdır. Kayıtların yalnız bu tarayıcıda durur; sonraki antrenmanda kıyas için kullanılır.</span></div>
       </aside>
 
       <!-- ANTRENMAN ÖZETİ (bitir → özet) -->
@@ -635,7 +636,7 @@
           <div class="ed-sumo-grid" id="edSumoGrid"></div>
           <p class="ed-sumo-note" id="edSumoNote" hidden></p>
           <div class="ed-sumo-acts">
-            <a class="btn btn-fit" href="fit-programlarim.html"><i class="fa-solid fa-list-check"></i> Planıma işle</a>
+            <a class="btn btn-fit" id="edSumoOzet" href="antrenman-ozeti-v1.html"><i class="fa-solid fa-chart-simple"></i> Özeti gör</a>
             <button class="btn btn-ghost" type="button" id="edSumoAgain">Tekrar çalış</button>
           </div>
         </div>
@@ -675,7 +676,7 @@
   <div class="wrap">
     <div class="sec-head"><div>
         <span class="eyebrow"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Hareket ayrıntıları</span>
-        <h2>Hatalar, seviyeler ve durumlar</h2><p class="lead">Süreli harekette kg alanı çıkmaz; kilitli ve videosuz hareket de görünür kalır.</p>
+        <h2>Yaygın hatalar ve seviyeler</h2><p class="lead">Sık yapılan hatalar, kolay ve zor seçenekler, hedef kaslar.</p>
       </div></div>
     <div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Durum</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="agirlik" aria-selected="true">Ağırlıklı hareket</button><button class="fit-tab" type="button" role="tab" data-durum="sureli" aria-selected="false">Süreli hareket</button><button class="fit-tab" type="button" role="tab" data-durum="kilit" aria-selected="false">Pro kilitli</button><button class="fit-tab" type="button" role="tab" data-durum="videoyok" aria-selected="false">Videosu henüz yok</button></div></div>
 <div class="iki-kolon eylem-once"><div class="yigin">
@@ -689,7 +690,7 @@
   <div class="kutu " ><div class="kutu-bas"><h3>İlgili programlar</h3></div><div class="hub-grid cols-2"><a class="hub-card" href="program-detay-v1.html?slug=12-hafta-guc-temeli"><div class="hub-media notr"><i class="fa-solid fa-seedling" aria-hidden="true"></i><span class="hub-cat fit">Başlangıç</span><div class="hub-tags"><span class="hub-tag"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 4 hafta</span><span class="hub-tag"><i class="fa-solid fa-signal" aria-hidden="true"></i> Başlangıç</span></div></div><div class="hub-body"><span class="fp-badge ok">Ücretsiz</span><h4>Yeni Başlayan 4 Hafta</h4><p>Hareketle ilk tanışma.</p><div class="hub-foot"><span><i class="fa-solid fa-calendar-week" aria-hidden="true"></i> Haftada 3 gün</span><span class="go">Programı Aç <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div></div></a><a class="hub-card kart-kilitli" href="pro-v1.html" data-pro-gate data-pro-title="Bu program Pro'da" data-pro-desc="Tüm programlar ve video serileri DadaFit Pro ile açılır."><div class="hub-media notr"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span class="hub-cat fit">Güç</span><span class="hub-pro"><i class="fa-solid fa-lock" aria-hidden="true"></i> Pro'da açılır</span><div class="hub-tags"><span class="hub-tag"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 8 hafta</span><span class="hub-tag"><i class="fa-solid fa-signal" aria-hidden="true"></i> Orta</span></div></div><div class="hub-body"><h4>8 Haftalık Güç Temeli</h4><p>Kademeli güç gelişimi.</p><div class="hub-foot"><span><i class="fa-solid fa-calendar-week" aria-hidden="true"></i> Haftada 3 gün</span><span class="go">Kilidi Gör <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div></div></a></div></div>
   <div class="kutu " ><div class="kutu-bas"><h3>Puan ve yorumlar</h3></div><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-comment" aria-hidden="true"></i></div><h3>Henüz yorum yok</h3><p>İlk yorumu sen yaz. Yorum yazmak için giriş yapman gerekir.</p><a class="btn btn-ghost" href="fit-giris.html?return=egzersiz-detay-v1.html" ><i class="fa-solid fa-user" aria-hidden="true"></i> Giriş Yap ve Yorum Yaz</a></div></div>
 </div><div class="yigin">
-  <div class="kutu " ><div class="kutu-bas"><h3>Bu hareket</h3></div><div class="sira"><a class="btn btn-fit" href="antrenman-ekrani-v1.html" ><i class="fa-solid fa-play" aria-hidden="true"></i> Başla</a><button class="btn btn-ghost" type="button" ><i class="fa-solid fa-plus" aria-hidden="true"></i> Planıma Ekle</button><a class="btn btn-ghost" href="form-kocu-v1.html" ><i class="fa-solid fa-camera" aria-hidden="true"></i> Formunu Kontrol Et</a></div><p class="kucuk bh-not">“Planıma ekle” tek düğmedir. Sayfaya özel paylaşım görseli üretilir. <span class="ornek-veri sonraki-asama"><i class="fa-solid fa-forward" aria-hidden="true"></i> Form koçu: sonraki aşama</span></p></div>
+  <div class="kutu " ><div class="kutu-bas"><h3>Bu hareket</h3></div><div class="sira"><a class="btn btn-fit" id="edBasla" href="antrenman-ekrani-v1.html" ><i class="fa-solid fa-play" aria-hidden="true"></i> Başla</a><button class="btn btn-ghost" type="button" id="edPlanaEkle2" data-lg-gate data-lg-title="Programına eklemek için giriş yap" data-lg-desc="Bu hareketi programına kaydetmek için hesabına giriş yap."><i class="fa-solid fa-plus" aria-hidden="true"></i> Planıma Ekle</button><a class="btn btn-ghost" href="form-kocu-v1.html" ><i class="fa-solid fa-camera" aria-hidden="true"></i> Formunu Kontrol Et</a></div><p class="kucuk bh-not"><span class="ornek-veri sonraki-asama"><i class="fa-solid fa-forward" aria-hidden="true"></i> Form koçu: sonraki aşama</span></p></div>
   <div class="kutu " ><div class="kutu-bas"><h3>Hedef kaslar</h3></div><div><div class="kas-harita" data-kas-harita data-model="kadin" data-kaslar="quadriceps:3,gluteus-maximus:2,karin-duz:1"></div><ul class="kas-lejant"><li class="y1">Az</li><li class="y2">Orta</li><li class="y3">Çok</li></ul></div></div>
   <div class="hr-note"><i class="fa-solid fa-shield-heart"></i><p>Ağrı, baş dönmesi ya da nefes darlığı hissedersen dur. Bu içerik kişisel tıbbi tavsiye değildir. <a href="saglik-bilgilendirme-v1.html">Sağlık Bilgilendirme</a></p></div>
 </div></div>
@@ -815,6 +816,8 @@
 <!-- PLAN KAYDI SÖZLEŞMESİ — "Bugünkü antrenmana ekle" ve "Programa ekle"
      bunu KULLANIR. Bu sayfa kendi plan depolama kodunu yazmaz. -->
 <script src="assets/js/fit-plan-kayit.js"></script>
+<!-- Antrenman kaydı: set takibi · antrenman ekranı · özet aynı kaydı kullanır -->
+<script src="assets/js/fit-antrenman.js"></script>
 <script>
 /* =====================================================================
  §13 — BENZERSİZ KİMLİK/SLUG: kart doğru hareketi açar
@@ -1343,36 +1346,53 @@
              new URLSearchParams(location.search).get('slug') || 'goblet-squat';
   var KEY  = 'dm_fit_ex';
 
+  var A = window.FIT_ANTRENMAN, SAAT = A.SAAT;
+  var OLC = A.olcum(SLUG);                     /* 'kg' | 'tekrar' | 'sure' */
   function readStore(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
   function writeStore(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
-  var prev = readStore()[SLUG] || null;        // önceki antrenman (varsa)
 
-  /* başlangıç durumu: önceki antrenman varsa ondan devral, yoksa öneri aralığı */
-  var sets = (prev && prev.sets && prev.sets.length)
-    ? prev.sets.map(function(s){ return {reps:s.reps, kg:s.kg, rpe:s.rpe||'', done:false}; })
-    : [ {reps:12, kg:8,  rpe:'', done:false},
-        {reps:12, kg:8,  rpe:'', done:false},
-        {reps:10, kg:10, rpe:'', done:false},
-        {reps:10, kg:10, rpe:'', done:false} ];
+  /* önceki antrenman: ortak kayıttan (fit-antrenman.js); yoksa eski 'dm_fit_ex' kaydından */
+  function oncekiBul(){
+    var o = A.onceki(SLUG);
+    if(o){
+      var h = o.hareket, oz = A.ozet({hareketler:[h]});
+      return {vol:oz.hacim, reps:h.olcum==='sure' ? oz.saniye : oz.tekrar, not:o.kayit.not,
+              sets:h.setler.map(function(x){ return {reps:x.v, kg:x.kg, rpe:x.z}; })};
+    }
+    return readStore()[SLUG] || null;
+  }
+  var prev = oncekiBul();
+
+  /* başlangıç: önceki antrenmanın setleri; yoksa sayfadaki öneri (3 × 10 ya da 3 × 30 sn).
+     Ağırlık tahmin edilmez, boş gelir. */
+  function zorluk(v){ v = Math.round(parseFloat(v)); return v >= 1 && v <= 10 ? String(v) : ''; }
+  function ilkSetler(){
+    if(prev && prev.sets && prev.sets.length)
+      return prev.sets.map(function(s){ return {reps:s.reps, kg:s.kg == null ? '' : s.kg, rpe:'', done:false}; });
+    return [0,1,2].map(function(){ return {reps:OLC==='sure' ? 30 : 10, kg:'', rpe:'', done:false}; });
+  }
+  var sets = ilkSetler(), saat = SAAT.yeni(), mola = null;   /* mola: {bit: ms, sn} */
 
   function fmt(n){ return (Math.round(n)).toLocaleString('tr-TR'); }
   function mmss(s){ var m=Math.floor(s/60), r=s%60; return (m<10?'0':'')+m+':'+(r<10?'0':'')+r; }
 
   /* ---------------- set tablosu ---------------- */
-  var RPE = ['','6','7','7.5','8','8.5','9','9.5','10'];
-  function rpeLvl(v){ var n=parseFloat(v); if(!n) return ''; if(n>=9.5) return 'max'; if(n>=8) return 'hard'; return ''; }
+  var RPE = ['','10','9','8','7','6','5','4','3','2','1'];
+  function rpeLvl(v){ var n=parseFloat(v); if(!n) return ''; if(n>=10) return 'max'; if(n>=8) return 'hard'; return ''; }
+  var BIRIM = OLC==='sure' ? 'sn' : 'tekrar', KGAD = OLC==='kg' ? 'kg' : 'ek kg';
+  if(OLC==='sure') document.getElementById('edTekrarAd').textContent = 'Toplam süre';
 
   function render(){
     list.innerHTML = sets.map(function(s,i){
       var opts = RPE.map(function(v){
-        return '<option value="'+v+'"'+(String(s.rpe)===v?' selected':'')+'>'+(v===''?'RPE':v)+'</option>';
+        return '<option value="'+v+'"'+(String(s.rpe)===v?' selected':'')+'>'+(v===''?'Zorluk':v+'/10')+'</option>';
       }).join('');
       return ''
         +'<div class="ed-set-row'+(s.done?' done':'')+'" data-i="'+i+'">'
         +  '<span class="ed-set-no">'+(i+1)+'</span>'
-        +  '<label class="ed-alan"><input type="number" min="0" step="1" inputmode="numeric" class="ed-in-reps" value="'+s.reps+'" aria-label="Set '+(i+1)+' tekrar" /><small>tekrar</small></label>'
-        +  '<label class="ed-alan"><input type="number" min="0" step="0.5" inputmode="decimal" class="ed-in-kg" value="'+s.kg+'" aria-label="Set '+(i+1)+' ağırlık (kg)" /><small>kg</small></label>'
-        +  '<select class="ed-rpe" data-lvl="'+rpeLvl(s.rpe)+'" aria-label="Set '+(i+1)+' algılanan zorluk (RPE)">'+opts+'</select>'
+        +  '<label class="ed-alan"><input type="number" min="0" step="1" inputmode="numeric" class="ed-in-reps" value="'+s.reps+'" aria-label="Set '+(i+1)+' '+(OLC==='sure'?'süre (saniye)':'tekrar')+'" /><small>'+BIRIM+'</small></label>'
+        +  '<label class="ed-alan"><input type="number" min="0" step="0.5" inputmode="decimal" class="ed-in-kg" value="'+s.kg+'" placeholder="0" aria-label="Set '+(i+1)+(OLC==='kg'?' ağırlık (kg)':' ek ağırlık (kg)')+'" /><small>'+KGAD+'</small></label>'
+        +  '<select class="ed-rpe" data-lvl="'+rpeLvl(s.rpe)+'" aria-label="Set '+(i+1)+' zorluk, 10 üzerinden" aria-describedby="edZorlukIpucu">'+opts+'</select>'
         +  '<button type="button" class="ed-set-check" aria-label="Set '+(i+1)+' tamamlandı" aria-pressed="'+s.done+'"><i class="fa-solid fa-check"></i></button>'
         +  '<button type="button" class="ed-set-del" aria-label="Set '+(i+1)+' sil"'+(sets.length<=1?' disabled':'')+'><i class="fa-solid fa-xmark"></i></button>'
         +'</div>';
@@ -1380,16 +1400,27 @@
     /* set ilerleme şeridi: kaç set bitti, toplam hacim (tekrar × kg, yalnız biten setler) */
     var pr = document.getElementById('edSetProg');
     if(!pr){ pr = document.createElement('div'); pr.id = 'edSetProg'; pr.className = 'ed-set-prog'; list.parentNode.insertBefore(pr, list.previousElementSibling && list.previousElementSibling.classList.contains('ed-set-head') ? list.previousElementSibling : list); }
-    var biten = sets.filter(function(x){ return x.done; }), hac = biten.reduce(function(t, x){ return t + (+x.reps || 0) * (+x.kg || 0); }, 0);
-    pr.innerHTML = '<div class="esp-bar">' + sets.map(function(x){ return '<i class="' + (x.done ? 'on' : '') + '"></i>'; }).join('') + '</div><span><b>' + biten.length + '/' + sets.length + '</b> set</span><span><b>' + hac.toLocaleString('tr') + '</b> kg hacim</span>';
-    recalc();
+    seritYaz();
+    recalc(); taslakYaz();
   }
 
+  function seritYaz(){
+    var pr = document.getElementById('edSetProg'); if(!pr) return; var t = totals();
+    pr.innerHTML = '<div class="esp-bar">' + sets.map(function(x){ return '<i class="' + (x.done ? 'on' : '') + '"></i>'; }).join('') + '</div><span><b>' + t.done + '/' + sets.length + '</b> set</span><span><b>' + (t.vol || OLC==='kg' ? fmt(t.vol) + '</b> kg hacim' : fmt(t.reps) + '</b> ' + BIRIM) + '</span>';
+  }
+
+  /* Yarım kalan takip bu tarayıcıda 12 saat durur: sayfa yenilense de setler, süre ve dinlenme sürer. */
+  function taslakYaz(){
+    if(!saat.bas && !saat.biriken && !sets.some(function(s){ return s.done; })) return;
+    A.taslakYaz(SLUG, {sets:sets, saat:saat, mola:mola, not:document.getElementById('edNote').value});
+  }
+
+  /* tek hesap: yalnız bitti işaretli setler (özet sayfasıyla aynı) */
   function totals(){
     var vol=0, reps=0, done=0;
     sets.forEach(function(s){
       var r=+s.reps||0, k=+s.kg||0;
-      reps+=r; vol+=r*k; if(s.done)done++;
+      if(!s.done) return; done++; reps+=r; if(OLC!=='sure') vol+=r*k;
     });
     return {vol:vol, reps:reps, done:done, sets:sets.length};
   }
@@ -1397,7 +1428,7 @@
   function recalc(){
     var t = totals();
     document.getElementById('edVolume').innerHTML    = fmt(t.vol)+'<small>kg</small>';
-    document.getElementById('edTotalReps').textContent = fmt(t.reps);
+    document.getElementById('edTotalReps').innerHTML = fmt(t.reps)+(OLC==='sure'?'<small>sn</small>':'');
     document.getElementById('edDoneSets').innerHTML  = t.done+'<small>/ '+t.sets+'</small>';
 
     /* önceki antrenmanla karşılaştırma */
@@ -1427,14 +1458,14 @@
     var i = +row.getAttribute('data-i');
     if(e.target.classList.contains('ed-in-reps')) sets[i].reps = e.target.value;
     if(e.target.classList.contains('ed-in-kg'))   sets[i].kg   = e.target.value;
-    recalc();
+    recalc(); taslakYaz(); seritYaz();
   });
   list.addEventListener('change', function(e){
     if(!e.target.classList.contains('ed-rpe')) return;
     var row = e.target.closest('.ed-set-row');
     var i = +row.getAttribute('data-i');
     sets[i].rpe = e.target.value;
-    e.target.setAttribute('data-lvl', rpeLvl(e.target.value));
+    e.target.setAttribute('data-lvl', rpeLvl(e.target.value)); taslakYaz();
   });
 
   list.addEventListener('click', function(e){
@@ -1444,6 +1475,7 @@
       /* satırlar yeniden çizilir ve dinlenme kutusu açılır: tıklanan satır ekranda yerinde kalsın (sayfa kaymaz) */
       var t0 = row.getBoundingClientRect().top;
       sets[i].done = !sets[i].done;
+      if(sets[i].done && +sets[i].kg > 0) sets.forEach(function(x){ if(!x.done && !(+x.kg > 0)) x.kg = sets[i].kg; });   /* ağırlık boş setlere taşınır */
       render();
       /* set tamamlandı → dinlenme sayacı otomatik başlar (son set hariç) */
       if(sets[i].done && i < sets.length-1) startRest();
@@ -1455,42 +1487,39 @@
   });
 
   document.getElementById('edSetAdd').addEventListener('click', function(){
-    var last = sets[sets.length-1] || {reps:10, kg:10};
+    var last = sets[sets.length-1];
     sets.push({reps:last.reps, kg:last.kg, rpe:'', done:false});
     render();
   });
 
   document.getElementById('edResetSets').addEventListener('click', function(){
-    sets.forEach(function(s){ s.done=false; });
-    stopRest();
-    render();
+    sifirla();
+    durum('Setler, süre ve dinlenme sıfırlandı.', true);
   });
 
   /* ---------------- kronometre ---------------- */
-  var clockSec=0, clockT=null;
+  /* Süre saatten okunur (saniye sayılmaz): sekme arkada kalsa da doğru kalır. */
+  var clockT=null;
   var clockBtn=document.getElementById('edClock'),
       clockIco=document.getElementById('edClockIco'),
       clockTime=document.getElementById('edClockTime');
-  function clockPaint(){ clockTime.textContent = mmss(clockSec); }
-  function clockStart(){
-    if(clockT) return;
-    clockT = setInterval(function(){ clockSec++; clockPaint(); }, 1000);
-    clockBtn.classList.add('run');
-    clockIco.className = 'fa-solid fa-pause';
-    clockBtn.setAttribute('aria-label','Antrenman süresi — duraklat');
+  function clockPaint(){
+    var on = SAAT.calisiyor(saat);
+    clockTime.textContent = SAAT.metin(SAAT.sn(saat));
+    clockBtn.classList.toggle('run', on);
+    clockIco.className = 'fa-solid fa-' + (on ? 'pause' : 'play');
+    clockBtn.setAttribute('aria-label', 'Antrenman süresi — ' + (on ? 'duraklat' : 'başlat'));
+    if(on && !clockT) clockT = setInterval(clockPaint, 500);
+    if(!on && clockT){ clearInterval(clockT); clockT = null; }
+    document.body.classList.toggle('ed-calisiyor', on || !!mola);
   }
-  function clockStop(){
-    if(!clockT) return;
-    clearInterval(clockT); clockT=null;
-    clockBtn.classList.remove('run');
-    clockIco.className = 'fa-solid fa-play';
-    clockBtn.setAttribute('aria-label','Antrenman süresi — başlat');
-  }
-  clockBtn.addEventListener('click', function(){ clockT ? clockStop() : clockStart(); });
-  clockPaint();
+  function clockStart(){ if(SAAT.calisiyor(saat)) return; SAAT.basla(saat); clockPaint(); taslakYaz(); }
+  function clockStop(){ if(!SAAT.calisiyor(saat)) return; SAAT.dur(saat); clockPaint(); taslakYaz(); }
+  clockBtn.addEventListener('click', function(){ SAAT.calisiyor(saat) ? clockStop() : clockStart(); });
 
   /* ---------------- dinlenme sayacı ---------------- */
-  var restLen=60, restLeft=0, restT=null;
+  /* Süre: planın kendi dinlenmesi → son seçimin → 60 sn (fit-antrenman.js) */
+  var restVar=A.dinlenme(SLUG), restLen=restVar.sn, restLeft=0, restT=null;
   var restBox=document.getElementById('edRest'),
       restTime=document.getElementById('edRestTime'),
       restArc=document.getElementById('edRestArc'),
@@ -1499,7 +1528,7 @@
 
   function restPaint(){
     restTime.textContent = restLeft;
-    restArc.style.strokeDashoffset = ARC * (1 - restLeft/restLen);
+    restArc.style.strokeDashoffset = ARC * (1 - restLeft/Math.max(1, mola ? mola.sn : restLen));
     restBox.classList.toggle('warn', restLeft<=10 && restLeft>0);
     restNote.textContent = restLeft<=10 ? 'Neredeyse hazırsın' : 'Sonraki sete hazırlan';
   }
@@ -1554,47 +1583,54 @@
       })();
     });
   }
+  function molaSay(){
+    if(!mola) return;
+    restLeft = Math.max(0, Math.ceil((mola.bit - Date.now())/1000));
+    restPaint();
+    if(restLeft<=0){
+      clearInterval(restT); restT=null; mola=null; taslakYaz(); clockPaint();
+      restNote.textContent = 'Dinlenme bitti — sıradaki sete geç';
+      beep();
+      setTimeout(function(){ if(!restT) yumusak(false); }, 2600);
+    }
+  }
+  function molaSur(){ if(restT) clearInterval(restT); restT = setInterval(molaSay, 250); molaSay(); clockPaint(); }
   function startRest(){
-    restLeft = restLen;
+    mola = {sn:restLen, bit:Date.now() + restLen*1000};
     yumusak(true);   /* kayma düzeltmesi tıklama işleyicisinde, tıklanan satıra göre yapılır */
     restBox.setAttribute('role','timer');
-    restBox.setAttribute('aria-live','polite');
-    restPaint();
-    if(restT) clearInterval(restT);
-    restT = setInterval(function(){
-      restLeft--;
-      if(restLeft<=0){
-        restPaint();
-        stopRest();
-        restNote.textContent = 'Dinlenme bitti — sıradaki sete geç';
-        beep();
-        return;
-      }
-      restPaint();
-    }, 1000);
+    restBox.setAttribute('aria-live','off');
+    molaSur(); taslakYaz();
   }
   function stopRest(){
     if(restT){ clearInterval(restT); restT=null; }
-    setTimeout(function(){ if(!restT) yumusak(false); }, 1400);
+    mola = null; clockPaint(); taslakYaz();
+    yumusak(false);
   }
   document.getElementById('edRestSkip').addEventListener('click', function(){
-    if(restT){ clearInterval(restT); restT=null; }
-    yumusak(false);
+    stopRest();
   });
   document.getElementById('edRestPlus').addEventListener('click', function(){
-    restLen += 15; restLeft += 15; restPaint();
+    if(!mola) return; mola.bit += 15000; mola.sn = Math.max(mola.sn, Math.ceil((mola.bit - Date.now())/1000)); molaSay(); taslakYaz();   /* yalnız bu dinlenme uzar */
   });
   document.getElementById('edRestMinus').addEventListener('click', function(){
-    restLeft = Math.max(1, restLeft-15); restPaint();
+    if(!mola) return; mola.bit = Math.max(Date.now() + 1000, mola.bit - 15000); molaSay(); taslakYaz();
   });
+  function restSecBas(){
+    document.querySelectorAll('.ed-restpick button').forEach(function(x){ var on = +x.getAttribute('data-rest') === restLen; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    document.getElementById('edRestKaynak').textContent = restVar.kaynak === 'plan' ? 'Planındaki süre: ' + restLen + ' sn' : restVar.kaynak === 'tercih' ? 'Son seçimin' : 'Set bitince kendiliğinden başlar';
+  }
   document.querySelectorAll('.ed-restpick button').forEach(function(b){
     b.addEventListener('click', function(){
-      document.querySelectorAll('.ed-restpick button').forEach(function(x){ x.classList.remove('on'); });
-      b.classList.add('on');
-      restLen = +b.getAttribute('data-rest');
-      if(restT){ restLeft = Math.min(restLeft, restLen); restPaint(); }
+      restLen = +b.getAttribute('data-rest'); restVar = {sn:restLen, kaynak:'tercih'}; A.dinlenmeSec(restLen); restSecBas();
     });
   });
+  restSecBas();
+
+  function sifirla(){
+    sets.forEach(function(s){ s.done=false; s.rpe=''; });
+    saat = SAAT.yeni(); if(mola) stopRest(); clockPaint(); A.taslakSil(SLUG); render();
+  }
 
   /* ---------------- antrenmanı bitir → özet ---------------- */
   var sumo=document.getElementById('edSumo'), sumoOv=document.getElementById('edSumOv');
@@ -1606,71 +1642,40 @@
   sumoOv.addEventListener('click', closeSumo);
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !sumo.hidden) closeSumo(); });
   document.getElementById('edSumoAgain').addEventListener('click', function(){
-    closeSumo();
-    sets.forEach(function(s){ s.done=false; });
-    clockStop(); clockSec=0; clockPaint();
-    render();
+    closeSumo(); list.querySelector('input').focus();
   });
 
   document.getElementById('edFinish').addEventListener('click', function(){
     var t = totals();
-    clockStop();
+    if(!t.done){ durum('Henüz biten set yok, kayıt açılmadı. Bitirdiğin setin yanındaki onay kutusuna dokun.', true); return; }
+    SAAT.dur(saat); if(mola) stopRest();
+    var sn = SAAT.sn(saat), note = document.getElementById('edNote').value.trim(), eski = prev;
+    var ad = ((document.querySelector('[data-ex="ad"]')||{}).textContent || 'Antrenman').trim();
+    var k = A.bitir({ad:ad, kaynak:{tur:'egzersiz', slug:SLUG}, bas:new Date(Date.now() - sn*1000).toISOString(), sn:sn, not:note,
+      hareketler:[{slug:SLUG, ad:ad, olcum:OLC, setler:sets.map(function(s){ return {v:+s.reps||0, kg:+s.kg||0, z:+s.rpe||null, bitti:!!s.done}; })}]});
+    if(!k){ clockPaint(); durum('Tarayıcın kayda izin vermiyor (gizli pencere ya da dolu depolama). Antrenman kaydedilemedi; girdiğin setler ekranda duruyor.', true); return; }
 
-    var rpes = sets.map(function(s){ return parseFloat(s.rpe); }).filter(function(n){ return n>0; });
-    var avgRpe = rpes.length ? (rpes.reduce(function(a,b){return a+b;},0)/rpes.length).toFixed(1) : null;
-    var diff = prev && prev.vol ? t.vol - prev.vol : null;
-
-    document.getElementById('edSumoGrid').innerHTML =
-      '<div class="k"><b>'+t.done+'<small>/ '+t.sets+'</small></b><span>tamamlanan set</span></div>'+
-      '<div class="k"><b>'+fmt(t.reps)+'</b><span>toplam tekrar</span></div>'+
-      '<div class="k"><b>'+fmt(t.vol)+'<small>kg</small></b><span>toplam hacim</span></div>'+
-      '<div class="k"><b>'+mmss(clockSec)+'</b><span>süre</span></div>'+
-      (avgRpe ? '<div class="k"><b>'+avgRpe+'</b><span>ortalama RPE</span></div>' : '')+
-      (diff!==null ? '<div class="k"><b>'+(diff>=0?'+':'−')+fmt(Math.abs(diff))+'<small>kg</small></b><span>öncekine göre</span></div>' : '');
-
-    var note = document.getElementById('edNote').value.trim();
-    var noteEl = document.getElementById('edSumoNote');
-    if(note){ noteEl.hidden=false; noteEl.innerHTML = '<b>Notun:</b> '+note.replace(/[<>]/g,''); }
-    else { noteEl.hidden = true; }
-
-    document.getElementById('edSumoLead').textContent = t.done===0
-      ? 'Hiç set işaretlemedin — yine de girdiklerini kaydettik.'
-      : 'İyi iş. Bugünün özeti aşağıda.';
-
-    /* kaydet: bir sonraki antrenmanda kıyas için */
+    /* eski okuyucular (profil) için son setler burada da durur */
     var store = readStore();
-    store[SLUG] = {vol:t.vol, reps:t.reps, sets:sets.map(function(s){return {reps:s.reps,kg:s.kg,rpe:s.rpe};}),
-                   sure:clockSec, not:note};
+    store[SLUG] = {vol:t.vol, reps:t.reps, sets:sets.map(function(s){return {reps:s.reps,kg:s.kg,rpe:s.rpe};}), sure:sn, not:note};
     writeStore(store);
 
-    /* kabuğun Fit durum modülüne de işle (Enerji Defteri + ilerleme) */
-    if(window.FIT_SHELL && FIT_SHELL.state && t.done>0){
-      var ad = (document.querySelector('[data-ex="ad"]')||{}).textContent || 'Antrenman';
-      /* kaynak:'olculdu' — dk ÇALIŞAN KRONOMETREDEN geliyor (clockSec), tahmin
-         değil. Bu depodaki en güçlü kanıt kademesi burada üretiliyor; kaynağı
-         geçmezsek şema haklı olarak 'beyan' yazıyordu ve ölçülmüş veri en zayıf
-         kademeye düşüyordu. */
-      /* R16/1 · HUNİ GERÇEKTEN BAĞLANDI.
-         ÖLÇÜLDÜ (düzeltmeden önce): bu çağrı yalnız `ad · dk · kcal · kaynak`
-         yazıyordu. Oysa `fit-challenge.js` ilerlemeyi `slug` ve `metrik`ten
-         hesaplıyor ve depoda o iki alanı yazan BAŞKA hiçbir yüzey yoktu
-         (grep: 0 üretici). Sonuç: üç challenge tipinden ikisi — egzersiz
-         serisi ve süreli hedef — arayüzden HİÇ ilerleyemiyordu. Motor
-         doğruydu, huninin ağzı kapalıydı.
-         Yazılan üç alan da UYDURMA DEĞİL, bu sayfanın kendi ölçümü:
-           slug   → hangi hareketin sayfasındayız (adres çubuğundaki kayıt)
-           tekrar → kullanıcının kapattığı setlerdeki toplam tekrar (t.reps)
-           set    → kapatılan set sayısı (t.done)
-           kg     → toplam hacim (t.vol)
-           dk     → çalışan kronometre (clockSec), tahmin değil
-         `kaynak:'olculdu'` bu yüzden dürüst kalıyor. */
-      FIT_SHELL.state.antrenmanTamamla({
-        ad:ad,
-        slug:SLUG,
-        metrik:{tekrar:t.reps, set:t.done, kg:t.vol, dk:Math.max(1,Math.round(clockSec/60))},
-        tarihISO:new Date().toISOString(),
-        dk:Math.max(1,Math.round(clockSec/60)), kcal:Math.round(t.vol*0.08)+40, kaynak:'olculdu'});
-    }
+    var oz = A.ozet(k), diff = eski && eski.vol && t.vol ? t.vol - eski.vol : null;
+    document.getElementById('edSumoGrid').innerHTML =
+      '<div class="k"><b>'+t.done+'<small>/ '+t.sets+'</small></b><span>tamamlanan set</span></div>'+
+      '<div class="k"><b>'+fmt(t.reps)+(OLC==='sure'?'<small>sn</small>':'')+'</b><span>toplam '+(OLC==='sure'?'süre':'tekrar')+'</span></div>'+
+      (OLC==='kg' || t.vol ? '<div class="k"><b>'+fmt(t.vol)+'<small>kg</small></b><span>toplam hacim</span></div>' : '')+
+      '<div class="k"><b>'+SAAT.metin(sn)+'</b><span>geçen süre</span></div>'+
+      (oz.zorluk ? '<div class="k"><b>'+oz.zorluk.toLocaleString('tr-TR')+'<small>/ 10</small></b><span>ortalama zorluk</span></div>' : '')+
+      (diff!==null ? '<div class="k"><b>'+(diff>=0?'+':'−')+fmt(Math.abs(diff))+'<small>kg</small></b><span>öncekine göre</span></div>' : '');
+    var noteEl = document.getElementById('edSumoNote');
+    if(note){ noteEl.hidden=false; noteEl.innerHTML = '<b>Notun:</b> '+esc(note); }
+    else { noteEl.hidden = true; }
+    document.getElementById('edSumoLead').textContent = 'Kaydın bu tarayıcıda duruyor; özet sayfası aynı kaydı gösterir.';
+    document.getElementById('edSumoOzet').href = 'antrenman-ozeti-v1.html?kayit=' + k.id;
+
+    /* takip yeni antrenmana hazır: aynı kayıt ikinci kez yazılmaz */
+    prev = oncekiBul(); sifirla();
 
     sumoOv.hidden = false; sumo.hidden = false;
     if(window.FIT_SHELL && FIT_SHELL.lockScroll) FIT_SHELL.lockScroll();
@@ -1867,7 +1872,20 @@
   });
 
   /* önceki antrenman notu varsa alanı doldur — hatırlatma budur */
-  if(prev && prev.not) document.getElementById('edNote').value = prev.not;
+  var tas = A.taslak(SLUG);
+  if(tas && tas.sets && tas.sets.length){
+    sets = tas.sets; saat = tas.saat || SAAT.yeni(); if(tas.not) document.getElementById('edNote').value = tas.not;
+    if(tas.mola && tas.mola.bit > Date.now()){ mola = tas.mola; restBox.hidden = false; molaSur(); }
+  }
+  document.getElementById('edNote').addEventListener('input', taslakYaz);
+  document.getElementById('edBasla').href = 'antrenman-ekrani-v1.html?slug=' + SLUG;
+  document.getElementById('edPlanaEkle2').addEventListener('click', function(){ document.getElementById('edPlanPick').closest('.ed-track').scrollIntoView({block:'start'}); if(planPick.hidden) btnPlan.click(); });
+  if(OLC === 'sure'){ var sk = document.querySelector('.brif-eki [data-durum="sureli"]'); if(sk) sk.click(); }
+
+  /* Set takibi ekrandayken soldaki "Mentör" düğmesi çekilir: telefonda takip alanı görünürken, geniş ekranda antrenman sürerken. */
+  if('IntersectionObserver' in window) new IntersectionObserver(function(l){ document.body.classList.toggle('ed-takipte', l[0].isIntersecting); }, {rootMargin:'-20% 0px -20% 0px'}).observe(document.getElementById('edTrack'));
+  clockPaint();
+  if(prev && prev.not && !tas) document.getElementById('edNote').value = prev.not;
   if(prev) document.getElementById('edTrackSub').textContent = 'Son antrenmanından devam ediyorsun';
 
   render();

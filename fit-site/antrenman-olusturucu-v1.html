@@ -424,13 +424,13 @@
   <div class="wrap">
     <div class="sec-head"><div>
         <span class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Sonuç ekranı</span>
-        <h2>Planını programlarına ekle</h2><p class="lead">Sonuç ekranının ana düğmesi tektir; başlangıç günü ve hatırlatma saati sorulur.</p>
+        <h2>Planını programlarına ekle</h2><p class="lead">Başlangıç gününü ve hatırlatma saatini seç; planın Programlarım'da açılsın.</p>
       </div></div>
     <div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Durum</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="sonuc" aria-selected="true">Sonuç</button><button class="fit-tab" type="button" role="tab" data-durum="saglik" aria-selected="false">Sağlık uyarısı (riskli yanıt)</button><button class="fit-tab" type="button" role="tab" data-durum="girissiz" aria-selected="false">Girişsiz (kaydetmek için kayıt)</button></div></div>
 <div data-d="sonuc" class="iki-kolon"><div class="yigin">
   <div class="kutu " ><div class="kutu-bas"><h3>Planın hazır</h3><span class="fp-badge wait"><i class="fa-solid fa-crown" aria-hidden="true"></i> Pro Max: planın geçmişine göre güncellenir</span></div><p>Yedi soru: vücut modeli, hedef, seviye, ekipman (çoklu seçim), odak bölge (isteğe bağlı), haftalık gün sayısı, sağlık durumu.</p><ol class="adimlar" aria-label="7 sorunun 7'si tamam"><li class="tamam"></li><li class="tamam"></li><li class="tamam"></li><li class="tamam"></li><li class="tamam"></li><li class="tamam"></li><li class="tamam"></li></ol><ul class="satirlar"><li class="satir "><span class="no">1</span><div><b>Gün 1 · Üst Vücut A</b><span>İtiş ağırlıklı · 5 hareket · 30 dk</span></div></li><li class="satir "><span class="no">2</span><div><b>Gün 2 · Alt Vücut A</b><span>Bacak ağırlıklı · 5 hareket · 30 dk</span></div></li><li class="satir "><span class="no">3</span><div><b>Gün 3 · Tüm Vücut</b><span>Core ağırlıklı · 6 hareket · 35 dk</span></div></li></ul></div>
 </div><div class="yigin">
-  <div class="kutu " ><div class="kutu-bas"><h3>Başlamadan önce</h3></div><div class="fk-field"><label class="fk-label" for="aoGun">Başlangıç günü</label><input class="fk-input" id="aoGun" type="date" placeholder="" value="" /></div><div class="fk-field"><label class="fk-label" for="aoSaat">Hatırlatma saati</label><input class="fk-input" id="aoSaat" type="time" placeholder="" value="19:00" /></div><div class="sira ust"><a class="btn btn-fit" href="fit-programlarim.html" ><i class="fa-solid fa-play" aria-hidden="true"></i> Programlarıma Ekle ve Başla</a></div><div class="sira ust"><button class="btn btn-ghost" type="button" ><i class="fa-solid fa-link" aria-hidden="true"></i> Plan Linkini Paylaş</button></div></div>
+  <div class="kutu " ><div class="kutu-bas"><h3>Başlamadan önce</h3></div><div class="fk-field"><label class="fk-label" for="aoGun">Başlangıç günü</label><input class="fk-input" id="aoGun" type="date" required data-enaz="bugun" placeholder="" value="" /></div><div class="fk-field"><label class="fk-label" for="aoSaat">Hatırlatma saati</label><input class="fk-input" id="aoSaat" type="time" placeholder="" value="19:00" /></div><p class="kucuk" id="aoDurum" role="status" hidden></p><div class="sira ust"><a class="btn btn-fit" id="aoBasla" href="fit-programlarim.html" data-lg-gate data-lg-title="Planı kaydetmek için giriş yap" data-lg-desc="Plan, seçtiğin gün ve saatle Programlarım’a eklenir."><i class="fa-solid fa-play" aria-hidden="true"></i> Programlarıma Ekle ve Başla</a></div><div class="sira ust"><button class="btn btn-ghost" type="button" ><i class="fa-solid fa-link" aria-hidden="true"></i> Plan Linkini Paylaş</button></div></div>
 </div></div>
 <div data-d="saglik"><div class="kutu " ><div class="kutu-bas"><h3>Önce sağlığın</h3></div><p>Verdiğin yanıta göre başlamadan önce bir hekime danışmanı öneririz. Planı yine de görebilirsin; yoğunluk en düşük seviyeden başlar.</p><div class="sira ust"><a class="btn btn-ghost" href="saglik-bilgilendirme-v1.html" ><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Sağlık Bilgilendirmeyi Oku</a><button class="btn btn-fit" type="button" ><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Düşük Yoğunlukla Devam Et</button></div></div></div>
 <div data-d="girissiz"><div class="kutu " ><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-user-plus" aria-hidden="true"></i></div><h3>Planını kaydetmek için kayıt ol</h3><p>Planın hazır. Kayıt olunca Programlarım'a eklenir ve kaldığın yerden devam edersin.</p><a class="btn btn-fit" href="fit-giris.html?tab=kayit&return=antrenman-olusturucu-v1.html" ><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Kayıt Ol ve Planı Kaydet</a></div></div></div>
@@ -1755,6 +1755,31 @@ var KURALLAR = {
     FIT_PLAN.aktifYap(id);
     if(kutu){ kutu.className = 'wg-kaydet ok'; kutu.innerHTML = kaydedildiHtml(id, nesne.ad); }
   });
+
+  /* ---- "Başlamadan önce": seçilen gün ve saat planla birlikte kaydedilir ---- */
+  (function(){
+    var dg = document.getElementById('aoBasla'), gunEl = document.getElementById('aoGun'), saatEl = document.getElementById('aoSaat'), dur = document.getElementById('aoDurum');
+    if(!dg) return;
+    function soyle(h){ dur.hidden = false; dur.innerHTML = h; }
+    var b = new Date(), pzt = new Date(b.getFullYear(), b.getMonth(), b.getDate() + ((8 - (b.getDay() || 7)) % 7 || 7));
+    function iki(n){ return (n < 10 ? '0' : '') + n; }
+    if(!gunEl.value) gunEl.value = pzt.getFullYear() + '-' + iki(pzt.getMonth() + 1) + '-' + iki(pzt.getDate());
+    dg.addEventListener('click', function(e){
+      if(dg.getAttribute('data-kayitli')) return;
+      e.preventDefault();
+      if(!window.FIT_PLAN || !sonPlan){ soyle('Önce yukarıdaki yedi soruyu yanıtla; planın hazır olunca buradan eklersin.'); return; }
+      var nesne = planNesnesi(sonPlan), eski = ayniPlan(nesne.secimler.kod);
+      if(eski) nesne.id = eski;
+      nesne.baslangic = gunEl.value || null; nesne.saat = saatEl.value || null;
+      var id = FIT_PLAN.kaydet(nesne);
+      if(!id){ soyle('Tarayıcın kayda izin vermedi; plan eklenemedi.'); return; }
+      FIT_PLAN.aktifYap(id);
+      var g = (gunEl.value || '').split('-');
+      soyle('Planın bu tarayıcıda Programlarım’a eklendi' + (g.length === 3 ? ' · başlangıç ' + g[2] + '.' + g[1] + '.' + g[0] : '') + (nesne.saat ? ' · saat ' + nesne.saat : '') + '.');
+      dg.setAttribute('data-kayitli', '1'); dg.innerHTML = '<i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Programlarıma Git';
+    });
+    [gunEl, saatEl].forEach(function(x){ x.addEventListener('change', function(){ if(!dg.getAttribute('data-kayitli')) return; dg.removeAttribute('data-kayitli'); dg.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> Yeni zamanla kaydet'; }); });
+  })();
 
   /* ---- açılış: ?plan= varsa geri kur, yoksa adım 1 ---- */
   (function acilis(){

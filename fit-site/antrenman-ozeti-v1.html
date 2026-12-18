@@ -50,13 +50,19 @@
       <span class="cur">Antrenman Özeti</span>
     </nav>
     <span class="eyebrow"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> Antrenman özeti</span>
-    <h1>Tebrikler, bugünü tamamladın</h1>
-    <p class="lib-sub">Süre, hacim ve çalışan kaslar; kazandığın puan ve serin; ardından tabağına uygun tarifler.</p>
+    <h1 id="ozBaslik">Antrenman özeti</h1>
+    <p class="lib-sub" id="ozAlt">Süre, hacim ve çalışan kaslar.</p>
     
   </div>
 </section>
 
-<section class="sec sec-fit " style="background:var(--bg-white)" data-durum-kap>
+<!-- GERÇEK EKRAN: kayıt bu tarayıcıda (assets/js/fit-antrenman.js). Aşağıdaki bölümler tasarım durumlarıdır; ?durum=… ya da ?inceleme=1 ile açılır. -->
+<section class="sec sec-fit" style="background:var(--bg-white)" id="ozCanliBolum"><div class="wrap">
+  <p class="sr-only" id="ozDuyuru" role="status" aria-live="polite"></p>
+  <div id="ozCanli" hidden></div>
+</div></section>
+
+<section class="sec sec-fit " style="background:var(--bg-white)" data-durum-kap data-goster-on="rekor rekoryok challenge dietyok r1- r6- r7-">
   <div class="wrap">
     
     <div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Durum</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="rekor" aria-selected="true">Rekor var</button><button class="fit-tab" type="button" role="tab" data-durum="rekoryok" aria-selected="false">Rekor yok</button><button class="fit-tab" type="button" role="tab" data-durum="challenge" aria-selected="false">Aktif challenge var</button><button class="fit-tab" type="button" role="tab" data-durum="dietyok" aria-selected="false">Diet hedefi tanımlı değil</button></div></div>
@@ -98,6 +104,10 @@
 <script src="assets/js/fit-shell.js"></script>
 <script src="assets/js/fit-ortak.js"></script>
 <script src="assets/js/fit-mesaj.js"></script>
+<script src="assets/js/fit-program-veri.js"></script>
+<script src="assets/js/fit-antrenman.js"></script>
+<script>if(/[?&]durum=/.test(location.search)) document.getElementById('ozCanliBolum').remove();</script>
+<script src="assets/js/fit-antrenman-ozeti.js"></script>
 
 </body>
 </html>

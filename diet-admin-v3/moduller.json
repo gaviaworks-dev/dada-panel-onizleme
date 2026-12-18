@@ -2249,6 +2249,14 @@
      "menude": true
     },
     {
+     "id": "capraz-kartlar",
+     "baslik": "Çapraz Marka Kartları",
+     "ikon": "fa-shuffle",
+     "dosya": "moduller/site/capraz-kartlar.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
      "id": "sss",
      "baslik": "Sıkça Sorulan Sorular",
      "ikon": "fa-circle-question",

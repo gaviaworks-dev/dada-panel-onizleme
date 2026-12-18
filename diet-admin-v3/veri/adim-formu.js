@@ -64,6 +64,7 @@
       if (kural) h += '<div class="dd-anahtarlar">' + anahtar({ ad: 'Eşleşmeyenleri ele', alt: 'Açıksa bu cevapla eşleşmeyen programlar sonuçta görünmez.', id: p + '[eleyici]', v: o.x, sinif: 'data-af-kural' }) + (S.akis === 'program' ? anahtar({ ad: 'Uyarı göster', alt: 'Bu cevap verilince sonucun üstünde uyarı görünür.', id: p + '[risk]', v: o.r }) : '') + '</div>';
       return blok('Seçenek', h, { sirala: true, ikon: o.i, ek: 'data-af-secenek' }); }
     function soru(s, i){ return blok('Soru', izgara(metin({ ad: 'Soru metni', id: 'soru[' + s.k + '][baslik]', t: s.b, enCok: 120, zorunlu: true, tam: true, ek: 'data-ozet-baslik', ipucu: cok ? 'Sorunun ara başlığı.' : 'Ekran okuyucunun okuduğu soru adı; sitede adım başlığı görünür.' })
+        + oku({ ad: 'Anahtar', v: s.k, sinif: 'hidden data-canlida-durur' })
         + ikon({ ad: 'Ara başlık ikonu', id: 'soru[' + s.k + '][ikon]', v: s.i, gizli: !cok, ipucu: 'Boşsa ara başlık ikonsuz görünür.' }) + secim({ ad: 'Seçenek düzeni', tam: !cok, id: 'soru[' + s.k + '][izgara]', v: s.z, secenekler: IZG, ipucu: 'Satırda ikon solda, kutucukta üstte durur.' }))
         + degerler([['Cevap şekli', 'Tek seçim'], ['Cevap', 'Zorunlu'], ['Seçenek', String(s.o.length)]])
         + '<div class="dd-af-secenekler"><span class="flabel">Seçenekler</span>' + bloklar('Seçenek', s.o.map(function(o, j){ return secenek(o, s, i, j); })) + '</div>', { acik: i === 0, sirala: cok, ikon: s.i }); }

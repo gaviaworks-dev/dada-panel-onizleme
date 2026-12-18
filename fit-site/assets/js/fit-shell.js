@@ -3362,7 +3362,8 @@ setTimeout(function(){
       /* R20/K15 · haftalık dizinin son elemanını artıran satır KALKTI:
          diğer beş değeri yazan kod hiç yoktu, hafta kaydırması da yoktu.
          Ritim artık `haftalik()` ile gecmis[].tarihISO'dan türetiliyor. */
-      if(s.program && s.program.durum==='devam'){
+      /* Revizyon 36 · programa:false → tek hareket ya da başka bir program çalışıldı, süren programın günü sayılmaz */
+      if(s.program && s.program.durum==='devam' && !(a && a.programa===false)){
         s.program.biten++;
         if(s.program.biten>=s.program.toplam){
           s.program.durum='tamamlandi';
@@ -3537,11 +3538,15 @@ setTimeout(function(){
     if (d.gunTamamlandi) {
       var g   = (p.gunler || []).filter(function (x) { return x.no === d.gunTamamlandi; })[0];
       var gAd = (g && g.ad) || ('Gün ' + d.gunTamamlandi);
+      /* Revizyon 36 · gün, antrenman ekranından bittiyse süre ve hacim ölçülmüştür; elle işaretlendiyse bilinmez. */
+      var olc = window.FIT_ANTRENMAN && FIT_ANTRENMAN.planOlcumu && FIT_ANTRENMAN.planOlcumu(p.id, d.gunTamamlandi);
       API.antrenmanTamamla({
         ad:     gAd,
-        dk:     null,          /* BİLİNMİYOR — planda seans süresi yok */
+        dk:     olc ? olc.dk : null,   /* elle işaretlemede BİLİNMİYOR — planda seans süresi yok */
+        metrik: olc ? olc.metrik : null,
         kcal:   null,          /* BİLİNMİYOR */
-        kaynak: 'beyan'
+        programa: olc ? false : undefined,   /* kendi planının günü, süren hazır programın günü sayılmaz */
+        kaynak: olc ? 'olculdu' : 'beyan'
       });
       FIT_PLAN.gunKayitIsaretle(p.id, d.gunTamamlandi);
 
@@ -3556,7 +3561,7 @@ setTimeout(function(){
         metin:   sonraki
                    ? 'Sıradaki gün: ' + (sonraki.ad || ('Gün ' + sonraki.no)) + '.'
                    : 'Planın son günüydü.',
-        href:    'fit-programlarim.html' + p.id
+        href:    'fit-programlarim.html'
       });
     }
 
@@ -3580,7 +3585,7 @@ setTimeout(function(){
         baslik:  '"' + (p.ad || 'Planın') + '" planını bitirdin.',
         metin:   (oz.gunSayisi || 0) + ' gün, ' + (oz.toplam || 0) + ' hareket. ' +
                  'Özet Plan ve Takvim sayfasında, kayıt arşivde.',
-        href:    'fit-programlarim.html' + p.id
+        href:    'fit-programlarim.html'
       });
     }
   });

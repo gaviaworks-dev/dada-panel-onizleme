@@ -169,4 +169,13 @@ document.addEventListener('kb-onaylandi',function(e){var b=e.detail&&e.detail.du
   function say(){
     document.querySelectorAll('[data-satir-say]').forEach(function(e){var n=String(document.querySelectorAll((e.getAttribute('data-satir-kapsam')||'main')+' tr[data-satir][data-durum="'+e.getAttribute('data-satir-say')+'"]').length);if(e.textContent!==n)e.textContent=n;});
     document.querySelectorAll('[data-kuyruk-say]').forEach(function(e){var n=document.querySelectorAll(e.getAttribute('data-kuyruk-say')+' tr[data-satir][data-durum="bekleyen"]').length;if(e.textContent!==String(n)){e.textContent=n;e.title=n+' bekleyen';}e.hidden=!n;});}
-  say();new MutationObserver(say).observe(document.querySelector('main')||document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-durum']});})();
+  say();new MutationObserver(say).observe(document.querySelector('main')||document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-durum']});
+})();
+
+/* ---------- "Ana sayfada göster": kapanınca gizli sıra değeri boşalır, açılınca eski sıra döner (yoksa sona eklenir) ---------- */
+document.addEventListener('change', function(e){
+  var a = e.target.closest && e.target.closest('[data-ana-sayfa-ac]'); if (!a) return;
+  var k = (a.closest('[data-form]') || document).querySelector('[data-alan-id="anasayfa_sira"],[data-alan-id="ana_sayfa_sirasi"]') || document.querySelector('[data-alan-id="anasayfa_sira"],[data-alan-id="ana_sayfa_sirasi"]'); if (!k) return;
+  if (!a.checked) { if (k.dataset.deger !== 'gosterilmez') k.dataset.onceki = k.dataset.deger; k.dataset.deger = 'gosterilmez'; }
+  else k.dataset.deger = k.dataset.onceki || 'son';
+});
