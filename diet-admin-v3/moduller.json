@@ -383,6 +383,14 @@
      "menude": true
     },
     {
+     "id": "aralikli-oruc",
+     "baslik": "Aralıklı Oruç",
+     "ikon": "fa-hourglass-half",
+     "dosya": "moduller/saglik/aralikli-oruc.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
      "id": "akilli-tabak-n-duzenle",
      "baslik": "Akıllı Tabak · Düzenle",
      "ikon": "fa-plate-wheat",
@@ -1362,6 +1370,14 @@
      "menude": true
     },
     {
+     "id": "hos-geldin",
+     "baslik": "Hoş Geldin Sihirbazı",
+     "ikon": "fa-door-open",
+     "dosya": "moduller/uye/hos-geldin.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
      "id": "uyeler-n",
      "baslik": "Üyeler · Detay",
      "ikon": "fa-users",
@@ -2241,6 +2257,14 @@
      "menude": true
     },
     {
+     "id": "ana-sayfa",
+     "baslik": "Ana Sayfa Sırası",
+     "ikon": "fa-house",
+     "dosya": "moduller/site/ana-sayfa.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
      "id": "menu",
      "baslik": "Menü ve Navigasyon",
      "ikon": "fa-bars",
@@ -2494,6 +2518,14 @@
      "hazir": true,
      "menude": true,
      "grup": "reklam-satis"
+    },
+    {
+     "id": "reklam-sektorler",
+     "baslik": "Sektörler",
+     "ikon": "fa-industry",
+     "dosya": "moduller/site/reklam-sektorler.html",
+     "hazir": true,
+     "menude": true
     },
     {
      "id": "reklam-komisyon",

@@ -159,6 +159,12 @@
     return '<div class="rkm-kart"' + (k.gorsel || !r ? '' : ' style="background:' + r + ';color:' + (acik(r) ? '#16181B' : '#FFFFFF') + '"') + '>' + (k.gorsel ? '<img src="' + esc(k.gorsel) + '" alt="" loading="lazy" onerror="this.hidden=true">' : '')
       + '<div class="rkm-kart-ic">' + (k.baslik ? '<b>' + esc(k.baslik) + '</b>' : '') + (k.metin ? '<span>' + esc(k.metin) + '</span>' : '') + (k.dugme ? '<i>' + esc(k.dugme) + '</i>' : '') + '</div><em>Sponsorlu</em></div>';
   }
+  /* Filtreler penceresinde her reklam türünün altında tek cümlelik açıklama */
+  function turAciklama(){
+    $$('[data-rk-kreatifler]').forEach(function(L){ var S = L.querySelector('.kb-secim[data-suz="tur"]'), G = L.querySelector('fieldset[data-suz="tur"]') || document.querySelector('fieldset.kb-arac-grup[data-suz="tur"]'); if (!S || !G || G.classList.contains('rkm-turler')) return;
+      G.classList.add('rkm-turler'); $$('label', G).forEach(function(l){ var o = S.querySelector('[data-deger="' + l.querySelector('input').value + '"] .ks-alt'); if (o) l.insertAdjacentHTML('beforeend', '<small>' + esc(tz(o.textContent)) + '</small>'); }); });
+  }
+  if (document.querySelector('[data-rk-kreatifler]')) { setTimeout(turAciklama, 0); setTimeout(turAciklama, 300); }
   function kreatifOnizle(tr, b){
     var id = (/[?&]id=([^&]+)/.exec(tr.getAttribute('data-href') || '') || [])[1] || '', x = kreatifKaydi(decodeURIComponent(id)), k = x.k, L = [], on = '', ad = tz((tr.querySelector('.rcp-name') || {}).textContent), by = tz((tr.querySelector('.rcp-by') || {}).textContent), marka = by.split(' · ')[0];
     function koy(a, h){ var v = L.filter(function(s){ return s[0] === a; })[0]; if (v) v[1] = h; else L.push([a, h]); }

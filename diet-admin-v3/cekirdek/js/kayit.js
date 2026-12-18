@@ -180,6 +180,19 @@ window.PANEL = {
     "kat-ed"
    ]
   },
+  "saglik.hesaplayici-form-metinleri": {
+   "baslik": "Form Metinleri",
+   "ikon": "fa-calculator",
+   "modul_ad": "Sağlık Araçları",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
   "saglik.hesaplayicilar-n-duzenle": {
    "baslik": "Hesaplayıcılar · Düzenle",
    "ikon": "fa-calculator",
@@ -258,8 +271,34 @@ window.PANEL = {
     "kat-ed"
    ]
   },
+  "saglik.aralikli-oruc": {
+   "baslik": "Aralıklı Oruç Rehberi",
+   "ikon": "fa-plate-wheat",
+   "modul_ad": "Sağlık Araçları",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
   "saglik.akilli-tabak-n-duzenle": {
    "baslik": "Akıllı Tabak · Düzenle",
+   "ikon": "fa-plate-wheat",
+   "modul_ad": "Sağlık Araçları",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
+  "saglik.akilli-tabak-ayarlari": {
+   "baslik": "Akıllı Tabak Ayarları",
    "ikon": "fa-plate-wheat",
    "modul_ad": "Sağlık Araçları",
    "hazir": true,
@@ -1272,6 +1311,19 @@ window.PANEL = {
     "kat-ed"
    ]
   },
+  "program.program-bul-mesajlar": {
+   "baslik": "Sonuç Mesajları",
+   "ikon": "fa-wand-magic-sparkles",
+   "modul_ad": "Programlar",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
   "program.program-bul-oneriler-duzenle": {
    "baslik": "Bana Uygun Olanı Bul · Öneri kartları",
    "ikon": "fa-wand-magic-sparkles",
@@ -1389,6 +1441,18 @@ window.PANEL = {
   },
   "diyetisyen.diyetisyenler-pro-talepleri": {
    "baslik": "Pro Talepleri",
+   "ikon": "fa-user-doctor",
+   "modul_ad": "Diyetisyen ve Satış",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "satis",
+    "finans"
+   ]
+  },
+  "diyetisyen.diyetisyenler-pro-talebi": {
+   "baslik": "Pro Talebi",
    "ikon": "fa-user-doctor",
    "modul_ad": "Diyetisyen ve Satış",
    "hazir": true,
@@ -1653,6 +1717,32 @@ window.PANEL = {
   },
   "uye.uyeler": {
    "baslik": "Üyeler",
+   "ikon": "fa-users",
+   "modul_ad": "Üyeler ve Etkileşim",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "destek",
+    "sosyal"
+   ]
+  },
+  "uye.hos-geldin-adim": {
+   "baslik": "Adım Düzenle",
+   "ikon": "fa-users",
+   "modul_ad": "Üyeler ve Etkileşim",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "destek",
+    "sosyal"
+   ]
+  },
+  "uye.hos-geldin": {
+   "baslik": "Hoş Geldin Sihirbazı",
    "ikon": "fa-users",
    "modul_ad": "Üyeler ve Etkileşim",
    "hazir": true,
@@ -2297,6 +2387,17 @@ window.PANEL = {
     "gyy"
    ]
   },
+  "site.ana-sayfa": {
+   "baslik": "Ana Sayfa Sırası",
+   "ikon": "fa-magnifying-glass",
+   "modul_ad": "Site Yönetimi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
   "site.ceviri-eksikleri": {
    "baslik": "Çeviri Eksikleri",
    "ikon": "fa-language",
@@ -2541,6 +2642,17 @@ window.PANEL = {
   },
   "site.reklam-sektor-form": {
    "baslik": "Sektör Düzenle",
+   "ikon": "fa-rectangle-ad",
+   "modul_ad": "Site Yönetimi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "site.reklam-sektorler": {
+   "baslik": "Sektörler",
    "ikon": "fa-rectangle-ad",
    "modul_ad": "Site Yönetimi",
    "hazir": true,
