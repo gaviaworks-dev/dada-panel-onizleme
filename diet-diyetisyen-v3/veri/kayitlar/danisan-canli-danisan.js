@@ -1,0 +1,1 @@
+window.KB_KAYITLAR={"b":"","a":"","w":[],"r":{"kaan-erdem":{"a":"Kaan Erdem","b":"","t":["Hedef ya da ölçüm yok","Kontrol gecikti","Aktif","Planlı değil"],"k":{"İlerleme":"Hedef ya da ölçüm yok","Takip":"Kontrol gecikti","Durum":"Aktif","Sıradaki görüşme":"Planlı değil"},"s":"Kaan Erdem Hedef ya da ölçüm yok Kontrol gecikti Aktif Planlı değil —"}}};
