@@ -63,6 +63,7 @@
     $$('[data-pf-atama] dd').forEach(function(d, i){ d.textContent = i ? '—' : 'Henüz atanmadı'; });
   }
   if (KAYIT && KAYIT.alan) {
+    [['bildirim-baslik', 'push-baslik'], ['bildirim-metin', 'push-metin']].forEach(function(x){ if (x[0] in KAYIT.alan) { if (!(x[1] in KAYIT.alan)) KAYIT.alan[x[1]] = KAYIT.alan[x[0]]; delete KAYIT.alan[x[0]]; } }); /* ilk sürümün alan adları */
     doldur(KAYIT.alan); if (OZEL) { OZEL.checked = !!KAYIT.ozel; OZEL.toggleAttribute('checked', !!KAYIT.ozel); }
     document.querySelector('main').setAttribute('data-kayit-varsayilan', KIMLIK); if (KAYIT.alan.ad) $('.pnl-page-head .ph-sub').textContent = KAYIT.alan.ad;
   }
@@ -198,7 +199,7 @@
       var on = function(){ if (!elle) { sl.value = adres(ad.value); sl.dispatchEvent(new Event('input', { bubbles: true })); } }; ad.addEventListener('input', on); sl.addEventListener('input', function(e){ if (e.isTrusted) elle = !!sl.value; }); sl.addEventListener('blur', function(){ sl.value = adres(sl.value); }); on();
     }
     /* bildirim başlığı: elle yazılana kadar plan adını izler */
-    var bb = alan('bildirim-baslik'), bElle = !!(KAYIT && KAYIT.alan && KAYIT.alan['bildirim-baslik'] && KAYIT.alan['bildirim-baslik'] !== bAd(KAYIT.alan.ad)); if (bb && ad) {
+    var bb = alan('push-baslik'), bElle = !!(KAYIT && KAYIT.alan && KAYIT.alan['push-baslik'] && KAYIT.alan['push-baslik'] !== bAd(KAYIT.alan.ad)); if (bb && ad) {
       var by = function(){ if (!bElle) { bb.value = bAd(ad.value); bb.dispatchEvent(new Event('input', { bubbles: true })); } }; ad.addEventListener('input', by); bb.addEventListener('input', function(e){ if (e.isTrusted) bElle = !!tz(bb.value); }); by();
     }
     if (OZEL) OZEL.addEventListener('change', kartCiz);

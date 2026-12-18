@@ -134,7 +134,7 @@
 
   /* ---------- liste ---------- */
   function hucre(th, x, sinif){ /* sütun adına göre; bilinmeyen sütun boş kalır */
-    var a = alanlar(x.r), h = kucuk(th.textContent), td = el('td', sinif), s = function(t){ td.appendChild(el('span', 'kb-kisa', t || '—')); };
+    var a = alanlar(x.r), h = kucuk(th.textContent), td = el('td', sinif), s = function(t){ if (!t) td.classList.add('m-yok'); td.appendChild(el('span', 'kb-kisa', t || '—')); };
     var hf = tz(a['sure-hafta'] || a.hafta), gn = tz(a['haftada-kac-gun'] || a.gun), kr = [hf && hf + ' hafta', gn && 'haftada ' + gn + ' gün'].filter(Boolean).join(' · ');
     if (h === 'süre' || h === 'kurgu') s(kr); else if (h === 'seviye') { var sv = tz(a.seviye), M = { '1': 'Başlangıç', '2': 'Orta', '3': 'İleri' }; s(M[sv] || sv); } else if (h === 'zorluk') s(tz(a.seviye)); else if (h === 'hedef') s(tz([].concat(a.hedef || [])[0]));
     else if (h === 'durum') { var d = DURUM[durumu(x.r)] || ['—', 'off']; td.classList.remove('kb-gizle-t'); td.classList.add('m-durum'); td.appendChild(el('span', 'pstat ' + d[1], d[0])); if (x.r.durum === 'onay-bekliyor' && degisiklik(x.r)) td.appendChild(el('span', 'kb-alt-not', 'Yayındaki programda değişiklik')); }
@@ -146,7 +146,7 @@
     var or = $('tbody[data-satirlar] tr[data-satir]:not(.po-satir)', T), sinif = function(i, th){ return or && or.cells[i] ? or.cells[i].className : th.className; }; /* hücre sınıfları panelin kendi satırından: telefonda aynı yerleşim */
     $$('th', T.tHead).forEach(function(th, i, L){
       if (th.classList.contains('kb-sec-hucre')) { tr.appendChild(el('td', 'kb-sec-hucre')); return; } /* toplu işlemler uzmanın programına uygulanmaz */
-      if (i === L.length - 1) { var e = el('td', 'm-eylem'), k = el('div', 'row-acts'), a = bag('ia-btn', x.r.durum === 'onay-bekliyor' ? 'fa-clipboard-check' : 'fa-eye', '', git); a.title = x.r.durum === 'onay-bekliyor' ? 'İncele' : 'Görüntüle'; a.setAttribute('aria-label', a.title + ': ' + ad); k.appendChild(a); e.appendChild(k); tr.appendChild(e); return; }
+      if (i === L.length - 1) { var e = el('td', sinif(i, th)), k = el('div', 'row-acts'), a = bag('ia-btn', x.r.durum === 'onay-bekliyor' ? 'fa-clipboard-check' : 'fa-eye', '', git); a.title = x.r.durum === 'onay-bekliyor' ? 'İncele' : 'Görüntüle'; a.setAttribute('aria-label', a.title + ': ' + ad); k.appendChild(a); e.appendChild(k); tr.appendChild(e); return; }
       if (!th.classList.contains('kb-ana')) { tr.appendChild(hucre(th, x, sinif(i, th))); return; }
       var td = el('td', 'kb-ana'), c = el('div', 'rcp-cell'), t = el('span', 'rcp-thumb'), q = el('div', 'rcp-id'), n = el('div', 'rcp-name', ad), y = el('div', 'rcp-by po-kaynak'), kp = kapagi(x);
       if (kp) { t.style.backgroundImage = 'url("' + kp.url + '")'; t.style.backgroundSize = 'cover'; } else t.appendChild(ikon(DIET ? 'fa-clipboard-list' : 'fa-calendar-check')); n.title = ad; y.appendChild(el('b', '', u)); y.appendChild(el('span', '', g)); q.appendChild(n); q.appendChild(y); c.appendChild(t); c.appendChild(q); td.appendChild(c); tr.appendChild(td);

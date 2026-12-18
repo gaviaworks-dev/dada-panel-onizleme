@@ -131,6 +131,16 @@ window.GN = {
    "n": ""
   },
   {
+   "id": "09-12-2026-09-00",
+   "k": "zeynep-arslan",
+   "t": "2026-12-09",
+   "s": "09.00",
+   "tur": "Birebir seans",
+   "yer": "Online",
+   "d": "tamamlandi",
+   "n": ""
+  },
+  {
    "id": "09-12-2026-08-00",
    "k": "elif-sahin",
    "t": "2026-12-09",
@@ -145,6 +155,16 @@ window.GN = {
    "k": "deniz-yildiz",
    "t": "2026-12-08",
    "s": "19.00",
+   "tur": "Birebir seans",
+   "yer": "Yüz yüze",
+   "d": "tamamlandi",
+   "n": ""
+  },
+  {
+   "id": "08-12-2026-18-00",
+   "k": "mert-kaya",
+   "t": "2026-12-08",
+   "s": "18.00",
    "tur": "Birebir seans",
    "yer": "Yüz yüze",
    "d": "tamamlandi",
@@ -181,6 +201,16 @@ window.GN = {
    "n": ""
   },
   {
+   "id": "02-12-2026-10-00",
+   "k": "can-ozturk",
+   "t": "2026-12-02",
+   "s": "10.00",
+   "tur": "Check-in görüşmesi",
+   "yer": "Online",
+   "d": "tamamlandi",
+   "n": ""
+  },
+  {
    "id": "01-12-2026-18-00",
    "k": "burak-celik",
    "t": "2026-12-01",
@@ -208,7 +238,7 @@ window.GN = {
   {
    "id": "bel-gerginligi",
    "danisan": "zeynep-arslan",
-   "seans": "",
+   "seans": "09-12-2026-09-00",
    "tarih": "2026-12-09",
    "yer": "",
    "baslik": "Bel gerginliği",
@@ -221,7 +251,7 @@ window.GN = {
   {
    "id": "bench-teknigi",
    "danisan": "mert-kaya",
-   "seans": "",
+   "seans": "08-12-2026-18-00",
    "tarih": "2026-12-08",
    "yer": "",
    "baslik": "Bench tekniği",
@@ -234,7 +264,7 @@ window.GN = {
   {
    "id": "ilk-gorusme",
    "danisan": "can-ozturk",
-   "seans": "",
+   "seans": "02-12-2026-10-00",
    "tarih": "2026-12-02",
    "yer": "",
    "baslik": "İlk görüşme",

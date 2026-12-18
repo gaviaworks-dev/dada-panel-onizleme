@@ -17,5 +17,5 @@
 /* Program onayı: menüdeki bekleyen sayısı her sayfada görünsün. Listede, formda ve yetki ekranında betik zaten sayfadadır. */
 (function(){
   var kok = document.currentScript.src.replace(/erken\.js.*$/, '');
-  document.addEventListener('DOMContentLoaded', function(){ if (window.kbProgramOnay) return; var s = document.createElement('script'); s.src = kok + 'program-onay.js?v=293d4f75'; document.head.appendChild(s); });
+  document.addEventListener('DOMContentLoaded', function(){ if (window.kbProgramOnay) return; var s = document.createElement('script'); s.src = kok + 'program-onay.js?v=6953c1b2'; document.head.appendChild(s); });
 })();

@@ -61,7 +61,7 @@
   var DURUM = ALAN.filter(function(a){ return a.ad === 'Hesap durumu'; })[0], GER = $$('[data-uye-gerekce]', M).filter(function(x){ return !x.closest('template'); })[0];
   function secenek(a, v){ return $$(a.el.matches('.kb-secim') ? '.kb-secim-liste [data-deger]' : 'input', a.el).filter(function(x){ return (x.getAttribute('data-deger') || x.value || '') === v; })[0]; }
   function deger(a){ if (a.el.hasAttribute('data-bagla')) return (a.el.kbDeger ? a.el.kbDeger() : (a.el.getAttribute('data-deger') || '').split('|')).filter(Boolean).join(', '); if (a.el.matches('.kb-secim')) return a.el.getAttribute('data-deger') || ''; var i = a.el.querySelector('input:checked'); return i ? i.value : ''; }
-  function yazi(a, v){ var o = !a.el.hasAttribute('data-bagla') && secenek(a, v); return o ? tz(o.getAttribute('data-ad') || (o.matches('input') ? o.closest('label').textContent : o.textContent)) : (v ? v : 'Seçilmemiş'); }
+  function yazi(a, v){ var o = !a.el.hasAttribute('data-bagla') && secenek(a, v); return o ? tz(o.getAttribute('data-ad') || (o.matches('input') ? o.closest('label').textContent : o.textContent)) : (v ? v : a.el.getAttribute('data-uye-bos') || 'Seçilmemiş'); }
   function koy(a, v){ var o = secenek(a, v); if (!o) return; if (o.matches('input')) { o.checked = true; o.dispatchEvent(new Event('change', { bubbles: true })); return; }
     a.el.setAttribute('data-deger', v); a.el.classList.add('is-dolu'); $$('.kb-secim-liste [data-deger]', a.el).forEach(function(x){ x.classList.toggle('is-sec', x === o); }); var l = a.el.querySelector('.ks-deger'); if (l) l.textContent = yazi(a, v); }
   function taban(){ ALAN.forEach(function(a){ a.ilk = deger(a); }); }

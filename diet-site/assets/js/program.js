@@ -256,7 +256,7 @@
     const T = [...new Set(G.flatMap((g) => g.ogunler.map((o) => o.tur)))].sort((a, b) => ogunTanim(a)[2] - ogunTanim(b)[2]);
     hafta.style.setProperty('--ogun-sayi', T.length);
     V.hafta.forEach((t, i) => {
-      const g = G.find((x) => x.gun === V.ilkGun + i), O = g ? g.ogunler : [], ac = !!g || t === V.bugun, d = new Date(t + 'T12:00:00');
+      const g = G.find((x) => x.gun === V.ilkGun + i), O = g ? g.ogunler : [], ac = V.hafta.includes(V.bugun) ? t === V.bugun : !!g, d = new Date(t + 'T12:00:00');
       const ad = d.toLocaleDateString('tr-TR', { weekday: 'long' });
       hafta.append(el('li', 'hafta-gun' + (t === V.bugun ? ' bugun' : '') + (ac ? ' acik' : ''), el('div', 'hafta-gun-bas', el('b', '', ad), el('small', '', t.split('-').reverse().join('.') + ' · ' + (O.length ? O.length + ' öğün' : 'öğün yok')), t === V.bugun ? el('span', 'durum-hapi acik', 'Bugün') : null,
         O.length ? oz(el('button', 'hafta-gun-ac', ik('fa-chevron-down')), { type: 'button', 'aria-expanded': String(ac), 'aria-controls': 'bpGun' + i, 'aria-label': ad + ' öğünleri' }) : null),

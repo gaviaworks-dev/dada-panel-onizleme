@@ -29,3 +29,5 @@
 @media screen and (max-width:640px){#bpHafta .hafta-ogun{flex:1 1 100%}}
 .ogun-kalemleri .pk-not{white-space:pre-line;color:var(--murekkep-yumusak)}
 .ogun-kalemleri .pk-not::before{content:"Not: ";font-weight:var(--agirlik-kalin)}
+.hafta-gun-ac{margin-inline-start:auto}
+.hafta-gun-bas .durum-hapi+.hafta-gun-ac{margin-inline-start:0}

@@ -24,3 +24,9 @@
   };
   window.kbSimdiMetin = function(){ var s = window.kbSimdi(), i = function(n){ return (n < 10 ? '0' : '') + n; }; return i(s.g) + '.' + i(s.a + 1) + '.' + s.y + ' ' + i(s.h) + '.' + i(s.m); };
 })();
+
+/* Program onayı: menüdeki bekleyen sayısı her sayfada görünsün. Listede, formda ve yetki ekranında betik zaten sayfadadır. */
+(function(){
+  var kok = document.currentScript.src.replace(/erken\.js.*$/, '');
+  document.addEventListener('DOMContentLoaded', function(){ if (window.kbProgramOnay) return; var s = document.createElement('script'); s.src = kok + 'program-onay.js?v=6953c1b2'; document.head.appendChild(s); });
+})();

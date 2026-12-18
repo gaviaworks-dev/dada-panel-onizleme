@@ -3,6 +3,7 @@
 .po-kaynak{display:flex;flex-wrap:wrap;gap:2px 10px;white-space:normal}
 .po-kaynak b{font-weight:var(--fw-yari);color:var(--ink)}
 .po-satir .rcp-thumb:has(>i){display:grid;place-items:center;color:var(--muted)}
+@media (max-width:760px){.po-satir .row-acts{width:100%;justify-content:flex-end}}
 .po-satir .kb-alt-not{display:block;margin-top:4px;white-space:normal}
 /* kaynak şeridi */
 .po-serit{display:flex;align-items:center;gap:14px;padding:14px 22px;margin-bottom:16px}
@@ -26,8 +27,11 @@
 .po-fark ins{color:var(--ink);font-weight:var(--fw-yari);text-decoration:none}
 .po-fark dd i{margin:0 8px;font-size:11px;color:var(--muted)}
 .po-yeni{box-shadow:inset 3px 0 0 var(--warn);padding-left:12px}
+.po-kapaklar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.po-kapak{margin:0;width:200px;max-width:100%}
+.po-kapak img,.po-kapak-yok{display:grid;place-items:center;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--muted)}
+.po-kapak figcaption{margin-top:6px;font-size:var(--fs-12-5);color:var(--muted);overflow-wrap:anywhere}
 /* plan */
-.po-ekbilgi{margin:0;padding:0 14px 10px 44px;font-size:var(--fs-12-5);color:var(--muted);overflow-wrap:anywhere}
 .po-gun{border:1px solid var(--line);border-radius:14px}
 .po-gun+.po-gun{margin-top:10px}
 .po-gun summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 16px;cursor:pointer;list-style:none;font-size:var(--fs-14)}
