@@ -83,6 +83,13 @@
   };
   window.addEventListener('storage', function(e){ if (e.key === ANAHTAR) { oku(); document.dispatchEvent(new CustomEvent('kb-takvim')); } });
 
+  /* adreste numara yoksa sayfadaki örnek kaydın numarası yazılır: kendi saatiyle çakışmış sayılmaz, kaydedince aynı kayda gider */
+  (function(){
+    var F = $('#seansForm, #randevuForm'); if (!F || YENI || q.get('id')) return; function al(x){ return x ? (x.getAttribute('data-deger') || '') : ''; }
+    var D = $('.kb-secim-btn[aria-label="Danışan"]', F), d = al(D && D.closest('.kb-secim')), g = al($('.kb-tarih-sec[data-saatsiz]', F)), b = al($('.kb-tarih-sec[data-yalniz-saat]', F)), s = K.seanslar.filter(function(x){ return x.danisan === d && x.tarih === g && x.bas === b; })[0]; if (!s) return;
+    q.set('id', s.id); try { history.replaceState(history.state, '', location.pathname + '?' + q + location.hash); } catch (e) {}
+  })();
+
   /* ---------- kaydedilmiş seans açılınca form onunla dolar: sayfadaki örnek kayda yazılır, dolduran betik değişmez ---------- */
   (function(){
     var id = q.get('id'), S = !YENI && id && (KAYIT.seans || {})[id], E = S && (document.getElementById('dpKayitlar') || $('script[data-kayitlar]')); if (!E || !$('[data-form]')) return;

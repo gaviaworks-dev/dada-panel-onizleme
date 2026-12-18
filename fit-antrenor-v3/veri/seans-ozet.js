@@ -3,6 +3,23 @@
    Seans = tamamlanan. Katılım = tamamlanan / (tamamlanan + gelmedi + iptal). Kazanç = tamamlanan seans × paketin seans ücreti, hizmet payı düşülür.
    Önce veri/takvim.js, veri/donem.js; sonra bu dosya; İstatistikler'de istatistik-donem.js'ten önce bağlanır.
    [data-so="adet|brut|pay|net|katilim"] tek değer · [data-so-aylar] aylık net çubukları · [data-so-satir] hakediş listesinde bu ayın satırı */
+
+/* Talep kabul oranı, tek hesap (Yeni Talepler ve İstatistikler aynı işlevi okur).
+   Sonuçlanan: veri/donem.js "talep" listesi + bu oturumda verilen kararlar (dp_talepler; karar günü = panelin bugünü).
+   kbTalepOzet(dönem): '30' bu ay, '90' son 3 ay, '12' hepsi → { sonuc, kabul, oran, yazi } */
+(function(){
+  'use strict';
+  var D = window.KB_DONEM; if (!D || !D.talep) return;
+  function ek(n){ return '’' + (n % 10 ? ['', 'i', 'si', 'ü', 'ü', 'i', 'sı', 'si', 'i', 'u'][n % 10] : n === 0 ? 'ı' : ['', 'u', 'si', 'u', 'ı', 'si', 'ı', 'i', 'i', 'ı'][Math.floor(n / 10) % 10] || 'ü'); }
+  window.kbTalepOzet = function(k){
+    var T = {}, S = {}, p = D.ay.split('-'), geri = { 30: 0, 90: 2 }[k], ilk = geri == null ? '' : new Date(Date.UTC(+p[0], +p[1] - 1 - geri, 1)).toISOString().slice(0, 10);
+    D.talep.forEach(function(t){ T[t.id] = t; }); try { S = JSON.parse(sessionStorage.getItem('dp_talepler') || '{}') || {}; } catch (e) {}
+    Object.keys(S).forEach(function(i){ if (S[i] && S[i].gecmis) T[i] = { sonuc: S[i].sonuc, tarih: D.bugun }; });
+    var L = Object.keys(T).map(function(i){ return T[i]; }).filter(function(t){ return t.tarih >= ilk; }), n = L.length, m = L.filter(function(t){ return t.sonuc === 'kabul'; }).length;
+    return { sonuc: n, kabul: m, oran: n ? '%' + Math.round(100 * m / n) : 'Veri yok', yazi: n ? 'Sonuçlanan ' + n + ' talebin ' + m + ek(m) : 'Sonuçlanan talep yok' };
+  };
+})();
+
 (function(){
   'use strict';
   var D = window.KB_DONEM, T = window.KB_TAKVIM; if (!D || !T) return;
@@ -51,6 +68,7 @@
       d.online = yuzde(on, n); d['online-alt'] = n ? 'Yüz yüze %' + (100 - Math.round(100 * on / n)) : 'Tamamlanan yok';
       d.doluluk = z[0] === '30' ? o.doluluk.metin : 'Veri yok';
       d.tamamlandi = String(n); d.gelmedi = String(gel); d.iptal = String(ip); d['gelmedi-oran'] = yuzde(gel, top); d['iptal-oran'] = yuzde(ip, top); d.planlandi = String(o.planli); d.onay = String(o.onay); d.sonuc = String(o.sonuc);
+      if (window.kbTalepOzet) { var tp = window.kbTalepOzet(z[0]); d.talep = tp.oran; d['talep-alt'] = tp.yazi; }
       d.net = tl(net); d['net-alt'] = z[0] === '30' ? son.ad + ' ' + tl(son.net) : z[0] === '90' ? 'Önceki 3 ay ' + tl(topla(once, 'net')) : D.kapanan[0].ad + ' – ' + D.ad;
       d.basi = n ? tl(net / n, 1) : 'Veri yok'; d['basi-alt'] = n + ' ' + AD;
       v.grafik['ay-' + AD] = cubuk(ay.map(function(a){ return [a.ad, a.adet]; })); v.grafik['ay-net'] = cubuk(ay.map(function(a){ return [a.ad, a.net]; }), tl);

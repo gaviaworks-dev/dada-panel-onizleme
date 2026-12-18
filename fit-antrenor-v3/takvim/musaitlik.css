@@ -1,6 +1,8 @@
 /* Müsaitlik sayfası (Fit antrenör ve Diet diyetisyen panelinde birebir aynı; kaynak: fit-antrenor-v3) */
 .ms-ayar{display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:12px 16px;align-items:start}
 .ms-ayar .frow{margin:0}
+/* hazır düzenler */
+.ms-hazir{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:var(--fs-13);color:var(--slate-2)}.ms-hazir>span{margin-right:4px}.ms-hazir .btn{min-height:44px}
 /* çalışma aralıkları */
 .ms-gunler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
 .ms-gun{border:1px solid var(--line);border-radius:10px;background:var(--paper);min-width:0}
@@ -69,6 +71,7 @@
 @media(max-width:900px){.ms-gunler{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
   .ms-ayar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ms-hazir{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.ms-hazir>span{grid-column:1/-1}.ms-hazir .btn{width:100%;margin:0;justify-content:center;white-space:normal;text-align:center}
   .ms-gun-bas{gap:8px;padding:8px 12px}.ms-gun-bas b{width:78px}.ms-gun-bas>span{gap:2px 10px}
   .ms-gun-ic{padding:4px 12px 12px}.ms-ar{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 44px;gap:6px}.ms-ar .kb-tarih-btn{padding-left:10px;padding-right:8px}
   .ms-gun-alt .btn{flex:1 1 auto}

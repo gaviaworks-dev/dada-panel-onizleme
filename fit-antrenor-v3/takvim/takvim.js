@@ -110,9 +110,11 @@
     return a.getDate() + (a.getMonth() === b.getMonth() ? '' : ' ' + AY[a.getMonth()] + (a.getFullYear() === b.getFullYear() ? '' : ' ' + a.getFullYear())) + ' – ' + b.getDate() + ' ' + AY[b.getMonth()] + ' ' + b.getFullYear();
   }
   function yaz(s, v){ var e = $('[data-tk-say="' + s + '"]'); if (e) e.textContent = v; }
+  /* boş saat: Müsaitlik ile aynı kural (kbTakvim.bosKutular); seansın değdiği kutu ve artan dakika sayılmaz */
+  function bosKutu(d){ var T = window.kbTakvim; return T && T.bosKutular ? T.bosKutular(iso(d)).map(function(x){ return [dk(x.bas), dk(x.bit), x.tur]; }) : bos(d); }
   function sayaclar(){
     var D = donem(), n = 0, yz = 0, t = 0, on = 0, yy = 0;
-    for (var d = D[0]; iso(d) <= iso(D[1]); d = ekle(d, 1)) { seanslar(d).forEach(function(s){ n++; if (s.yer === 'yuz-yuze') yz++; }); bos(d).forEach(function(p){ var s = (p[1] - p[0]) / 60; t += s; if (p[2] !== 'yuz') on += s; if (p[2] !== 'online') yy += s; }); }
+    for (var d = D[0]; iso(d) <= iso(D[1]); d = ekle(d, 1)) { seanslar(d).forEach(function(s){ n++; if (s.yer === 'yuz-yuze') yz++; }); bosKutu(d).forEach(function(p){ var s = (p[1] - p[0]) / 60; t += s; if (p[2] !== 'yuz') on += s; if (p[2] !== 'online') yy += s; }); }
     yaz('seans', n); yaz('bos', sayi(t)); yaz('online', sayi(on)); yaz('yuz', sayi(yy)); yaz('alt', n ? (n - yz) + ' online · ' + yz + ' yüz yüze' : 'Bu dönemde ' + SOZ + ' yok');
   }
   function liste(){

@@ -201,7 +201,7 @@
   function pencereGun(P){ return $$('[data-hk-gunler] input:checked', P).map(function(x){ return +x.value; }); }
   function kapat(P){ var k = $('[data-kapat]', P); if (window.kbKapat) window.kbKapat(); else if (k) k.click(); }
   document.addEventListener('click', function(e){
-    var b = e.target.closest && e.target.closest('[data-ms-ac],[data-ms-ar-ekle],[data-ms-ar-sil],[data-ms-kopya],[data-ms-geri],[data-ms-coklu],[data-ms-yap],[data-ms-vazgec],[data-ms-yer-ac],[data-ms-sec],[data-ms-yapistir],[data-ms-uygula],[data-ms-kayitli]'); if (!b) return;
+    var b = e.target.closest && e.target.closest('[data-ms-ac],[data-ms-ar-ekle],[data-ms-ar-sil],[data-ms-kopya],[data-ms-geri],[data-ms-coklu],[data-ms-yap],[data-ms-vazgec],[data-ms-yer-ac],[data-ms-sec],[data-ms-yapistir],[data-ms-uygula],[data-ms-kayitli],[data-ms-hazir]'); if (!b) return;
     function v(a){ return b.hasAttribute('data-ms-' + a); }
     var P = b.closest('.kb-cekmece, .kb-pencere'), g, A;
     if (v('ac')) { g = +b.getAttribute('data-ms-ac'); acikGun = acikGun === g ? -1 : g; hata = null; gunler(); $('[data-ms-ac="' + g + '"]').focus({ preventScroll: true }); }
@@ -224,6 +224,10 @@
       var pr = ar == null ? [[bs, bt]] : cikar([[bs, bt]], [[ar, ar + 60]]); iz();
       gn.forEach(function(x){ var G = H.gunler[x]; if (kl) { G.acik = []; G.aralik = pr.map(function(p){ return p.slice(); }); } else G.aralik = birlestir(G.aralik.concat(pr)); pr.forEach(function(p){ boya(x, p[0], p[1], tr); }); });
       kapat(P); birak(); hata = null; ciz(); gunler(); kirlet(); bildir(gn.length + ' günde ' + aralik(bs, bt) + ' açıldı', geriAl);
+    }
+    else if (v('hazir')) { /* yalnız çalışma aralıkları değişir; açık saatlerin şekli korunur, yeni saatler yanındakinin şeklini alır */
+      var hz = b.getAttribute('data-ms-hazir').split('|'), hd = hz[0].split(',').map(Number), ha = hz[1].split(',').map(function(x){ return x.split('-').map(T.dk); }); iz();
+      H.gunler.forEach(function(G, i){ aralikYaz(i, hd.indexOf(i) >= 0 ? ha.map(function(x){ return x.slice(); }) : []); }); acikGun = -1; hata = null; birak(); ciz(); gunler(); kirlet(); bildir(b.textContent.trim() + ' uygulandı', geriAl);
     }
     else if (v('kayitli')) window.kbOnay({ baslik: 'Kaydedilmiş düzene dönülsün mü?', metin: 'Kaydetmediğin değişiklikler silinir.', evet: 'Geri Dön', ikon: 'fa-rotate-left', evetIs: function(){ window.kbGecisOnayli = true; location.reload(); } });
   });
