@@ -877,7 +877,7 @@
     if(chips) chips.addEventListener('click', function(){ setTimeout(digerGuncelle, 0); });
     var zam; function yeniden(){ clearTimeout(zam); zam = setTimeout(yerlestir, 60); }
     var sonG = -1; /* EK11: kip değişince satırın yüksekliği değişir; yalnız genişlik değişimi yeniden yerleştirir (yoksa dar ekranda kip 2↔4 sonsuz döngü, liste titrer) */
-    if(window.ResizeObserver) new ResizeObserver(function(){ var g = satir.clientWidth; if(g === sonG) return; sonG = g; yeniden(); }).observe(satir); else window.addEventListener('resize', yeniden);
+    if(window.ResizeObserver) new ResizeObserver(function(){ var g = satir.clientWidth; if(g === sonG) return; sonG = g; requestAnimationFrame(yeniden); }).observe(satir); else window.addEventListener('resize', yeniden);
     yerlestir(); senkron();
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(yeniden);
     window.addEventListener('load', yeniden);
@@ -991,7 +991,7 @@
         g.style.setProperty('--kart-sutun', c); g.classList.toggle('is-tek-sutun', c === 1); g.classList.toggle('is-genis', c === 1 && g.clientWidth >= 760);
       });
     }
-    if(window.ResizeObserver) new ResizeObserver(function(){ kartSutun(); }).observe(L);
+    if(window.ResizeObserver) new ResizeObserver(function(){ requestAnimationFrame(kartSutun); }).observe(L);
     function gorunum(g){ L.dataset.gorunum = g; setTimeout(kartSutun, 0); L.querySelectorAll('[data-gorunum-sec] [data-gorunum]').forEach(function(b){ var on = b.dataset.gorunum === g; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); }); try{ localStorage.setItem(gorKey, g); }catch(x){} }
     if(L.querySelector('[data-gorunum-sec]')){
       var gk = null; try{ gk = localStorage.getItem(gorKey); }catch(x){}
@@ -1009,7 +1009,8 @@
       else { suzEk[k] = v; SY.sayfa = 1; uygula(); }
       L.querySelectorAll('[data-gez-suz="' + k + '"]').forEach(function(x){ var on = x.dataset.v === v && v !== ''; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
     };
-    L._kbSay = function(k, v){ return satirlar.filter(function(r){ return gorunur(r) && r.dataset.durum !== 'cop' && (!v || ('|' + (r.dataset[k] || '') + '|').indexOf('|' + v + '|') > -1); }).length; };
+    function suzDeger(r, k){ return (k.indexOf('-') > -1 ? r.getAttribute('data-' + k) : r.dataset[k]) || ''; } /* tireli süzgeç adı dataset'ten okunmaz */
+    L._kbSay = function(k, v){ return satirlar.filter(function(r){ return gorunur(r) && r.dataset.durum !== 'cop' && (!v || ('|' + suzDeger(r, k) + '|').indexOf('|' + v + '|') > -1); }).length; };
     L.addEventListener('click', function(e){
       var b = e.target.closest('[data-gez-suz]'); if(!b || b.closest('[data-gez-kapsam]')) return;
       var k = b.dataset.gezSuz, v = b.classList.contains('is-on') ? '' : b.dataset.v, s = L.querySelector('.kb-secim[data-suz="' + k + '"]');
@@ -1041,7 +1042,7 @@
       function gec(r){ /* arama ve süzgeçlerden geçiyor mu (sekmeden bağımsız) */
         if(ark){ var gn = gunu(r); if(!gn || (aralik.bas && gn < aralik.bas) || (aralik.bit && gn > aralik.bit)) return false; }
         if(v && tr(r.dataset.ara).indexOf(v) < 0) return false;
-        return Object.keys(sz).every(function(k){ var rv = r.dataset[k] || '', istek = sz[k].split('|'); return istek.some(function(x){ return coklu[k] || rv.indexOf('|') > -1 ? ('|' + rv + '|').indexOf('|' + x + '|') > -1 : rv === x; }); });
+        return Object.keys(sz).every(function(k){ var rv = suzDeger(r, k), istek = sz[k].split('|'); return istek.some(function(x){ return coklu[k] || rv.indexOf('|') > -1 ? ('|' + rv + '|').indexOf('|' + x + '|') > -1 : rv === x; }); });
       }
       satirlar.forEach(function(r){
         var d = r.dataset.durum, g = gorunur(r) && (sekme === 'hepsi' ? d !== 'cop' : d === sekme) && gec(r);
@@ -1176,6 +1177,7 @@
           var r = b.getBoundingClientRect();
           var row = b.closest('tr'), dr = row ? row.dataset.durum : '', rol = doc.dataset.rol;
           dm._satir = row;
+          dm.querySelectorAll('[data-kosul-icin]:not([data-durum-icin])').forEach(function(x){ x.hidden = false; }); /* önceki satırdan kalan gizleme kalkar */
           dm.querySelectorAll('[data-durum-icin]').forEach(function(x){ x.hidden = x.getAttribute('data-durum-icin').split(' ').indexOf(dr) === -1; });
           dm.querySelectorAll('[data-roller]').forEach(function(x){ if(!x.hidden) x.hidden = x.getAttribute('data-roller').split(' ').indexOf(rol) === -1; });
           /* data-kosul-icin="nitelik:değer1 değer2": satırın data-<nitelik> değeri listede değilse kalem gizlenir (ör. gorsel:temiz kirpildi) */

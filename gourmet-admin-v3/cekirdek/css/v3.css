@@ -331,3 +331,16 @@ body :is(.dp-hazir button,.dp-yaz-btn,.dp-ek-indir,.dp-ses-oynat),body .pnl-menu
 }
 @media(max-width:900px){.pnl-menu.kb-kolon-menu{max-width:calc(100vw - 16px);box-sizing:border-box}.kb-kolon-menu .kb-secenek-grup.is-kutu{display:grid;grid-template-columns:1fr 1fr}}
 .kb-kirp-ov:not(.open){visibility:hidden;transition:opacity .18s var(--ease),visibility 0s linear .18s} /* kapalı kırpma penceresine Tab ile girilmez */
+@media(max-width:700px){ /* süzgeçsiz düz tablo telefonda sığar: sütunlar daralır, yazı kırılır */
+  .ptable-wrap:not([data-liste] .ptable-wrap) .ptable :is(th,td){padding-left:8px;padding-right:8px}
+  .ptable-wrap:not([data-liste] .ptable-wrap) .ptable :is(th,td):first-child{padding-left:16px}
+  .ptable-wrap:not([data-liste] .ptable-wrap) .ptable :is(th,td):last-child{padding-right:16px}
+  .ptable-wrap:not([data-liste] .ptable-wrap) .ptable :is(th,td).kb-ana{min-width:0;width:auto;max-width:none}
+  .ptable-wrap:not([data-liste] .ptable-wrap) .ptable td.kb-ana::before{width:0!important}
+  .ptable-wrap:not([data-liste] .ptable-wrap) .ptable :is(th,td,td :not(.pstat,.pstat *,.ia-btn,.btn,.btn *)){white-space:normal}
+  .ptable-wrap:not([data-liste] .ptable-wrap) .ptable td.kb-ana :is(.rcp-name,.rcp-by){white-space:normal}
+}
+/* form içindeki listede telefon kartı alan gizlemez */
+@media(max-width:760px){
+  .form-sec section.pnl-card[data-liste][data-v3-liste]:not([data-gorunum="izgara"]):not([data-gorunum="takvim"]) .ptable tr[data-satir]>td:is(.m-alt,.m-durum,.m-eylem):not(.kb-kolon-gizli):not(:last-child){display:block}
+}

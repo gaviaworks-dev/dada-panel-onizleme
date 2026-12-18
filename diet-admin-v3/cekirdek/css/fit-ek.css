@@ -153,5 +153,5 @@
 .dd-ust-sekme{margin:0 0 14px}.dd-sayi{display:inline-block;margin-left:6px;font-weight:600;color:var(--muted)}.dd-pano>.pnl-card{margin-bottom:14px}.dd-blok{margin-bottom:14px}
 .dd-cip-not{margin:0;font-size:12.5px;color:var(--muted)}.dd-cip-not b{color:var(--ink)}.dd-not{margin:0 0 14px}
 /* birden çok süzgeç: telefonda araç çubuğuna sığmaz; satır içi kutular gizlenir, hepsi süzgeç düğmesinin (kaydırıcı simgesi) açtığı panelde durur */
-@media(max-width:640px){.filter-bar .kb-arac-sag:has(> .kb-secim ~ .kb-secim) > .kb-secim{display:none}.dd-ust-sekme{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.dd-ust-sekme .sa-form-tab{flex:none}}
+@media(max-width:640px){[data-liste] .filter-bar .kb-arac-sag:has(> .kb-secim ~ .kb-secim) > .kb-secim{display:none}.dd-ust-sekme{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.dd-ust-sekme .sa-form-tab{flex:none}}
 @media(max-width:900px){.dd-kunye{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.dd-kunye{grid-template-columns:minmax(0,1fr)}.dd-ayar .btn{margin-left:0;min-height:44px}}

@@ -340,3 +340,7 @@ body :is(.dp-hazir button,.dp-yaz-btn,.dp-ek-indir,.dp-ses-oynat),body .pnl-menu
   .ptable-wrap:not([data-liste] .ptable-wrap) .ptable :is(th,td,td :not(.pstat,.pstat *,.ia-btn,.btn,.btn *)){white-space:normal}
   .ptable-wrap:not([data-liste] .ptable-wrap) .ptable td.kb-ana :is(.rcp-name,.rcp-by){white-space:normal}
 }
+/* form içindeki listede telefon kartı alan gizlemez */
+@media(max-width:760px){
+  .form-sec section.pnl-card[data-liste][data-v3-liste]:not([data-gorunum="izgara"]):not([data-gorunum="takvim"]) .ptable tr[data-satir]>td:is(.m-alt,.m-durum,.m-eylem):not(.kb-kolon-gizli):not(:last-child){display:block}
+}

@@ -472,7 +472,7 @@
     var ucX = (x(son) / W * 100).toFixed(2) + '%', ucY = (y(v[son]) / H * 100).toFixed(2) + '%';
     if(G.dataset.seriAd){ var sa2 = document.createElement('span'); sa2.className = 'kc-seri-ad'; sa2.setAttribute('aria-hidden', 'true'); sa2.textContent = G.dataset.seriAd; sa2.title = G.dataset.seriAd; sa2.style.left = ucX; sa2.style.top = ucY; cz.appendChild(sa2); /* EK13 #33c: ucun yanında, sağda ayrılan boşlukta */
       var sagAyir = function(){ var ust = Math.max(40, G.clientWidth * 0.4); sa2.style.maxWidth = Math.floor(ust) + 'px'; var w = Math.min(sa2.scrollWidth, ust); G.style.setProperty('--kc-sag', Math.ceil(w + 10) + 'px'); }; /* üst sınır genişliğin %40'ı; ad yazı tipi yüklenince yeniden ölçülür */
-      sagAyir(); if(document.fonts){ if(document.fonts.ready) document.fonts.ready.then(sagAyir); if(document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', sagAyir); } if(window.ResizeObserver) new ResizeObserver(sagAyir).observe(G); }
+      sagAyir(); if(document.fonts){ if(document.fonts.ready) document.fonts.ready.then(sagAyir); if(document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', sagAyir); } if(window.ResizeObserver) new ResizeObserver(function(){ requestAnimationFrame(sagAyir); }).observe(G); }
     if(G.dataset.ucNokta === 'yok') G.classList.add('kc-ucsuz'); /* EK13 #33c: data-uc-nokta="yok" → uç yuvarlağı yok */
     var nk = document.createElement('span'); nk.className = 'kc-nokta'; nk.setAttribute('aria-hidden', 'true'); nk.style.left = (x(son) / W * 100).toFixed(2) + '%'; nk.style.top = (y(v[son]) / H * 100).toFixed(2) + '%'; if(G.dataset.ucNokta !== 'yok') cz.appendChild(nk);
     /* seri adı yukarıda (EK13 #33c) */

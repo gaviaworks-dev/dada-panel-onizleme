@@ -332,9 +332,11 @@
       });
       if (!durumVar) r.classList.add('m-durumsuz');
     }
-    function hepsi(){ $$('tbody tr[data-satir]', T).forEach(satir); }
-    if (!T.querySelector('tbody tr[data-satir]')) return;
-    hepsi(); L.setAttribute('data-v3-liste', T.querySelector('td.kb-sec-hucre') ? '' : 'sade');
+    function hepsi(){ /* boş açılan listede düzen ilk satır gelince kurulur */
+      if (!T.querySelector('tbody tr[data-satir]')) return;
+      $$('tbody tr[data-satir]', T).forEach(satir); if (!L.hasAttribute('data-v3-liste')) L.setAttribute('data-v3-liste', T.querySelector('td.kb-sec-hucre') ? '' : 'sade');
+    }
+    hepsi();
     $$('tbody', T).forEach(function(b){ new MutationObserver(hepsi).observe(b, { childList: true }); });
   });
 })();
@@ -391,7 +393,7 @@
     }
     function planla(bastan){ clearTimeout(zam); zam = setTimeout(function(){ olc(bastan); }, 40); }
     olc(true);
-    if (window.ResizeObserver) new ResizeObserver(function(){ var g = W.clientWidth; if (g === sonG) return; sonG = g; planla(true); }).observe(W);
+    if (window.ResizeObserver) new ResizeObserver(function(){ var g = W.clientWidth; if (g === sonG) return; sonG = g; requestAnimationFrame(function(){ planla(true); }); }).observe(W);
     /* satır eklenince ve sayfa/süzgeç değişince yalnız gerekiyorsa daralır; sütunlar ileri geri oynamaz */
     Array.prototype.forEach.call(T.tBodies, function(b){ new MutationObserver(function(){ planla(false); }).observe(b, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ planla(true); });

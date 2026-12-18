@@ -280,7 +280,7 @@
   (function(){
     var SEC = '.pnl-menu, .kb-diger-menu, .kb-cip-oneri, .ket-oneri, .kb-oneri';
     function tetik(m){ return m._kbTetik || (m.id && document.querySelector('[data-acilir="' + m.id + '"]')) || (m.previousElementSibling && m.previousElementSibling.matches('input, button, .kb-cip-girdi') ? m.previousElementSibling : null) || m.parentElement; }
-    var ro = window.ResizeObserver ? new ResizeObserver(function(l){ l.forEach(function(x){ var m = x.target; if(m.classList.contains('open') && !m._kbSigiyor){ m._kbSigiyor = true; window.kbAcilirSigdir(m, tetik(m)); setTimeout(function(){ m._kbSigiyor = false; }, 0); } }); }) : null;
+    var ro = window.ResizeObserver ? new ResizeObserver(function(l){ l.forEach(function(x){ var m = x.target; if(m.classList.contains('open') && !m._kbSigiyor){ m._kbSigiyor = true; requestAnimationFrame(function(){ if(m.classList.contains('open')) window.kbAcilirSigdir(m, tetik(m)); setTimeout(function(){ m._kbSigiyor = false; }, 30); }); } }); }) : null;
     new MutationObserver(function(l){ l.forEach(function(x){ var m = x.target; if(!m.matches || !m.matches(SEC)) return; if(m.classList.contains('open')){ if(ro && !m._kbRo){ m._kbRo = 1; ro.observe(m); } requestAnimationFrame(function(){ if(m.classList.contains('open')) window.kbAcilirSigdir(m, tetik(m)); }); } else { m.style.translate = ''; } }); })
       .observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['class'] });
     /* sayfa boyu değişince (ör. kolon gizlenince) açık menü tetikleyicisinin yanına yeniden oturur */
