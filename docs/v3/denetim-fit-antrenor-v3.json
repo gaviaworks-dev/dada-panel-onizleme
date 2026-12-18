@@ -1,0 +1,23 @@
+{
+ "genel-bakis/istatistik.html": {
+  "G82-son-guncelleme-yok": [
+   "Danışan | Katılım | Programa uyum | İlerleme | Check-in | Durum | İşlemler",
+   "Paket | Satış | Brüt | Yenileme | Puan | Durum | İşlemler"
+  ]
+ },
+ "program/challengelar.html": {
+  "G82-son-guncelleme-yok": [
+   "| Challenge | Hedef tipi | Süre | İlerleme | Katılımcı | Durum | İşlemler"
+  ]
+ },
+ "program/egzersizler.html": {
+  "G82-son-guncelleme-yok": [
+   "| Egzersiz | Kas grubu | Ekipman | Zorluk | Önerilen | İşlemler"
+  ]
+ },
+ "vitrin/bolgeler.html": {
+  "G82-son-guncelleme-yok": [
+   "| Bölge | Hizmet şekli | Para birimi | Durum | İşlemler"
+  ]
+ }
+}

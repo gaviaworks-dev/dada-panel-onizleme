@@ -1,0 +1,692 @@
+{
+ "danisan/check-in.html": {
+  "safari": {
+   "R": {},
+   "H": 1858
+  },
+  "chrome": {
+   "R": {},
+   "H": 1858
+  }
+ },
+ "cekirdek/yakinda.html": {
+  "safari": {
+   "R": {},
+   "H": 700
+  },
+  "chrome": {
+   "R": {},
+   "H": 700
+  }
+ },
+ "danisan/danisan.html": {
+  "safari": {
+   "R": {},
+   "H": 2187
+  },
+  "chrome": {
+   "R": {},
+   "H": 2187
+  }
+ },
+ "danisan/form-video.html": {
+  "safari": {
+   "R": {},
+   "H": 1978
+  },
+  "chrome": {
+   "R": {},
+   "H": 1978
+  }
+ },
+ "danisan/form-videolari.html": {
+  "safari": {
+   "R": {},
+   "H": 1532
+  },
+  "chrome": {
+   "R": {},
+   "H": 1532
+  }
+ },
+ "danisan/hazir-yanit.html": {
+  "safari": {
+   "R": {},
+   "H": 1022
+  },
+  "chrome": {
+   "R": {},
+   "H": 1022
+  }
+ },
+ "danisan/hazir-yanitlar.html": {
+  "safari": {
+   "R": {},
+   "H": 993
+  },
+  "chrome": {
+   "R": {},
+   "H": 993
+  }
+ },
+ "danisan/index.html": {
+  "safari": {
+   "R": {},
+   "H": 2200
+  },
+  "chrome": {
+   "R": {},
+   "H": 2200
+  }
+ },
+ "danisan/not.html": {
+  "safari": {
+   "R": {},
+   "H": 1187
+  },
+  "chrome": {
+   "R": {},
+   "H": 1187
+  }
+ },
+ "danisan/notlar.html": {
+  "safari": {
+   "R": {},
+   "H": 1019
+  },
+  "chrome": {
+   "R": {},
+   "H": 1019
+  }
+ },
+ "danisan/sohbet.html": {
+  "safari": {
+   "R": {},
+   "H": 1241
+  },
+  "chrome": {
+   "R": {},
+   "H": 1241
+  }
+ },
+ "danisan/talepler.html": {
+  "safari": {
+   "R": {},
+   "H": 1488
+  },
+  "chrome": {
+   "R": {},
+   "H": 1488
+  }
+ },
+ "destek/index.html": {
+  "safari": {
+   "R": {},
+   "H": 1727
+  },
+  "chrome": {
+   "R": {},
+   "H": 1727
+  }
+ },
+ "destek/sss.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "destek/talep.html": {
+  "safari": {
+   "R": {},
+   "H": 2222
+  },
+  "chrome": {
+   "R": {},
+   "H": 2222
+  }
+ },
+ "genel-bakis/index.html": {
+  "safari": {
+   "R": {},
+   "H": 2236
+  },
+  "chrome": {
+   "R": {},
+   "H": 2236
+  }
+ },
+ "genel-bakis/istatistik.html": {
+  "safari": {
+   "R": {},
+   "H": 1261
+  },
+  "chrome": {
+   "R": {},
+   "H": 1261
+  }
+ },
+ "hesap/403.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "hesap/404.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "hesap/500.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "hesap/baglanti-gecersiz.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "hesap/basarili.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "hesap/bakim.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "hesap/basvuru-durumu.html": {
+  "safari": {
+   "R": {},
+   "H": 738
+  },
+  "chrome": {
+   "R": {},
+   "H": 738
+  }
+ },
+ "hesap/bildirim-tercihleri.html": {
+  "safari": {
+   "R": {},
+   "H": 1784
+  },
+  "chrome": {
+   "R": {},
+   "H": 1794
+  }
+ },
+ "hesap/bildirimler.html": {
+  "safari": {
+   "R": {},
+   "H": 1263
+  },
+  "chrome": {
+   "R": {},
+   "H": 1263
+  }
+ },
+ "hesap/cevrimdisi.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "hesap/cikis.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "hesap/dogrulama.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "hesap/giris.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "hesap/hareketler.html": {
+  "safari": {
+   "R": {},
+   "H": 1815
+  },
+  "chrome": {
+   "R": {},
+   "H": 1815
+  }
+ },
+ "hesap/oturumlar.html": {
+  "safari": {
+   "R": {},
+   "H": 963
+  },
+  "chrome": {
+   "R": {},
+   "H": 963
+  }
+ },
+ "hesap/profil.html": {
+  "safari": {
+   "R": {},
+   "H": 1661
+  },
+  "chrome": {
+   "R": {},
+   "H": 1661
+  }
+ },
+ "hesap/sifremi-unuttum.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "hesap/yeni-sifre.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "index.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "program/atama.html": {
+  "safari": {
+   "R": {},
+   "H": 1625
+  },
+  "chrome": {
+   "R": {},
+   "H": 1625
+  }
+ },
+ "program/atamalar.html": {
+  "safari": {
+   "R": {},
+   "H": 2127
+  },
+  "chrome": {
+   "R": {},
+   "H": 2127
+  }
+ },
+ "program/challenge.html": {
+  "safari": {
+   "R": {},
+   "H": 1476
+  },
+  "chrome": {
+   "R": {},
+   "H": 1476
+  }
+ },
+ "program/challengelar.html": {
+  "safari": {
+   "R": {},
+   "H": 1507
+  },
+  "chrome": {
+   "R": {},
+   "H": 1507
+  }
+ },
+ "program/egzersizler.html": {
+  "safari": {
+   "R": {},
+   "H": 2597
+  },
+  "chrome": {
+   "R": {},
+   "H": 2597
+  }
+ },
+ "program/index.html": {
+  "safari": {
+   "R": {},
+   "H": 1634
+  },
+  "chrome": {
+   "R": {},
+   "H": 1634
+  }
+ },
+ "program/sablon.html": {
+  "safari": {
+   "R": {},
+   "H": 5120
+  },
+  "chrome": {
+   "R": {},
+   "H": 5056
+  }
+ },
+ "satis/banka-hesabi.html": {
+  "safari": {
+   "R": {},
+   "H": 2300
+  },
+  "chrome": {
+   "R": {},
+   "H": 2300
+  }
+ },
+ "satis/belgeler.html": {
+  "safari": {
+   "R": {},
+   "H": 1398
+  },
+  "chrome": {
+   "R": {},
+   "H": 1398
+  }
+ },
+ "satis/hizmet.html": {
+  "safari": {
+   "R": {},
+   "H": 2399
+  },
+  "chrome": {
+   "R": {},
+   "H": 2399
+  }
+ },
+ "satis/index.html": {
+  "safari": {
+   "R": {},
+   "H": 1696
+  },
+  "chrome": {
+   "R": {},
+   "H": 1696
+  }
+ },
+ "satis/kazanc.html": {
+  "safari": {
+   "R": {},
+   "H": 2239
+  },
+  "chrome": {
+   "R": {},
+   "H": 2239
+  }
+ },
+ "satis/kupon.html": {
+  "safari": {
+   "R": {},
+   "H": 1539
+  },
+  "chrome": {
+   "R": {},
+   "H": 1539
+  }
+ },
+ "satis/kuponlar.html": {
+  "safari": {
+   "R": {},
+   "H": 1045
+  },
+  "chrome": {
+   "R": {},
+   "H": 1045
+  }
+ },
+ "satis/odeme-bilgileri.html": {
+  "safari": {
+   "R": {},
+   "H": 1987
+  },
+  "chrome": {
+   "R": {},
+   "H": 1987
+  }
+ },
+ "satis/satis.html": {
+  "safari": {
+   "R": {},
+   "H": 1308
+  },
+  "chrome": {
+   "R": {},
+   "H": 1308
+  }
+ },
+ "satis/satislar.html": {
+  "safari": {
+   "R": {},
+   "H": 2084
+  },
+  "chrome": {
+   "R": {},
+   "H": 2084
+  }
+ },
+ "takvim/index.html": {
+  "safari": {
+   "R": {},
+   "H": 2510
+  },
+  "chrome": {
+   "R": {},
+   "H": 2458
+  }
+ },
+ "takvim/kapali-gun.html": {
+  "safari": {
+   "R": {},
+   "H": 1133
+  },
+  "chrome": {
+   "R": {},
+   "H": 1133
+  }
+ },
+ "takvim/kapali-gunler.html": {
+  "safari": {
+   "R": {},
+   "H": 1071
+  },
+  "chrome": {
+   "R": {},
+   "H": 1071
+  }
+ },
+ "takvim/kurallar.html": {
+  "safari": {
+   "R": {},
+   "H": 1171
+  },
+  "chrome": {
+   "R": {},
+   "H": 1171
+  }
+ },
+ "takvim/musaitlik.html": {
+  "safari": {
+   "R": {},
+   "H": 1923
+  },
+  "chrome": {
+   "R": {},
+   "H": 1923
+  }
+ },
+ "takvim/seans.html": {
+  "safari": {
+   "R": {},
+   "H": 1830
+  },
+  "chrome": {
+   "R": {},
+   "H": 1830
+  }
+ },
+ "takvim/seanslar.html": {
+  "safari": {
+   "R": {},
+   "H": 2304
+  },
+  "chrome": {
+   "R": {},
+   "H": 2304
+  }
+ },
+ "vitrin/bolge.html": {
+  "safari": {
+   "R": {},
+   "H": 2505
+  },
+  "chrome": {
+   "R": {},
+   "H": 2505
+  }
+ },
+ "vitrin/bolgeler.html": {
+  "safari": {
+   "R": {},
+   "H": 1901
+  },
+  "chrome": {
+   "R": {},
+   "H": 1901
+  }
+ },
+ "vitrin/degerlendirme.html": {
+  "safari": {
+   "R": {},
+   "H": 1079
+  },
+  "chrome": {
+   "R": {},
+   "H": 1079
+  }
+ },
+ "vitrin/degerlendirmeler.html": {
+  "safari": {
+   "R": {},
+   "H": 1993
+  },
+  "chrome": {
+   "R": {},
+   "H": 1993
+  }
+ },
+ "vitrin/gorseller.html": {
+  "safari": {
+   "R": {},
+   "H": 2086
+  },
+  "chrome": {
+   "R": {},
+   "H": 2086
+  }
+ },
+ "vitrin/index.html": {
+  "safari": {
+   "R": {},
+   "H": 2840
+  },
+  "chrome": {
+   "R": {},
+   "H": 2840
+  }
+ },
+ "vitrin/sertifika.html": {
+  "safari": {
+   "R": {},
+   "H": 1338
+  },
+  "chrome": {
+   "R": {},
+   "H": 1338
+  }
+ },
+ "vitrin/sertifikalar.html": {
+  "safari": {
+   "R": {},
+   "H": 1365
+  },
+  "chrome": {
+   "R": {},
+   "H": 1365
+  }
+ },
+ "vitrin/yayin.html": {
+  "safari": {
+   "R": {},
+   "H": 1746
+  },
+  "chrome": {
+   "R": {},
+   "H": 1746
+  }
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "cekirdek/kullanicilar/okurlar.html": {
+  "G82-son-guncelleme-yok": [
+   "| Rol | Yapabildikleri | Kullanıcı | İşlemler"
+  ]
+ },
+ "cekirdek/raporlar/fit-raporlar.html": {
+  "G33-spot-adi": [
+   "Özet kart"
+  ]
+ },
+ "cekirdek/sistem-sagligi/fit-durum.html": {
+  "G82-son-guncelleme-yok": [
+   "| Kuyruk | Saatlik işlenen | Başarısız, 24 saat | Durum | En eski iş | İşlemler"
+  ]
+ },
+ "cekirdek/sistem-sagligi/index.html": {
+  "G82-son-guncelleme-yok": [
+   "| Kuyruk | Saatlik işlenen | Başarısız, 24 saat | Durum | En eski iş | İşlemler"
+  ]
+ },
+ "cekirdek/site-ayarlari/fit-ayarlar.html": {
+  "G82-son-guncelleme-yok": [
+   "| Hazır metin | Metnin başı | Uzunluk | Durum | İşlemler"
+  ]
+ },
+ "cekirdek/site-ayarlari/index.html": {
+  "G33-spot-adi": [
+   "Kısa açıklama"
+  ],
+  "Ortak2-baslik-kucuk": [
+   "Site adı *Site adı zorunlu."
+  ]
+ },
+ "cekirdek/yardim/arama.html": {
+  "G82-son-guncelleme-yok": [
+   "| Ekran | Bölüm | İşlemler"
+  ]
+ },
+ "cekirdek/yasal-metinler/fit-metinler.html": {
+  "G82-son-guncelleme-yok": [
+   "| Metin | Sürüm | Üye onayı | Durum | Yürürlük | İşlemler"
+  ]
+ },
+ "cekirdek/yasal-metinler/index.html": {
+  "G82-son-guncelleme-yok": [
+   "| Metin | Sürüm | Üye onayı | Durum | Yürürlük | İşlemler"
+  ]
+ },
+ "moduller/antrenor/antrenor-bul.html": {
+  "G82-son-guncelleme-yok": [
+   "| Kural | Ağırlık | Durum | İşlemler"
+  ]
+ },
+ "moduller/antrenor/profil-onaylari.html": {
+  "G82-son-guncelleme-yok": [
+   "| Değişiklik | Antrenör | Tür | Gönderim | Durum | İşlemler"
+  ]
+ },
+ "moduller/hareket/anatomi.html": {
+  "G82-son-guncelleme-yok": [
+   "| Haritadaki bölge | Harita | Bağlı kas kaydı | Durum | İşlemler"
+  ]
+ },
+ "moduller/kesif/etkinlik.html": {
+  "G9-G72-satir-ici-arama": [
+   "EtiketlerYazıp Enter ile ekleyin. Birden fazla eklenebilir."
+  ]
+ },
+ "moduller/kesif/salon-basvuru.html": {
+  "Ortak2-baslik-kucuk": [
+   "Salon adı *Salon adı zorunlu."
+  ]
+ },
+ "moduller/kesif/salon-bul.html": {
+  "G82-son-guncelleme-yok": [
+   "| Kural | Ağırlık | Durum | İşlemler"
+  ]
+ },
+ "moduller/kesif/salon-onaylari.html": {
+  "G82-son-guncelleme-yok": [
+   "| Değişiklik | Salon | Tür | Gönderim | Durum | İşlemler"
+  ]
+ },
+ "moduller/program/challenge-duzenle.html": {
+  "G9-G72-satir-ici-arama": [
+   "EtiketlerYazıp Enter ile ekleyin. Birden fazla eklenebilir."
+  ]
+ },
+ "moduller/program/index.html": {
+  "G82-son-guncelleme-yok": [
+   "| Detay sayfası | Tür | Bu sayfayı açan kart | İşlemler"
+  ]
+ },
+ "moduller/program/olusturucu.html": {
+  "G82-son-guncelleme-yok": [
+   "| Egzersiz | Hareket kalıbı | Çalışan kaslar | Gereken ekipman | Zorluk | İşlemler"
+  ],
+  "Ortak2-baslik-kucuk": [
+   "Bölünme adı *Bölünme adı zorunlu."
+  ]
+ },
+ "moduller/program/program.html": {
+  "G9-G72-satir-ici-arama": [
+   "EtiketlerYazıp Enter ile ekleyin. Birden fazla eklenebilir."
+  ]
+ },
+ "moduller/program/programini-bul.html": {
+  "G82-son-guncelleme-yok": [
+   "| Program ya da challenge | Tür | En uygun amaç | Seviye | Seans | İşlemler"
+  ],
+  "Ortak2-baslik-kucuk": [
+   "Ad"
+  ]
+ },
+ "moduller/program/rozetler.html": {
+  "G82-son-guncelleme-yok": [
+   "| Kademe | Geçiş koşulu | Rozet | İşlemler",
+   "| Aile | Neyi ölçer | Rozet | İşlemler"
+  ]
+ },
+ "moduller/site/gorevler.html": {
+  "G82-son-guncelleme-yok": [
+   "| Görev | Süre | Deneme | İşlenen | Sonuç | Başlangıç | İşlemler"
+  ]
+ },
+ "moduller/site/index.html": {
+  "G82-son-guncelleme-yok": [
+   "| Dosya | Tür | Klasör | Kullanım | Yüklenme | İşlemler"
+  ]
+ },
+ "moduller/site/kapsam.html": {
+  "G82-son-guncelleme-yok": [
+   "| Site sayfası | Yönetildiği ekran | Antrenör ve işletme paneli | İşlemler"
+  ]
+ },
+ "moduller/site/partner-basvurulari.html": {
+  "G82-son-guncelleme-yok": [
+   "| Başvuran | Yetkili | Şehir | Durum | Başvuru | İşlemler"
+  ],
+  "G32-siteye-giden-dugme": [
+   "Formu Sitede Gör"
+  ]
+ },
+ "moduller/sosyal-medya/gonderi.html": {
+  "G9-G72-satir-ici-arama": [
+   "EtiketlerYazıp Enter ile ekleyin. Birden fazla eklenebilir."
+  ]
+ },
+ "moduller/uye/duyuru.html": {
+  "G9-G72-satir-ici-arama": [
+   "EtiketlerYazıp Enter ile ekleyin. Birden fazla eklenebilir."
+  ]
+ },
+ "moduller/uye/index.html": {
+  "G82-son-guncelleme-yok": [
+   "| Rol | Yapabildikleri | Kullanıcı | İşlemler"
+  ]
+ }
+}

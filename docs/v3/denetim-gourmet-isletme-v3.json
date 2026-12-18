@@ -1,0 +1,41 @@
+{
+ "genel-bakis/index.html": {
+  "G31-sayi-bilgisi": [
+   "Cumartesi, 12 Aralık 2026 · Kıyı Balık Lokantası"
+  ]
+ },
+ "isletme/basvurular.html": {
+  "G17-liste-baslik-satiri": [
+   "Onaylanmış İşletmeler"
+  ],
+  "G82-son-guncelleme-yok": [
+   "Mekân | Durum | İşlem"
+  ]
+ },
+ "isletme/belgeler.html": {
+  "G82-son-guncelleme-yok": [
+   "| Belge | Durum | İşlemler"
+  ]
+ },
+ "isletme/index.html": {
+  "G82-son-guncelleme-yok": [
+   "Hafta | Görüntülenme | Favori | Rota durağı | Rezervasyon talebi",
+   "Gün ve saat | Doluluk | Bekleyen talep | Onaylı masa"
+  ]
+ },
+ "mekan/degisiklik-talebi.html": {
+  "Ortak2-baslik-kucuk": [
+   "Mekân adı"
+  ]
+ },
+ "mekan/subeler.html": {
+  "G82-son-guncelleme-yok": [
+   "Şube | Adres | Telefon | Rezervasyon | Durum | İşlemler"
+  ]
+ },
+ "talep/yorum.html": {
+  "G31-aciklama-uzun": [
+   "Deniz Yıldız · 4 / 5Mert Kaya · 5 / 5Burak Çelik · 3 / 5Zeynep Arslan · 5 / 5Ali Tunç · 2 "
+  ]
+ }
+}

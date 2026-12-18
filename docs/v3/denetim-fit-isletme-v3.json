@@ -1,0 +1,59 @@
+{
+ "ekip/index.html": {
+  "G82-son-guncelleme-yok": [
+   "| Antrenör | Uzmanlık | DadaFit profili | Durum | İşlemler"
+  ]
+ },
+ "ekip/subeler.html": {
+  "G82-son-guncelleme-yok": [
+   "| Şube | Adres | Şube yetkilisi | Puan | Durum | İşlemler"
+  ]
+ },
+ "genel-bakis/index.html": {
+  "G31-sayi-bilgisi": [
+   "Cumartesi, 12 Aralık 2026 · Örnek Spor Merkezi"
+  ]
+ },
+ "isletme/belgeler.html": {
+  "G82-son-guncelleme-yok": [
+   "| Belge | Veren / dönem | Geçerlilik | Durum | İşlemler"
+  ]
+ },
+ "isletme/index.html": {
+  "G82-son-guncelleme-yok": [
+   "Hafta | Deneme dersi talebi",
+   "Eğitmen | Haftalık ders | Deneme dersi talebi | İşlemler",
+   "Ders | Deneme dersi talebi | İşlemler"
+  ]
+ },
+ "salon/alanlar.html": {
+  "G82-son-guncelleme-yok": [
+   "| Alan | Tür | Ölçü | Kapasite | Durum | İşlemler"
+  ]
+ },
+ "talep/talep.html": {
+  "G31-aciklama-uzun": [
+   "Elif Şahin · Reformer PilatesCan Öztürk · SpinningZeynep Arslan · Sabah YogaMert Kaya · Sa"
+  ]
+ },
+ "talep/yorum.html": {
+  "G31-aciklama-uzun": [
+   "Deniz Yıldız · 4 / 5Mert Kaya · 5 / 5Burak Çelik · 3 / 5Zeynep Arslan · 5 / 5Kerem Tunç · "
+  ]
+ },
+ "uyelik/dersler.html": {
+  "G82-son-guncelleme-yok": [
+   "| Ders | Gün ve saat | Eğitmen | Kontenjan | Durum | İşlemler"
+  ]
+ },
+ "uyelik/etkinlik.html": {
+  "G17-liste-baslik-satiri": [
+   "Kayıtlar"
+  ]
+ },
+ "uyelik/index.html": {
+  "G82-son-guncelleme-yok": [
+   "| Paket | Fiyat | Süre | Durum | İşlemler"
+  ]
+ }
+}

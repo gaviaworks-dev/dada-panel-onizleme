@@ -1,0 +1,125 @@
+{
+ "cekirdek/entegrasyonlar/fit-servisler.html": {
+  "G82-son-guncelleme-yok": [
+   "Servis | Grup | Durum | İşlemler"
+  ]
+ },
+ "cekirdek/entegrasyonlar/index.html": {
+  "G82-son-guncelleme-yok": [
+   "Servis | Grup | Durum | İşlemler"
+  ]
+ },
+ "cekirdek/kullanicilar/okurlar.html": {
+  "G82-son-guncelleme-yok": [
+   "| Üye | Durum | Giriş yöntemi | Üyelik | İşlemler"
+  ]
+ },
+ "cekirdek/sistem-sagligi/fit-durum.html": {
+  "G82-son-guncelleme-yok": [
+   "Kontrol | Sonuç | İşlemler"
+  ]
+ },
+ "cekirdek/sistem-sagligi/index.html": {
+  "G82-son-guncelleme-yok": [
+   "Kontrol | Sonuç | İşlemler"
+  ]
+ },
+ "cekirdek/yardim/arama.html": {
+  "G82-son-guncelleme-yok": [
+   "| Sonuç | Bölüm | Tür | Durum | İşlemler"
+  ]
+ },
+ "moduller/icerik/konum.html": {
+  "G82-son-guncelleme-yok": [
+   "İlçe | Semtler | İşlemler"
+  ]
+ },
+ "moduller/icerik/konumlar.html": {
+  "G82-son-guncelleme-yok": [
+   "Şehir | Ülke | Plaka | İlçe | İşlemler"
+  ]
+ },
+ "moduller/isletme/degisiklik-onaylari.html": {
+  "G82-son-guncelleme-yok": [
+   "| İçerik | İstek / değişen alanlar | Gönderen | Gönderildi | Durum | İşlemler"
+  ]
+ },
+ "moduller/isletme/etkinlik-onayi.html": {
+  "G31-aciklama-uzun": [
+   "İşletme etkinliği · Teras Meyhane · Mert YalınDeğişiklik onayı · Asmaaltı Şarap Evi · Ece "
+  ]
+ },
+ "moduller/isletme/paketler.html": {
+  "G82-son-guncelleme-yok": [
+   "| Özellik | Grup | Açık | Kapalı | İşlemler"
+  ]
+ },
+ "moduller/isletme/sahiplenme.html": {
+  "G31-aciklama-uzun": [
+   "Sahiplenme talebi · Mert YalınSahiplenme talebi · Okan ErSahiplenme talebi · Hakan Yurt"
+  ]
+ },
+ "moduller/kesif/mekan-bul.html": {
+  "G82-son-guncelleme-yok": [
+   "Soru | Adım | Seçim | Seçenek | Etkisi | İşlemler"
+  ]
+ },
+ "moduller/kontrol-paneli/index.html": {
+  "G31-sayi-bilgisi": [
+   "Salı, 15 Aralık 2026 · 09.30"
+  ]
+ },
+ "moduller/reklam/takvim.html": {
+  "G82-son-guncelleme-yok": [
+   "Alan | ARA 26 | OCA 27 | ŞUB 27 | MAR 27 | NİS 27 | MAY 27 | HAZ 27 | TEM 27 | AĞU 27 | EY"
+  ]
+ },
+ "moduller/site/aktarim.html": {
+  "G82-son-guncelleme-yok": [
+   "| Dosyadaki sütun | Örnek değer | Paneldeki alan | Durum | İşlemler"
+  ]
+ },
+ "moduller/site/kapsam.html": {
+  "G82-son-guncelleme-yok": [
+   "| Site sayfası | Bölüm | Yönetim paneli ekranı | İşletme paneli | Durum | İşlemler"
+  ]
+ },
+ "moduller/site/reklam-teklifi.html": {
+  "G31-aciklama-uzun": [
+   "Reklam teklifi · DG-2026-000026Reklam teklifi · DG-2026-000025Reklam teklifi · DG-2026-000"
+  ]
+ },
+ "moduller/sosyal-medya/gonderi.html": {
+  "G1-tek-sekme": [
+   "Gönderi"
+  ],
+  "G9-G72-satir-ici-arama": [
+   "EtiketlerYazıp Enter ile ekleyin. Birden fazla eklenebilir."
+  ]
+ },
+ "moduller/topluluk/uye-rozetleri.html": {
+  "G82-son-guncelleme-yok": [
+   "Üye | Rozet | Kaynak | Kazanıldı | İşlemler"
+  ]
+ },
+ "moduller/uye/duyuru.html": {
+  "G9-G72-satir-ici-arama": [
+   "EtiketlerYazıp Enter ile ekleyin. Birden fazla eklenebilir."
+  ]
+ },
+ "moduller/uye/index.html": {
+  "G82-son-guncelleme-yok": [
+   "Grup | Yetki | Üye | İşlemler"
+  ]
+ },
+ "moduller/uye/uye.html": {
+  "Ortak2-baslik-kucuk": [
+   "Ad *Ad zorunlu."
+  ]
+ },
+ "moduller/uye/veri-talepleri.html": {
+  "G82-son-guncelleme-yok": [
+   "| Talep | Üye | Kapsam | Açılış | Kalan süre | Durum | İşlemler"
+  ]
+ }
+}

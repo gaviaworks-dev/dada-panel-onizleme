@@ -1,0 +1,2852 @@
+{
+ "cekirdek/denetim-izi/diyet-log-kaydi.html": {
+  "safari": {
+   "R": {},
+   "H": 1070
+  },
+  "chrome": {
+   "R": {},
+   "H": 1070
+  }
+ },
+ "cekirdek/denetim-izi/index.html": {
+  "safari": {
+   "R": {},
+   "H": 2879
+  },
+  "chrome": {
+   "R": {},
+   "H": 2879
+  }
+ },
+ "cekirdek/denetim-izi/diyet-log.html": {
+  "safari": {
+   "R": {},
+   "H": 2253
+  },
+  "chrome": {
+   "R": {},
+   "H": 2255
+  }
+ },
+ "cekirdek/denetim-izi/kayit.html": {
+  "safari": {
+   "R": {},
+   "H": 1276
+  },
+  "chrome": {
+   "R": {},
+   "H": 1276
+  }
+ },
+ "cekirdek/denetim-izi/log.html": {
+  "safari": {
+   "R": {},
+   "H": 2418
+  },
+  "chrome": {
+   "R": {},
+   "H": 2418
+  }
+ },
+ "cekirdek/denetim-izi/loglar.html": {
+  "safari": {
+   "R": {},
+   "H": 5373
+  },
+  "chrome": {
+   "R": {},
+   "H": 5355
+  }
+ },
+ "cekirdek/entegrasyonlar/api.html": {
+  "safari": {
+   "R": {},
+   "H": 1662
+  },
+  "chrome": {
+   "R": {},
+   "H": 1662
+  }
+ },
+ "cekirdek/entegrasyonlar/ayar.html": {
+  "safari": {
+   "R": {},
+   "H": 2296
+  },
+  "chrome": {
+   "R": {},
+   "H": 2296
+  }
+ },
+ "cekirdek/entegrasyonlar/diyet-ozellik.html": {
+  "safari": {
+   "R": {},
+   "H": 3752
+  },
+  "chrome": {
+   "R": {},
+   "H": 3752
+  }
+ },
+ "cekirdek/entegrasyonlar/diyet-servis-anthropic.html": {
+  "safari": {
+   "R": {},
+   "H": 775
+  },
+  "chrome": {
+   "R": {},
+   "H": 774
+  }
+ },
+ "cekirdek/entegrasyonlar/diyet-servis-ga4.html": {
+  "safari": {
+   "R": {},
+   "H": 775
+  },
+  "chrome": {
+   "R": {},
+   "H": 774
+  }
+ },
+ "cekirdek/entegrasyonlar/diyet-servis-gurme.html": {
+  "safari": {
+   "R": {},
+   "H": 775
+  },
+  "chrome": {
+   "R": {},
+   "H": 774
+  }
+ },
+ "cekirdek/entegrasyonlar/diyet-servis-off.html": {
+  "safari": {
+   "R": {},
+   "H": 776
+  },
+  "chrome": {
+   "R": {},
+   "H": 776
+  }
+ },
+ "cekirdek/entegrasyonlar/diyet-servis-posta.html": {
+  "safari": {
+   "R": {},
+   "H": 775
+  },
+  "chrome": {
+   "R": {},
+   "H": 774
+  }
+ },
+ "cekirdek/entegrasyonlar/diyet-servis-search-console.html": {
+  "safari": {
+   "R": {},
+   "H": 775
+  },
+  "chrome": {
+   "R": {},
+   "H": 774
+  }
+ },
+ "cekirdek/entegrasyonlar/diyet-servis-tesseract.html": {
+  "safari": {
+   "R": {},
+   "H": 775
+  },
+  "chrome": {
+   "R": {},
+   "H": 774
+  }
+ },
+ "cekirdek/entegrasyonlar/diyet-servis.html": {
+  "safari": {
+   "R": {},
+   "H": 776
+  },
+  "chrome": {
+   "R": {},
+   "H": 776
+  }
+ },
+ "cekirdek/entegrasyonlar/diyet-servisler.html": {
+  "safari": {
+   "R": {},
+   "H": 1777
+  },
+  "chrome": {
+   "R": {},
+   "H": 1777
+  }
+ },
+ "cekirdek/entegrasyonlar/index.html": {
+  "safari": {
+   "R": {},
+   "H": 1885
+  },
+  "chrome": {
+   "R": {},
+   "H": 1885
+  }
+ },
+ "cekirdek/kimlik-yetki/403.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "cekirdek/kimlik-yetki/404.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "cekirdek/kimlik-yetki/500.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "cekirdek/kimlik-yetki/baglanti-gecersiz.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "cekirdek/kimlik-yetki/bakim.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "cekirdek/kimlik-yetki/basarili.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "cekirdek/kimlik-yetki/bildirimler.html": {
+  "safari": {
+   "R": {},
+   "H": 4250
+  },
+  "chrome": {
+   "R": {},
+   "H": 4217
+  }
+ },
+ "cekirdek/kimlik-yetki/cevrimdisi.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "cekirdek/kimlik-yetki/cikis.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "cekirdek/kimlik-yetki/davet-eposta.html": {
+  "safari": {
+   "R": {},
+   "H": 1764
+  },
+  "chrome": {
+   "R": {},
+   "H": 1764
+  }
+ },
+ "cekirdek/kimlik-yetki/davet-kabul.html": {
+  "safari": {
+   "R": {},
+   "H": 1008
+  },
+  "chrome": {
+   "R": {},
+   "H": 1007
+  }
+ },
+ "cekirdek/kimlik-yetki/diyet-grup.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "cekirdek/kimlik-yetki/diyet-gruplar.html": {
+  "safari": {
+   "R": {},
+   "H": 1921
+  },
+  "chrome": {
+   "R": {},
+   "H": 1923
+  }
+ },
+ "cekirdek/kimlik-yetki/dogrulama-kurulum.html": {
+  "safari": {
+   "R": {},
+   "H": 733
+  },
+  "chrome": {
+   "R": {},
+   "H": 733
+  }
+ },
+ "cekirdek/kimlik-yetki/dogrulama.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "cekirdek/kimlik-yetki/giris.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "cekirdek/kimlik-yetki/guvenlik.html": {
+  "safari": {
+   "R": {},
+   "H": 1241
+  },
+  "chrome": {
+   "R": {},
+   "H": 1241
+  }
+ },
+ "cekirdek/kimlik-yetki/index.html": {
+  "safari": {
+   "R": {},
+   "H": 2600
+  },
+  "chrome": {
+   "R": {},
+   "H": 2600
+  }
+ },
+ "cekirdek/kimlik-yetki/izin-grubu.html": {
+  "safari": {
+   "R": {},
+   "H": 1267
+  },
+  "chrome": {
+   "R": {},
+   "H": 1267
+  }
+ },
+ "cekirdek/kimlik-yetki/izin-gruplari.html": {
+  "safari": {
+   "R": {},
+   "H": 2106
+  },
+  "chrome": {
+   "R": {},
+   "H": 2107
+  }
+ },
+ "cekirdek/kimlik-yetki/oturumlar.html": {
+  "safari": {
+   "R": {},
+   "H": 2789
+  },
+  "chrome": {
+   "R": {},
+   "H": 2788
+  }
+ },
+ "cekirdek/kimlik-yetki/profil.html": {
+  "safari": {
+   "R": {},
+   "H": 1462
+  },
+  "chrome": {
+   "R": {},
+   "H": 1462
+  }
+ },
+ "cekirdek/kimlik-yetki/rol.html": {
+  "safari": {
+   "R": {},
+   "H": 1580
+  },
+  "chrome": {
+   "R": {},
+   "H": 1580
+  }
+ },
+ "cekirdek/kimlik-yetki/sifremi-unuttum.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "cekirdek/kimlik-yetki/yeni-sifre.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "cekirdek/kullanicilar/davet.html": {
+  "safari": {
+   "R": {},
+   "H": 1893
+  },
+  "chrome": {
+   "R": {},
+   "H": 1893
+  }
+ },
+ "cekirdek/kullanicilar/index.html": {
+  "safari": {
+   "R": {},
+   "H": 4221
+  },
+  "chrome": {
+   "R": {},
+   "H": 4224
+  }
+ },
+ "cekirdek/kullanicilar/okur.html": {
+  "safari": {
+   "R": {},
+   "H": 1983
+  },
+  "chrome": {
+   "R": {},
+   "H": 1983
+  }
+ },
+ "cekirdek/kullanicilar/okurlar.html": {
+  "safari": {
+   "R": {},
+   "H": 5306
+  },
+  "chrome": {
+   "R": {},
+   "H": 5306
+  }
+ },
+ "cekirdek/kullanicilar/uye.html": {
+  "safari": {
+   "R": {},
+   "H": 1817
+  },
+  "chrome": {
+   "R": {},
+   "H": 1817
+  }
+ },
+ "cekirdek/raporlar/disa-aktarim.html": {
+  "safari": {
+   "R": {},
+   "H": 6282
+  },
+  "chrome": {
+   "R": {},
+   "H": 6282
+  }
+ },
+ "cekirdek/raporlar/diyet-istatistik.html": {
+  "safari": {
+   "R": {},
+   "H": 3459
+  },
+  "chrome": {
+   "R": {},
+   "H": 3459
+  }
+ },
+ "cekirdek/raporlar/diyet-raporlar.html": {
+  "safari": {
+   "R": {},
+   "H": 3636
+  },
+  "chrome": {
+   "R": {},
+   "H": 3636
+  }
+ },
+ "cekirdek/raporlar/index.html": {
+  "safari": {
+   "R": {},
+   "H": 4246
+  },
+  "chrome": {
+   "R": {},
+   "H": 4246
+  }
+ },
+ "cekirdek/raporlar/site.html": {
+  "safari": {
+   "R": {},
+   "H": 4278
+  },
+  "chrome": {
+   "R": {},
+   "H": 4278
+  }
+ },
+ "cekirdek/sayfalar/diyet-sayfa-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 2550
+  },
+  "chrome": {
+   "R": {},
+   "H": 2550
+  }
+ },
+ "cekirdek/sayfalar/diyet-sayfa.html": {
+  "safari": {
+   "R": {},
+   "H": 2907
+  },
+  "chrome": {
+   "R": {},
+   "H": 2907
+  }
+ },
+ "cekirdek/sayfalar/diyet-sayfalar.html": {
+  "safari": {
+   "R": {},
+   "H": 2326
+  },
+  "chrome": {
+   "R": {},
+   "H": 2327
+  }
+ },
+ "cekirdek/sayfalar/duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 5072
+  },
+  "chrome": {
+   "R": {},
+   "H": 5073
+  }
+ },
+ "cekirdek/sayfalar/index.html": {
+  "safari": {
+   "R": {},
+   "H": 2312
+  },
+  "chrome": {
+   "R": {},
+   "H": 2313
+  }
+ },
+ "cekirdek/sistem-sagligi/diyet-durum.html": {
+  "safari": {
+   "R": {},
+   "H": 2089
+  },
+  "chrome": {
+   "R": {},
+   "H": 2089
+  }
+ },
+ "cekirdek/sistem-sagligi/index.html": {
+  "safari": {
+   "R": {},
+   "H": 2344
+  },
+  "chrome": {
+   "R": {},
+   "H": 2344
+  }
+ },
+ "cekirdek/sistem-sagligi/onbellek.html": {
+  "safari": {
+   "R": {},
+   "H": 1709
+  },
+  "chrome": {
+   "R": {},
+   "H": 1709
+  }
+ },
+ "cekirdek/site-ayarlari/diyet-ayarlar.html": {
+  "safari": {
+   "R": {},
+   "H": 1312
+  },
+  "chrome": {
+   "R": {},
+   "H": 1312
+  }
+ },
+ "cekirdek/site-ayarlari/index.html": {
+  "safari": {
+   "R": {},
+   "H": 3485
+  },
+  "chrome": {
+   "R": {},
+   "H": 3485
+  }
+ },
+ "cekirdek/yakinda.html": {
+  "safari": {
+   "R": {},
+   "H": 700
+  },
+  "chrome": {
+   "R": {},
+   "H": 700
+  }
+ },
+ "cekirdek/yardim/arama.html": {
+  "safari": {
+   "R": {},
+   "H": 2259
+  },
+  "chrome": {
+   "R": {},
+   "H": 2259
+  }
+ },
+ "cekirdek/yardim/cerez.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "cekirdek/yardim/durumlar.html": {
+  "safari": {
+   "R": {},
+   "H": 2489
+  },
+  "chrome": {
+   "R": {},
+   "H": 2489
+  }
+ },
+ "cekirdek/yardim/gizlilik.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "cekirdek/yardim/hakkimizda.html": {
+  "safari": {
+   "R": {},
+   "H": 837
+  },
+  "chrome": {
+   "R": {},
+   "H": 837
+  }
+ },
+ "cekirdek/yardim/iletisim.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "cekirdek/yardim/kullanim.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "cekirdek/yardim/kvkk.html": {
+  "safari": {
+   "R": {},
+   "H": 842
+  },
+  "chrome": {
+   "R": {},
+   "H": 842
+  }
+ },
+ "cekirdek/yardim/sss.html": {
+  "safari": {
+   "R": {},
+   "H": 927
+  },
+  "chrome": {
+   "R": {},
+   "H": 927
+  }
+ },
+ "cekirdek/yasal-metinler/diyet-metin.html": {
+  "safari": {
+   "R": {},
+   "H": 1667
+  },
+  "chrome": {
+   "R": {},
+   "H": 1668
+  }
+ },
+ "cekirdek/yasal-metinler/diyet-metinler.html": {
+  "safari": {
+   "R": {},
+   "H": 2166
+  },
+  "chrome": {
+   "R": {},
+   "H": 2168
+  }
+ },
+ "cekirdek/yasal-metinler/diyet-veri-talebi.html": {
+  "safari": {
+   "R": {},
+   "H": 1114
+  },
+  "chrome": {
+   "R": {},
+   "H": 1113
+  }
+ },
+ "cekirdek/yasal-metinler/duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 3129
+  },
+  "chrome": {
+   "R": {},
+   "H": 3130
+  }
+ },
+ "cekirdek/yasal-metinler/index.html": {
+  "safari": {
+   "R": {},
+   "H": 2206
+  },
+  "chrome": {
+   "R": {},
+   "H": 2208
+  }
+ },
+ "cekirdek/yasal-metinler/onaylar.html": {
+  "safari": {
+   "R": {},
+   "H": 3574
+  },
+  "chrome": {
+   "R": {},
+   "H": 3577
+  }
+ },
+ "cekirdek/yasal-metinler/surumler.html": {
+  "safari": {
+   "R": {},
+   "H": 3590
+  },
+  "chrome": {
+   "R": {},
+   "H": 3599
+  }
+ },
+ "index.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "moduller/beslenme/barkod-urunleri-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 3206
+  },
+  "chrome": {
+   "R": {},
+   "H": 3206
+  }
+ },
+ "moduller/beslenme/barkod-urunleri-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 2390
+  },
+  "chrome": {
+   "R": {},
+   "H": 2390
+  }
+ },
+ "moduller/beslenme/barkod-urunleri.html": {
+  "safari": {
+   "R": {},
+   "H": 2098
+  },
+  "chrome": {
+   "R": {},
+   "H": 2098
+  }
+ },
+ "moduller/beslenme/besin-karsilastir-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 1772
+  },
+  "chrome": {
+   "R": {},
+   "H": 1772
+  }
+ },
+ "moduller/beslenme/besin-karsilastir-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 1746
+  },
+  "chrome": {
+   "R": {},
+   "H": 1746
+  }
+ },
+ "moduller/beslenme/besin-karsilastir.html": {
+  "safari": {
+   "R": {},
+   "H": 881
+  },
+  "chrome": {
+   "R": {},
+   "H": 881
+  }
+ },
+ "moduller/beslenme/besinler-kaynaklar-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 1471
+  },
+  "chrome": {
+   "R": {},
+   "H": 1471
+  }
+ },
+ "moduller/beslenme/besinler-kaynaklar-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 1046
+  },
+  "chrome": {
+   "R": {},
+   "H": 1046
+  }
+ },
+ "moduller/beslenme/besinler-kaynaklar.html": {
+  "safari": {
+   "R": {},
+   "H": 1947
+  },
+  "chrome": {
+   "R": {},
+   "H": 1947
+  }
+ },
+ "moduller/beslenme/besinler-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 4410
+  },
+  "chrome": {
+   "R": {},
+   "H": 4410
+  }
+ },
+ "moduller/beslenme/besinler-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 3928
+  },
+  "chrome": {
+   "R": {},
+   "H": 3928
+  }
+ },
+ "moduller/beslenme/besinler.html": {
+  "safari": {
+   "R": {},
+   "H": 1613
+  },
+  "chrome": {
+   "R": {},
+   "H": 1613
+  }
+ },
+ "moduller/beslenme/disarida-konseptleri-konsept-deniz-urunleri-gorsel.html": {
+  "safari": {
+   "R": {},
+   "H": 719
+  },
+  "chrome": {
+   "R": {},
+   "H": 719
+  }
+ },
+ "moduller/beslenme/disarida-konseptleri-konsept-ev-yemegi-gorsel.html": {
+  "safari": {
+   "R": {},
+   "H": 719
+  },
+  "chrome": {
+   "R": {},
+   "H": 719
+  }
+ },
+ "moduller/beslenme/disarida-konseptleri-konsept-glutensiz-gorsel.html": {
+  "safari": {
+   "R": {},
+   "H": 719
+  },
+  "chrome": {
+   "R": {},
+   "H": 719
+  }
+ },
+ "moduller/beslenme/disarida-konseptleri-konsept-hafif-fit-gorsel.html": {
+  "safari": {
+   "R": {},
+   "H": 719
+  },
+  "chrome": {
+   "R": {},
+   "H": 719
+  }
+ },
+ "moduller/beslenme/disarida-konseptleri-konsept-protein-agirlikli-gorsel.html": {
+  "safari": {
+   "R": {},
+   "H": 719
+  },
+  "chrome": {
+   "R": {},
+   "H": 719
+  }
+ },
+ "moduller/beslenme/disarida-konseptleri-konsept-salata-bar-gorsel.html": {
+  "safari": {
+   "R": {},
+   "H": 719
+  },
+  "chrome": {
+   "R": {},
+   "H": 719
+  }
+ },
+ "moduller/beslenme/disarida-konseptleri-konsept-vegan-vejetaryen-gorsel.html": {
+  "safari": {
+   "R": {},
+   "H": 719
+  },
+  "chrome": {
+   "R": {},
+   "H": 719
+  }
+ },
+ "moduller/beslenme/disarida-konseptleri-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 867
+  },
+  "chrome": {
+   "R": {},
+   "H": 867
+  }
+ },
+ "moduller/beslenme/disarida-konseptleri-sozluk-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 2009
+  },
+  "chrome": {
+   "R": {},
+   "H": 2009
+  }
+ },
+ "moduller/beslenme/disarida-konseptleri-sozluk-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 1816
+  },
+  "chrome": {
+   "R": {},
+   "H": 1816
+  }
+ },
+ "moduller/beslenme/disarida-konseptleri.html": {
+  "safari": {
+   "R": {},
+   "H": 2151
+  },
+  "chrome": {
+   "R": {},
+   "H": 2151
+  }
+ },
+ "moduller/beslenme/gurme-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 2353
+  },
+  "chrome": {
+   "R": {},
+   "H": 2353
+  }
+ },
+ "moduller/beslenme/gurme-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 2397
+  },
+  "chrome": {
+   "R": {},
+   "H": 2397
+  }
+ },
+ "moduller/beslenme/gurme.html": {
+  "safari": {
+   "R": {},
+   "H": 2018
+  },
+  "chrome": {
+   "R": {},
+   "H": 2018
+  }
+ },
+ "moduller/beslenme/index.html": {
+  "safari": {
+   "R": {},
+   "H": 1628
+  },
+  "chrome": {
+   "R": {},
+   "H": 1627
+  }
+ },
+ "moduller/beslenme/ipuclari-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 3718
+  },
+  "chrome": {
+   "R": {},
+   "H": 3718
+  }
+ },
+ "moduller/beslenme/ipuclari-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 3330
+  },
+  "chrome": {
+   "R": {},
+   "H": 3330
+  }
+ },
+ "moduller/beslenme/ipuclari.html": {
+  "safari": {
+   "R": {},
+   "H": 2147
+  },
+  "chrome": {
+   "R": {},
+   "H": 2146
+  }
+ },
+ "moduller/beslenme/kac-kalori-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 4179
+  },
+  "chrome": {
+   "R": {},
+   "H": 4179
+  }
+ },
+ "moduller/beslenme/kac-kalori-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 3773
+  },
+  "chrome": {
+   "R": {},
+   "H": 3773
+  }
+ },
+ "moduller/beslenme/kac-kalori.html": {
+  "safari": {
+   "R": {},
+   "H": 2143
+  },
+  "chrome": {
+   "R": {},
+   "H": 2143
+  }
+ },
+ "moduller/beslenme/katki-sozlugu-kurallar.html": {
+  "safari": {
+   "R": {},
+   "H": 2955
+  },
+  "chrome": {
+   "R": {},
+   "H": 2936
+  }
+ },
+ "moduller/beslenme/katki-sozlugu-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 2535
+  },
+  "chrome": {
+   "R": {},
+   "H": 2536
+  }
+ },
+ "moduller/beslenme/katki-sozlugu-terimler-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 2735
+  },
+  "chrome": {
+   "R": {},
+   "H": 2735
+  }
+ },
+ "moduller/beslenme/katki-sozlugu-terimler-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 1607
+  },
+  "chrome": {
+   "R": {},
+   "H": 1607
+  }
+ },
+ "moduller/beslenme/katki-sozlugu-terimler.html": {
+  "safari": {
+   "R": {},
+   "H": 1688
+  },
+  "chrome": {
+   "R": {},
+   "H": 1688
+  }
+ },
+ "moduller/beslenme/katki-sozlugu-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 2305
+  },
+  "chrome": {
+   "R": {},
+   "H": 2306
+  }
+ },
+ "moduller/beslenme/katki-sozlugu.html": {
+  "safari": {
+   "R": {},
+   "H": 1997
+  },
+  "chrome": {
+   "R": {},
+   "H": 1997
+  }
+ },
+ "moduller/beslenme/makro-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 3535
+  },
+  "chrome": {
+   "R": {},
+   "H": 3536
+  }
+ },
+ "moduller/beslenme/makro-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 3143
+  },
+  "chrome": {
+   "R": {},
+   "H": 3144
+  }
+ },
+ "moduller/beslenme/makro.html": {
+  "safari": {
+   "R": {},
+   "H": 1616
+  },
+  "chrome": {
+   "R": {},
+   "H": 1616
+  }
+ },
+ "moduller/beslenme/puf-noktalari-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 3457
+  },
+  "chrome": {
+   "R": {},
+   "H": 3459
+  }
+ },
+ "moduller/beslenme/puf-noktalari-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 3330
+  },
+  "chrome": {
+   "R": {},
+   "H": 3330
+  }
+ },
+ "moduller/beslenme/puf-noktalari.html": {
+  "safari": {
+   "R": {},
+   "H": 2151
+  },
+  "chrome": {
+   "R": {},
+   "H": 2151
+  }
+ },
+ "moduller/beslenme/rehberler-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 3447
+  },
+  "chrome": {
+   "R": {},
+   "H": 3449
+  }
+ },
+ "moduller/beslenme/rehberler-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 3143
+  },
+  "chrome": {
+   "R": {},
+   "H": 3144
+  }
+ },
+ "moduller/beslenme/taksonomi-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 2628
+  },
+  "chrome": {
+   "R": {},
+   "H": 2628
+  }
+ },
+ "moduller/beslenme/taksonomi-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 2672
+  },
+  "chrome": {
+   "R": {},
+   "H": 2672
+  }
+ },
+ "moduller/beslenme/taksonomi.html": {
+  "safari": {
+   "R": {},
+   "H": 1632
+  },
+  "chrome": {
+   "R": {},
+   "H": 1632
+  }
+ },
+ "moduller/beslenme/tarif-form.html": {
+  "safari": {
+   "R": {},
+   "H": 5340
+  },
+  "chrome": {
+   "R": {},
+   "H": 5340
+  }
+ },
+ "moduller/beslenme/tarifler.html": {
+  "safari": {
+   "R": {},
+   "H": 2073
+  },
+  "chrome": {
+   "R": {},
+   "H": 2073
+  }
+ },
+ "moduller/diyetisyen/diyetisyen-form.html": {
+  "safari": {
+   "R": {},
+   "H": 3823
+  },
+  "chrome": {
+   "R": {},
+   "H": 3823
+  }
+ },
+ "moduller/diyetisyen/diyetisyenler-basvurular-n.html": {
+  "safari": {
+   "R": {},
+   "H": 2753
+  },
+  "chrome": {
+   "R": {},
+   "H": 2753
+  }
+ },
+ "moduller/diyetisyen/diyetisyenler-pro-talepleri.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "moduller/diyetisyen/faturalar-n.html": {
+  "safari": {
+   "R": {},
+   "H": 1932
+  },
+  "chrome": {
+   "R": {},
+   "H": 1932
+  }
+ },
+ "moduller/diyetisyen/faturalar.html": {
+  "safari": {
+   "R": {},
+   "H": 1011
+  },
+  "chrome": {
+   "R": {},
+   "H": 1012
+  }
+ },
+ "moduller/diyetisyen/hakedisler-n.html": {
+  "safari": {
+   "R": {},
+   "H": 1776
+  },
+  "chrome": {
+   "R": {},
+   "H": 1724
+  }
+ },
+ "moduller/diyetisyen/hakedisler-odeme-talepleri-n.html": {
+  "safari": {
+   "R": {},
+   "H": 2141
+  },
+  "chrome": {
+   "R": {},
+   "H": 2089
+  }
+ },
+ "moduller/diyetisyen/hakedisler-odeme-talepleri.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "moduller/diyetisyen/hakedisler.html": {
+  "safari": {
+   "R": {},
+   "H": 1465
+  },
+  "chrome": {
+   "R": {},
+   "H": 1466
+  }
+ },
+ "moduller/diyetisyen/hizmet-paketleri-n.html": {
+  "safari": {
+   "R": {},
+   "H": 1422
+  },
+  "chrome": {
+   "R": {},
+   "H": 1370
+  }
+ },
+ "moduller/diyetisyen/hizmet-paketleri.html": {
+  "safari": {
+   "R": {},
+   "H": 946
+  },
+  "chrome": {
+   "R": {},
+   "H": 946
+  }
+ },
+ "moduller/diyetisyen/index.html": {
+  "safari": {
+   "R": {},
+   "H": 1608
+  },
+  "chrome": {
+   "R": {},
+   "H": 1608
+  }
+ },
+ "moduller/diyetisyen/odemeler.html": {
+  "safari": {
+   "R": {},
+   "H": 1187
+  },
+  "chrome": {
+   "R": {},
+   "H": 1188
+  }
+ },
+ "moduller/diyetisyen/paketler-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 2189
+  },
+  "chrome": {
+   "R": {},
+   "H": 2189
+  }
+ },
+ "moduller/diyetisyen/paketler-pro-kademeleri-pro-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 1405
+  },
+  "chrome": {
+   "R": {},
+   "H": 1405
+  }
+ },
+ "moduller/diyetisyen/paketler-pro-kademeleri-pro-max-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 1405
+  },
+  "chrome": {
+   "R": {},
+   "H": 1405
+  }
+ },
+ "moduller/diyetisyen/paketler-pro-kademeleri-ucretsiz-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 1405
+  },
+  "chrome": {
+   "R": {},
+   "H": 1405
+  }
+ },
+ "moduller/diyetisyen/paketler-pro-kademeleri.html": {
+  "safari": {
+   "R": {},
+   "H": 743
+  },
+  "chrome": {
+   "R": {},
+   "H": 743
+  }
+ },
+ "moduller/diyetisyen/paketler-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 2052
+  },
+  "chrome": {
+   "R": {},
+   "H": 2052
+  }
+ },
+ "moduller/diyetisyen/paketler.html": {
+  "safari": {
+   "R": {},
+   "H": 775
+  },
+  "chrome": {
+   "R": {},
+   "H": 775
+  }
+ },
+ "moduller/diyetisyen/randevular-n.html": {
+  "safari": {
+   "R": {},
+   "H": 1800
+  },
+  "chrome": {
+   "R": {},
+   "H": 1779
+  }
+ },
+ "moduller/diyetisyen/randevular.html": {
+  "safari": {
+   "R": {},
+   "H": 2205
+  },
+  "chrome": {
+   "R": {},
+   "H": 2207
+  }
+ },
+ "moduller/diyetisyen/siparisler-n.html": {
+  "safari": {
+   "R": {},
+   "H": 2376
+  },
+  "chrome": {
+   "R": {},
+   "H": 2376
+  }
+ },
+ "moduller/diyetisyen/siparisler.html": {
+  "safari": {
+   "R": {},
+   "H": 1078
+  },
+  "chrome": {
+   "R": {},
+   "H": 1078
+  }
+ },
+ "moduller/etkilesim/push-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 3716
+  },
+  "chrome": {
+   "R": {},
+   "H": 3688
+  }
+ },
+ "moduller/etkilesim/push.html": {
+  "safari": {
+   "R": {},
+   "H": 2308
+  },
+  "chrome": {
+   "R": {},
+   "H": 2308
+  }
+ },
+ "moduller/kontrol-paneli/index.html": {
+  "safari": {
+   "R": {},
+   "H": 3331
+  },
+  "chrome": {
+   "R": {},
+   "H": 3331
+  }
+ },
+ "moduller/program/index.html": {
+  "safari": {
+   "R": {},
+   "H": 1754
+  },
+  "chrome": {
+   "R": {},
+   "H": 1754
+  }
+ },
+ "moduller/program/meydan-okumalar-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 3102
+  },
+  "chrome": {
+   "R": {},
+   "H": 3102
+  }
+ },
+ "moduller/program/meydan-okumalar-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 2993
+  },
+  "chrome": {
+   "R": {},
+   "H": 2993
+  }
+ },
+ "moduller/program/meydan-okumalar.html": {
+  "safari": {
+   "R": {},
+   "H": 1819
+  },
+  "chrome": {
+   "R": {},
+   "H": 1819
+  }
+ },
+ "moduller/program/program-bul-adimlar-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 1612
+  },
+  "chrome": {
+   "R": {},
+   "H": 1542
+  }
+ },
+ "moduller/program/program-bul-oneriler-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 1956
+  },
+  "chrome": {
+   "R": {},
+   "H": 1904
+  }
+ },
+ "moduller/program/program-bul.html": {
+  "safari": {
+   "R": {},
+   "H": 2928
+  },
+  "chrome": {
+   "R": {},
+   "H": 2928
+  }
+ },
+ "moduller/program/programlar-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 4815
+  },
+  "chrome": {
+   "R": {},
+   "H": 4815
+  }
+ },
+ "moduller/program/programlar-n-kurgu.html": {
+  "safari": {
+   "R": {},
+   "H": 1866
+  },
+  "chrome": {
+   "R": {},
+   "H": 1866
+  }
+ },
+ "moduller/program/programlar-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 4272
+  },
+  "chrome": {
+   "R": {},
+   "H": 4272
+  }
+ },
+ "moduller/program/rozetler-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 2060
+  },
+  "chrome": {
+   "R": {},
+   "H": 2060
+  }
+ },
+ "moduller/program/rozetler-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 1961
+  },
+  "chrome": {
+   "R": {},
+   "H": 1961
+  }
+ },
+ "moduller/program/rozetler.html": {
+  "safari": {
+   "R": {},
+   "H": 1995
+  },
+  "chrome": {
+   "R": {},
+   "H": 1995
+  }
+ },
+ "moduller/saglik/akilli-tabak-muadil-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 931
+  },
+  "chrome": {
+   "R": {},
+   "H": 931
+  }
+ },
+ "moduller/saglik/akilli-tabak-muadil-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 931
+  },
+  "chrome": {
+   "R": {},
+   "H": 931
+  }
+ },
+ "moduller/saglik/akilli-tabak-muadil.html": {
+  "safari": {
+   "R": {},
+   "H": 1290
+  },
+  "chrome": {
+   "R": {},
+   "H": 1290
+  }
+ },
+ "moduller/saglik/akilli-tabak-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 2612
+  },
+  "chrome": {
+   "R": {},
+   "H": 2612
+  }
+ },
+ "moduller/saglik/akilli-tabak-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 2560
+  },
+  "chrome": {
+   "R": {},
+   "H": 2560
+  }
+ },
+ "moduller/saglik/akilli-tabak.html": {
+  "safari": {
+   "R": {},
+   "H": 1632
+  },
+  "chrome": {
+   "R": {},
+   "H": 1632
+  }
+ },
+ "moduller/saglik/durum-onerileri-durumlar-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 1324
+  },
+  "chrome": {
+   "R": {},
+   "H": 1324
+  }
+ },
+ "moduller/saglik/durum-onerileri-durumlar-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 1368
+  },
+  "chrome": {
+   "R": {},
+   "H": 1368
+  }
+ },
+ "moduller/saglik/durum-onerileri-durumlar.html": {
+  "safari": {
+   "R": {},
+   "H": 881
+  },
+  "chrome": {
+   "R": {},
+   "H": 881
+  }
+ },
+ "moduller/saglik/durum-onerileri-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 2257
+  },
+  "chrome": {
+   "R": {},
+   "H": 2257
+  }
+ },
+ "moduller/saglik/durum-onerileri-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 2227
+  },
+  "chrome": {
+   "R": {},
+   "H": 2227
+  }
+ },
+ "moduller/saglik/durum-onerileri.html": {
+  "safari": {
+   "R": {},
+   "H": 864
+  },
+  "chrome": {
+   "R": {},
+   "H": 864
+  }
+ },
+ "moduller/saglik/hesaplayicilar-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 3047
+  },
+  "chrome": {
+   "R": {},
+   "H": 3047
+  }
+ },
+ "moduller/saglik/hesaplayicilar-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 2670
+  },
+  "chrome": {
+   "R": {},
+   "H": 2670
+  }
+ },
+ "moduller/saglik/index.html": {
+  "safari": {
+   "R": {},
+   "H": 2018
+  },
+  "chrome": {
+   "R": {},
+   "H": 2018
+  }
+ },
+ "moduller/saglik/menu-planlayici-fiyat-siniflari.html": {
+  "safari": {
+   "R": {},
+   "H": 1885
+  },
+  "chrome": {
+   "R": {},
+   "H": 1885
+  }
+ },
+ "moduller/saglik/menu-planlayici.html": {
+  "safari": {
+   "R": {},
+   "H": 4139
+  },
+  "chrome": {
+   "R": {},
+   "H": 4139
+  }
+ },
+ "moduller/saglik/ogun-sablonlari-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 1946
+  },
+  "chrome": {
+   "R": {},
+   "H": 1946
+  }
+ },
+ "moduller/saglik/ogun-sablonlari-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 1715
+  },
+  "chrome": {
+   "R": {},
+   "H": 1715
+  }
+ },
+ "moduller/saglik/ogun-sablonlari.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "moduller/saglik/tahlil-sozlugu-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 3818
+  },
+  "chrome": {
+   "R": {},
+   "H": 3819
+  }
+ },
+ "moduller/saglik/tahlil-sozlugu-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 3681
+  },
+  "chrome": {
+   "R": {},
+   "H": 3681
+  }
+ },
+ "moduller/saglik/tahlil-sozlugu.html": {
+  "safari": {
+   "R": {},
+   "H": 1499
+  },
+  "chrome": {
+   "R": {},
+   "H": 1499
+  }
+ },
+ "moduller/saglik/testler-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 3848
+  },
+  "chrome": {
+   "R": {},
+   "H": 3848
+  }
+ },
+ "moduller/saglik/testler-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 3438
+  },
+  "chrome": {
+   "R": {},
+   "H": 3439
+  }
+ },
+ "moduller/saglik/testler.html": {
+  "safari": {
+   "R": {},
+   "H": 1561
+  },
+  "chrome": {
+   "R": {},
+   "H": 1561
+  }
+ },
+ "moduller/site/arama-yonetimi.html": {
+  "safari": {
+   "R": {},
+   "H": 1921
+  },
+  "chrome": {
+   "R": {},
+   "H": 1922
+  }
+ },
+ "moduller/site/ceviri-eksikleri.html": {
+  "safari": {
+   "R": {},
+   "H": 3705
+  },
+  "chrome": {
+   "R": {},
+   "H": 3705
+  }
+ },
+ "moduller/site/ceviri.html": {
+  "safari": {
+   "R": {},
+   "H": 1401
+  },
+  "chrome": {
+   "R": {},
+   "H": 1401
+  }
+ },
+ "moduller/site/dil-ceviri.html": {
+  "safari": {
+   "R": {},
+   "H": 2136
+  },
+  "chrome": {
+   "R": {},
+   "H": 2136
+  }
+ },
+ "moduller/site/index.html": {
+  "safari": {
+   "R": {},
+   "H": 1380
+  },
+  "chrome": {
+   "R": {},
+   "H": 1380
+  }
+ },
+ "moduller/site/medya-kaydi.html": {
+  "safari": {
+   "R": {},
+   "H": 2171
+  },
+  "chrome": {
+   "R": {},
+   "H": 2148
+  }
+ },
+ "moduller/site/medya.html": {
+  "safari": {
+   "R": {},
+   "H": 2064
+  },
+  "chrome": {
+   "R": {},
+   "H": 2064
+  }
+ },
+ "moduller/site/reklam-alan-form.html": {
+  "safari": {
+   "R": {},
+   "H": 2483
+  },
+  "chrome": {
+   "R": {},
+   "H": 2483
+  }
+ },
+ "moduller/site/reklam-alanlar.html": {
+  "safari": {
+   "R": {},
+   "H": 3011
+  },
+  "chrome": {
+   "R": {},
+   "H": 3011
+  }
+ },
+ "moduller/site/reklam-kampanya-form.html": {
+  "safari": {
+   "R": {},
+   "H": 1574
+  },
+  "chrome": {
+   "R": {},
+   "H": 1574
+  }
+ },
+ "moduller/site/reklam-komisyon-ayarlari.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "moduller/site/reklam-komisyon-form.html": {
+  "safari": {
+   "R": {},
+   "H": 1825
+  },
+  "chrome": {
+   "R": {},
+   "H": 1825
+  }
+ },
+ "moduller/site/reklam-konumlar-sehir-n.html": {
+  "safari": {
+   "R": {},
+   "H": 1663
+  },
+  "chrome": {
+   "R": {},
+   "H": 1663
+  }
+ },
+ "moduller/site/reklam-konumlar-sehir.html": {
+  "safari": {
+   "R": {},
+   "H": 1663
+  },
+  "chrome": {
+   "R": {},
+   "H": 1663
+  }
+ },
+ "moduller/site/reklam-konumlar-ulke-n.html": {
+  "safari": {
+   "R": {},
+   "H": 1429
+  },
+  "chrome": {
+   "R": {},
+   "H": 1429
+  }
+ },
+ "moduller/site/reklam-konumlar-ulke.html": {
+  "safari": {
+   "R": {},
+   "H": 1246
+  },
+  "chrome": {
+   "R": {},
+   "H": 1246
+  }
+ },
+ "moduller/site/reklam-konumlar.html": {
+  "safari": {
+   "R": {},
+   "H": 1386
+  },
+  "chrome": {
+   "R": {},
+   "H": 1334
+  }
+ },
+ "moduller/site/reklam-kreatif-form.html": {
+  "safari": {
+   "R": {},
+   "H": 4957
+  },
+  "chrome": {
+   "R": {},
+   "H": 4957
+  }
+ },
+ "moduller/site/reklam-kreatifler.html": {
+  "safari": {
+   "R": {},
+   "H": 1955
+  },
+  "chrome": {
+   "R": {},
+   "H": 1955
+  }
+ },
+ "moduller/site/reklam-nokta.html": {
+  "safari": {
+   "R": {},
+   "H": 3080
+  },
+  "chrome": {
+   "R": {},
+   "H": 3080
+  }
+ },
+ "moduller/site/reklam-noktalar.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "moduller/site/reklam-paket-form.html": {
+  "safari": {
+   "R": {},
+   "H": 1581
+  },
+  "chrome": {
+   "R": {},
+   "H": 1581
+  }
+ },
+ "moduller/site/reklam-paketler.html": {
+  "safari": {
+   "R": {},
+   "H": 1696
+  },
+  "chrome": {
+   "R": {},
+   "H": 1696
+  }
+ },
+ "moduller/site/reklam-performans.html": {
+  "safari": {
+   "R": {},
+   "H": 3300
+  },
+  "chrome": {
+   "R": {},
+   "H": 3300
+  }
+ },
+ "moduller/site/reklam-raporlari-n.html": {
+  "safari": {
+   "R": {},
+   "H": 3682
+  },
+  "chrome": {
+   "R": {},
+   "H": 3683
+  }
+ },
+ "moduller/site/reklam-raporlari.html": {
+  "safari": {
+   "R": {},
+   "H": 1645
+  },
+  "chrome": {
+   "R": {},
+   "H": 1645
+  }
+ },
+ "moduller/site/reklam-sektor-form.html": {
+  "safari": {
+   "R": {},
+   "H": 1560
+  },
+  "chrome": {
+   "R": {},
+   "H": 1560
+  }
+ },
+ "moduller/site/reklam-sponsorlar.html": {
+  "safari": {
+   "R": {},
+   "H": 754
+  },
+  "chrome": {
+   "R": {},
+   "H": 754
+  }
+ },
+ "moduller/site/reklam-sunum-ayarlari.html": {
+  "safari": {
+   "R": {},
+   "H": 1113
+  },
+  "chrome": {
+   "R": {},
+   "H": 1113
+  }
+ },
+ "moduller/site/reklam-takvim.html": {
+  "safari": {
+   "R": {},
+   "H": 1130
+  },
+  "chrome": {
+   "R": {},
+   "H": 1134
+  }
+ },
+ "moduller/site/reklam-teklifleri.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "moduller/site/reklam-veren-form.html": {
+  "safari": {
+   "R": {},
+   "H": 3569
+  },
+  "chrome": {
+   "R": {},
+   "H": 3568
+  }
+ },
+ "moduller/site/reklam-verenler.html": {
+  "safari": {
+   "R": {},
+   "H": 2168
+  },
+  "chrome": {
+   "R": {},
+   "H": 2168
+  }
+ },
+ "moduller/site/reklam.html": {
+  "safari": {
+   "R": {},
+   "H": 2134
+  },
+  "chrome": {
+   "R": {},
+   "H": 2134
+  }
+ },
+ "moduller/site/site-metinleri.html": {
+  "safari": {
+   "R": {},
+   "H": 1970
+  },
+  "chrome": {
+   "R": {},
+   "H": 1951
+  }
+ },
+ "moduller/site/sponsorluklar-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 2308
+  },
+  "chrome": {
+   "R": {},
+   "H": 2309
+  }
+ },
+ "moduller/site/sponsorluklar-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 2121
+  },
+  "chrome": {
+   "R": {},
+   "H": 2121
+  }
+ },
+ "moduller/site/sponsorluklar.html": {
+  "safari": {
+   "R": {},
+   "H": 1021
+  },
+  "chrome": {
+   "R": {},
+   "H": 1021
+  }
+ },
+ "moduller/site/sss-konular-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 1661
+  },
+  "chrome": {
+   "R": {},
+   "H": 1661
+  }
+ },
+ "moduller/site/sss-konular-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 1439
+  },
+  "chrome": {
+   "R": {},
+   "H": 1439
+  }
+ },
+ "moduller/site/sss-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 2151
+  },
+  "chrome": {
+   "R": {},
+   "H": 2151
+  }
+ },
+ "moduller/site/sss-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 1799
+  },
+  "chrome": {
+   "R": {},
+   "H": 1799
+  }
+ },
+ "moduller/site/sss.html": {
+  "safari": {
+   "R": {},
+   "H": 4085
+  },
+  "chrome": {
+   "R": {},
+   "H": 4068
+  }
+ },
+ "moduller/site/uye-metinleri.html": {
+  "safari": {
+   "R": {},
+   "H": 2238
+  },
+  "chrome": {
+   "R": {},
+   "H": 2238
+  }
+ },
+ "moduller/site/yonlendirme.html": {
+  "safari": {
+   "R": {},
+   "H": 1328
+  },
+  "chrome": {
+   "R": {},
+   "H": 1328
+  }
+ },
+ "moduller/site/yonlendirmeler.html": {
+  "safari": {
+   "R": {},
+   "H": 2118
+  },
+  "chrome": {
+   "R": {},
+   "H": 2118
+  }
+ },
+ "moduller/sosyal-medya/gonderi.html": {
+  "safari": {
+   "R": {},
+   "H": 3790
+  },
+  "chrome": {
+   "R": {},
+   "H": 3770
+  }
+ },
+ "moduller/sosyal-medya/hesaplar.html": {
+  "safari": {
+   "R": {},
+   "H": 5536
+  },
+  "chrome": {
+   "R": {},
+   "H": 5536
+  }
+ },
+ "moduller/sosyal-medya/kuyruk.html": {
+  "safari": {
+   "R": {},
+   "H": 7487
+  },
+  "chrome": {
+   "R": {},
+   "H": 7475
+  }
+ },
+ "moduller/uye/bildirim-sablonlari-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 1935
+  },
+  "chrome": {
+   "R": {},
+   "H": 1935
+  }
+ },
+ "moduller/uye/bildirim-sablonlari.html": {
+  "safari": {
+   "R": {},
+   "H": 1866
+  },
+  "chrome": {
+   "R": {},
+   "H": 1866
+  }
+ },
+ "moduller/uye/bildirimlerim.html": {
+  "safari": {
+   "R": {},
+   "H": 1463
+  },
+  "chrome": {
+   "R": {},
+   "H": 1463
+  }
+ },
+ "moduller/uye/destek-gruplari-n-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 1873
+  },
+  "chrome": {
+   "R": {},
+   "H": 1855
+  }
+ },
+ "moduller/uye/destek-gruplari-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 1809
+  },
+  "chrome": {
+   "R": {},
+   "H": 1773
+  }
+ },
+ "moduller/uye/destek-gruplari.html": {
+  "safari": {
+   "R": {},
+   "H": 946
+  },
+  "chrome": {
+   "R": {},
+   "H": 946
+  }
+ },
+ "moduller/uye/destek-n.html": {
+  "safari": {
+   "R": {},
+   "H": 2337
+  },
+  "chrome": {
+   "R": {},
+   "H": 2337
+  }
+ },
+ "moduller/uye/destek.html": {
+  "safari": {
+   "R": {},
+   "H": 1295
+  },
+  "chrome": {
+   "R": {},
+   "H": 1296
+  }
+ },
+ "moduller/uye/geri-bildirimler-n.html": {
+  "safari": {
+   "R": {},
+   "H": 1349
+  },
+  "chrome": {
+   "R": {},
+   "H": 1349
+  }
+ },
+ "moduller/uye/geri-bildirimler.html": {
+  "safari": {
+   "R": {},
+   "H": 1122
+  },
+  "chrome": {
+   "R": {},
+   "H": 1123
+  }
+ },
+ "moduller/uye/icerik-onaylari-belge-n.html": {
+  "safari": {
+   "R": {},
+   "H": 1819
+  },
+  "chrome": {
+   "R": {},
+   "H": 1819
+  }
+ },
+ "moduller/uye/icerik-onaylari-degerlendirme-n.html": {
+  "safari": {
+   "R": {},
+   "H": 1498
+  },
+  "chrome": {
+   "R": {},
+   "H": 1498
+  }
+ },
+ "moduller/uye/icerik-onaylari-degerlendirme.html": {
+  "safari": {
+   "R": {},
+   "H": 949
+  },
+  "chrome": {
+   "R": {},
+   "H": 949
+  }
+ },
+ "moduller/uye/icerik-onaylari-diyetisyen.html": {
+  "safari": {
+   "R": {},
+   "H": 1602
+  },
+  "chrome": {
+   "R": {},
+   "H": 1602
+  }
+ },
+ "moduller/uye/icerik-onaylari-ornek-menu-n.html": {
+  "safari": {
+   "R": {},
+   "H": 4287
+  },
+  "chrome": {
+   "R": {},
+   "H": 4266
+  }
+ },
+ "moduller/uye/icerik-onaylari-ornek-menu.html": {
+  "safari": {
+   "R": {},
+   "H": 949
+  },
+  "chrome": {
+   "R": {},
+   "H": 949
+  }
+ },
+ "moduller/uye/icerik-onaylari-paket.html": {
+  "safari": {
+   "R": {},
+   "H": 1081
+  },
+  "chrome": {
+   "R": {},
+   "H": 1081
+  }
+ },
+ "moduller/uye/icerik-onaylari.html": {
+  "safari": {
+   "R": {},
+   "H": 1602
+  },
+  "chrome": {
+   "R": {},
+   "H": 1602
+  }
+ },
+ "moduller/uye/iletisim-kayitlari.html": {
+  "safari": {
+   "R": {},
+   "H": 2209
+  },
+  "chrome": {
+   "R": {},
+   "H": 2210
+  }
+ },
+ "moduller/uye/index.html": {
+  "safari": {
+   "R": {},
+   "H": 1788
+  },
+  "chrome": {
+   "R": {},
+   "H": 1788
+  }
+ },
+ "moduller/uye/moderasyon.html": {
+  "safari": {
+   "R": {},
+   "H": 1049
+  },
+  "chrome": {
+   "R": {},
+   "H": 1049
+  }
+ },
+ "moduller/uye/uyeler-gruplar-destek-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 756
+  },
+  "chrome": {
+   "R": {},
+   "H": 756
+  }
+ },
+ "moduller/uye/uyeler-gruplar-diyetisyen-sorumlulari-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 756
+  },
+  "chrome": {
+   "R": {},
+   "H": 756
+  }
+ },
+ "moduller/uye/uyeler-gruplar-editor-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 756
+  },
+  "chrome": {
+   "R": {},
+   "H": 756
+  }
+ },
+ "moduller/uye/uyeler-gruplar-finans-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 756
+  },
+  "chrome": {
+   "R": {},
+   "H": 756
+  }
+ },
+ "moduller/uye/uyeler-gruplar-icerik-editoru-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 756
+  },
+  "chrome": {
+   "R": {},
+   "H": 756
+  }
+ },
+ "moduller/uye/uyeler-gruplar-icerik-yukleyici-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 756
+  },
+  "chrome": {
+   "R": {},
+   "H": 756
+  }
+ },
+ "moduller/uye/uyeler-gruplar-klinik-editor-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 756
+  },
+  "chrome": {
+   "R": {},
+   "H": 756
+  }
+ },
+ "moduller/uye/uyeler-gruplar-reklam-kullanicisi-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 756
+  },
+  "chrome": {
+   "R": {},
+   "H": 756
+  }
+ },
+ "moduller/uye/uyeler-gruplar-salt-okur-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 756
+  },
+  "chrome": {
+   "R": {},
+   "H": 756
+  }
+ },
+ "moduller/uye/uyeler-gruplar-sponsorluk-reklam-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 756
+  },
+  "chrome": {
+   "R": {},
+   "H": 756
+  }
+ },
+ "moduller/uye/uyeler-gruplar-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 756
+  },
+  "chrome": {
+   "R": {},
+   "H": 756
+  }
+ },
+ "moduller/uye/uyeler-gruplar-yonetici-duzenle.html": {
+  "safari": {
+   "R": {},
+   "H": 718
+  },
+  "chrome": {
+   "R": {},
+   "H": 718
+  }
+ },
+ "moduller/uye/uyeler-n.html": {
+  "safari": {
+   "R": {},
+   "H": 2610
+  },
+  "chrome": {
+   "R": {},
+   "H": 2610
+  }
+ },
+ "moduller/uye/uyeler-yeni.html": {
+  "safari": {
+   "R": {},
+   "H": 1245
+  },
+  "chrome": {
+   "R": {},
+   "H": 1205
+  }
+ }
+}

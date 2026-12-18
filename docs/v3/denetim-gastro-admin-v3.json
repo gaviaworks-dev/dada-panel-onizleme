@@ -1,0 +1,209 @@
+{
+ "moduller/health/ikame.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/health/index.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/health/kurumlar.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/health/malzemeler.html": {
+  "G82-son-guncelleme-yok": [
+   "| Ad | Tarif | Kuralın önerisi | Katalogda | İşlemler"
+  ]
+ },
+ "moduller/health/sss.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/health/yazilar.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/kids/besinler.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/kids/donemler.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/kids/index.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/kids/kesim.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/kids/malzeme-anahtarlari.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/kids/mevsim.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/kids/rehber.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/kids/riskli.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/kids/vitrin.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/mutfak/ansiklopedi.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/mutfak/index.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/mutfak/olcu-birimleri.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/mutfak/sofra-duzeni.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/mutfak/sozluk.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/reklam-satis/takvim.html": {
+  "G82-son-guncelleme-yok": [
+   "Alan | ARA 26 | OCA 27 | ŞUB 27 | MAR 27 | NİS 27 | MAY 27 | HAZ 27 | TEM 27 | AĞU 27 | EY"
+  ]
+ },
+ "moduller/sef/fatura.html": {
+  "G82-son-guncelleme-yok": [
+   "Açıklama | Adet | Birim fiyat | Tutar | İşlemler"
+  ]
+ },
+ "moduller/sef/index.html": {
+  "G32-siteye-giden-dugme": [
+   "Kayıt Sayfasını Gör"
+  ]
+ },
+ "moduller/sef/paketler.html": {
+  "G82-son-guncelleme-yok": [
+   "| Özellik | Ücretsiz | Pro | Pro Max AI | İşlemler"
+  ],
+  "G32-siteye-giden-dugme": [
+   "Üye Yüzünü Gör"
+  ]
+ },
+ "moduller/sef/rozetler.html": {
+  "G32-siteye-giden-dugme": [
+   "Üyenin Rozet Sayfasını Gör"
+  ]
+ },
+ "moduller/site/aktarim.html": {
+  "G82-son-guncelleme-yok": [
+   "| İşlem | Veri türü | Dosya | Satır | Başlatan | Durum | İşlemler",
+   "| Örnek değer | Dosya kolonu | Sistem alanı | Durum | İşlemler"
+  ]
+ },
+ "moduller/site/dil-ceviri.html": {
+  "G82-son-guncelleme-yok": [
+   "| İçerik | Tür | Dil | Eksik alan | İşlemler"
+  ]
+ },
+ "moduller/site/gorevler.html": {
+  "G82-son-guncelleme-yok": [
+   "Plan | Takvim | Yayımlanan | Durum | İşlem"
+  ]
+ },
+ "moduller/site/index.html": {
+  "G82-son-guncelleme-yok": [
+   "| Dosya | Tür | Boyut | Klasör | Yükleyen | Yüklenme | İşlemler"
+  ]
+ },
+ "moduller/site/kapsam.html": {
+  "G82-son-guncelleme-yok": [
+   "| Site sayfası | Bölüm | Yönetim paneli ekranı | Şef paneli | Durum | İşlemler"
+  ]
+ },
+ "moduller/site/partner-basvurulari.html": {
+  "G82-son-guncelleme-yok": [
+   "| Başvuran | Tür | Yetkili | Şehir | Başvuru | Durum | İşlemler"
+  ]
+ },
+ "moduller/sosyal-medya/gonderi.html": {
+  "G1-tek-sekme": [
+   "Gönderi"
+  ],
+  "G9-G72-satir-ici-arama": [
+   "EtiketlerYazıp Enter ile ekleyin. Birden fazla eklenebilir."
+  ]
+ },
+ "moduller/tarif/hazir-menuler.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/tarif/index.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/tarif/ne-pisirsem.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/tarif/puf-noktalari.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/tarif/video.html": {
+  "G32-siteye-giden-dugme": [
+   "Sitede Görüntüle"
+  ]
+ },
+ "moduller/uye/destek.html": {
+  "G61-sira-girdisi": [
+   "Öncelik"
+  ]
+ },
+ "moduller/uye/duyuru.html": {
+  "G9-G72-satir-ici-arama": [
+   "EtiketlerYazıp Enter ile ekleyin. Birden fazla eklenebilir."
+  ]
+ },
+ "moduller/uye/formlar.html": {
+  "G82-son-guncelleme-yok": [
+   "| Form | Sayfa | Alanlar | Gelenler nereye düşer | Kim gönderebilir | İşlemler"
+  ]
+ }
+}

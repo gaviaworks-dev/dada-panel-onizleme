@@ -1,0 +1,197 @@
+{
+ "cekirdek/entegrasyonlar/ayar.html": {
+  "Ortak3-ek-kart": [
+   "Servis Durumu"
+  ]
+ },
+ "cekirdek/entegrasyonlar/diyet-ozellik.html": {
+  "G82-son-guncelleme-yok": [
+   "Özellik | Bölüm | Varsayılan | Sistem değeri | Kaynak | İşlemler"
+  ]
+ },
+ "cekirdek/site-ayarlari/diyet-ayarlar.html": {
+  "Ortak2-baslik-kucuk": [
+   "Gönderen adı *Üyeye giden e-postalarda gönderen olarak görünen ad.Gönderen adı zorunlu."
+  ]
+ },
+ "cekirdek/site-ayarlari/index.html": {
+  "Ortak2-baslik-kucuk": [
+   "Gönderen adı *Üyeye giden e-postalarda gönderen olarak görünen ad.Gönderen adı zorunlu."
+  ]
+ },
+ "cekirdek/yasal-metinler/diyet-metinler.html": {
+  "G82-son-guncelleme-yok": [
+   "| Metin | Sürüm | Üye onayı | Durum | Yürürlük | İşlemler"
+  ]
+ },
+ "moduller/beslenme/besinler-kaynaklar-n-duzenle.html": {
+  "G31-aciklama-uzun": [
+   "Resmî Gazete — Türk Gıda Kodeksi Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği"
+  ]
+ },
+ "moduller/beslenme/katki-sozlugu-kurallar.html": {
+  "Ortak2-baslik-kucuk": [
+   "Kaynak adı"
+  ]
+ },
+ "moduller/diyetisyen/diyetisyenler-basvurular-n.html": {
+  "G31-sayi-bilgisi": [
+   "b-11 · Kilo Yönetimi · 26.11.2026 · 24 saat hedefi aşıldı"
+  ]
+ },
+ "moduller/diyetisyen/diyetisyenler-pro-talepleri.html": {
+  "G82-son-guncelleme-yok": [
+   "Talep | Özellik | Durum | Talep | İşlemler"
+  ]
+ },
+ "moduller/diyetisyen/faturalar.html": {
+  "G82-son-guncelleme-yok": [
+   "Fatura | Tutar | Tür | Durum | Kesim | İşlemler"
+  ]
+ },
+ "moduller/diyetisyen/hakedisler-odeme-talepleri.html": {
+  "G82-son-guncelleme-yok": [
+   "Diyetisyen | Tutar | Durum | Talep | İşlemler"
+  ]
+ },
+ "moduller/diyetisyen/hakedisler.html": {
+  "G82-son-guncelleme-yok": [
+   "| Diyetisyen | Net | Seans | Planlanan ödeme | Durum | İşlemler"
+  ]
+ },
+ "moduller/diyetisyen/index.html": {
+  "G82-son-guncelleme-yok": [
+   "| Başvuran | İnceleyen | Bekleme | Durum | Başvuru | İşlemler"
+  ]
+ },
+ "moduller/diyetisyen/siparisler.html": {
+  "G82-son-guncelleme-yok": [
+   "Üye | Ücret | Paket | Bitiş | Durum | Başlangıç | İşlemler"
+  ]
+ },
+ "moduller/program/program-bul-oneriler-duzenle.html": {
+  "Ortak2-baslik-kucuk": [
+   "Başlık"
+  ]
+ },
+ "moduller/program/program-bul.html": {
+  "G82-son-guncelleme-yok": [
+   "Soru | Sihirbaz | Adım | Cevap | Puana etkisi | İşlemler",
+   "Program | Tür | Künye | Zorluk | Hedef ve tercih | Sihirbaz | İşlemler",
+   "Kart | Açıklama | Anahtar | İşlemler"
+  ]
+ },
+ "moduller/saglik/durum-onerileri-n-duzenle.html": {
+  "Ortak2-baslik-kucuk": [
+   "Ürün adı"
+  ]
+ },
+ "moduller/saglik/durum-onerileri-yeni.html": {
+  "Ortak2-baslik-kucuk": [
+   "Ürün adı"
+  ]
+ },
+ "moduller/site/ceviri-eksikleri.html": {
+  "G82-son-guncelleme-yok": [
+   "İçerik | Tür | Eksik alan | Durum | İşlemler"
+  ]
+ },
+ "moduller/site/index.html": {
+  "Ortak2-baslik-kucuk": [
+   "Kurumsal bağlantı şeridinin ekran okuyucu adı *Kurumsal bağlantı şeridinin ekran okuyucu a"
+  ]
+ },
+ "moduller/site/medya.html": {
+  "G82-son-guncelleme-yok": [
+   "| Dosya | Tür | Boyut | Klasör | Yükleyen | Durum | Yüklenme | İşlemler"
+  ]
+ },
+ "moduller/site/reklam-takvim.html": {
+  "G82-son-guncelleme-yok": [
+   "Alan | Ara 26 | Oca 27 | Şub 27 | Mar 27 | Nis 27 | May 27 | Haz 27 | Tem 27 | Ağu 27 | Ey"
+  ]
+ },
+ "moduller/site/site-metinleri.html": {
+  "Ortak2-baslik-kucuk": [
+   "Sosyal medya ikonlarının ekran okuyucu adı *Sosyal medya ikonlarının ekran okuyucu adı zor"
+  ]
+ },
+ "moduller/site/uye-metinleri.html": {
+  "etiket-istege-bagli": [
+   "“(isteğe bağlı)” *",
+   "“(isteğe bağlı)” *",
+   "“(isteğe bağlı)” *"
+  ]
+ },
+ "moduller/sosyal-medya/gonderi.html": {
+  "G1-tek-sekme": [
+   "Gönderi"
+  ],
+  "G9-G72-satir-ici-arama": [
+   "EtiketlerYazıp Enter ile ekleyin. Birden fazla eklenebilir."
+  ],
+  "G57-uzun-ipucu": [
+   "Gönderinin dilindeki hesaplar önce önerilir; platformun varsayılan hesabı seçili gelir. Ba"
+  ]
+ },
+ "moduller/uye/geri-bildirimler.html": {
+  "G82-son-guncelleme-yok": [
+   "| Metin | Gönderen | Tür | Sayfa | Durum | Gönderildi | İşlemler"
+  ]
+ },
+ "moduller/uye/icerik-onaylari-degerlendirme.html": {
+  "G82-son-guncelleme-yok": [
+   "İçerik | Tür | Durum | Gönderildi | İşlemler",
+   "İçerik | Gönderen | Durum | Gönderildi | İşlemler",
+   "İçerik | Gönderen | Durum | Gönderildi | İşlemler",
+   "İçerik | Gönderen | Yorum | Durum | Gönderildi | İşlemler",
+   "İçerik | Gönderen | Açıklama | Durum | Gönderildi | İşlemler"
+  ]
+ },
+ "moduller/uye/icerik-onaylari-diyetisyen.html": {
+  "G82-son-guncelleme-yok": [
+   "İçerik | Tür | Durum | Gönderildi | İşlemler",
+   "İçerik | Gönderen | Durum | Gönderildi | İşlemler",
+   "İçerik | Gönderen | Durum | Gönderildi | İşlemler",
+   "İçerik | Gönderen | Yorum | Durum | Gönderildi | İşlemler",
+   "İçerik | Gönderen | Açıklama | Durum | Gönderildi | İşlemler"
+  ]
+ },
+ "moduller/uye/icerik-onaylari-ornek-menu.html": {
+  "G82-son-guncelleme-yok": [
+   "İçerik | Tür | Durum | Gönderildi | İşlemler",
+   "İçerik | Gönderen | Durum | Gönderildi | İşlemler",
+   "İçerik | Gönderen | Durum | Gönderildi | İşlemler",
+   "İçerik | Gönderen | Yorum | Durum | Gönderildi | İşlemler",
+   "İçerik | Gönderen | Açıklama | Durum | Gönderildi | İşlemler"
+  ]
+ },
+ "moduller/uye/icerik-onaylari-paket.html": {
+  "G82-son-guncelleme-yok": [
+   "İçerik | Tür | Durum | Gönderildi | İşlemler",
+   "İçerik | Gönderen | Durum | Gönderildi | İşlemler",
+   "İçerik | Gönderen | Durum | Gönderildi | İşlemler",
+   "İçerik | Gönderen | Yorum | Durum | Gönderildi | İşlemler",
+   "İçerik | Gönderen | Açıklama | Durum | Gönderildi | İşlemler"
+  ]
+ },
+ "moduller/uye/icerik-onaylari.html": {
+  "G82-son-guncelleme-yok": [
+   "İçerik | Tür | Durum | Gönderildi | İşlemler",
+   "İçerik | Gönderen | Durum | Gönderildi | İşlemler",
+   "İçerik | Gönderen | Durum | Gönderildi | İşlemler",
+   "İçerik | Gönderen | Yorum | Durum | Gönderildi | İşlemler",
+   "İçerik | Gönderen | Açıklama | Durum | Gönderildi | İşlemler"
+  ]
+ },
+ "moduller/uye/moderasyon.html": {
+  "G82-son-guncelleme-yok": [
+   "Bildirilen | Neden ve not | Bildiren | Durum | Bildirim | İşlemler"
+  ]
+ },
+ "moduller/uye/uyeler-yeni.html": {
+  "Ortak2-baslik-kucuk": [
+   "Ad *Ad zorunlu."
+  ]
+ }
+}
