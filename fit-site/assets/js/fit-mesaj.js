@@ -582,39 +582,17 @@
     var yazEl     = panel.querySelector('.msj-yaz');
 
     /* ---- basma ----------------------------------------------------- */
-    /* Düğme İKİ AYRI KALEM: randevusu varsa sohbet açan <button>, yoksa
-       antrenör listesine giden <a>. Aynı düğmeye "sohbet" yazıp boş panel
-       açtırmak yalan olurdu; etiket de hedef de değişiyor, o yüzden eleman
-       da değişiyor. Yeniden basımda tür değişmediyse dokunulmaz. */
-    function fabTur(bosMu) {
-      var istenen = bosMu ? 'A' : 'BUTTON';
-      if (fab && fab.tagName === istenen) return fab;
-      var yeni = document.createElement(bosMu ? 'a' : 'button');
-      yeni.id = 'msjFab';
-      yeni.className = 'msj-fab' + (bosMu ? ' is-bos' : '');
-      if (bosMu) yeni.href = 'antrenorler-v1.html'; else yeni.type = 'button';
-      if (fab && fab.parentNode) fab.parentNode.replaceChild(yeni, fab);
-      else b.appendChild(yeni);
-      fab = yeni;
-      return fab;
-    }
-
+    /* Düğme bir BAĞLANTI (V3 · 77): randevusu olan üyeyi Mesajlarım'a, olmayanı antrenör listesine götürür.
+       Sohbet artık tek yerde, ortak bileşende; bu dosyadaki panel açılmaz, eski yazışmayı fit-sohbet.js oraya taşır. */
     function fabBas() {
-      var liste = API.antrenorler();
-      if (!liste.length) {
-        fabTur(true).innerHTML =
-          '<i class="fa-solid fa-user-tie" aria-hidden="true"></i>' +
-          '<span>Henüz antrenörün yok — antrenörlere göz at</span>';
-        return;
-      }
-      fabTur(false);
-      var n = API.okunmamis();
-      fab.innerHTML =
-        '<i class="fa-solid fa-comment-dots" aria-hidden="true"></i>' +
-        '<span class="msj-fab-rozet"' + (n ? '' : ' hidden') + '>' + (n > 99 ? '99+' : n) + '</span>';
-      fab.setAttribute('aria-label',
-        n ? 'Antrenör sohbeti — ' + n + ' okunmamış mesaj' : 'Antrenör sohbeti');
-      fab.setAttribute('aria-expanded', panel.classList.contains('acik') ? 'true' : 'false');
+      var bosMu = !API.antrenorler().length, n = 0;
+      if (fab.tagName !== 'A') { var yeni = document.createElement('a'); yeni.id = 'msjFab'; fab.parentNode.replaceChild(yeni, fab); fab = yeni; }
+      fab.className = 'msj-fab' + (bosMu ? ' is-bos' : '') + (fab.classList.contains('msj-cerez') ? ' msj-cerez' : '');
+      fab.href = bosMu ? 'antrenorler-v1.html' : 'mesajlarim-v1.html';
+      if (bosMu) { fab.removeAttribute('aria-label'); fab.innerHTML = '<i class="fa-solid fa-user-tie" aria-hidden="true"></i><span>Henüz antrenörün yok — antrenörlere göz at</span>'; return; }
+      try { n = JSON.parse(localStorage.getItem('dadaMesaj:fit') || '[]').filter(function (m) { return m && m.danisan === 'zeynep-arslan' && m.yon === 'uzman' && !m.okundu; }).length; } catch (e) {}
+      fab.innerHTML = '<i class="fa-solid fa-comment-dots" aria-hidden="true"></i><span class="msj-fab-rozet"' + (n ? '' : ' hidden') + '>' + (n > 99 ? '99+' : n) + '</span>';
+      fab.setAttribute('aria-label', n ? 'Mesajlarım, ' + n + ' okunmamış mesaj' : 'Mesajlarım');
     }
 
     /* ---- BAŞLIK = KİMLİK -------------------------------------------
@@ -784,7 +762,7 @@
     kok.addEventListener('fit-mesaj-degisti', function () { fabBas(); kisilerBas(); basBas(); akisBas(); });
     document.addEventListener('fit:state', tazele);
     kok.addEventListener('storage', function (e) {
-      if (e && (e.key === ANAHTAR || e.key === 'dm_fit')) tazele();
+      if (e && (e.key === ANAHTAR || e.key === 'dm_fit' || e.key === 'dadaMesaj:fit')) tazele();
     });
 
     tazele();

@@ -589,6 +589,8 @@
     function popup() {
       var say = (+oturumOku('dg-rk-sayfa') || 0) + 1;
       oturumYaz('dg-rk-sayfa', String(say));
+      /* Form ve sohbet sayfası (body data-rk-popup="yok"): pop-up yazarken düğmeleri örtmesin; alan ve kayıt durur, sıradaki sayfada açılabilir */
+      if (document.body.getAttribute('data-rk-popup') === 'yok') { return; }
       var son = +depoOku('dg-rk-popup') || 0;
       /* Fit önizleme kısayolu: `?rk-popup=1` pop-up'ı bu sayfada 1 sn sonra açar (sıklık kuralları atlanır, yalnız inceleme için) */
       var zorla = /[?&]rk-popup=1(&|$)/.test(location.search);

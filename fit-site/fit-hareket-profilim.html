@@ -21268,7 +21268,10 @@ body{ background:var(--zemin); font-family:var(--yuz); }
      Okunmamış kipi: Elif'in `okundu`su son antrenör mesajından ESKİ →
      `okunmamisSayi` 1 döner, sol kolonda sayaç rozeti çıkar. */
   const msj = (id, yon, tarih, metin) => ({ id, yon, demo: true, tarih, metin });
-  localStorage.setItem('dm_fit_mesaj_v1', JSON.stringify({
+  /* V3 · 77: üyenin eski sohbette kendi yazdıkları örnekle ezilmesin */
+  let yazilmis = false;
+  try { yazilmis = Object.values(JSON.parse(localStorage.getItem('dm_fit_mesaj_v1')).sohbetler).some(c => (c.mesajlar || []).some(m => !m.demo)); } catch (e) {}
+  if (!yazilmis) localStorage.setItem('dm_fit_mesaj_v1', JSON.stringify({
     surum: 1,
     sohbetler: {
       /* DEMO'nun 3 kalemi (27 Ağustos) bunun ÜSTÜNE biner → 12 mesaj. */
@@ -21999,14 +22002,17 @@ body{ background:var(--zemin); font-family:var(--yuz); }
     randevu = (ham && ham.randevular) || [];
   }catch(e){ return; }
   if(!randevu.length) return;                      /* tohumsuz kip: kaynağın kararı */
-  var yeni = document.createElement('button');
+  /* V3 · 77: düğme Mesajlarım sayfasını açar; rozet oradaki okunmamış mesajı sayar */
+  var yeni = document.createElement('a');
   yeni.id = 'msjFab';
   yeni.className = 'msj-fab';
-  yeni.type = 'button';
-  yeni.setAttribute('aria-label','Antrenör sohbeti');
-  yeni.setAttribute('aria-expanded','false');
-  yeni.innerHTML = '<i class="fa-solid fa-comment-dots" aria-hidden="true"></i>' +
-                   '<span class="msj-fab-rozet" hidden>0</span>';
+  yeni.href = 'mesajlarim-v1.html';
+  function rozet(){
+    var n = 0; try { n = JSON.parse(localStorage.getItem('dadaMesaj:fit') || '[]').filter(function (m) { return m && m.danisan === 'zeynep-arslan' && m.yon === 'uzman' && !m.okundu; }).length; } catch (e) {}
+    yeni.setAttribute('aria-label', n ? 'Mesajlarım, ' + n + ' okunmamış mesaj' : 'Mesajlarım');
+    yeni.innerHTML = '<i class="fa-solid fa-comment-dots" aria-hidden="true"></i><span class="msj-fab-rozet"' + (n ? '' : ' hidden') + '>' + (n > 99 ? '99+' : n) + '</span>';
+  }
+  rozet(); window.addEventListener('storage', function(e){ if(e.key === 'dadaMesaj:fit' || e.key === null) rozet(); });
   fab.parentNode.replaceChild(yeni, fab);
 })();
 

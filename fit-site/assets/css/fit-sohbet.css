@@ -17,3 +17,6 @@ html.mj-kilit .fit-pane:has(.mj.is-dar.is-acik){animation:none}
 /* Mentor düğmesi sohbetin ek düğmesinin üstüne binmesin */
 [data-fit-page="mesajlarim-v1"] #mentorFab,body:has(#antAlt-pane-ant-mesaj:not([hidden])) #mentorFab{display:none !important}
 .fit-sohbet-bas{margin:0 0 12px;font-size:26px;line-height:1.2}
+
+.fit-sohbet-eski{margin-top:14px}
+.fit-sohbet-eski summary{cursor:pointer;font-weight:700;padding:10px 0}

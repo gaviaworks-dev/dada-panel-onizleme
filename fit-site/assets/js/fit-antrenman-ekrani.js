@@ -19,10 +19,10 @@
   function duyur(t) { canli.textContent = t; }
 
   /* ---------- antrenmanı kur ---------- */
-  function hareket(o) {   /* {slug, ad, kas, set, deger, dinlenme, planNo} */
+  function hareket(o) {   /* {slug, ad, kas, set, deger, dinlenme, planNo, taraf, not} · dinlenme 0 = ara yok */
     var E = KAT.EGZ[o.slug] || [], olc = A.olcum(o.slug, o.deger), v = A.hedefSayi(o.deger) || (olc === 'sure' ? 30 : 10), on = A.onceki(o.slug), setler = [];
     for (var i = 0; i < (o.set || 3); i++) { var e = on && on.hareket.olcum === olc ? on.hareket.setler[Math.min(i, on.hareket.setler.length - 1)] : null; setler.push({ v: v, kg: e && A.sayi(e.kg) ? e.kg : '', z: null, bitti: false }); }
-    return { slug: o.slug, ad: o.ad || E[0] || o.slug, kas: o.kas || E[1] || '', olcum: olc, sayfa: !!E[0] && !E[4], hedef: (o.set || 3) > 1 ? (o.set || 3) + ' × ' + (o.deger || v + (olc === 'sure' ? ' sn' : '')) : String(o.deger || v), dinlenme: +o.dinlenme || null, planNo: o.planNo == null ? null : o.planNo, setler: setler };
+    return { slug: o.slug, ad: o.ad || E[0] || o.slug, kas: o.kas || E[1] || '', olcum: olc, sayfa: !!E[0] && !E[4], hedef: ((o.set || 3) > 1 ? (o.set || 3) + ' × ' + (o.deger || v + (olc === 'sure' ? ' sn' : '')) : String(o.deger || v)) + (o.taraf ? ' · ' + o.taraf : ''), not: o.not || '', dinlenme: o.dinlenme === 0 ? 0 : +o.dinlenme || null, planNo: o.planNo == null ? null : o.planNo, setler: setler };
   }
   function tekHareket(slug) { var E = KAT.EGZ[slug]; if (!E || E[4]) return null; return A.yeni(E[0], { tur: 'egzersiz', slug: slug }, [hareket({ slug: slug })]); }
   function programGunu(slug, hafta, gun) {
@@ -49,7 +49,7 @@
   function topSet() { return s.hareketler.reduce(function (t, h) { return t + h.setler.length; }, 0); }
   function siradakiHareket() { for (var i = 1; i <= s.hareketler.length; i++) { var n = (s.i + i) % s.hareketler.length; if (siradakiSet(s.hareketler[n]) > -1) return n; } return -1; }
   function sakla() { if (s) A.acikYaz(s); }
-  function dinlenmeSn(h) { return h.dinlenme || A.dinlenme(h.slug).sn; }
+  function dinlenmeSn(h) { return h.dinlenme === 0 ? 0 : h.dinlenme || A.dinlenme(h.slug).sn; }
   function birim(h) { return h.olcum === 'sure' ? 'Süre (sn)' : 'Tekrar'; }
 
   /* ---------- çizim ---------- */
@@ -64,7 +64,7 @@
     var html = '<div class="kutu ant-ust"><div class="kutu-bas"><h3>Hareket ' + (s.i + 1) + '/' + s.hareketler.length + ' · ' + esc(h.ad) + '</h3><button class="btn btn-ghost ant-saat" type="button" data-is="saat" aria-label="Antrenman süresi, ' + (on ? 'duraklat' : 'sürdür') + '">' + ik(on ? 'pause' : 'play') + ' <span id="antSure">' + SAAT.metin(SAAT.sn(s.saat)) + '</span></button></div>' +
       '<div class="olcer" role="progressbar" aria-valuemin="0" aria-valuemax="' + t + '" aria-valuenow="' + b + '" aria-label="Biten set" style="--o:' + Math.round(b / t * 100) + '"><i></i></div><p class="kucuk">' + b + '/' + t + ' set bitti' + (on ? '' : ' · süre duraklatıldı') + '</p></div>';
     if (onay) html += '<div class="kutu ant-onay" role="alertdialog" aria-labelledby="antOnayB"><h3 id="antOnayB">' + (b ? 'Antrenmanı bitirelim mi?' : 'Henüz biten set yok') + '</h3><p>' + (b ? (t - b) + ' set işaretlenmedi. Yalnız bitirdiğin ' + b + ' set kaydedilir.' : 'Bitirdiğin set olmadan kayıt açılmaz. Antrenmanı silebilir ya da devam edebilirsin.') + '</p><div class="sira ust">' + (b ? '<button class="btn btn-fit" type="button" data-is="bitir">' + ik('flag-checkered') + ' Bitir ve kaydet</button>' : '<button class="btn btn-fit" type="button" data-is="sil">' + ik('trash') + ' Antrenmanı sil</button>') + '<button class="btn btn-ghost" type="button" data-is="vazgec">Devam et</button></div></div>';
-    html += '<div class="iki-kolon esit ant-govde"><div class="yigin"><div class="kutu ant-hareket"><div class="kutu-bas"><h3>' + esc(h.ad) + '</h3></div><div class="sira">' + (h.kas ? '<span class="fp-badge off">' + esc(h.kas) + '</span>' : '') + '<span class="fp-badge off">Hedef ' + esc(h.hedef) + '</span><span class="fp-badge off">Dinlenme ' + dinlenmeSn(h) + ' sn</span></div>' +
+    html += '<div class="iki-kolon esit ant-govde"><div class="yigin"><div class="kutu ant-hareket"><div class="kutu-bas"><h3>' + esc(h.ad) + '</h3></div><div class="sira">' + (h.kas ? '<span class="fp-badge off">' + esc(h.kas) + '</span>' : '') + '<span class="fp-badge off">Hedef ' + esc(h.hedef) + '</span><span class="fp-badge off">' + (dinlenmeSn(h) ? 'Dinlenme ' + dinlenmeSn(h) + ' sn' : 'Dinlenme yok') + '</span></div>' + (h.not ? '<p>' + esc(h.not) + '</p>' : '') +
       (h.sayfa ? '<p><a href="egzersiz-detay-v1.html?slug=' + h.slug + '#nasil-yapilir">Nasıl yapılır?</a></p>' : '') + '<div class="sira ust ant-gez">' + (s.hareketler.length < 2 ? '' : '<button class="btn btn-ghost" type="button" data-is="geri"' + (s.i ? '' : ' disabled') + '>' + ik('arrow-left') + ' Önceki</button><button class="btn btn-ghost" type="button" data-is="ileri"' + (s.i < s.hareketler.length - 1 ? '' : ' disabled') + '>Sonraki ' + ik('arrow-right') + '</button>') + '<button class="btn btn-ghost" type="button" data-is="degistir" aria-expanded="' + degis + '">' + ik('shuffle') + ' Hareketi Değiştir</button></div></div>' + (degis ? cizDegistir(h) : '') + '</div><div class="yigin">';
     if (s.mola) html += '<div class="kutu koyu ant-mola"><span class="adim-no">Dinlenme</span><div class="sayac" id="antMola" role="timer" aria-live="off">' + SAAT.metin(molaKalan()) + '</div><p>' + (n > -1 ? 'Sıradaki: ' + esc(h.ad) + ' · Set ' + (n + 1) + '/' + h.setler.length : siradakiHareket() > -1 ? 'Sıradaki: ' + esc(s.hareketler[siradakiHareket()].ad) : '') + '</p><div class="sira ust"><button class="btn btn-ghost" type="button" data-is="mola-eksi">−15 sn</button><button class="btn btn-ghost" type="button" data-is="mola-arti">+15 sn</button><button class="btn btn-fit" type="button" data-is="mola-gec">' + ik('forward') + ' Dinlenmeyi Geç</button></div></div>';
     if (n > -1) {
@@ -133,11 +133,11 @@
     x.v = A.sayi(x.v); x.kg = A.sayi(x.kg) || ''; x.bitti = true; x.an = Date.now(); SAAT.basla(s.saat);
     h.setler.forEach(function (y) { if (!y.bitti && !A.sayi(y.kg) && x.kg) y.kg = x.kg; });   /* ağırlık sonraki sete taşınır */
     var sonMu = siradakiHareket() < 0 && siradakiSet(h) < 0, sn = dinlenmeSn(h);
-    s.mola = sonMu ? null : { sn: sn, bit: Date.now() + sn * 1000 };
+    s.mola = sonMu || !sn ? null : { sn: sn, bit: Date.now() + sn * 1000 };
     if (!sonMu && siradakiSet(h) < 0) s.i = siradakiHareket();
-    sakla(); duyur('Set ' + (n + 1) + ' tamam. ' + (sonMu ? 'Bütün setler bitti.' : sn + ' saniye dinlenme başladı.')); ciz();
-    var o = kap.querySelector(sonMu ? '[data-is="bitir"]' : '[data-is="mola-gec"]'); if (o) o.focus({ preventScroll: true });
-    if (window.innerWidth <= 1024) { var m = kap.querySelector(sonMu ? '.ant-tamam' : '.ant-mola'); if (m) m.scrollIntoView({ block: 'center' }); }
+    sakla(); duyur('Set ' + (n + 1) + ' tamam. ' + (sonMu ? 'Bütün setler bitti.' : sn ? sn + ' saniye dinlenme başladı.' : 'Sıradaki sete geç.')); ciz();
+    var o = kap.querySelector(sonMu ? '[data-is="bitir"]' : sn ? '[data-is="mola-gec"]' : '#antV'); if (o) o.focus({ preventScroll: true });
+    if (window.innerWidth <= 1024) { var m = kap.querySelector(sonMu ? '.ant-tamam' : sn ? '.ant-mola' : '.ant-giris'); if (m) m.scrollIntoView({ block: 'center' }); }
   }
   function basla(x) { s = x; SAAT.basla(s.saat); if (!A.acikYaz(s)) duyur('Tarayıcın kayda izin vermiyor; antrenman bu sayfa kapanınca silinir.'); ciz(); }
   function bitir() {

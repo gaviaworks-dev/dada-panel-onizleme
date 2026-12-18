@@ -1329,11 +1329,11 @@
   /* yayından kalkan antrenör programının eski bağlantısı başka programı açmasın */
   if(window.FIT_ANTRENOR_PROGRAM && FIT_ANTRENOR_PROGRAM.yayindaDegil(slug)){
     document.title = 'Program yayında değil | DadaFit'; document.body.classList.add('pd-yok');
-    var ana = document.getElementById('pageMain'); Array.prototype.forEach.call(ana.children, function(x){ x.hidden = true; x.classList.add('pd-gizli'); });
+    var ana = document.getElementById('pageMain'); Array.prototype.forEach.call(ana.children, function(x){ x.hidden = true; });
     ana.insertAdjacentHTML('afterbegin', '<div class="wrap pd-yok-kutu"><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></div><h1>Bu program artık yayında değil</h1><p>Antrenörü programı yayından kaldırmış ya da henüz yayınlamamış olabilir.</p><a class="btn btn-fit" href="program-liste-v1.html">Tüm Programlar</a></div></div>');
     return;
   }
-  var P = K.bul(slug) || K.bul('4-hafta-ev-antrenmani');
+  var P = (window.FIT_ANTRENOR_PROGRAM ? FIT_ANTRENOR_PROGRAM.bul(slug) : K.bul(slug)) || K.bul('4-hafta-ev-antrenmani');
   var $ = function(q, k){ return (k || document).querySelector(q); };
   var esc = function(t){ return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); };
   ['ad','baslik','tur'].forEach(function(k){ document.querySelectorAll('[data-pr="'+k+'"]').forEach(function(el){ if(k === 'baslik') el.innerHTML = P[k]; else el.textContent = P[k]; }); });
@@ -1368,18 +1368,18 @@
     wt.innerHTML = PLAN.map(function(h, ix){ var bitenH = Math.max(0, Math.min(P.gunHafta, biten - ix * P.gunHafta)); return '<button class="pd-wtab' + (ix === 0 ? ' on' : '') + '" role="tab" aria-selected="' + (ix === 0) + '" data-week="' + h.no + '"><b>Hafta ' + h.no + '</b><small>' + esc(h.faz) + (mine ? ' · ' + bitenH + '/' + P.gunHafta + (bitenH === P.gunHafta ? ' ✓' : '') : '') + '</small></button>'; }).join('');
     var html = PLAN.map(function(h, ix){
       return '<div class="pd-week' + (ix === 0 ? ' show' : '') + '" data-week="' + h.no + '" role="tabpanel">' + h.gunler.map(function(g){
-        if(g.dinlenme) return '<div class="pd-day rest"><div class="pd-day-head"><span class="pd-daynum"><b>' + g.no + '</b>Gün</span><div class="pd-day-info"><h4>Dinlenme</h4><p>Hafif yürüyüş veya esneme — kendine alan tanı</p></div><span class="pd-day-badge rest"><i class="fa-solid fa-mug-hot"></i> Dinlenme</span></div></div>';
+        if(g.dinlenme) return '<div class="pd-day rest"><div class="pd-day-head"><span class="pd-daynum"><b>' + g.no + '</b>Gün</span><div class="pd-day-info"><h4>Dinlenme</h4><p>' + esc(g.aciklama || 'Hafif yürüyüş veya esneme — kendine alan tanı') + '</p></div><span class="pd-day-badge rest"><i class="fa-solid fa-mug-hot"></i> Dinlenme</span></div></div>';
         sira++; var bitti = mine && sira <= biten, siradaki = mine && sira === biten + 1;
         var ex = g.hareketler.map(function(x){
-          var ic = '<span class="pd-ex-thumb" style="background-image:url(\'' + x.foto + '\')"></span><span class="pd-ex-tx"><b>' + esc(x.ad) + '</b>' + (x.kas ? '<span><span class="mg">' + esc(x.kas) + '</span> · ' + esc(x.tur) + '</span>' : '') + '</span><span class="pd-ex-sets"><i class="fa-solid fa-' + (x.sure ? 'clock' : 'repeat') + '"></i> ' + (x.set > 1 ? x.set + ' × ' : '') + esc(x.deger) + '</span>';
-          return x.baglantisiz ? '<div class="pd-ex is-blok">' + ic + '</div>' : '<a class="pd-ex" href="egzersiz-detay-v1.html?slug=' + x.slug + '">' + ic + '<span class="pd-ex-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span></a>';
+          var ic = '<span class="pd-ex-thumb" style="background-image:url(\'' + x.foto + '\')"></span><span class="pd-ex-tx"><b>' + esc(x.ad) + '</b>' + (x.kas ? '<span><span class="mg">' + esc(x.kas) + '</span> · ' + esc(x.tur) + '</span>' : '') + (x.not ? '<span class="pd-ex-not">' + esc(x.not) + '</span>' : '') + '</span><span class="pd-ex-sets"><i class="fa-solid fa-' + (x.sure ? 'clock' : 'repeat') + '"></i> ' + (x.set > 1 ? x.set + ' × ' : '') + esc(x.deger) + (x.taraf ? ' · ' + esc(x.taraf) : '') + '</span>';
+          return x.baglantisiz ? '<div class="pd-ex is-blok' + (x.not || x.taraf ? ' is-notlu' : '') + '">' + ic + '</div>' : '<a class="pd-ex' + (x.not || x.taraf ? ' is-notlu' : '') + '" href="egzersiz-detay-v1.html?slug=' + x.slug + '">' + ic + '<span class="pd-ex-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span></a>';
         }).join('');
         return '<div class="pd-day' + (bitti ? ' done' : '') + (siradaki ? ' open' : '') + '"><button class="pd-day-head" type="button" aria-expanded="' + siradaki + '"><span class="pd-daynum"><b>' + g.no + '</b>Gün</span>' +
           '<div class="pd-day-info"><h4>' + esc(g.ad) + (siradaki ? ' <span style="color:var(--fit-deep);font-size:12px;font-weight:700">· Sırada</span>' : '') + '</h4><p>' + esc(g.alan) + ' · ' + g.hareketler.length + ' hareket</p></div>' +
           '<div class="pd-day-stat">' + (g.sure ? '<span class="dst"><i class="fa-regular fa-clock"></i>~' + g.sure + ' dk</span>' : '') + '<span class="dst"><i class="fa-solid fa-dumbbell"></i>' + g.hareketler.length + ' hareket</span></div>' +
           (bitti ? '<span class="pd-day-badge done"><i class="fa-solid fa-check"></i> Tamamlandı</span>' : siradaki ? '<span class="pd-day-badge" style="color:var(--fit-deep);background:var(--fit-tint)"><i class="fa-regular fa-circle-dot"></i> Sırada</span>' : '') +
           '<span class="pd-caret"><i class="fa-solid fa-chevron-down"></i></span></button>' +
-          '<div class="pd-day-body"><div><div class="pd-ex-list">' + ex + '</div><div class="pd-day-foot"><a class="btn btn-fit" href="antrenman-ekrani-v1.html?program=' + P.slug + '&amp;hafta=' + h.no + '&amp;gun=' + g.no + '"><i class="fa-solid fa-play"></i> Antrenmanı Başlat</a></div></div></div></div>';
+          '<div class="pd-day-body"><div><div class="pd-ex-list">' + (g.aciklama ? '<p class="pd-gun-not">' + esc(g.aciklama) + '</p>' : '') + ex + '</div><div class="pd-day-foot"><a class="btn btn-fit" href="antrenman-ekrani-v1.html?program=' + P.slug + '&amp;hafta=' + h.no + '&amp;gun=' + g.no + '"><i class="fa-solid fa-play"></i> Antrenmanı Başlat</a></div></div></div></div>';
       }).join('') + '</div>';
     }).join('');
     ust.insertAdjacentHTML('beforeend', html);

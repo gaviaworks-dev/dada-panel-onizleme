@@ -19,10 +19,15 @@
   function al(o, k) { return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null; }
 
   /* ============ KAPAK ============ */
-  function kapak(id) { var k = al(depo(KAPAK), id); return k && typeof k.url === 'string' && URUN.test(k.url) ? { url: k.url, alt: metin(k.alt, 200) } : null; }
+  /* Kapak değişikliği onaydayken herkese açık yerde onaylı kapak (onayliKapak; null = kapaksız) durur. Danışanın atanan
+     programında (data-kapak-atanan) her zaman antrenörün son kapağı görünür. */
+  function kapak(id, atanan) {
+    var r = al(depo(PROGRAM), id), k = !atanan && r && typeof r === 'object' && r.durum !== 'yayinda' && Object.prototype.hasOwnProperty.call(r, 'onayliKapak') ? r.onayliKapak : al(depo(KAPAK), id);
+    return k && typeof k.url === 'string' && URUN.test(k.url) ? { url: k.url, alt: metin(k.alt, 200) } : null;
+  }
   /* Arka planı görsel olan kutu (kart kapağı, detay başlığı). Kapak yoksa açık zemin ve tür ikonu. */
   function kapakKur(el) {
-    var id = el.getAttribute('data-kapak'), k = kapak(id), s = el.querySelector('.ap-ikon');
+    var id = el.getAttribute('data-kapak'), k = kapak(id, el.hasAttribute('data-kapak-atanan')), s = el.querySelector('.ap-ikon');
     el.classList.add('ap-kapak'); el.classList.toggle('is-bos', !k); el.style.backgroundImage = k ? 'url("' + k.url + '")' : '';
     if (k && k.alt) { el.setAttribute('role', 'img'); el.setAttribute('aria-label', k.alt); } else { el.removeAttribute('role'); el.removeAttribute('aria-label'); }
     if (k && s) s.remove(); else if (!k && !s) el.insertAdjacentHTML('afterbegin', '<span class="ap-ikon" aria-hidden="true">' + ik(IKON[el.getAttribute('data-kapak-tip')] || 'clipboard-list') + '</span>');
@@ -48,11 +53,13 @@
   /* kataloğun beklediği biçim (fit-program-veri.js) */
   function kataloga(a) {
     if (!K) return null;
-    return K.ekle({
+    var p = K.ekle({
       slug: a.slug, ad: a.ad, tip: a.tip, seviye: a.seviye, erisim: a.erisim || 'Ücretsiz', hafta: a.hafta, gunler: a.gunNo || GUNLER[a.gun] || GUNLER[3], seans: a.seans || 0,
       ortam: a.ortam || '', ekipman: a.ekipman || 'Ekipmansız', ekipmanlar: a.ekipmanlar || { kodlar: ['ekipmansiz'], etiket: 'Ekipmansız' }, amac: a.amac || '', hedefler: a.hedefler || [], foto: '', antrenor: a.antrenor || SELIN, hazirlayan: [(a.antrenor || SELIN).ad, ''],
-      lead: a.lead || '', gb: a.gb || 'Programın özeti', genel: a.genel || [], kazanim: a.kazanim || [], kimler: a.kimler || [], sablon: a.sablon, artis: 0, sabit: true, faz: a.faz || [], planla: a.planla, yayinda: !!a.yayinda
+      lead: a.lead || '', gb: a.gb || 'Programın özeti', genel: a.genel && a.genel.length ? a.genel : [a.lead || ''], kazanim: a.kazanim || [], kimler: a.kimler || [], sablon: a.sablon, artis: 0, sabit: true, faz: a.faz || [], planla: a.planla, yayinda: !!a.yayinda
     });
+    if (p && a.planla) p.antrenman = p.plan().reduce(function (t, h) { return t + h.gunler.filter(function (g) { return !g.dinlenme; }).length; }, 0);
+    return p;
   }
   /* kütüphanede sayfası olmayan hareketler bağlantısız gösterilir */
   if (K) {
@@ -84,16 +91,25 @@
   /* kayıt: {slug, ad, set, "hedef-turu", tekrar:{enaz,encok}, sure:{deger,birim}, taraf} */
   function hareket(h) {
     if (!h || typeof h !== 'object') return null;
-    var ad = metin(h.ad, 120), slug = h.slug, t = ol(h.tekrar), sr = ol(h.sure);
+    var ad = metin(h.ad, 120), slug = h.slug, t = ol(h.tekrar), sr = ol(h.sure), dn = ol(h.dinlenme), duz = typeof h.tekrar === 'string' || typeof h.tekrar === 'number' ? String(h.tekrar).match(/\d+/g) || [] : [], sureli = h['hedef-turu'] === 'sure';
     if (!ad) return null;
-    if (!anahtarMi(slug) || !al(K.EGZ, slug)) { slug = 'serbest-' + (sade(ad) || 'hareket'); K.EGZ[slug] = [ad, '', '', '1518611012118-696072aa579a', 1]; }   /* kütüphanede yoksa bağlantısız */
-    return { slug: slug, ad: ad, set: tam(h.set, 1, 20) || 1, enaz: tam(typeof h.tekrar === 'number' ? h.tekrar : t.enaz, 1, 999), encok: tam(t.encok, 1, 999), sure: tam(typeof h.sure === 'number' ? h.sure : sr.deger, 1, 999), birim: sr.birim === 'dk' ? 'dk' : 'sn', taraf: al(TARAF, h.taraf) || '' };
+    if (!anahtarMi(slug) || !al(K.EGZ, slug)) { slug = ''; Object.keys(K.EGZ).some(function (k) { if (sade(K.EGZ[k][0]) === sade(ad)) { slug = k; return true; } }); }
+    if (!slug) { slug = 'serbest-' + (sade(ad) || 'hareket'); K.EGZ[slug] = [ad, '', '', '1518611012118-696072aa579a', 1]; }   /* kütüphanede yoksa bağlantısız */
+    return {
+      slug: slug, ad: ad, set: tam(h.set, 1, 20) || 1, enaz: sureli ? 0 : tam(duz[0] || t.enaz || 0, 1, 1000), encok: sureli ? 0 : tam(duz[1] || t.encok || 0, 1, 1000),
+      sure: sureli ? tam(sr.deger || 0, 1, 3600) : 0, birim: sr.birim === 'dk' ? 'dk' : 'sn', taraf: al(TARAF, h.taraf) || '', not: metin(h.not, 300), dinlenme: sn(dn.deger, dn.birim)
+    };
   }
+  /* dinlenme saniyesi: boş → null (programın varsayılanı), 0 → dinlenme yok */
+  function sn(v, birim) { return v === 0 ? 0 : tam(v || 0, 1, 3600) * (birim === 'dk' ? 60 : 1) || null; }
   function gunler(l) {
+    var dolu = {};
     return (Array.isArray(l) ? l : []).map(function (g) {
       if (!g || typeof g !== 'object') return null;
-      var ex = (Array.isArray(g.egzersizler) ? g.egzersizler : []).map(hareket).filter(Boolean), no = tam(g.gun, 1, 7);
-      return !no || g['gun-tipi'] === 'dinlenme' || !ex.length ? null : { no: no, hafta: tam(g.hafta, 1, 52), ad: metin(g['gun-basligi'], 120) || no + '. gün', alan: metin(g['calisan-bolge'], 120) || 'Bütün vücut', sure: tam(g['tahmini-sure-dk'], 1, 300), ex: ex };
+      var ex = (Array.isArray(g.egzersizler) ? g.egzersizler : []).map(hareket).filter(Boolean), hafta = tam(g.hafta || 0, 1, 52), d = dolu[hafta] = dolu[hafta] || {}, no = tam(g.gun || 0, 1, 7), bos = g['gun-tipi'] === 'dinlenme' || !ex.length;
+      if (!no || d[no]) { no = 0; for (var i = 1; i < 8 && !no; i++) if (!d[i]) no = i; if (!no) return null; }   /* günü seçilmemiş ya da çakışan gün sıradaki boş güne */
+      d[no] = 1;
+      return { no: no, hafta: hafta, bos: bos, aciklama: metin(g['gun-aciklamasi'], 500), ad: metin(g['gun-basligi'], 120) || no + '. gün', alan: metin(g['calisan-bolge'], 120) || 'Bütün vücut', sure: tam(g['tahmini-sure-dk'] || 0, 1, 300), ex: ex };
     }).filter(Boolean);
   }
   /* bir haftanın günleri: o haftaya özel gün varsa o, yoksa her hafta yinelenen gün */
@@ -107,16 +123,16 @@
     if (x.sure) d = x.sure + (x.birim === 'sn' ? a.sureArtis * ad : 0) + ' ' + x.birim;
     else if (x.enaz || x.encok) { var e = (x.enaz || x.encok) + a.artis * ad, u = (x.encok || x.enaz) + a.artis * ad; d = e === u ? e + '' : Math.min(e, u) + '–' + Math.max(e, u); }
     else d = 'tükenene kadar';
-    return { set: set, deger: d + (x.taraf ? ' · ' + x.taraf : ''), sure: !!x.sure };
+    return { set: set, deger: d, sure: !!x.sure };
   }
   function planla(a) {
     return function (GUN_AD, F, Q) {
       var H = [];
       for (var w = 1; w <= a.hafta; w++) {
-        var l = haftaGunleri(a.gunKaydi, w), son = l.length ? l[l.length - 1].no : 0, gun = [];
+        var l = haftaGunleri(a.gunKaydi, w), son = l.reduce(function (t, x) { return x.bos ? t : x.no; }, 0), gun = [];
         for (var n = 1; n <= son; n++) {
           var g = l.filter(function (x) { return x.no === n; })[0];
-          gun.push(!g ? { no: n, dinlenme: true, gunAd: GUN_AD[n] } : { no: n, gunAd: GUN_AD[n], ad: g.ad, alan: g.alan, sure: g.sure || a.seans, hareketler: g.ex.map(function (x) { var b = K.EGZ[x.slug], y = yuk(x, w, a); return { slug: x.slug, ad: x.ad, kas: b[1], tur: b[2], foto: F + b[3] + Q, baglantisiz: !!b[4], set: y.set, deger: y.deger, sure: y.sure }; }) });
+          gun.push(!g || g.bos ? { no: n, dinlenme: true, gunAd: GUN_AD[n], aciklama: g ? g.aciklama : '' } : { no: n, gunAd: GUN_AD[n], aciklama: g.aciklama, ad: g.ad, alan: g.alan, sure: g.sure || a.seans, hareketler: g.ex.map(function (x) { var b = K.EGZ[x.slug], y = yuk(x, w, a); return { slug: x.slug, ad: x.ad, kas: b[1], tur: b[2], foto: F + b[3] + Q, baglantisiz: !!b[4], set: y.set, deger: y.deger, sure: y.sure, taraf: x.taraf, not: x.not, dinlenme: x.dinlenme == null ? a.dinlenme : x.dinlenme }; }) });
         }
         H.push({ no: w, faz: a.faz[w - 1] || '', gunler: gun });
       }
@@ -127,7 +143,8 @@
     if (!K || !anahtarMi(id) || !r || typeof r !== 'object' || r.ozel) return null;
     var v = r.durum === 'yayinda' ? r : r.durum !== 'yayindan-kaldirildi' && r.onayli && typeof r.onayli === 'object' ? r.onayli : null;   /* değişiklik onaydayken son onaylı hâl */
     if (!v || !v.alan || typeof v.alan !== 'object') return null;
-    var a = v.alan, ad = metin(al(a, 'program-adi'), 200), hafta = tam(al(a, 'sure-hafta'), 1, 52), g = gunler(v.gunler), ilk = hafta ? haftaGunleri(g, 1) : [];
+    var a = v.alan, ad = metin(al(a, 'program-adi'), 200), hafta = tam(al(a, 'sure-hafta'), 1, 52), g = gunler(v.gunler), ilk = [];
+    for (var w = 1; w <= hafta && !ilk.length; w++) ilk = haftaGunleri(g, w).filter(function (x) { return !x.bos; });
     if (!ad || !hafta || !ilk.length) return null;
     var s = r.sahip && typeof r.sahip === 'object' ? r.sahip : {}, hd = liste(al(a, 'hedef')).map(function (x) { return al(HEDEF, sade(x)) || [x, '', '']; });
     var ek = sade(al(a, 'ekipman')).replace(/-/g, ''), ekAd = al(K.EKIPMAN, ek) || (ek === 'salonekipmani' ? 'Salon ekipmanı' : metin(al(a, 'ekipman'), 60)) || 'Ekipmansız', ortam = al(ORTAM, sade(al(a, 'ortam'))) || '';
@@ -137,9 +154,9 @@
       ekipman: ekAd, ekipmanlar: { kodlar: [al(K.EKIPMAN, ek) ? ek : ek === 'salonekipmani' ? 'sabitmakine' : 'ekipmansiz'], etiket: ekAd }, salon: ortam === 'Salon' || ek === 'salonekipmani',
       amac: hd.map(function (x) { return x[0]; }).join(', '), hedefler: hd, lead: metin(al(a, 'kart-ozeti'), 500), gb: metin(al(a, 'genel-bakis-basligi'), 200), genel: paragraflar(al(a, 'detay-sayfasi-govdesi')),
       kazanim: liste(al(a, 'kazanimlar')), kimler: liste(al(a, 'kimler-icin')), sablon: [], faz: (Array.isArray(al(a, 'haftalik-evreler')) ? a['haftalik-evreler'] : []).map(function (x) { return metin(x, 40); }),
-      artis: tam(al(a, 'tekrar-artisi-2-haftada-bir'), 1, 20), sureArtis: tam(al(a, 'sure-artisi-2-haftada-bir-sn'), 1, 120), setEkle: al(a, 'ikinci-yarida-set-ekle') === true, azalt: al(a, 'son-hafta-yuk-azaltma') === true, antrenor: { id: anahtarMi(s.id) ? s.id : '', ad: metin(s.ad, 120) || 'Antrenör' }, yayinda: true
+      dinlenme: sn(al(a, 'varsayilan-dinlenme-sn')), artis: tam(al(a, 'tekrar-artisi-2-haftada-bir'), 1, 20), sureArtis: tam(al(a, 'sure-artisi-2-haftada-bir-sn'), 1, 120), setEkle: al(a, 'ikinci-yarida-set-ekle') === true, azalt: al(a, 'son-hafta-yuk-azaltma') === true, antrenor: { id: anahtarMi(s.id) ? s.id : '', ad: metin(s.ad, 120) || 'Antrenör' }, yayinda: true
     };
-    o.planla = planla(o); return o;
+    o.adres = metin(al(a, 'adres'), 200); o.planla = planla(o); return o;
   }
   function yayindakiler() { var d = depo(PROGRAM); return Object.keys(d).map(function (id) { return cevir(id, d[id]); }).filter(Boolean); }
   var yayin = [];
@@ -182,7 +199,7 @@
   function atananKart(t) {
     var p = K.bul(t.id); if (!p) return '';
     var devam = t.durum === 'devam', yuzde = Math.round(t.hafta / p.hafta * 100);
-    return '<div class="kart dolgulu ap-atanan" data-atanan="' + p.slug + '"><a class="ap-gorsel" href="' + p.href + '" tabindex="-1" aria-hidden="true"><span data-kapak="' + p.slug + '" data-kapak-tip="' + p.tip + '"></span></a><div class="ap-ic">'
+    return '<div class="kart dolgulu ap-atanan" data-atanan="' + p.slug + '"><a class="ap-gorsel" href="' + p.href + '" tabindex="-1" aria-hidden="true"><span data-kapak-atanan data-kapak="' + p.slug + '" data-kapak-tip="' + p.tip + '"></span></a><div class="ap-ic">'
       + '<div class="ozet-bas"><h3>' + kac(p.ad) + '</h3><span class="rozet ' + (devam ? 'olumlu' : 'pasif') + '">' + (devam ? 'Devam ediyor' : 'Tamamlandı') + '</span></div>'
       + '<p class="ap-alt">Antrenör: <a href="antrenor-detay-v1.html?slug=' + p.antrenor.id + '">' + kac(p.antrenor.ad) + '</a> · Başlangıç ' + t.baslangic + '</p>'
       + '<div class="paket-ozellikler"><span>' + ik('signal') + ' ' + kac(p.seviye) + '</span><span>' + ik('calendar-day') + ' ' + p.hafta + ' hafta</span><span>' + ik('repeat') + ' Haftada ' + p.gunHafta + ' gün</span><span>' + ik('house') + ' ' + kac(p.ekipmanlar.etiket) + '</span></div>'
@@ -200,5 +217,5 @@
     if (e.key === KAPAK || e.key === PROGRAM || e.key === null) kapaklar();
   });
   kok.addEventListener('pageshow', function (e) { if (e.persisted) kapaklar(); });
-  kok.FIT_ANTRENOR_PROGRAM = { kapak: kapak, kapaklar: kapaklar, yayindaDegil: function (id) { return !(K && K.bul(id)) && !!al(depo(PROGRAM), id); } };
+  kok.FIT_ANTRENOR_PROGRAM = { kapak: kapak, kapaklar: kapaklar, bul: function (s) { return K && (K.bul(s) || yayin.filter(function (a) { return a.adres && a.adres === s; }).map(function (a) { return K.bul(a.slug); })[0]) || null; }, yayindaDegil: function (id) { return !(K && K.bul(id)) && !!al(depo(PROGRAM), id); } };
 })(window);

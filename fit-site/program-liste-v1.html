@@ -785,12 +785,16 @@
   });
 
   /* Hiç programı olmayan seçenek gizlenmez, soluk durur ve seçilemez */
-  filters.querySelectorAll('.df-fchip:not([data-val="all"])').forEach(function(b){
+  function bosSecenek(){ filters.querySelectorAll('.df-fchip:not([data-val="all"])').forEach(function(b){
     var g=b.closest('.fgroup').getAttribute('data-group'), v=b.getAttribute('data-val');
-    if(cards.some(function(c){return (c.getAttribute('data-'+g)||'').split(' ').indexOf(v)>-1;}))return;
+    if(cards.some(function(c){return (c.getAttribute('data-'+g)||'').split(' ').indexOf(v)>-1;})){
+      if(b.disabled){ b.disabled=false; b.classList.remove('bos'); b.removeAttribute('title'); var k=b.querySelector('small'); if(k)k.remove(); } return;
+    }
+    if(b.disabled||sel[g].has(v))return;
     b.disabled=true; b.classList.add('bos'); b.title='Bu seçenekte henüz program yok';
     b.insertAdjacentHTML('beforeend','<small>Program yok</small>');
-  });
+  }); }
+  bosSecenek();
 
   function resetAll(){
     Object.keys(sel).forEach(function(g){sel[g].clear();});
@@ -846,7 +850,7 @@
   /* antrenör şablonu yayına girince ya da kalkınca liste yenilenmeden güncellenir */
   document.addEventListener('fit-antrenor-program',function(){
     cards=Array.prototype.slice.call(grid.querySelectorAll('.pr-card[data-name]')); ilkSira=ilkSira.filter(function(c){return c.isConnected;}).concat(cards.filter(function(c){return ilkSira.indexOf(c)<0;}));
-    if(window.FIT_KAYIT)FIT_KAYIT.tazele(grid); apply();
+    if(window.FIT_KAYIT)FIT_KAYIT.tazele(grid); bosSecenek(); apply();
   });
 })();
 </script>

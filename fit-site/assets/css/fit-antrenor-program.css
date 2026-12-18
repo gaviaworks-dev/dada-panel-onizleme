@@ -30,7 +30,10 @@
 .hub-body p.ap-kim{margin-top:10px;font-size:13px}
 .hub-body .ap-kim i{color:var(--fit-deep,#0072a3)}
 .pd-yok .page-main{padding:150px 0 70px;background:var(--marka-koyu,#0072a3)}
-.pd-yok .pd-gizli{display:none!important}
+.pd-yok .page-main > :not(.pd-yok-kutu){display:none!important}
 .pd-yok .lib-empty h1{font-size:26px;margin:0 0 8px;color:#fff}
 .pd-yok .lib-empty p{color:#fff}
 .pd-yok .lib-empty .btn{background:#fff;color:var(--fit-deep,#0072a3)}
+.pd-ex-tx .pd-ex-not{display:block;color:var(--slate)}
+.pd-gun-not{margin:0;padding:12px 0 4px;font-size:14px;color:var(--slate)}
+@media(max-width:640px){.pd-ex.is-notlu .pd-ex-tx{flex:1 1 calc(100% - 70px)}.pd-ex.is-notlu .pd-ex-sets{margin-left:70px}.pd-ex.is-notlu .pd-ex-go{order:4;margin-left:auto}}
