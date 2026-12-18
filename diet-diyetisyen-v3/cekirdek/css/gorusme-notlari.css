@@ -1,0 +1,35 @@
+/* Görüşme notları: danışanın sekmesindeki zaman akışı (sayfaya özel) */
+.gn{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.gn-ara{position:relative;max-width:340px}
+.gn-ara>i{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:var(--fs-13-5);color:var(--muted);pointer-events:none}
+.gn-ara .finput{padding-left:38px}
+.gn-ay{margin:10px 0 0;font-size:var(--fs-14);font-weight:var(--fw-kalin);color:var(--slate)}
+.gn-liste{list-style:none;margin:0;padding:0}
+.gn-not{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.gn-liste .gn-not:first-child{margin-top:10px}
+.gn-not:focus{outline:none}
+.gn-not.is-yeni{box-shadow:inset 3px 0 0 var(--acc);margin-left:-14px;padding-left:14px}
+.gn-zaman b{display:block;font-size:var(--fs-14);font-weight:var(--fw-kalin);color:var(--slate);font-variant-numeric:tabular-nums}
+.gn-zaman span{display:block;margin-top:3px;font-size:var(--fs-13);color:var(--muted);font-variant-numeric:tabular-nums}
+.gn-ust{display:flex;align-items:flex-start;gap:12px}
+.gn-bas{flex:1;min-width:0}
+.gn-bas h3{margin:0 0 3px;font-size:var(--fs-15);font-weight:var(--fw-kalin);color:var(--slate);overflow-wrap:anywhere}
+.gn-seans{margin:0;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:var(--fs-13);color:var(--muted)}
+.gn-metin{margin:12px 0 0;display:flex;flex-direction:column;gap:10px;max-width:72ch}
+.gn-bolum dt{font-size:var(--fs-12);font-weight:var(--fw-yari);color:var(--muted)}
+.gn-bolum dd{margin:2px 0 0;font-size:var(--fs-14);line-height:1.6;color:var(--slate);overflow-wrap:anywhere}
+.gn-bolum dd p{margin:0}
+.gn-bolum dd p+p{margin-top:6px}
+.gn-bolum dd ul,.gn-bolum dd ol{margin:4px 0;padding-left:20px}
+.gn [data-gn-daha],.gn [data-gn-cop-ac]{align-self:flex-start}
+.gn [data-gn-cop]{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.gn [data-gn-cop] .act-info{flex:1;min-width:0}
+.gn-secim-bos{margin:0;padding:10px 12px;font-size:var(--fs-13);color:var(--muted)}
+@media(max-width:760px){
+  .gn-ara{max-width:none}
+  .gn-not{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px 0}
+  .gn-zaman{display:flex;align-items:baseline;gap:10px}
+  .gn-zaman span{margin-top:0}
+}
+.gn-anahtar{display:flex;flex-direction:column;gap:14px}
+.kb-kap-govde>.gn-anahtar{margin-top:18px}
