@@ -11,7 +11,7 @@
   function her(s, f, k){ Array.prototype.forEach.call((k || document).querySelectorAll(s), f); }
   /* çekmece/pencere içinde de kurulsun: kbKurucu varsa ona kaydedilir (kbAc → kbKur) */
   function kur(s, f){ if (window.kbKurucu) window.kbKurucu(s, f); else her(s, f); }
-  function bildir(m){ if (window.kbBildir) window.kbBildir(m); }
+  function bildir(m, tur){ if (window.kbBildir) window.kbBildir(m, null, tur); }
   function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function boyut(b){ return b >= 1048576 ? (b / 1048576).toLocaleString('tr', { maximumFractionDigits: 1 }) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
   function ik(a){ return '<i class="fa-solid ' + a + '" aria-hidden="true"></i>'; }
@@ -24,8 +24,8 @@
   if (window.kbHavuzAl) HAVUZ = window.kbHavuzAl(HAVUZ); window.kbHavuz = HAVUZ;
 
   function dosyaDenetle(f, sinir){ sinir = typeof sinir === 'number' ? sinir : SINIR;
-    if (!GORSEL.test(f.type)) { bildir(f.name + ' yüklenmedi: yalnızca JPG, PNG ya da WEBP'); return false; }
-    if (f.size > sinir * 1048576) { bildir(f.name + ' yüklenmedi: en fazla ' + (function(m){ return m < 1 ? Math.round(m * 1000) + ' KB' : String(m).replace('.', ',') + ' MB'; })(+sinir)); return false; }
+    if (!GORSEL.test(f.type)) { bildir(f.name + ' yüklenmedi: yalnızca JPG, PNG ya da WEBP', 'uyari'); return false; }
+    if (f.size > sinir * 1048576) { bildir(f.name + ' yüklenmedi: en fazla ' + (function(m){ return m < 1 ? Math.round(m * 1000) + ' KB' : String(m).replace('.', ',') + ' MB'; })(+sinir), 'uyari'); return false; }
     return true;
   }
   /* görsel kaydı: {ad, bilgi, url} · url yoksa örnek/havuz karosu (ikonlu) gösterilir */
@@ -33,7 +33,7 @@
   /* ölçü görselden okunur; bozuk dosya alana hiç girmez */
   function dosyadan(f, tamam){ var u = URL.createObjectURL(f), i = new Image();
     i.onload = function(){ tamam({ ad: f.name, bilgi: i.naturalWidth + '×' + i.naturalHeight + ' · ' + boyut(f.size), url: u }); };
-    i.onerror = function(){ URL.revokeObjectURL(u); bildir(f.name + ' açılamadı; dosya bozuk olabilir'); tamam(null); };
+    i.onerror = function(){ URL.revokeObjectURL(u); bildir(f.name + ' açılamadı; dosya bozuk olabilir', 'uyari'); tamam(null); };
     i.src = u; }
   /* "16:9" → 16/9 · "1200×630" → en sade oran yazısı */
   function oranYaz(olcu){ var m = String(olcu || '').match(/(\d+)×(\d+)/); if (!m) return null; var a = +m[1], b = +m[2], r = a / b, hazir = [[1, '1:1'], [16 / 9, '16:9'], [16 / 10, '16:10'], [4 / 3, '4:3'], [3 / 2, '3:2'], [2 / 3, '2:3'], [3 / 4, '3:4'], [4 / 5, '4:5'], [1.91, '1.91:1'], [2.4, '2.4:1'], [8 / 3, '8:3']];
