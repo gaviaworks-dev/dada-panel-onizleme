@@ -98,3 +98,19 @@
 @media (max-width:700px){.dd-degerler:has(>.kb-dg-genis>#td-ep){grid-template-columns:minmax(0,1fr)}}
 .kb-degerler:not(.dd-degerler):has(>div>#td-ep){grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:700px){.kb-degerler:not(.dd-degerler):has(>div>#td-ep){grid-template-columns:minmax(0,1fr)}}
+
+/* metin, fiyat ve görsel farkı */
+.td-ekli{padding:1px 3px;border-radius:4px;background:rgba(var(--acc-rgb),.18);color:inherit;font-weight:var(--fw-kalin)}
+.td-cikan{color:var(--muted);text-decoration-color:var(--err,#c8102e)}
+.td-para{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:var(--fs-12);color:var(--slate-2)}
+.td-mini{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;max-width:240px;aspect-ratio:3/2;margin-bottom:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--muted);font:inherit;font-size:var(--fs-12);cursor:pointer}
+.td-mini i{font-size:26px}
+.td-mini:hover{border-color:var(--acc);color:var(--acc)}
+[data-td-ek][hidden]{display:none!important}
+
+/* durumların anlamı */
+.td-anlamlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:0;padding:0;list-style:none}
+.td-anlamlar li{display:flex;align-items:flex-start;gap:12px;font-size:var(--fs-13);line-height:1.5;color:var(--slate-2)}
+.td-anlamlar .pstat{flex:0 0 auto;min-width:112px}
+.td-anlam{margin:12px 0 0;font-size:var(--fs-13);line-height:1.5;color:var(--slate-2)}
+@media(max-width:760px){.td-anlamlar{grid-template-columns:minmax(0,1fr)}}

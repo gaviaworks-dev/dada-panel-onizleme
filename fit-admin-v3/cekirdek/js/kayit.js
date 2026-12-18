@@ -1341,6 +1341,19 @@ window.PANEL = {
     "sosyal"
    ]
   },
+  "uye.icerik-onayi": {
+   "baslik": "İçerik Onayı",
+   "ikon": "fa-clipboard-check",
+   "modul_ad": "Üyeler ve Etkileşim",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "destek",
+    "sosyal"
+   ]
+  },
   "uye.formlar": {
    "baslik": "Formlar ve Başvurular",
    "ikon": "fa-file-signature",
@@ -1356,6 +1369,19 @@ window.PANEL = {
   },
   "uye.form-tasarim": {
    "baslik": "Form Tasarımı",
+   "ikon": "fa-file-signature",
+   "modul_ad": "Üyeler ve Etkileşim",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "destek",
+    "sosyal"
+   ]
+  },
+  "uye.form-basvurusu": {
+   "baslik": "Form Başvurusu",
    "ikon": "fa-file-signature",
    "modul_ad": "Üyeler ve Etkileşim",
    "hazir": true,
@@ -1499,6 +1525,19 @@ window.PANEL = {
   },
   "uye.veri-talepleri": {
    "baslik": "Veri ve İzin Talepleri",
+   "ikon": "fa-user-shield",
+   "modul_ad": "Üyeler ve Etkileşim",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "destek",
+    "sosyal"
+   ]
+  },
+  "uye.veri-talebi": {
+   "baslik": "Veri Talebi",
    "ikon": "fa-user-shield",
    "modul_ad": "Üyeler ve Etkileşim",
    "hazir": true,
@@ -1815,6 +1854,17 @@ window.PANEL = {
   },
   "site.partner-basvurulari": {
    "baslik": "Partner Başvuruları",
+   "ikon": "fa-handshake-angle",
+   "modul_ad": "Site Yönetimi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "site.partner-basvurusu": {
+   "baslik": "Partner Başvurusu",
    "ikon": "fa-handshake-angle",
    "modul_ad": "Site Yönetimi",
    "hazir": true,

@@ -429,6 +429,18 @@ window.PANEL = {
     "finans"
    ]
   },
+  "isletme.sahiplenme": {
+   "baslik": "Sahiplenme Talebi",
+   "ikon": "fa-store",
+   "modul_ad": "İşletme ve Satış",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "satis",
+    "finans"
+   ]
+  },
   "isletme.isletme": {
    "baslik": "İşletme Profili",
    "ikon": "fa-store",
@@ -1116,6 +1128,19 @@ window.PANEL = {
   },
   "uye.veri-talepleri": {
    "baslik": "Veri ve İzin Talepleri",
+   "ikon": "fa-user-shield",
+   "modul_ad": "Üyeler ve Etkileşim",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "destek",
+    "sosyal"
+   ]
+  },
+  "uye.veri-talebi": {
+   "baslik": "Veri Talebi",
    "ikon": "fa-user-shield",
    "modul_ad": "Üyeler ve Etkileşim",
    "hazir": true,

@@ -1982,6 +1982,19 @@ window.PANEL = {
     "sosyal"
    ]
   },
+  "uye.veri-talebi": {
+   "baslik": "Veri Talebi",
+   "ikon": "fa-user-shield",
+   "modul_ad": "Üyeler ve Etkileşim",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "destek",
+    "sosyal"
+   ]
+  },
   "sosyal-medya.gonderi": {
    "baslik": "Gönderi Oluştur",
    "ikon": "fa-pen-to-square",
