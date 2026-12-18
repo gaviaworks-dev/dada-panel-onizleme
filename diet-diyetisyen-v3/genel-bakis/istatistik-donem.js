@@ -1,5 +1,5 @@
 /* İstatistikler: dönem seçimi sayaçları, grafikleri ve tabloları değiştirir.
-   Veri sayfadaki <script data-donem-veri> içindedir; sayfanın ilk hâli "Son 30 gün" verisidir.
+   Veri sayfadaki <script data-donem-veri> içindedir; sayfa "Bu ay" ile açılır.
    d: data-d alanları · grafik: [ad, oran, metin] satırları (boş dizi = veri yok) · tablo: satır kimliği → sütun → değer */
 (function(){
   'use strict';
@@ -33,11 +33,14 @@
     $$('[data-d]').forEach(function(x){ var m = v.d[x.getAttribute('data-d')]; if (m == null) return; x.textContent = m; x.classList.toggle('is-yok', m === 'Veri yok'); });
     $$('[data-d-grafik]').forEach(function(G){ grafikYaz(G, v.grafik[G.getAttribute('data-d-grafik')] || []); });
     Object.keys(v.tablo).forEach(function(id){ var L = document.getElementById(id); if (L) tabloYaz(L, v.tablo[id]); });
-    $$('[data-aktar-dosya]').forEach(function(b){ b.setAttribute('data-aktar-dosya', b.getAttribute('data-aktar-dosya').replace(/-son-.*$/, '') + '-' + v.dosya); });
+    $$('[data-aktar-dosya]').forEach(function(b){ b.setAttribute('data-aktar-dosya', b.getAttribute('data-aktar-dosya').replace(/-(son|bu)-.*$/, '') + '-' + v.dosya); });
   }
   kap.addEventListener('click', function(e){
     var c = e.target.closest('.chip[data-donem-sec]'); if (!c || c.classList.contains('is-on')) return;
     $$('.chip', kap).forEach(function(x){ x.classList.toggle('is-on', x === c); x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
     uygula(c.getAttribute('data-donem-sec'));
   });
+  /* veri/seans-ozet.js bu ayı seans listesinden hesaplayıp veriyi yeniler */
+  window.kbDonemYenile = function(){ V = JSON.parse(kaynak.textContent); var c = kap.querySelector('.chip.is-on'); uygula(c ? c.getAttribute('data-donem-sec') : '30'); };
+  window.kbDonemYenile();
 })();

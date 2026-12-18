@@ -644,6 +644,8 @@
   }
   function sayaclar(){
     var n = L.querySelectorAll('tr[data-durum="bekliyor"]').length; her('[data-dp-bekleyen]', function(x){ x.textContent = n; });
+    var sn = L.querySelectorAll('tr[data-durum="gecmis"]').length, kb = L.querySelectorAll('tr[data-durum="gecmis"][data-sonuc="kabul"]').length;
+    her('[data-tl-oran]', function(x){ x.textContent = sn ? '%' + Math.round(100 * kb / sn) : 'Veri yok'; }); her('[data-tl-oran-alt]', function(x){ x.textContent = 'Son 90 gün · ' + kb + ' / ' + sn + ' talep'; });
     her('[data-tl-kontenjan]', function(x){ var k = x.getAttribute('data-tl-kontenjan').split('|'), s = +k[0]; Object.keys(D).forEach(function(i){ if (!bitti(i)) return; if (D[i].sonuc === 'kabul') { if (!V[i].listede) s++; } else if (V[i].listede) s--; }); x.textContent = s + ' / ' + k[1]; var a = x.parentNode.querySelector('.kpi-delta'); if (a) a.textContent = 'Kontenjan: ' + (k[1] - s) + ' yer açık'; });
     ortak(); yenile(L);
   }

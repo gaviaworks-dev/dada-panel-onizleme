@@ -1,5 +1,5 @@
 /* İstatistikler: dönem seçimi sayaçları, grafikleri ve tabloları değiştirir (diyetisyen paneliyle aynı düzen).
-   Veri sayfadaki <script data-donem-veri> içindedir; sayfanın ilk hâli "Son 30 gün" verisidir.
+   Veri sayfadaki <script data-donem-veri> içindedir; sayfa "Bu ay" ile açılır.
    d: data-d alanları · grafik: [ad, oran, metin] satırları (boş dizi = veri yok) · tablo: satır kimliği → sütun → değer
    Aramada kullanılan data-ara'da sayı yoktur (tam ad, hedef, durum); dönemle değişmez. */
 (function(){
@@ -38,4 +38,7 @@
     $$('.chip', kap).forEach(function(x){ x.classList.toggle('is-on', x === c); x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
     uygula(c.getAttribute('data-donem-sec'));
   });
+  /* veri/seans-ozet.js bu ayı seans listesinden hesaplayıp veriyi yeniler */
+  window.kbDonemYenile = function(){ V = JSON.parse(kaynak.textContent); var c = kap.querySelector('.chip.is-on'); uygula(c ? c.getAttribute('data-donem-sec') : '30'); };
+  window.kbDonemYenile();
 })();
