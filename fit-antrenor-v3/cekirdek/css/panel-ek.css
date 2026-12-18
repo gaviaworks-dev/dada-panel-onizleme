@@ -14,21 +14,8 @@
 /* haftalık takvim: hafta geçişi ve tıklanan saat */
 .dp-hafta-ust{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px 0}
 .dp-hafta-ust b{font-size:var(--fs-15);color:var(--slate);margin-right:auto}
-/* program günü içindeki egzersiz satırı */
-.kb-blok.dp-egz .kb-sat-ust{grid-template-columns:28px minmax(0,1.8fr) minmax(0,1.45fr) 94px 74px minmax(0,1.1fr) 32px;grid-template-areas:none}
-.dp-egz-etk{grid-template-columns:28px minmax(0,1.8fr) minmax(0,1.45fr) 94px 74px minmax(0,1.1fr) 32px!important}
-.dp-egz .kb-sat-ust .finput{padding:0 10px}
 @media(max-width:760px){
   .kb-degerler.dp-ikili{grid-template-columns:1fr}
-  .dp-egz-etk{display:none!important}
-  .kb-blok.dp-egz .kb-sat-ust{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 32px;grid-template-areas:"t ad ad s" ". bl bl ." ". st dn ." ". nt nt ."}
-  .kb-blok.dp-egz .kb-sat-ust>.kb-tutamac{grid-area:t!important}
-  .kb-blok.dp-egz .kb-sat-ust>:nth-child(2){grid-area:ad!important}
-  .kb-blok.dp-egz .kb-sat-ust>:nth-child(3){grid-area:bl!important}
-  .kb-blok.dp-egz .kb-sat-ust>:nth-child(4){grid-area:st!important}
-  .kb-blok.dp-egz .kb-sat-ust>:nth-child(5){grid-area:dn!important}
-  .kb-blok.dp-egz .kb-sat-ust>:nth-child(6){grid-area:nt!important}
-  .kb-blok.dp-egz .kb-sat-ust>:nth-child(7){grid-area:s!important}
 }
 @media(max-width:760px){
   .kb-blok.dp-damga .kb-sat-ust{grid-template-columns:auto 78px minmax(0,1fr) auto;grid-template-areas:none}

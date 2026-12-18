@@ -461,35 +461,7 @@
     setTimeout(function(){ satirDurum(r, 'yanitlandi', 'ok', 'Yanıtlandı'); if (once === 'yanit-bekliyor') her('.kpi-card', function(c){ var n = c.querySelector('.kpi-num'); if (/Yanıt bekleyen/.test(c.textContent) && n && +n.textContent > 0) n.textContent = +n.textContent - 1; }); }, 0);
   });
 
-  /* ---- program şablonu: haftalık özet kendiliğinden hesaplanır; yazdır; kütüphaneden gelen egzersiz ilk güne eklenir ---- */
-  her('[data-dp-program-ozet]', function(O){
-    var G = document.getElementById('blGun'), EG = {}; if (!G) return; try { EG = JSON.parse(O.getAttribute('data-dp-egz') || '{}'); } catch (e) {}
-    function yaz(k, v){ var d = O.querySelector('[data-o="' + k + '"]'); if (d && d.textContent !== v) d.textContent = v; }
-    function say(){
-      var gun = 0, egz = 0, set = 0, dk = 0, B = { ust: 0, alt: 0, kardiyo: 0 };
-      her('#blGun > .kbl-liste > .kb-blok', function(b){
-        var e = b.querySelectorAll('.dp-egz'), gs = 0, gd = 0, n = 0;
-        Array.prototype.forEach.call(e, function(x){
-          var id = x.querySelector('.s-ad .kb-secim').getAttribute('data-deger'), v = x.querySelector('[data-dp-set]').value, m = /^\s*(\d+)\s*[×xX]/.exec(v), t = /^\s*(\d+)\s*dk/.exec(v), st = m ? +m[1] : 0, k = (EG[id] || '|').split('|'); if (!id && !v) return;
-          n++; gs += st; gd += t ? +t[1] : k[1] ? +k[1] : st * 2; if (k[0] && B[k[0]] != null) B[k[0]] += st;
-        });
-        if (n) { gun++; egz += n; set += gs; dk += gd; }
-        var y = b.querySelector('[data-dp-gun-toplam]'), m = n ? (gs ? gs + ' set · ' : '') + '~' + gd + ' dk · ' + n + ' hareket' : 'Dinlenme günü'; if (y && y.textContent !== m) y.textContent = m;
-      });
-      yaz('gun', gun + ' / 7'); yaz('egz', String(egz)); yaz('set', set + ' set'); yaz('sure', gun ? '~' + Math.round(dk / gun) + ' dk' : '—'); yaz('ust', B.ust + ' set'); yaz('alt', B.alt + ' set'); yaz('kardiyo', B.kardiyo + ' set');
-      var h = document.querySelector('[data-form] [data-alan-id="haftalik-gun"]'), hd = parseInt(h && h.value, 10) || 4, p = O.querySelector('[data-o="durum"]'), z = gun >= hd ? ['ok', 'Hazır'] : gun >= hd - 1 ? ['wait', 'Dengelenmeli'] : ['warm', 'Eksik plan']; p.className = 'pstat ' + z[0]; if (p.textContent !== z[1]) p.textContent = z[1];
-    }
-    G.addEventListener('input', say); G.addEventListener('kb-secim', say); document.addEventListener('input', function(e){ if (e.target.getAttribute && e.target.getAttribute('data-alan-id') === 'haftalik-gun') say(); });
-    new MutationObserver(say).observe(G, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-deger'] }); say(); window.addEventListener('load', function(){ setTimeout(say, 80); });
-    window.addEventListener('load', function(){ setTimeout(function(){
-      var e = new URLSearchParams(location.search).get('egzersiz'); if (!e) return;
-      if (!G.querySelector(':scope > .kbl-liste > .kb-blok')) { var y = document.querySelector('[data-blok-ekle="#blGun"]'); if (y) y.click(); }
-      setTimeout(function(){
-        var b = G.querySelector(':scope > .kbl-liste > .kb-blok'); if (!b) return; var dg = b.querySelector('.kbl-govde [data-blok-ekle]'); if (!b.querySelector('.dp-egz') && dg) dg.click();
-        setTimeout(function(){ var r = b.querySelector('.dp-egz'), sc = r && r.querySelector('.s-ad .kb-secim'); if (!sc) return; var bt = sc.querySelector('.kb-secim-btn'), mn = document.getElementById(bt.getAttribute('data-acilir')) || sc, o = mn.querySelector('button[data-deger="' + slug(e) + '"]'); if (o) { sc.setAttribute('data-deger', slug(e)); sc.classList.add('is-dolu'); sc.querySelector('.ks-deger').textContent = o.getAttribute('data-ad'); say(); bildir(o.getAttribute('data-ad') + ' ilk güne eklendi'); } }, 60);
-      }, 60);
-    }, 60); });
-  });
+  /* ---- program şablonu: yazdır, listede kopyala; challenge bitir (haftalık özet ve egzersiz ekleme program/sablon-yayin.js'te) ---- */
   document.addEventListener('click', function(e){
     var t = e.target.closest && e.target.closest('[data-dp-yazdir], [data-dp-kopyala], [data-dp-bitir]'); if (!t) return;
     if (t.hasAttribute('data-dp-yazdir')) { window.print(); return; }
@@ -644,8 +616,7 @@
   }
   function sayaclar(){
     var n = L.querySelectorAll('tr[data-durum="bekliyor"]').length; her('[data-dp-bekleyen]', function(x){ x.textContent = n; });
-    var sn = L.querySelectorAll('tr[data-durum="gecmis"]').length, kb = L.querySelectorAll('tr[data-durum="gecmis"][data-sonuc="kabul"]').length;
-    her('[data-tl-oran]', function(x){ x.textContent = sn ? '%' + Math.round(100 * kb / sn) : 'Veri yok'; }); her('[data-tl-oran-alt]', function(x){ x.textContent = 'Son 90 gün · ' + kb + ' / ' + sn + ' talep'; });
+    if (window.kbTalepOzet) { var tp = window.kbTalepOzet('90'); her('[data-tl-oran]', function(x){ x.textContent = tp.oran; }); her('[data-tl-oran-alt]', function(x){ x.textContent = 'Son 3 ay · ' + tp.kabul + ' / ' + tp.sonuc + ' talep'; }); } /* hesap: veri/seans-ozet.js */
     her('[data-tl-kontenjan]', function(x){ var k = x.getAttribute('data-tl-kontenjan').split('|'), s = +k[0]; Object.keys(D).forEach(function(i){ if (!bitti(i)) return; if (D[i].sonuc === 'kabul') { if (!V[i].listede) s++; } else if (V[i].listede) s--; }); x.textContent = s + ' / ' + k[1]; var a = x.parentNode.querySelector('.kpi-delta'); if (a) a.textContent = 'Kontenjan: ' + (k[1] - s) + ' yer açık'; });
     ortak(); yenile(L);
   }
@@ -752,3 +723,31 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rozet); else rozet();
 })();
 /* ---- /madde 74 ---- */
+
+/* ---- madde 82 · okunmamış mesaj sayısı (antrenör ve diyetisyende aynı; fark yalnız AYAR) ----
+   Menüdeki Mesajlar rozeti ve Genel Bakış'taki "Yanıt bekleyen mesaj" kartı sohbetteki "Okunmamış" ile aynı kaynaktan sayar: okunmamış mesajı olan, arşivde olmayan sohbetler.
+   AYAR.ilk: örnek yazışmalardaki okunmamış mesajlar. Gerçek sistemde sayı sunucudan gelir. */
+(function(){
+  'use strict';
+  var AYAR = {"depo": "dadaMesaj:fit", "ilk": {"mert-kaya": ["ornek-mert-kaya-5"], "elif-sahin": ["ornek-elif-sahin-3"], "zeynep-arslan": ["ornek-zeynep-arslan-2"], "ayse-demir": ["ornek-ayse-demir-0"]}};
+  function al(d, k, bos){ try { return JSON.parse(d.getItem(k)) || bos; } catch (e) { return bos; } }
+  function say(){
+    var L = al(localStorage, AYAR.depo, []), D = al(sessionStorage, AYAR.depo + ':uzman', {}), K = {}, Y = {}, d = function(a, id){ return (D[a] || {})[id]; };
+    if (!Array.isArray(L)) L = []; L = L.filter(function(m){ return m && m.id && m.danisan; });
+    L.forEach(function(m){ if (m.yon === 'uzman') Y[m.danisan] = 1; });
+    Object.keys(AYAR.ilk).forEach(function(k){ if (!Y[k] && !d('silinen', k) && AYAR.ilk[k].some(function(id){ return !d('okunan', id) && !d('silMsj', id); })) K[k] = 1; });
+    L.forEach(function(m){ var s = d('silinen', m.danisan); if (m.yon !== 'uzman' && !m.okundu && !(s && new Date(m.tarih) <= new Date(s))) K[m.danisan] = 1; });
+    Object.keys(D.okunmadi || {}).forEach(function(k){ K[k] = 1; });
+    return Object.keys(K).filter(function(k){ return !d('arsiv', k); }).length;
+  }
+  function rozet(){
+    var n = say();
+    Array.prototype.forEach.call(document.querySelectorAll('.sa-mlink[data-sayfa="danisan.sohbet"] .pl-cnt'), function(x){ x.textContent = n; x.hidden = !n; });
+    Array.prototype.forEach.call(document.querySelectorAll('main .kpi-card[href*="danisan/sohbet.html"] .kpi-num'), function(x){ x.textContent = n; });
+  }
+  document.addEventListener('dada-mesaj', rozet);
+  window.addEventListener('storage', function(e){ if (!e.key || e.key === AYAR.depo) rozet(); });
+  window.addEventListener('pageshow', rozet);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rozet); else rozet();
+})();
+/* ---- /madde 82 mesaj sayısı ---- */

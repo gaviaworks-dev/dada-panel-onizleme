@@ -661,15 +661,22 @@
       kopyaHedefCiz(k);
     }
     if (e.target.matches('[data-plan-kapsam]')) katkiCiz();
-    if (sureSecim() && sureSecim() === e.target) { sablonOgunleri(); ozetCiz(); var bh = document.querySelector('[data-plan-bitis]'); if (bh) bh.textContent = 'Plan ' + gunSayisi() + ' gün'; }
+    if (sureSecim() && sureSecim() === e.target) { var yn = window.kbDolduruluyor || window.kbKuruluyor ? [] : yinele(gunSayisi()); if (yn.length) { yenile(); bildir('İlk haftanın öğünleri sonraki haftaya da yazıldı', geriAl(yn, [])); } sablonOgunleri(); ozetCiz(); var bh = document.querySelector('[data-plan-bitis]'); if (bh) bh.textContent = 'Plan ' + gunSayisi() + ' gün'; }
   });
   [hedefEl, makroEl.p, makroEl.k, makroEl.y].forEach(function(el){ if (el) el.addEventListener('input', ozetCiz); });
   L.addEventListener('kb-liste-yenile', function(){ setTimeout(ozetCiz, 0); });
   window.addEventListener('beforeprint', function(){ ozetCiz(); });
 
+  /* yalnız ilk haftası yazılmış plan, süresi uzunsa haftalar boyunca aynı döner: 8. gün = 1. gün */
+  function yinele(n){
+    var s = satirlar(), gun = function(r){ return sayi(r.getAttribute('data-deger-gun')); }, e = [], g; if (n <= 7 || !s.length || s.some(function(r){ return gun(r) > 7; })) return e;
+    for (g = 8; g <= n; g++) s.forEach(function(r){ if (gun(r) !== (g - 1) % 7 + 1) return; var k = kalem(r), y; k.gun = String(g); if ((y = satirEkle(k))) e.push(y); });
+    return e;
+  }
+  if (sureSecim() && new URLSearchParams(location.search).get('yeni') !== '1') yinele(gunSayisi()).forEach(function(r){ r.removeAttribute('data-sf-yeni'); });
   sablonOgunleri(); ozetCiz();
   function gunYaz(n){ L.setAttribute('data-gun-sayisi', n); sablonOgunleri(); ozetCiz(); }
-  window.kbPlanKurucu = { L: L, satirlar: satirlar, gunSayisi: gunSayisi, gunYaz: gunYaz, alisveris: alisveris, katalog: { besin: BESIN, tarif: TARIF, recete: receteler }, pano: pano,
+  window.kbPlanKurucu = { L: L, satirlar: satirlar, gunSayisi: gunSayisi, gunYaz: gunYaz, yinele: yinele, alisveris: alisveris, katalog: { besin: BESIN, tarif: TARIF, recete: receteler }, pano: pano,
     kalem: kalem, satirYaz: satirYaz, satirEkle: satirEkle, yenile: yenile, ozetCiz: ozetCiz, ogunler: OGUN, acikOgunler: acikOgunler, ogun: ogun, gunKalemleri: gunKalemleri, topla: topla, hedef: hedef, gunAd: gunAd,
     birimler: birimler, birimCoz: birimCoz, hesapla: hesapla, katalogBul: katalogBul, sayi: sayi, bicim: bicim, kopyaAc: kopyaAc, temizle: temizle, tumGunlere: tumGunlere };
   document.dispatchEvent(new CustomEvent('kb-plan-hazir'));

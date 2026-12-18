@@ -23,4 +23,29 @@
   });
   var n = L.parentNode.querySelector('[data-pl-sayi]'); if (n) n.textContent = T.querySelectorAll('tr[data-satir]').length;
   ['onay', 'ozel'].forEach(function(x){ var c = L.querySelector('.chip[data-sekme="' + x + '"]'); if (c && !T.querySelector('tr[data-durum="' + x + '"]')) c.hidden = true; });
+
+  /* Kopyasını oluştur: kaydı olan planın kaydı da kopyalanır; hazır planda form aslıyla açılır, kaydedince kopyanın kendi kaydı olur */
+  function depo(){ try { var d = JSON.parse(localStorage.getItem('dadaProgram:diet') || '{}'); return d && typeof d === 'object' && !Array.isArray(d) ? d : {}; } catch (e) { return {}; } }
+  function koy(id, r){ var d = depo(); if (r) d[id] = r; else delete d[id]; try { localStorage.setItem('dadaProgram:diet', JSON.stringify(d)); return true; } catch (e) { return false; } }
+  function yenile(){ L.dispatchEvent(new CustomEvent('kb-liste-yenile', { bubbles: true })); }
+  function kopyala(tr){
+    var asil = tr.getAttribute('data-satir'), yad = tr.getAttribute('data-baslik') + ' (kopya)', id = asil + '-kopya-' + Date.now(), d = depo(), r = Object.prototype.hasOwnProperty.call(d, asil) ? d[asil] : null, k = tr.cloneNode(true), adr, n = k.querySelector('.rcp-name'), p = k.querySelector('.m-durum .pstat');
+    if (r && r.alan) {
+      r = JSON.parse(JSON.stringify(r)); delete r.onayliKapak; r.alan.ad = yad; r.alan.slug = ''; r.durum = 'taslak'; r.gonderim = ''; r.karar = null; r.onayli = null; r.yeni = true; r.guncelleme = new Date().toISOString();
+      if (!koy(id, r)) { window.kbBildir('Kopya oluşturulamadı: tarayıcının kayıt alanı dolu ya da kapalı.', null, 'hata'); return; }
+      adr = 'sablon.html?id=' + id;
+    } else {
+      var h = /[?&]id=([^&]*)/.exec(tr.getAttribute('data-href') || ''); adr = 'sablon.html?id=' + (h ? h[1] : asil) + '&kopya=' + id;
+    }
+    k.setAttribute('data-satir', id); k.setAttribute('data-href', adr); k.setAttribute('data-baslik', yad); k.setAttribute('data-durum', 'taslak'); k.setAttribute('data-ara', yad + ' Taslak');
+    n.textContent = yad; n.title = yad; p.className = 'pstat wait'; p.textContent = 'Taslak'; yaz(k, '[data-etk="Atama"] .kb-kisa', '0 danışan'); yaz(k, '[data-etk="Son güncelleme"] .kb-tarih', '—');
+    Array.prototype.forEach.call(k.querySelectorAll('.row-acts a'), function(x){ x.setAttribute('href', /atama\.html/.test(x.getAttribute('href')) ? 'atama.html?yeni=1&sablon=' + id : adr); });
+    T.insertBefore(k, tr); yenile();
+    window.kbBildir('Şablon kopyalandı; kopya Taslak sekmesinde', function(){ T.removeChild(k); koy(id, null); yenile(); });
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-pl-kopyala]'), m = b && b.closest('.kb-diger-menu'), tr = m && m._satir; if (!tr) return;
+    document.body.click();
+    window.kbOnay({ baslik: 'Şablonun kopyası oluşturulsun mu?', metin: '“' + tr.getAttribute('data-baslik') + '” · Kopya taslak olarak açılır.', evet: 'Kopyala', evetIs: function(){ kopyala(tr); } });
+  });
 })();

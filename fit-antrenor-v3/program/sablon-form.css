@@ -1,0 +1,26 @@
+/* Program şablonu formu (madde 85). Yayın kutusu ve salt okunur alanlar */
+.sy-site{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:var(--r-dg);background:var(--bg)}
+.sy-ust{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sy-ust .flabel{font-size:var(--fs-13);font-weight:var(--fw-kalin);color:var(--slate)}
+.sy-ust .flabel,.sy-site .fhint{margin:0}
+.sy-site .btn{justify-content:center}
+.finput[readonly][data-salt]{background:var(--bg);color:var(--slate)}
+#pBildirim>.kb-bant{margin:16px 18px 0}
+/* Fit Admin program formuyla ortak kurallar (fit-admin-v3/cekirdek/css/panel-ek.css ile aynı) */
+.kb-sat-ust.is-serbest,.kb-sat-etk.is-serbest{grid-template-columns:28px var(--sat) auto}
+.kb-sat-etk.is-serbest{grid-template-columns:28px var(--sat) 36px;margin-bottom:6px}
+.kb-sbt{display:block;min-width:0}
+.ftext.kb-tek-satir{min-height:40px;height:auto;field-sizing:content;resize:none;padding-block:9px;line-height:1.5}
+@media(max-width:760px){.kb-sat-ust.is-serbest{display:flex;flex-wrap:wrap;gap:8px}.kb-sat-ust.is-serbest>.kb-sbt,.kb-sat-ust.is-serbest>.frow{flex:1 1 130px}.kb-sat-ust.is-serbest>.kb-sbt:nth-child(2),.kb-sat-ust.is-serbest>.frow:nth-child(2){flex:1 1 calc(100% - 90px)}.kb-sat-ust.is-serbest>.kbl-eylem{margin-left:auto}}
+.kb-iletim{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+.form-sec:has(>.kb-iletim){padding:0}
+.kb-iletim-onizle{border-top:0;border-left:1px solid var(--line)}
+@media(max-width:1180px){.kb-iletim{grid-template-columns:minmax(0,1fr)}.kb-iletim-onizle{border-left:0;border-top:1px solid var(--line)}}
+.kb-alt-bas{display:flex;align-items:center;gap:10px;margin:16px 0 10px;font-size:var(--fs-13)}
+.kb-gelismis{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.kb-gelismis>summary{display:inline-flex;align-items:center;gap:8px;min-height:36px;cursor:pointer;list-style:none;font-size:var(--fs-13);font-weight:var(--fw-kalin);color:var(--slate-2)}
+.kb-gelismis>summary::-webkit-details-marker{display:none}
+.kb-gelismis>summary i:last-child{font-size:11px;transition:transform .16s}
+.kb-gelismis[open]>summary i:last-child{transform:rotate(180deg)}
+.kb-gel-govde{margin-top:14px}
+.kb-altyazi{margin-top:14px}

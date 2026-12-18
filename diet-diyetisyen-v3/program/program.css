@@ -1,9 +1,4 @@
-/* Plan şablonu: kapak, haftalık plan satırları, form (yalnız program/ sayfaları) */
-.sk-kapak{display:block;background:rgba(var(--acc-rgb),.1) center/cover no-repeat;color:var(--acc-ink);overflow:hidden}
-.sk-kapak.is-bos{display:grid;place-items:center}.sk-kapak.is-bos>i{font-size:18px;opacity:.75}
-.fm-bos-kutu.sk-kapak{background-color:rgba(var(--acc-rgb),.1);color:var(--acc-ink);border-radius:var(--r-dg)}.fm-bos-kutu.sk-kapak>i{font-size:34px}
-[data-kapak-liste] .rcp-cell{display:flex;align-items:center;gap:12px}[data-kapak-liste] .rcp-thumb.sk-kapak{flex:none;width:72px;height:auto;aspect-ratio:16/9;border-radius:var(--r-etk)}
-@media(max-width:640px){[data-kapak-liste] .rcp-thumb.sk-kapak{width:64px}}
+/* Plan şablonu: haftalık plan satırları, form (yalnız program/ sayfaları) */
 /* açılır kapanır satırlar */
 .ps-arac{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 [data-plan-akordeon] .kb-blok{--kb-x:0}

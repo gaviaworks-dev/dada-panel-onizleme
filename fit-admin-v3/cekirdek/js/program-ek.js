@@ -1,10 +1,10 @@
-/* Fit Admin · haftalık plan: hafta seçici, haftanın evresi, sitedeki rozet önizlemesi, toplam antrenman */
+/* Fit Admin · haftalık plan: hafta seçici, haftanın evresi, toplam antrenman. Egzersiz satırları program-form.js'te. */
 (function () {
   'use strict';
   var H = document.querySelector('[data-pe-hafta]'), G = document.getElementById('blGun'); if (!H || !G) return;
   var $ = function (s, k) { return (k || document).querySelector(s); }, $$ = function (s, k) { return Array.prototype.slice.call((k || document).querySelectorAll(s)); };
   var liste = $(':scope > .kbl-liste', G), bas = $('.pe-hafta-bas', H), sekmeler = $('.pe-sekmeler', H), sablon = $('template[data-pe-evre]', H), kap = $('.pe-hafta-evre', H);
-  var sure = $('#a-sure-hafta'), gun = $('#a-haftada-kac-gun'), toplam = $('[data-pe-toplam]'), dinlen = $('#a-varsayilan-dinlenme'), secili = 1, SON = 0;
+  var sure = $('#a-sure-hafta'), gun = $('#a-haftada-kac-gun'), toplam = $('[data-pe-toplam]'), secili = 1, SON = 0;
 
   function gunler() { return $$(':scope > .kb-blok', liste); }
   function alan(B, id) { return $$('[data-alan-id="' + id + '"]', B).filter(function (x) { return x.closest('.kb-blok') === B; })[0]; }
@@ -32,17 +32,6 @@
       s.replaceWith(y); if (B.isConnected && window.kbSecimKur) window.kbSecimKur(y.parentNode);
     });
   }
-  function rozetler() {
-    var v = dinlen ? dinlen.value.trim() : '';
-    $$('input[data-alan-id="dinlenme-sn"]', G).forEach(function (i) { i.placeholder = v || '—'; });
-    $$('[data-pe-onizle]', G).forEach(function (p) {
-      var r = p.parentNode, set = $('[data-alan-id="set"]', r).value.trim(), t = $('[data-alan-id="tekrar"]', r).value.trim(), b = $('[data-alan-id="tekrar-birimi"]', r).dataset.deger || 'tekrar', d = $('[data-alan-id="dinlenme-sn"]', r).value.trim();
-      var m = t ? t + (b === 'tekrar' ? '' : ' ' + b) : '', y = set && m ? set + ' × ' + m : m || set, dd = d || v;
-      p.textContent = ''; p.hidden = !y && !dd;
-      if (y) { var s = document.createElement('span'), ik = document.createElement('i'); s.className = 'pe-rozet'; ik.className = 'fa-solid ' + (b === 'tekrar' ? 'fa-repeat' : 'fa-clock'); ik.setAttribute('aria-hidden', 'true'); s.append(ik, y); p.append('Sitede:', s); }
-      if (+dd > 0) p.append(dd + ' sn dinlenme' + (d ? '' : ' (programdan)'));
-    });
-  }
   function ciz() {
     var n = sayi(), B = gunler(), en = B.reduce(function (a, x) { return Math.max(a, haftasi(x)); }, 0), son = n ? Math.max(n, en) : 0, i;
     if (n !== SON) { haftaSecenek(n || en); SON = n; B = gunler(); }
@@ -60,7 +49,6 @@
     B.forEach(function (x) { var h = haftasi(x), gor = !son || !h || h === secili; x.hidden = !gor; if (!gor) return; var no = $('.kbl-no', x); if (no) no.textContent = ++sira; if ((alan(x, 'gun-tipi') || { dataset: {} }).dataset.deger !== 'dinlenme') ant++; });
     $('[data-pe-ad]', H).textContent = secili + '. hafta'; $('[data-pe-say]', H).textContent = ant ? ant + ' antrenman günü' : 'Antrenman günü yok';
     $('[data-pe-yay]', H).hidden = secili >= n;
-    rozetler();
   }
   var sonra; function planla() { clearTimeout(sonra); sonra = setTimeout(ciz, 0); }
 
@@ -70,17 +58,12 @@
     function haber() { ciz(); H.dispatchEvent(new CustomEvent('kb-degisti', { bubbles: true })); }
     haber(); if (window.kbBildir) window.kbBildir((d || 'Evre yok') + ' sonraki ' + eski.length + ' haftaya yazıldı', function () { eski.forEach(function (x) { yazSecim(x[0], x[1]); }); haber(); });
   });
-  /* "30 sn" diye yazılırsa birim kendiliğinden seçilir */
-  G.addEventListener('change', function (e) {
-    if (!e.target.matches('[data-alan-id="tekrar"]')) return; var m = e.target.value.trim().match(/^(.+?)\s*(sn|saniye|dk|dakika|tekrar)$/i); if (!m) return;
-    e.target.value = m[1]; var s = $('[data-alan-id="tekrar-birimi"]', e.target.closest('.kb-sat-ust')); yazSecim(s, /^s/i.test(m[2]) ? 'sn' : /^d/i.test(m[2]) ? 'dk' : 'tekrar'); rozetler();
-  });
   ['input', 'kb-secim', 'kb-blok', 'kb-sira', 'kb-degisti'].forEach(function (o) { G.addEventListener(o, planla); if (o === 'kb-secim') kap.addEventListener(o, planla); });
-  [sure, gun, dinlen].forEach(function (x) { if (x) x.addEventListener('input', planla); });
-  /* başka haftadaki eksik gün kaydı sessizce geçilmesin */
+  [sure, gun].forEach(function (x) { if (x) x.addEventListener('input', planla); });
+  /* başka haftadaki eksik gün ya da egzersiz sessizce geçilmesin */
   document.addEventListener('click', function (e) {
     if (!e.target.closest || !e.target.closest('[data-kaydet]')) return;
-    var B = gunler().filter(function (x) { var b = alan(x, 'gun-basligi'); return x.hidden && b && !b.value.trim(); })[0]; if (B) { secili = haftasi(B); ciz(); }
+    var B = gunler().filter(function (x) { return x.hidden && $$('[data-zorunlu]', x).some(function (z) { return !z.closest('[data-eg-bolum][hidden]') && (z.matches('input,textarea') ? !z.value.trim() : !z.dataset.deger); }); })[0]; if (B) { secili = haftasi(B); ciz(); }
   }, true);
   ciz(); setTimeout(ciz, 60);
 })();

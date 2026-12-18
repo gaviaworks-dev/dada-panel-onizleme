@@ -1,5 +1,5 @@
 /* Üye mesajları: ortak sohbet bileşeninin (mesaj.css) Fit rengi ve sayfadaki yeri */
-.mj,.mj-perde,.mj-pg{--mj-vurgu:var(--fit-deep);--mj-vurgu-ust:#fff;--mj-vurgu-yazi:var(--fit-deep);--mj-yuzey:var(--paper);--mj-zemin:#f7f7f6;--mj-cizgi:var(--line);--mj-metin-rengi:var(--slate);--mj-soluk:#5f5f5f;--r-dg:10px;--r-etk:6px;--mj-kat:10}
+.mj,.mj-perde,.mj-pg{--mj-vurgu:var(--fit-deep);--mj-vurgu-ust:#fff;--mj-vurgu-yazi:var(--fit-deep);--mj-yuzey:var(--paper);--mj-zemin:#f7f7f6;--mj-cizgi:var(--line);--mj-metin-rengi:var(--slate);--mj-soluk:#5f5f5f;--r-dg:10px;--r-etk:6px}
 .fit-sohbet{max-width:980px;margin-inline:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden}
 .fit-sohbet .mj{--mj-yukseklik:clamp(460px,calc(100dvh - 220px),780px)}
 .fit-sohbet-not{max-width:980px;margin:12px auto 0;font-size:12.5px;color:var(--metin-ikincil,#5f5f5f);text-align:center}
