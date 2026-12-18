@@ -4,7 +4,7 @@
    Yazı tipi panelin kendisine aittir (CLAUDE.md "Referans kabuk"): tema
    dosyası yalnızca renk ve logo taşır, burada proje değişmez.
 
-   Kaynak (25.11.2026, Yasin Bey: "Dada Gastro yönetim paneliyle aynı olsun"):
+   Kaynak (25.11.2026, proje ekibi: "Dada Gastro yönetim paneliyle aynı olsun"):
    Dada Gastro yönetim paneli = dadagastro deposu (Laravel)
      · resources/views/admin/layout.blade.php → yükleme sırası
      · public/reference/admin/sa-shell.css :17-20, :78-82 → "Gilroy" YALNIZ Medium (500),

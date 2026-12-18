@@ -1,6 +1,6 @@
 /* =====================================================================
    ÇEKİRDEK · ALAN VE ONAY BİLEŞENLERİ (bütün modüllerde aynı)
-   - kb-kanallar     : yayın kanalları seçimi (Web · Uygulama · Sosyal Medya; Yasin Bey Y1)
+   - kb-kanallar     : yayın kanalları seçimi (Web · Uygulama · Sosyal Medya; Y1)
    - kb-okuma-onay   : içerik sonuna kadar okununca etkinleşen onay düğmesi (Y2/Y3)
    - kbKod           : e-posta koduyla doğrulama penceresi (K15; hassas işlemler)
    - .kb-eposta-onizleme : e-posta önizleme kabı (masaüstü / telefon genişliği)

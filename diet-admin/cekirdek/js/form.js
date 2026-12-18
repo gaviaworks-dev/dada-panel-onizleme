@@ -423,7 +423,7 @@
   /* ---------------- yükleme → etiketleme (M3) → kırpma ----------------
      Yükleme biter bitmez etiketleme penceresi açılır. Dada Diet'e ait görsel kategori ve en az bir kişi/kurum ya da
      etiketle havuza girer (M1–M3); dış kaynaklı görsel havuza girmez, yalnızca bu içerikte kalır.
-     Pencerenin alanları (telif, kategori, kişi ve kurum, etiketler) Yasin Bey'e soruluyor (Ekip, 24.11.2026); değiştirme. */
+     Pencerenin alanları (telif, kategori, kişi ve kurum, etiketler) proje ekibine soruluyor (Ekip, 24.11.2026); değiştirme. */
   /* görsel kaldır (B7): alan boş haline döner, geri alınabilir · mobil görseli webden kırpılana döndür */
   document.addEventListener('click', function(e){
     var k = e.target.closest('[data-gorsel-kaldir]');
