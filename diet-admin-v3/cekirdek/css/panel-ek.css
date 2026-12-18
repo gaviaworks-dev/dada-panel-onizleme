@@ -254,6 +254,7 @@ header+.dd-izin-satir{border-top:0}
 .dd-adimlar a[aria-current]>span{background:rgba(var(--acc-rgb),.14);color:var(--acc-ink)}
 .dd-blok-ikon{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:var(--r-etk);background:var(--bg);color:var(--acc-ink);font-size:14px}
 .dd-af-secenekler{margin-top:18px}
+.kbl-govde:has(>.dd-af-secenekler){grid-template-columns:minmax(0,1fr)}
 .dd-af-secenekler>.flabel{display:block;margin-bottom:10px}
 .dd-af-durum{display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 14px;border-radius:var(--radius-md);background:var(--bg);color:var(--slate-2);font-size:var(--fs-13)}
 .dd-af-durum[hidden]{display:none}

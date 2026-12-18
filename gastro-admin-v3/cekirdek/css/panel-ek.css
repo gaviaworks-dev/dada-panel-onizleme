@@ -163,4 +163,9 @@
 .pnl-main>.filter-bar.kb-arac:has(+.rk-lejant){justify-content:flex-start;height:auto;min-height:0}
 .pnl-main>.filter-bar.kb-arac:has(+.rk-lejant)>.kb-arac-sol{display:none}
 .pnl-main>.filter-bar.kb-arac:has(+.rk-lejant)>.kb-arac-sag{margin-left:0;justify-content:flex-start;flex-wrap:wrap}
+.pnl-card.rk-takvim.rk-takvim .ptable :is(th,td).rk-tk-eylem{display:table-cell;box-shadow:none;width:92px!important;padding:8px 14px 8px 8px}
+.pnl-card.rk-takvim.rk-takvim .ptable td.rk-tk-eylem>.row-acts{display:flex;gap:6px;justify-content:flex-end;padding:0;overflow:visible}
+.rk-alt-bas{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 12px}
+.rk-alt-bas h2{margin:0;font-size:var(--fs-16);font-weight:var(--fw-kalin)}
+@media(max-width:760px){.pnl-card.rk-takvim.rk-takvim .ptable :is(th,td).rk-tk-eylem{width:56px!important;padding:8px 8px 8px 4px}.pnl-card.rk-takvim.rk-takvim .ptable td.rk-tk-eylem>.row-acts{flex-direction:column;align-items:center}}
 /* rk-takvim son */

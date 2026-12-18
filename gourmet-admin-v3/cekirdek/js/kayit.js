@@ -2325,6 +2325,17 @@ window.PANEL = {
     "gyy"
    ]
   },
+  "reklam.onizleme": {
+   "baslik": "Önizleme",
+   "ikon": "fa-image",
+   "modul_ad": "Reklam (Gourmet alt ekranları)",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
   "reklam.kreatif": {
    "baslik": "Kreatif",
    "ikon": "fa-image",

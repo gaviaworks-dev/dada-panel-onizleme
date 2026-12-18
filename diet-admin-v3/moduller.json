@@ -2564,6 +2564,14 @@
      "grup": "reklam-satis"
     },
     {
+     "id": "reklam-onizleme",
+     "baslik": "Önizleme",
+     "ikon": "fa-eye",
+     "dosya": "moduller/site/reklam-onizleme.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
      "id": "medya-kaydi",
      "baslik": "Dosyayı Düzenle",
      "ikon": "fa-photo-film",

@@ -2264,6 +2264,28 @@ window.PANEL = {
     "gyy"
    ]
   },
+  "site.reklam-teklifi": {
+   "baslik": "Reklam Teklifi",
+   "ikon": "fa-handshake",
+   "modul_ad": "Site Yönetimi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "site.reklam-onizleme": {
+   "baslik": "Önizleme",
+   "ikon": "fa-handshake",
+   "modul_ad": "Site Yönetimi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
   "site.arama-yonetimi": {
    "baslik": "Arama Yönetimi",
    "ikon": "fa-magnifying-glass",

@@ -2708,6 +2708,17 @@ window.PANEL = {
     "gyy"
    ]
   },
+  "reklam.onizleme": {
+   "baslik": "Önizleme",
+   "ikon": "fa-table-cells-large",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
   "reklam.ulke": {
    "baslik": "Ülke Düzenle",
    "ikon": "fa-table-cells-large",
@@ -2842,6 +2853,28 @@ window.PANEL = {
   },
   "reklam.takvim": {
    "baslik": "Rezervasyon Takvimi",
+   "ikon": "fa-calendar-days",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "reklam.teklif": {
+   "baslik": "Reklam Teklifi",
+   "ikon": "fa-calendar-days",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "reklam.teklifler": {
+   "baslik": "Reklam Teklifleri",
    "ikon": "fa-calendar-days",
    "modul_ad": "Reklam Satışı",
    "hazir": true,
