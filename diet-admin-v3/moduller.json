@@ -2496,6 +2496,14 @@
      "grup": "reklam-satis"
     },
     {
+     "id": "reklam-komisyon",
+     "baslik": "Komisyon",
+     "ikon": "fa-percent",
+     "dosya": "moduller/site/reklam-komisyon.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
      "id": "reklam-raporlari-n",
      "baslik": "Reklam & Sponsorluk · Detay",
      "ikon": "fa-rectangle-ad",

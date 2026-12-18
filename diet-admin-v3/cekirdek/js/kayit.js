@@ -2561,6 +2561,17 @@ window.PANEL = {
     "gyy"
    ]
   },
+  "site.reklam-komisyon": {
+   "baslik": "Komisyon",
+   "ikon": "fa-percent",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
   "site.reklam-veren-form": {
    "baslik": "Reklam Veren Düzenle",
    "ikon": "fa-rectangle-ad",
