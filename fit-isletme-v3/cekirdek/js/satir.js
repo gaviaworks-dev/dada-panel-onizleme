@@ -65,7 +65,6 @@
        Silme pencerede yok: satırdaki çöp düğmesi onay penceresiyle ayrı çalışır. Düzenleme sayfası olan kayıt sayfaya gider;
        olmayan kayıtta "Düzenle" aynı pencereyi forma çevirir (alanlar, durum seçimi, İptal | Kaydet) ve satıra yazar. */
     var alt_ = el('div', 'kb-kap-alt-cubuk');
-    var kp = el('button', 'btn btn-ghost btn-sm kb-sol', 'Kapat'); kp.type = 'button'; kp.addEventListener('click', kapat); alt_.appendChild(kp);
     if (/fatura|belge|dönem|satış|hakediş|rapor/i.test(ad)) { var d = el('button', 'btn btn-ghost btn-sm'); d.type = 'button'; d.innerHTML = '<i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>'; d.appendChild(document.createTextNode('PDF İndir')); d.addEventListener('click', function(){ bildir(baslik + ' indirildi'); }); alt_.appendChild(d); }
     var duz = eylem && (eylem.querySelector('a[href][aria-label="Düzenle"]') || eylem.querySelector('a[href][title="Düzenle"]'));
     if (duz) { var e = el('a', 'btn btn-acc btn-sm'); e.href = duz.getAttribute('href'); e.innerHTML = '<i class="fa-solid fa-pen" aria-hidden="true"></i>'; e.appendChild(document.createTextNode('Düzenle')); alt_.appendChild(e); }
@@ -73,6 +72,7 @@
       var db = el('button', 'btn btn-acc btn-sm'); db.type = 'button'; db.innerHTML = '<i class="fa-solid fa-pen" aria-hidden="true"></i>'; db.appendChild(document.createTextNode('Düzenle'));
       db.addEventListener('click', function(){ duzenle(p, gv, alt_, alanlar, tr, kart, baslik, h); }); alt_.appendChild(db);
     }
+    if (!alt_.children.length) alt_.hidden = true;
     p.appendChild(alt_);
     ov.appendChild(p); document.body.appendChild(ov);
     ov.addEventListener('click', function(e){ if (e.target === ov) kapat(); }); document.addEventListener('keydown', tus); x.focus();

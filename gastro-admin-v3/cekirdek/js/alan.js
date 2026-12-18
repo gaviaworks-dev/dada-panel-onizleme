@@ -227,17 +227,20 @@
     return [h, mx ? d / mx : 0, mx]; }
   function parlak(r){ var c = r.map(function(x){ x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
   function kontrast(a, b){ var x = parlak(a), y = parlak(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
-  var rPop = null, rHedef = null, rHsv = [40, .8, .95], SON = [];
+  var rPop = null, rHedef = null, rHsv = [40, .8, .95], SON = []; try { SON = JSON.parse(localStorage.getItem('kb-son-renk') || '[]').filter(function(x){ return /^#[0-9A-F]{6}$/.test(x); }); } catch(x){}
+  var PALET = ['#E11D2E','#F2552C','#F59E0B','#FACC15','#84CC16','#16A34A','#0D9488','#0EA5E9','#0072A6','#2563EB','#7C3AED','#C026D3','#E85D75','#8A4B00','#475569','#111111'];
+  function rgbAl(el){ var m = el ? getComputedStyle(el).backgroundColor.match(/[\d.]+/g) : null; return m && m[3] !== '0' ? rgbHex([+m[0], +m[1], +m[2]]).toUpperCase() : ''; }
   function rKur(){
-    rPop = document.createElement('div'); rPop.className = 'pnl-menu kb-renk-pop'; rPop.setAttribute('role', 'dialog'); rPop.setAttribute('aria-label', 'Özel renk seç');
+    rPop = document.createElement('div'); rPop.className = 'pnl-menu kb-renk-pop'; rPop.setAttribute('role', 'dialog'); rPop.setAttribute('aria-label', 'Renk seç');
     rPop.innerHTML = '<div class="krp-alan" data-krp-alan><span class="krp-imlec" data-krp-imlec></span></div>'
       + '<input type="range" class="krp-ton" min="0" max="360" step="1" data-krp-ton aria-label="Ton">'
-      + '<div class="krp-satir"><span class="krp-ornek" data-krp-ornek></span><label class="krp-hex"><span>HEX</span><input data-krp-hex maxlength="7" spellcheck="false" aria-label="HEX renk kodu"></label></div>'
-      + '<div class="krp-etiket" data-krp-etiket><span>Gündem</span><span>Gündem</span></div>'
+      + '<div class="krp-satir"><span class="krp-ornek" data-krp-ornek></span><label class="krp-hex"><span>HEX</span><input data-krp-hex maxlength="7" spellcheck="false" aria-label="HEX renk kodu"></label><button type="button" class="ia-btn" data-krp-kopya aria-label="Renk kodunu kopyala" title="Kopyala"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></div>'
+      + '<div class="krp-etiket" data-krp-etiket><span>Örnek</span><span>Örnek</span></div>'
       + '<div class="krp-kontrast" data-krp-kontrast></div>'
+      + '<div class="krp-son" data-krp-palet></div>'
       + '<div class="krp-son" data-krp-son></div>'
       + '<div class="krp-alt"><button type="button" class="btn btn-ghost btn-sm" data-krp-vazgec>Vazgeç</button><button type="button" class="btn btn-acc btn-sm" data-krp-uygula><i class="fa-solid fa-check" aria-hidden="true"></i>Uygula</button></div>';
-    document.body.appendChild(rPop);
+    document.body.appendChild(rPop); rPop.querySelector('[data-krp-hex]').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); rUygula(); } });
     var alan = rPop.querySelector('[data-krp-alan]'), surukle = false;
     function alanYaz(e){ var r = alan.getBoundingClientRect(); rHsv[1] = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); rHsv[2] = Math.max(0, Math.min(1, 1 - (e.clientY - r.top) / r.height)); rCiz(); }
     alan.addEventListener('pointerdown', function(e){ surukle = true; alan.setPointerCapture(e.pointerId); alanYaz(e); });
@@ -249,6 +252,7 @@
     rPop.querySelector('[data-krp-hex]').addEventListener('input', function(e){ var v = e.target.value.trim(); if(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)){ rHsv = rgbHsv(hexRgb(v)); rCiz(true); } });
     rPop.addEventListener('click', function(e){
       var s = e.target.closest('[data-krp-renk]'); if(s){ rHsv = rgbHsv(hexRgb(s.dataset.krpRenk)); rCiz(); return; }
+      if(e.target.closest('[data-krp-kopya]')){ var kd = rgbHex(hsvRgb(rHsv[0], rHsv[1], rHsv[2])).toUpperCase(), ol = function(){ window.kbBildir(kd + ' kopyalandı'); }, ys = function(){ var h = rPop.querySelector('[data-krp-hex]'); h.value = kd; h.select(); try { document.execCommand('copy'); ol(); } catch(x){} }; if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(kd).then(ol, ys); else ys(); return; }
       if(e.target.closest('[data-krp-vazgec]')){ rKapat(); return; }
       if(e.target.closest('[data-krp-uygula]')){ rUygula(); }
     });
@@ -269,11 +273,17 @@
   }
   function rAc(btn){
     if(!rPop) rKur();
-    rHedef = btn.closest('.kb-renkler');
-    var sec = rHedef.querySelector('input:checked'), lbl = sec && sec.closest('.kb-renk'), mevcut = lbl ? getComputedStyle(lbl.querySelector('span')).backgroundColor : '';
-    var m = mevcut.match(/\d+/g); if(m) rHsv = rgbHsv([+m[0], +m[1], +m[2]]);
+    rHedef = btn.closest('.kb-renkler, .kb-renk-alan'); var giris = rHedef.querySelector('input[data-renk]');
+    var sec = !giris && rHedef.querySelector('input:checked'), lbl = sec && sec.closest('.kb-renk'), mevcut = lbl ? getComputedStyle(lbl.querySelector('span')).backgroundColor : '';
+    var m = mevcut.match(/\d+/g); if(m) rHsv = rgbHsv([+m[0], +m[1], +m[2]]); if(giris && /^#[0-9a-f]{6}$/i.test(giris.value)) rHsv = rgbHsv(hexRgb(giris.value));
     var hazir = Array.prototype.map.call(rHedef.querySelectorAll('.kb-renk:not(.is-ozel) span:not(.sr-only)'), function(s){ var c = getComputedStyle(s).backgroundColor.match(/\d+/g); return c ? rgbHex([+c[0], +c[1], +c[2]]) : null; }).filter(Boolean);
-    rPop.querySelector('[data-krp-son]').innerHTML = '<small>' + (SON.length ? 'Son kullanılanlar' : 'Temadaki renkler') + '</small>' + (SON.length ? SON : hazir).slice(0, 10).map(function(h){ return '<button type="button" data-krp-renk="' + h + '" style="background:' + h + '" aria-label="' + h + '"></button>'; }).join('');
+    function kutu(h, ad){ return '<button type="button" data-krp-renk="' + h + '" style="background:' + h + '" title="' + (ad || h) + '" aria-label="' + (ad ? ad + ' ' : '') + h + '"></button>'; }
+    var oz = (giris && giris.getAttribute('data-renk-palet') || '').split('|').filter(Boolean).map(function(x){ x = x.split(':'); return x.length > 1 ? [x[1], x[0]] : [x[0]]; });
+    var kok = document.createElement('i'); kok.style.cssText = 'position:absolute;background:var(--acc)'; document.body.appendChild(kok); var tema = rgbAl(kok); kok.style.background = 'var(--acc-ink)'; var koyu = rgbAl(kok); kok.remove();
+    var P = oz.length ? oz : hazir.length ? hazir.map(function(h){ return [h.toUpperCase()]; }) : [tema, koyu].concat(PALET).filter(function(x, n, A){ return x && A.indexOf(x) === n; }).slice(0, 18).map(function(h){ return [h]; });
+    rPop.querySelector('[data-krp-palet]').innerHTML = '<small>Hazır renkler</small>' + P.map(function(x){ return kutu(x[0], x[1]); }).join('');
+    rPop.querySelector('[data-krp-son]').hidden = !SON.length;
+    rPop.querySelector('[data-krp-son]').innerHTML = '<small>Son kullanılanlar</small>' + SON.slice(0, 9).map(function(h){ return kutu(h); }).join('');
     var r = btn.getBoundingClientRect();
     rPop.style.position = 'fixed'; rPop.style.right = 'auto';
     rPop.style.left = Math.max(12, Math.min(r.left, innerWidth - 300)) + 'px';
@@ -283,13 +293,14 @@
   }
   function rKapat(){ if(rPop) rPop.classList.remove('open'); }
   function rUygula(){
-    var hex = rgbHex(hsvRgb(rHsv[0], rHsv[1], rHsv[2])).toUpperCase(), ad = (rHedef.querySelector('input') || {}).name || 'renk';
+    var hex = rgbHex(hsvRgb(rHsv[0], rHsv[1], rHsv[2])).toUpperCase(), ad = (rHedef.querySelector('input') || {}).name || 'renk', gr = rHedef.querySelector('input[data-renk]');
+    SON = [hex].concat(SON.filter(function(x){ return x !== hex; })).slice(0, 9); try { localStorage.setItem('kb-son-renk', JSON.stringify(SON)); } catch(x){}
+    if(gr){ gr.value = hex; gr.dispatchEvent(new Event('input', { bubbles:true })); gr.dispatchEvent(new Event('change', { bubbles:true })); rKapat(); var ab = rHedef.querySelector('[data-renk-ac]'); if(ab) ab.focus(); return; }
     var oz = rHedef.querySelector('.kb-renk.is-ozel');
     if(!oz){ oz = document.createElement('label'); oz.className = 'kb-renk is-ozel'; oz.innerHTML = '<input type="radio" name="' + ad + '" value=""><span></span><span class="sr-only"></span>'; rHedef.insertBefore(oz, rHedef.querySelector('[data-renk-ac]')); }
     oz.title = 'Özel renk ' + hex; oz.querySelector('input').value = hex; oz.querySelector('.sr-only').textContent = 'Özel renk ' + hex;
     oz.querySelector('span').style.setProperty('--kat', hex); oz.querySelector('input').checked = true;
     oz.querySelector('input').dispatchEvent(new Event('input', { bubbles:true })); oz.querySelector('input').dispatchEvent(new Event('change', { bubbles:true }));
-    SON = [hex].concat(SON.filter(function(x){ return x !== hex; })).slice(0, 10);
     rKapat(); window.kbBildir('Özel renk seçildi: ' + hex);
   }
   function renkKur(kok){
@@ -714,19 +725,29 @@
   });
 
   /* ---------------- telefon (ülke kodu + maske) ---------------- */
-  var MASKE = { '90':'### ### ## ##', '49':'#### #######', '44':'#### ######', '1':'### ### ####', '994':'## ### ## ##' };
+  var MASKE = { '90':'(###) ### ## ##', '49':'#### #######', '44':'#### ######', '1':'### ### ####', '994':'## ### ## ##' };
   window.kbKurucu('.kb-tel', function(T){
     var giris = T.querySelector(':scope > input') || T.querySelector('input.finput'), ulke = T.querySelector('.kb-secim'), row = T.closest('.frow');
     function kod(){ return (ulke && ulke.dataset.deger) || '90'; }
     function bicim(){
-      var m = MASKE[kod()] || '### ### ####', r = giris.value.replace(/\D/g, '').slice(0, (m.match(/#/g) || []).length), o = '', j = 0;
+      if(/[•*]/.test(giris.value)){ var gz = giris.value.replace(/^\s*(\+90|0)\s*/, ''); if(gz !== giris.value) giris.value = gz; return true; } /* gizlenmiş numara olduğu gibi durur */
+      /* başında ülke kodu yazılıysa seçici ona geçer, numarada yinelenmez */
+      var ham = giris.value.trim(), ar = /^(\+|00)/.test(ham) && ulke ? Array.prototype.map.call(ulke.querySelectorAll('[data-deger]:not(.kb-secim)'), function(x){ return x; }).filter(function(x){ return ham.replace(/\D/g, '').replace(/^00/, '').indexOf(x.dataset.deger) === 0; }).sort(function(a, b){ return b.dataset.deger.length - a.dataset.deger.length; })[0] : null;
+      if(ar && ham.replace(/\D/g, '').length > ar.dataset.deger.length){ ham = ham.replace(/\D/g, '').replace(/^00/, '').slice(ar.dataset.deger.length); ulke.dataset.deger = ar.dataset.deger; ulke.querySelectorAll('[data-deger]').forEach(function(x){ x.classList.toggle('is-sec', x === ar); }); var kd = ulke.querySelector('.ks-deger'); if(kd) kd.textContent = '+' + ar.dataset.deger; }
+      if(kod() === '90') ham = ham.replace(/\D/g, '').replace(/^0+/, '');
+      var m = MASKE[kod()] || '### ### ####'; if(kod() === '90' && /^444/.test(ham) && ham.length <= 7) m = '### # ###';
+      var r = ham.replace(/\D/g, '').slice(0, (m.match(/#/g) || []).length), o = '', j = 0;
       for(var i = 0; i < m.length && j < r.length; i++) o += m[i] === '#' ? r[j++] : m[i];
-      giris.value = o; giris.placeholder = m.replace(/#/g, '0');
+      if(giris.value !== o) giris.value = o; giris.placeholder = (MASKE[kod()] || '### ### ####').replace(/#/g, '0');
       return r.length === (m.match(/#/g) || []).length;
     }
-    giris.addEventListener('input', bicim);
+    giris.addEventListener('input', function(){ var sag = giris.value.slice(giris.selectionEnd == null ? giris.value.length : giris.selectionEnd).replace(/\D/g, '').length; bicim(); if(document.activeElement !== giris) return; var p = giris.value.length; while(sag > 0 && p > 0){ p--; if(/\d/.test(giris.value[p])) sag--; } try{ giris.setSelectionRange(p, p); }catch(x){} });
+    giris.addEventListener('focus', function(){ if(/[•*]/.test(giris.value)) giris.select(); });
     giris.addEventListener('blur', function(){ var tam = bicim(); if(row) row.classList.toggle('has-error', !!giris.value && !tam); });
-    if(ulke) ulke.addEventListener('kb-secim', function(){ bicim(); });
+    function kodYaz(){ var kd = ulke && ulke.querySelector('.ks-deger'); if(kd && kd.textContent !== '+' + kod()) kd.textContent = '+' + kod(); } /* dar düğmede yalnız kod; ülke adı listede */
+    if(ulke) ulke.addEventListener('kb-secim', function(){ kodYaz(); bicim(); });
+    kodYaz();
+    if(window.kbDegerIzle) window.kbDegerIzle(giris, function(){ if(document.activeElement !== giris) bicim(); }); /* form kaydı doldurunca da biçimlenir */
     bicim();
   });
 

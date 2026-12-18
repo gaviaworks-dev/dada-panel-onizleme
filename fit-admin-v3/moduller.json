@@ -2220,7 +2220,7 @@
     },
     {
      "id": "takvim",
-     "baslik": "Yayın Takvimi",
+     "baslik": "Rezervasyon Takvimi",
      "ikon": "fa-calendar-days",
      "dosya": "moduller/reklam/takvim.html",
      "hazir": true,
@@ -2244,7 +2244,7 @@
     },
     {
      "id": "komisyon",
-     "baslik": "Komisyon Defteri",
+     "baslik": "Komisyon",
      "ikon": "fa-percent",
      "dosya": "moduller/reklam/komisyon.html",
      "hazir": true,
@@ -2252,7 +2252,7 @@
     },
     {
      "id": "performans",
-     "baslik": "Performans",
+     "baslik": "Performans ve Metrikler",
      "ikon": "fa-chart-line",
      "dosya": "moduller/reklam/performans.html",
      "hazir": true,
@@ -2268,17 +2268,17 @@
     },
     {
      "id": "sponsorluk",
-     "baslik": "Sponsorlar ve Partnerler",
+     "baslik": "Sponsorlar",
      "ikon": "fa-handshake",
      "dosya": "moduller/reklam/sponsorluk.html",
      "hazir": true,
      "menude": true
     },
     {
-     "id": "kurallar",
-     "baslik": "Reklam Kuralları",
+     "id": "sunum-ayarlari",
+     "baslik": "Sunum Ayarları",
      "ikon": "fa-sliders",
-     "dosya": "moduller/reklam/kurallar.html",
+     "dosya": "moduller/reklam/sunum-ayarlari.html",
      "hazir": true,
      "menude": true
     }
@@ -3513,7 +3513,7 @@
   "reklam.konumlar": "site.reklam",
   "reklam.kreatif": "site.reklam",
   "reklam.kreatifler": "site.reklam",
-  "reklam.kurallar": "site.reklam",
+  "reklam.sunum-ayarlari": "site.reklam",
   "reklam.noktalar": "site.reklam",
   "reklam.paketler": "site.reklam",
   "reklam.performans": "site.reklam",

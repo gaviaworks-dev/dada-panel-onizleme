@@ -86,6 +86,24 @@
   });
   /* Sapma (Gastro): menüde kendi kalemi olmayan alt sayfada menu_yaz kalemi işaretli basar; grubu açık tut */
   if(!etkinGrup){ var st = document.querySelector('.sa-mlink.is-active'); if(st){ etkinGrup = st.closest('.sa-mgrp'); } }
+  /* Alt sayfa (düzenle, detay, yeni): menüde kendi kalemi yoksa üst kalemi işaretlenir.
+     Önce "…e Dön" bağlantısının gittiği liste, sonra sayfa adının aynı modüldeki en uzun ortak başlangıcı. */
+  if(!document.querySelector('.sa-mlink.is-active')) (function(){
+    var L = Array.prototype.slice.call(document.querySelectorAll('.sa-mlink[data-sayfa]')), bul = null;
+    function yol(h){ try{ return new URL(h, location.href).pathname; }catch(e){ return ''; } }
+    Array.prototype.some.call(document.querySelectorAll('.pnl-main a[href]'), function(a){
+      if(!/(Dön|Listesi)$/.test(a.textContent.replace(/\s+/g, ' ').trim())) return false;
+      var y = yol(a.getAttribute('href')); bul = L.filter(function(x){ return yol(x.getAttribute('href')) === y; })[0] || null; return !!bul;
+    });
+    if(!bul){
+      var p = etkin.split('.'), enIyi = 3;
+      L.forEach(function(x){ var k = x.getAttribute('data-sayfa').split('.'); if(!p[1] || k[0] !== p[0]) return;
+        var n = 0; while(n < p[1].length && n < k[1].length && p[1][n] === k[1][n]) n++;
+        if(n > enIyi){ enIyi = n; bul = x; } });
+    }
+    if(!bul && !/^(kimlik-yetki|yardim)\./.test(etkin)) bul = L.filter(function(x){ return x.getAttribute('data-sayfa').split('.')[0] === etkin.split('.')[0]; })[0];
+    if(bul){ bul.classList.add('is-active'); bul.setAttribute('aria-current', 'true'); var g = bul.closest('.sa-mgrp'); if(g){ etkinGrup = g; g.classList.add('is-etkin'); } }
+  })();
 
   /* ---- gruplar: katlanır, etkin grup hep açık, durum hatırlanır (K3) ---- */
   var ayar = P.menu || {};

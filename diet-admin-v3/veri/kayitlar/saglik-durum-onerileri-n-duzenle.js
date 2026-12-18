@@ -1,0 +1,1 @@
+window.KB_KAYITLAR={"b":"","a":"","w":[],"r":{"1":{"a":"Ara öğün için bir avuç (yaklaşık 30 g) çiğ badem ya da kabak çekirdeği seçebilirsin; ikisi...","b":"","t":["Stresli","Badem","Etkin"],"k":{"Durum":"Stresli","Bağlı kayıt":"Badem","Yayın":"Etkin"},"s":"Ara öğün için bir avuç (yaklaşık 30 g) çiğ badem ya da kabak çekirdeği seçebilirsin; ikisi... Etkin"}}};

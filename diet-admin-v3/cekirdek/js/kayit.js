@@ -2463,7 +2463,7 @@ window.PANEL = {
    ]
   },
   "site.reklam-performans": {
-   "baslik": "Performans",
+   "baslik": "Performans ve Metrikler",
    "ikon": "fa-rectangle-ad",
    "modul_ad": "Site Yönetimi",
    "hazir": true,
@@ -2507,7 +2507,7 @@ window.PANEL = {
    ]
   },
   "site.reklam-sponsorlar": {
-   "baslik": "Sponsorlar ve Partnerler",
+   "baslik": "Sponsorlar",
    "ikon": "fa-rectangle-ad",
    "modul_ad": "Site Yönetimi",
    "hazir": true,
@@ -2518,7 +2518,7 @@ window.PANEL = {
    ]
   },
   "site.reklam-sunum-ayarlari": {
-   "baslik": "Reklam Kuralları",
+   "baslik": "Sunum Ayarları",
    "ikon": "fa-rectangle-ad",
    "modul_ad": "Site Yönetimi",
    "hazir": true,

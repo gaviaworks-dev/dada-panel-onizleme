@@ -1,0 +1,1 @@
+window.KB_KAYITLAR={"b":"","a":"","w":[],"r":{"ornek-pro-talebi":{"a":"Örnek Diyetisyen","b":"ornek@ornek.test","t":["ornek@ornek.test","Öne çıkan profil","Bekliyor","15.12.2026 10.30"],"k":{"Özellik":"Öne çıkan profil","Durum":"Bekliyor","Talep":"15.12.2026 10.30"},"s":"Örnek Diyetisyen ornek@ornek.test Öne çıkan profil Bekliyor"}}};

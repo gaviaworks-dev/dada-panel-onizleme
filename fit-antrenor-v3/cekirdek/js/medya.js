@@ -95,9 +95,9 @@
       dolu = '<div class="kb-gorsel-kucuk fm-dolu2" hidden>' + kutu(ilk[0], ilk[2], '', 'web', false) + '<div><b>' + esc(ilk[2]) + (ilk[3] ? ' · önerilen ' + esc(ilk[3]) : '') + '</b><span data-fm-bilgi></span>'
         + '<div class="kg-acts">' + dg('fa-crop-simple', 'Kırp', 'data-kirp-ac') + (hv ? dg('fa-photo-film', 'Havuzdan Seç', 'data-fm-havuz') : '') + dg('fa-upload', 'Değiştir', 'data-fm-yukle') + dg('fa-trash', 'Kaldır', 'data-fm-kaldir', 'btn-ghost danger') + '</div></div></div>';
     }
-    K.innerHTML = '<div class="kb-yukle fm-bos">' + ik('fa-cloud-arrow-up') + '<b>' + esc(ad) + ': sürükleyin ya da seçin</b><span>JPG, PNG ya da WEBP · en fazla ' + (function(m){ return m < 1 ? Math.round(m * 1000) + ' KB' : String(m).replace('.', ',') + ' MB'; })(+sinir) + (olcu ? ' · önerilen en az ' + esc(olcu) : '') + '</span><div class="kg-acts">' + dg('fa-upload', 'Bilgisayardan Yükle', 'data-fm-yukle', 'btn-acc') + (hv ? dg('fa-photo-film', 'Havuzdan Seç', 'data-fm-havuz') : '') + '</div></div>' + dolu
+    K.innerHTML = '<div class="kb-gorsel-kucuk fm-bos"><div class="fm-bos-kutu" aria-hidden="true">' + ik('fa-image') + '</div><div><b>Görsel yok</b><span>Sürükleyip bırakın ya da seçin · JPG, PNG ya da WEBP · en fazla ' + (function(m){ return m < 1 ? Math.round(m * 1000) + ' KB' : String(m).replace('.', ',') + ' MB'; })(+sinir) + (olcu ? ' · önerilen en az ' + esc(olcu) : '') + '</span><div class="kg-acts">' + (hv ? dg('fa-photo-film', 'Havuzdan Seç', 'data-fm-havuz') : '') + dg('fa-upload', 'Yükle', 'data-fm-yukle') + '</div></div></div>' + dolu
       + '<input type="file" accept="image/jpeg,image/png,image/webp" hidden aria-label="' + esc(ad) + ' yükle">'
-      + (K.hasAttribute('data-altyazi') ? '<div class="frow fm-alt"><label for="' + kim + 'a">Alt metin (SEO)</label><input class="finput" id="' + kim + 'a" type="text" data-fm-altyazi></div>' : '');
+      + (K.hasAttribute('data-altyazi') ? '<div class="frow fm-alt" hidden><label for="' + kim + 'a">' + esc(ad) + '</label><input class="finput" id="' + kim + 'a" type="text" data-fm-altyazi></div>' : '');
     var bosEl = K.querySelector('.fm-bos'), doluEl = K.querySelector('.fm-dolu2'), inp = K.querySelector('input[type=file]'), kapsam = '';
     var D = { web: null, mobil: null }; /* mobil yalnız ayrı görsel yüklenince dolar */
     function kutular(h){ return K.querySelectorAll('[data-fm-hedef="' + h + '"]'); }
@@ -129,6 +129,7 @@
     });
     inp.addEventListener('change', function(){ var fs = Array.prototype.slice.call(inp.files); inp.value = ''; al(fs, kapsam); });
     surukle(K, al);
+    K._kbKoy = function(g){ if (g) koy(g); else { D = { web: null, mobil: null }; durum(); } }; /* kayit-doldur.js ve marka bilgisinden dolan alanlar */
     K.kbGorselYaz = function(url){ if (D.web) { D.web.url = url; ['web', 'mobil'].forEach(function(h){ Array.prototype.forEach.call(kutular(h), function(x){ bas(x, D.web); }); }); } };
     var o = K.getAttribute('data-ornek'); if (o && !YENI) { var h = havuzdan(o), ou = K.getAttribute('data-ornek-url') || (h && h[3]) || ''; koy({ ad: o, bilgi: (h ? 'Havuzdan · ' + h[2] : olcu || '') || 'kayıtlı görsel', url: ou }); }
   });
@@ -152,7 +153,7 @@
     function ekle(g){
       var s = document.createElement('div'); s.className = 'fm-kare'; s.setAttribute('data-sira', '');
       s.setAttribute('data-gorsel-alan', 'galeri.kare'); s.setAttribute('data-gorsel-ad', g.ad); s.setAttribute('data-kirp-oranlar', K.getAttribute('data-kirp-oranlar') || 'kart=Galeri karesi=16:10=1280×800;mobil=Telefon karesi=4:3=800×600');
-      s.innerHTML = '<button type="button" class="kb-tutamac" aria-label="Sırayı değiştir: sürükleyin ya da ↑/↓" title="Sürükleyerek sırala">' + ik('fa-grip-vertical') + '</button><span class="fm-no"></span><span class="fm-resim" data-kirp-oran="' + s.getAttribute('data-kirp-oranlar').split('=')[0] + '"></span><div class="fm-kare-alan"><b>' + esc(g.ad) + '</b><input class="finput" type="text" placeholder="Alt metin (SEO)" aria-label="Alt metin: ' + esc(g.ad) + '"></div>'
+      s.innerHTML = '<button type="button" class="kb-tutamac" aria-label="Sırayı değiştir: sürükleyin ya da ↑/↓" title="Sürükleyerek sırala">' + ik('fa-grip-vertical') + '</button><span class="fm-no"></span><span class="fm-resim" data-kirp-oran="' + s.getAttribute('data-kirp-oranlar').split('=')[0] + '"></span><div class="fm-kare-alan"><b>' + esc(g.ad) + '</b></div>'
         + '<div class="fm-kare-is">' + (kapakli ? '<button type="button" class="fm-kapak" data-fm-kapak aria-pressed="false">' + ik('fa-star') + '<span>Kapak yap</span></button>' : '')
         + '<button type="button" class="ia-btn" data-kirp-ac aria-label="Kırp" title="Kırp">' + ik('fa-crop-simple') + '</button><button type="button" class="ia-btn danger" data-fm-sil aria-label="Kaldır" title="Kaldır">' + ik('fa-xmark') + '</button></div>';
       resimKur(s.querySelector('.fm-resim'), g); liste.appendChild(s); return s;
@@ -177,6 +178,29 @@
     var o = K.getAttribute('data-ornek'); if (o && !YENI) o.split('|').forEach(function(x){ var h = havuzdan(x); ekle({ ad: x, bilgi: '', url: (h && h[3]) || '' }); });
     guncelle();
   });
+
+  /* ---------- görsel alt metinleri: kayıt adından kendiliğinden dolar, SEO sekmesinde elle değiştirilir ----------
+     Tek görsel: "Ad" · galeri: "Ad - kare 2". Elle yazılan metin korunur; boşaltılırsa yeniden kendiliğinden dolar. */
+  setTimeout(function(){
+    var F = document.querySelector('[data-form]') || document, TEK = Array.prototype.slice.call(F.querySelectorAll('[data-ft-gorsel][data-altyazi]')), GAL = Array.prototype.slice.call(F.querySelectorAll('[data-ft-kareler]'));
+    if (!TEK.length && !GAL.length) return;
+    var baslik = F.querySelector('[data-seo="baslik"], input[data-alan="seo-baslik"], #sBaslik'), panel = baslik && (baslik.closest('.sa-form-panel') || baslik.closest('.form-sec')), AD = F.querySelector('[data-kayit-adi], input.kb-buyuk');
+    var B = document.createElement('div'); B.className = 'form-sec fm-altlar'; B.innerHTML = '<div class="form-sec-tt">' + ik('fa-image') + 'Görsel alt metinleri</div><div class="form-grid kb-iki-sutun"></div>'; var G = B.querySelector('.form-grid');
+    B.hidden = true; if (panel) { if (panel.classList.contains('sa-form-panel')) panel.appendChild(B); else panel.parentNode.insertBefore(B, panel.nextSibling); } else F.appendChild(B);
+    function ad(){ return AD ? AD.value.trim() : ''; }
+    function bagla(i){ i.setAttribute('data-alt-metin', ''); i.maxLength = 160; i.addEventListener('input', function(){ i._elle = !!i.value.trim(); }); i.addEventListener('blur', function(){ if (!i.value.trim()) { i._elle = false; tazele(); } }); }
+    TEK.forEach(function(K){ var w = K.querySelector('.fm-alt'); w._K = K; G.appendChild(w); bagla(w.querySelector('input')); });
+    function tazele(){
+      var n = ad(), var_ = 0;
+      TEK.forEach(function(K){ var w = Array.prototype.filter.call(G.children, function(x){ return x._K === K; })[0], i = w.querySelector('input'), on = K.classList.contains('is-dolu') && !K.closest('[data-canlida-durur]'); w.hidden = !on; if (on) var_++; if (!i._elle) i.value = on ? n : ''; });
+      GAL.forEach(function(K){ if (K.closest('[data-canlida-durur]')) return; Array.prototype.forEach.call(K.querySelectorAll('.fm-kare'), function(s, no){
+        if (!s._alt) { var w = document.createElement('div'); w.className = 'frow'; var id = 'fmAlt' + (++SAY); w.innerHTML = '<label for="' + id + '"></label><input class="finput" type="text" id="' + id + '">'; bagla(w.querySelector('input')); s._alt = w; w._kare = s; }
+        s._alt.querySelector('label').textContent = (K.getAttribute('data-ad') || 'Görsel') + ' · ' + (no + 1); G.appendChild(s._alt); var i = s._alt.querySelector('input'); if (!i._elle) i.value = n ? n + ' - kare ' + (no + 1) : ''; var_++; }); });
+      Array.prototype.slice.call(G.children).forEach(function(w){ if (w._kare && !w._kare.isConnected) w.remove(); });
+      B.hidden = !panel || !var_;
+    }
+    if (AD) AD.addEventListener('input', tazele); F.addEventListener('kb-degisti', tazele); F.addEventListener('kb-sira', tazele); tazele();
+  }, 0);
 
   /* ---------- video: kaynak seçimi ve bağlantı denetimi ---------- */
   kur('[data-ft-video]', function(K){

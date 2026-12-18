@@ -2675,7 +2675,7 @@ window.PANEL = {
    ]
   },
   "reklam.takvim": {
-   "baslik": "Yayın Takvimi",
+   "baslik": "Rezervasyon Takvimi",
    "ikon": "fa-calendar-days",
    "modul_ad": "Reklam Satışı",
    "hazir": true,
@@ -2708,7 +2708,7 @@ window.PANEL = {
    ]
   },
   "reklam.komisyon": {
-   "baslik": "Komisyon Defteri",
+   "baslik": "Komisyon",
    "ikon": "fa-percent",
    "modul_ad": "Reklam Satışı",
    "hazir": true,
@@ -2719,7 +2719,7 @@ window.PANEL = {
    ]
   },
   "reklam.performans": {
-   "baslik": "Performans",
+   "baslik": "Performans ve Metrikler",
    "ikon": "fa-chart-line",
    "modul_ad": "Reklam Satışı",
    "hazir": true,
@@ -2741,7 +2741,7 @@ window.PANEL = {
    ]
   },
   "reklam.sponsorluk": {
-   "baslik": "Sponsorlar ve Partnerler",
+   "baslik": "Sponsorlar",
    "ikon": "fa-handshake",
    "modul_ad": "Reklam Satışı",
    "hazir": true,
@@ -2751,8 +2751,8 @@ window.PANEL = {
     "gyy"
    ]
   },
-  "reklam.kurallar": {
-   "baslik": "Reklam Kuralları",
+  "reklam.sunum-ayarlari": {
+   "baslik": "Sunum Ayarları",
    "ikon": "fa-sliders",
    "modul_ad": "Reklam Satışı",
    "hazir": true,

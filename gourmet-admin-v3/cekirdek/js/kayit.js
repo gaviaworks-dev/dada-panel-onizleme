@@ -2403,7 +2403,7 @@ window.PANEL = {
    ]
   },
   "reklam.performans": {
-   "baslik": "Performans",
+   "baslik": "Performans ve Metrikler",
    "ikon": "fa-chart-line",
    "modul_ad": "Reklam (Gourmet alt ekranları)",
    "hazir": true,
@@ -2436,7 +2436,7 @@ window.PANEL = {
    ]
   },
   "reklam.komisyon": {
-   "baslik": "Komisyon Defteri",
+   "baslik": "Komisyon",
    "ikon": "fa-percent",
    "modul_ad": "Reklam (Gourmet alt ekranları)",
    "hazir": true,
@@ -2468,8 +2468,8 @@ window.PANEL = {
     "gyy"
    ]
   },
-  "reklam.kurallar": {
-   "baslik": "Reklam Kuralları",
+  "reklam.sunum-ayarlari": {
+   "baslik": "Sunum Ayarları",
    "ikon": "fa-scale-balanced",
    "modul_ad": "Reklam (Gourmet alt ekranları)",
    "hazir": true,
@@ -2480,7 +2480,7 @@ window.PANEL = {
    ]
   },
   "reklam.sponsorluk": {
-   "baslik": "Sponsorlar ve Partnerler",
+   "baslik": "Sponsorlar",
    "ikon": "fa-handshake",
    "modul_ad": "Reklam (Gourmet alt ekranları)",
    "hazir": true,

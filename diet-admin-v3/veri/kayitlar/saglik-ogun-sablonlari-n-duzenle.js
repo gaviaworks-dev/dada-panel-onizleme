@@ -1,0 +1,1 @@
+window.KB_KAYITLAR={"b":"1","a":"Varsayılan öğün şablonu","w":[],"r":{"1":{"a":"Varsayılan öğün şablonu","b":"","t":["5 öğün","Varsayılan","Etkin"],"k":{"Öğün":"5 öğün","Varsayılan":"Varsayılan","Durum":"Etkin"},"s":"Varsayılan öğün şablonu Etkin"}}};

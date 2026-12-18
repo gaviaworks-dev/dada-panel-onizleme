@@ -1,0 +1,51 @@
+/* Reklam markaları: Reklam Verenler ve Kreatifler listelerindeki örnek kayıtlardan. Kayıt başına kimlik: logo, amblem, renk, banner zemini.
+   Boş alan: markada kayıtlı değil. kreatifler: [kayıt, ad, marka] — "N kreatif etkilenir" sayısı buradan hesaplanır. */
+window.KB_REKLAM = {
+ markalar: [
+  {"id": "alpro", "ad": "Alpro", "veren": "Alpro", "renk": "#1F7A3D", "logo": "alpro-logo.svg", "amblem": "alpro-amblem.svg", "zemin": "alpro-zemin.svg"},
+  {"id": "baca-organik", "ad": "Baca Organik", "veren": "Baca Organik", "renk": "#8A5A2B", "logo": "baca-organik-logo.svg", "amblem": "baca-organik-amblem.svg", "zemin": "baca-organik-zemin.svg"},
+  {"id": "bigjoy-sports", "ad": "Bigjoy Sports", "veren": "Bigjoy Sports", "renk": "#F26A1B", "logo": "bigjoy-sports-logo.svg", "amblem": "bigjoy-sports-amblem.svg", "zemin": "bigjoy-sports-zemin.svg"},
+  {"id": "corny", "ad": "Corny", "veren": "Corny", "renk": "#E30613", "logo": "corny-logo.svg", "amblem": "corny-amblem.svg", "zemin": "corny-zemin.svg"},
+  {"id": "decathlon", "ad": "Decathlon", "veren": "Decathlon", "renk": "#0082C3", "logo": "decathlon-logo.svg", "amblem": "decathlon-amblem.svg", "zemin": "decathlon-zemin.svg"},
+  {"id": "dr-schar", "ad": "Dr. Schär", "veren": "Dr. Schär", "renk": "#D7001E", "logo": "dr-schar-logo.svg", "amblem": "dr-schar-amblem.svg", "zemin": "dr-schar-zemin.svg"},
+  {"id": "erikli", "ad": "Erikli", "veren": "Erikli", "renk": "#0072BC", "logo": "erikli-logo.svg", "amblem": "erikli-amblem.svg", "zemin": "erikli-zemin.svg"},
+  {"id": "eti-lifalif", "ad": "Eti Lifalif", "veren": "Eti Lifalif", "renk": "#C4161C", "logo": "eti-lifalif-logo.svg", "amblem": "eti-lifalif-amblem.svg", "zemin": "eti-lifalif-zemin.svg"},
+  {"id": "hardline-nutrition", "ad": "Hardline Nutrition", "veren": "Hardline Nutrition", "renk": "#1B1B1B", "logo": "hardline-nutrition-logo.svg", "amblem": "hardline-nutrition-amblem.svg", "zemin": "hardline-nutrition-zemin.svg"},
+  {"id": "humm-organic", "ad": "Humm Organic", "veren": "Humm Organic", "renk": "#5D9732", "logo": "humm-organic-logo.svg", "amblem": "humm-organic-amblem.svg", "zemin": "humm-organic-zemin.svg"},
+  {"id": "kizilay-maden-suyu", "ad": "Kızılay Maden Suyu", "veren": "Kızılay Maden Suyu", "renk": "#D71920", "logo": "kizilay-maden-suyu-logo.svg", "amblem": "kizilay-maden-suyu-amblem.svg", "zemin": "kizilay-maden-suyu-zemin.svg"},
+  {"id": "liv-hospital", "ad": "Liv Hospital", "veren": "Liv Hospital", "renk": "#00A19A", "logo": "liv-hospital-logo.svg", "amblem": "liv-hospital-amblem.svg", "zemin": "liv-hospital-zemin.svg"},
+  {"id": "macrocenter", "ad": "Macrocenter", "veren": "Macrocenter", "renk": "#0B4D3C", "logo": "macrocenter-logo.svg", "amblem": "macrocenter-amblem.svg", "zemin": "macrocenter-zemin.svg"},
+  {"id": "medical-park", "ad": "Medical Park", "veren": "Medical Park", "renk": "#D52618", "logo": "medical-park-logo.svg", "amblem": "medical-park-amblem.svg", "zemin": "medical-park-zemin.svg"},
+  {"id": "medicana", "ad": "Medicana", "veren": "Medicana", "renk": "#004B93", "logo": "medicana-logo.svg", "amblem": "medicana-amblem.svg", "zemin": "medicana-zemin.svg"},
+  {"id": "memorial", "ad": "Memorial", "veren": "Memorial", "renk": "#C11B3F", "logo": "memorial-logo.svg", "amblem": "memorial-amblem.svg", "zemin": "memorial-zemin.svg"},
+  {"id": "migros-sanal-market", "ad": "Migros Sanal Market", "veren": "Migros Sanal Market", "renk": "#F28C00", "logo": "migros-sanal-market-logo.svg", "amblem": "migros-sanal-market-amblem.svg", "zemin": "migros-sanal-market-zemin.svg"},
+  {"id": "pinar", "ad": "Pınar", "veren": "Pınar", "renk": "#00539F", "logo": "pinar-logo.svg", "amblem": "pinar-amblem.svg", "zemin": "pinar-zemin.svg"},
+  {"id": "saf-nutrition", "ad": "Saf Nutrition", "veren": "Saf Nutrition", "renk": "#2F4F3F", "logo": "saf-nutrition-logo.svg", "amblem": "saf-nutrition-amblem.svg", "zemin": "saf-nutrition-zemin.svg"},
+  {"id": "sutas", "ad": "Sütaş", "veren": "Sütaş", "renk": "#00843D", "logo": "sutas-logo.svg", "amblem": "sutas-amblem.svg", "zemin": "sutas-zemin.svg"},
+  {"id": "talia-snacks", "ad": "Talia Snacks", "veren": "", "renk": "#E85D1F", "logo": "talia-snacks-logo.svg", "amblem": "talia-snacks-amblem.svg", "zemin": "talia-snacks-zemin.svg"},
+  {"id": "veggy", "ad": "Veggy", "veren": "", "renk": "#00964F", "logo": "veggy-logo.svg", "amblem": "veggy-amblem.svg", "zemin": "veggy-zemin.svg"}
+ ],
+ kreatifler: [
+  ["al-p4-pinar", "AL-P4 · Pınar", "Pınar"],
+  ["al-p3-sutas", "AL-P3 · Sütaş", "Sütaş"],
+  ["ds-b1-end-macrocenter", "DS-B1-END · Macrocenter", "Macrocenter"],
+  ["mg-rota-n1-veggy", "MG-ROTA-N1 · Veggy", "Veggy"],
+  ["mg-konu-n1-sutas", "MG-KONU-N1 · Sütaş", "Sütaş"],
+  ["sg-n1-dr-sch-r", "SG-N1 · Dr. Schär", "Dr. Schär"],
+  ["ob-d1-end-eti-lifalif", "OB-D1-END · Eti Lifalif", "Eti Lifalif"],
+  ["ob-d1-decathlon", "OB-D1 · Decathlon", "Decathlon"],
+  ["zd-b1-side-pinar", "ZD-B1-SIDE · Pınar", "Pınar"],
+  ["kk-d1-side-talia-snacks", "KK-D1-SIDE · Talia Snacks", "Talia Snacks"],
+  ["bu-b1-end-bigjoy-sports", "BU-B1-END · Bigjoy Sports", "Bigjoy Sports"],
+  ["bu-b1-veggy", "BU-B1 · Veggy", "Veggy"],
+  ["db-b1-end-erikli", "DB-B1-END · Erikli", "Erikli"],
+  ["db-b1-hardline-nutrition", "DB-B1 · Hardline Nutrition", "Hardline Nutrition"],
+  ["sh-b1-pinar", "SH-B1 · Pınar", "Pınar"],
+  ["sg-b1-end-saf-nutrition", "SG-B1-END · Saf Nutrition", "Saf Nutrition"],
+  ["sg-b1-dr-sch-r", "SG-B1 · Dr. Schär", "Dr. Schär"],
+  ["ar-n1-pinar", "AR-N1 · Pınar", "Pınar"],
+  ["mo-b1-end-bigjoy-sports", "MO-B1-END · Bigjoy Sports", "Bigjoy Sports"],
+  ["mo-n1-decathlon", "MO-N1 · Decathlon", "Decathlon"]
+ ],
+ kampanyalar: {"Eti Lifalif": "Eti Lifalif", "Corny": "Corny", "Humm Organic": "Humm Organic", "Dr. Schär": "Dr. Schär", "Alpro": "Alpro", "Saf Nutrition": "Saf Nutrition", "Baca Organik": "Baca Organik", "Pınar": "Pınar", "Sütaş": "Sütaş", "Hardline Nutrition": "Hardline Nutrition"}
+};
