@@ -225,6 +225,23 @@
   }, true);
 
   /* ---------- 5) kreatif formu ---------- */
+  /* kayıtlı kreatif (?id=): reklam alanı listedeki satırın koduyla ("TD-PHOTO · 600×400"), tür ve kalıp kartı o alanla seçili gelir.
+     Olay göndermeden yazılır: form "kaydedilmedi" olmaz. Alanın kalıbına uyan kart yoksa (ör. market panosu) "Alana göre" seçili kalır. */
+  kur('[data-rk-kreatif]', function(F){
+    var D = window.KB_KAYITLAR, R = D && KID && D.r && Object.prototype.hasOwnProperty.call(D.r, KID) ? D.r[KID] : null, A = ayar(F, ['alan']), B = ayar(F, ['bicim']), G = ayar(F, ['grup']);
+    if (!R || !A || !B || !B.kbYaz || !F.kbReklam || !A.querySelector('[data-bicim]')) return;
+    var L = $$('.kb-secim-liste button[data-deger]', A), o = L.filter(function(b){ var v = b.getAttribute('data-deger'); return v && (R.t || []).some(function(x){ return tz(String(x).split(' · ')[0]) === v; }); })[0];
+    if (o) {
+      L.forEach(function(x){ x.classList.toggle('is-sec', x === o); x.setAttribute('aria-selected', x === o ? 'true' : 'false'); });
+      A.setAttribute('data-deger', o.getAttribute('data-deger')); A.classList.add('is-dolu'); var d = A.querySelector('.ks-deger'); if (d) d.textContent = o.getAttribute('data-ad') || tz(o.textContent);
+    } else o = L.filter(function(b){ return b.getAttribute('data-deger') && b.getAttribute('data-deger') === A.getAttribute('data-deger'); })[0];
+    if (!o) return;
+    var ab = o.getAttribute('data-bicim') || '', og = (o.getAttribute('data-grup') || '').split(' ')[0], v = B.getAttribute('data-deger') || '';
+    var U = $$('button[data-deger]', B).filter(function(b){ return b.getAttribute('data-deger') && (b.getAttribute('data-deger') === ab || b.getAttribute('data-alan-bicim') === ab); }), k = U.filter(function(b){ return b.getAttribute('data-deger') === v; })[0] || U[0];
+    var kg = k ? (k.getAttribute('data-grup') || '').split(' ') : [], g = k && kg.indexOf(og) < 0 ? kg[0] : og;
+    if (G && G.kbYaz && g) G.kbYaz(g, true); B.setAttribute('data-deger', k ? k.getAttribute('data-deger') : ''); if (B.kbSuz) B.kbSuz(); else B.kbYaz(B.getAttribute('data-deger'), true);
+    var kirli = F.hasAttribute('data-kirli'); F.kbReklam.hesapla(null); if (!kirli) F.removeAttribute('data-kirli');
+  });
   /* tür kartları tek satırda kayar: ok düğmeleri, dokunmatik kaydırma; seçili kart görünür alana gelir */
   kur('.rk-kalip[data-rk-kalip]', function(R){
     var K = R.querySelector('.rk-kaliplar'), E = R.querySelector('.flabel'); if (!K || !E) return;
