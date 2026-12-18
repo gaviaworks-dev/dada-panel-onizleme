@@ -1,4 +1,4 @@
-/* Haftalık Takvim (sayfaya özel): hafta ya da gün geçişi ızgarayı, sayaçları, başlığı ve alttaki randevu listesini yeniler; açık saate dokununca
+/* Takvim (sayfaya özel): hafta ya da gün geçişi ızgarayı, sayaçları, başlığı ve alttaki randevu listesini yeniler; açık saate dokununca
    randevu penceresi tarih, saat ve görüşme şekliyle dolu açılır. Veri sayfadaki [data-hf-veri] bloğundadır. */
 (function(){
   'use strict';

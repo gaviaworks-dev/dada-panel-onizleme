@@ -394,7 +394,7 @@
    "sayfalar": [
     {
      "id": "hafta",
-     "baslik": "Haftalık Takvim",
+     "baslik": "Takvim",
      "ikon": "fa-calendar-week",
      "dosya": "takvim/index.html",
      "hazir": true,

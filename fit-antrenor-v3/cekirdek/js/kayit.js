@@ -164,7 +164,7 @@ window.PANEL = {
    ]
   },
   "takvim.hafta": {
-   "baslik": "Haftalık Takvim",
+   "baslik": "Takvim",
    "ikon": "fa-calendar-week",
    "modul_ad": "Takvim ve Seanslar",
    "hazir": true,
