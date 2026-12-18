@@ -56,11 +56,25 @@
     return null;
   }
   /* kalem değeri (canlı kalemDeger): besin temel miktar başına, tarif/reçete porsiyon başına; serbest kalemin kendisi */
-  function hesapla(tur, c, miktar){
+  function birimler(tur, c){
+    if (tur === 'tarif' || tur === 'recete') return ['porsiyon'];
+    if (tur === 'besin' && c) return c.porsiyon && c.gram ? [c.porsiyon, 'g'] : [c.porsiyon || 'g'];
+    return ['g', 'ml', 'adet', 'porsiyon', 'dilim', 'yemek kaşığı', 'tatlı kaşığı', 'çay kaşığı', 'su bardağı', 'kâse', 'avuç'];
+  }
+  /* eski kayıt: miktar ve ölçü tek yazıda olabilir ("2 dilim"), ölçüde gram açıklaması durabilir ("adet (100 g)") */
+  function birimCoz(k){
+    var o = String(k.olcu || '').trim(), m = String(k.miktar || '').trim(), r;
+    if (!m && (r = o.match(/^(\d+(?:[.,/]\d+)?)\s*(.+)$/))) { m = r[1]; o = r[2]; }
+    else if (m && (r = o.match(/^1\s+(\D.*)$/))) o = r[1];
+    k.miktar = m; if (!k.birim) k.birim = o.replace(/\s*\([\d.,]+ g\)$/, '') || (k.ad ? 'porsiyon' : ''); if (!k.olcu || r) k.olcu = o;
+    return k;
+  }
+  function hesapla(tur, c, miktar, birim){
     var m = sayi(miktar); if (!c) return null;
     if (tur === 'besin') {
       var f, olcu;
-      if (c.porsiyon && c.gram) { f = m * c.gram / 100; olcu = c.porsiyon + ' (' + bicim(m * c.gram) + ' g)'; }
+      if (birim === 'g' && c.porsiyon && c.gram) { f = m / 100; olcu = 'g'; }
+      else if (c.porsiyon && c.gram) { f = m * c.gram / 100; olcu = c.porsiyon + ' (' + bicim(m * c.gram) + ' g)'; }
       else if (c.porsiyon) { f = m; olcu = c.porsiyon; }
       else { f = m / 100; olcu = 'g'; }
       return { olcu: olcu, kcal: c.kcal * f, protein: c.p * f, karb: c.k * f, yag: c.y * f, lif: c.lif * f };
@@ -82,9 +96,9 @@
 
   /* ---------- plan alanları ---------- */
   function alan(ids){ for (var i = 0; i < ids.length; i++) { var el = document.querySelector('[data-alan-id="' + ids[i] + '"]'); if (el) return el; } return null; }
-  var hedefEl = alan(['hedef-kalori-kcal-gun', 'hedef-kcal']);
-  var makroEl = { p: alan(['protein', 'makro-p']), k: alan(['karb', 'makro-k']), y: alan(['yag', 'makro-y']) };
-  var adEl = alan(['plan-adi', 'program-adi']);
+  var hedefEl = alan(['hedef-kalori-kcal-gun', 'hedef-kcal', 'ozel_hedef-kcal']);
+  var makroEl = { p: alan(['protein', 'makro-p', 'ozel_makro-p']), k: alan(['karb', 'makro-k', 'ozel_makro-k']), y: alan(['yag', 'makro-y', 'ozel_makro-y']) };
+  var adEl = alan(['plan-adi', 'program-adi']) || document.querySelector('[data-form] [data-kayit-adi]');
   if (new URLSearchParams(location.search).get('yeni') === '1') [[hedefEl, 1600], [makroEl.p, 30], [makroEl.k, 40], [makroEl.y, 30]].forEach(function(x){ if (x[0] && !x[0].value) x[0].value = x[1]; }); /* yeni planda varsayılan hedef ve dağılım (canlıdaki gibi) */
   function hedef(){ return sayi(hedefEl && hedefEl.value) || 1600; }
   function makro(){ return { p: sayi(makroEl.p && makroEl.p.value) || 0, k: sayi(makroEl.k && makroEl.k.value) || 0, y: sayi(makroEl.y && makroEl.y.value) || 0 }; }
@@ -97,7 +111,7 @@
   /* ---------- satırlar ---------- */
   function tbody(){ return L.querySelector('tbody[data-satirlar]'); }
   function satirlar(){ return $$('tbody[data-satirlar] tr[data-satir]', L).filter(function(r){ return r.dataset.durum !== 'cop'; }); }
-  var ALANLAR = ['gun', 'ogun', 'saat', 'tur', 'ad', 'miktar', 'olcu', 'kcal', 'protein', 'karb', 'yag', 'lif', 'alternatif'];
+  var ALANLAR = ['gun', 'ogun', 'saat', 'tur', 'ad', 'miktar', 'birim', 'olcu', 'kcal', 'protein', 'karb', 'yag', 'lif', 'alternatif', 'not'];
   function kalem(tr){ var k = {}; ALANLAR.forEach(function(a){ k[a] = tr.getAttribute('data-deger-' + a) || ''; }); return k; }
   function deger(k){ return { kcal: sayi(k.kcal), protein: sayi(k.protein), karb: sayi(k.karb), yag: sayi(k.yag), lif: sayi(k.lif) }; }
   function gorunen(a, v){
@@ -201,6 +215,12 @@
   function sablonOgunleri(){
     var t = document.getElementById('sfKalem'); if (!t) return;
     var n = gunSayisi();
+    if (n > 14) $$('[data-suz="suz"], [data-plan-kapsam]').concat(pano ? $$('[data-plan-hedef-gun]', pano) : [], $$('[data-alan="gun"]', t.content)).forEach(function(S){
+      var l = S.querySelector('.kb-secim-liste'), var_ = l ? l.querySelectorAll('button[data-deger]') : [], son = 0; $$('button[data-deger]', l).forEach(function(b){ son = Math.max(son, sayi(b.getAttribute('data-deger'))); });
+      if (!var_.length || son >= n) return;
+      for (var g = son + 1; g <= n; g++) { var y = document.createElement('button'); y.type = 'button'; y.setAttribute('data-deger', g); y.setAttribute('data-ad', gunAd(g)); y.textContent = gunAd(g); l.appendChild(y); }
+      if (S.hasAttribute('data-kuruldu')) { var yn = S.cloneNode(true); yn.removeAttribute('data-kuruldu'); S.replaceWith(yn); if (window.kbSecimKur) window.kbSecimKur(yn.parentNode); }
+    });
     $$('[data-alan="ogun"] .kb-secim-liste button[data-deger]', t.content).forEach(function(b){ var o = ogun(b.getAttribute('data-deger')); b.hidden = !o.acik; b.setAttribute('data-ad', o.ad); b.textContent = o.ad + ' · ' + o.saat.replace(':', '.'); b.setAttribute('data-ad', o.ad); });
     $$('[data-alan="gun"] .kb-secim-liste button[data-deger]', t.content).forEach(function(b){ b.hidden = sayi(b.getAttribute('data-deger')) > n; });
     $$('[data-suz="suz"] .kb-secim-liste button[data-deger], [data-plan-kapsam] .kb-secim-liste button[data-deger], [data-plan-hedef-gun] .kb-secim-liste button[data-deger]').forEach(function(b){ var v = b.getAttribute('data-deger'); if (v && v !== 'plan') b.hidden = sayi(v) > n; });
@@ -299,9 +319,9 @@
     window.kbAc('pkTemizle', 'cekmece');
   }
   function temizle(k){
-    var g = kapDeger(k, 'gun'); if (!g) { bildir('Gün seç', null, 'uyari'); return; }
+    var g = typeof k === 'string' ? k : kapDeger(k, 'gun'); if (!g) { bildir('Gün seç', null, 'uyari'); return; }
     var l = satirlar().filter(function(r){ return r.getAttribute('data-deger-gun') === g; });
-    window.kbKapat();
+    if (typeof k !== 'string') window.kbKapat();
     if (!l.length) { bildir(gunAd(g) + ' zaten boş', null, 'uyari'); return; }
     window.kbOnay({ tehlike: true, ikon: 'fa-eraser', baslik: gunAd(g) + ' temizlensin mi?', metin: 'Bu günün ' + l.length + ' kalemi kaldırılır. Bildirimdeki “Geri al” ile geri alınabilir.', evet: 'Temizle', evetIs: function(){
       var silinen = l.map(function(r){ var x = [r, r.nextSibling]; return x; }); l.forEach(function(r){ r.remove(); });
@@ -393,7 +413,7 @@
       var l = g.filter(function(r){ return r.getAttribute('data-deger-ogun') === o.id; }).map(kalem), tt = l.reduce(function(a, x){ return a + sayi(x.kcal); }, 0);
       var saat = (l[0] && l[0].saat) || o.saat;
       return '<div class="form-sec"><div class="form-sec-tt">' + ik(o.ikon) + esc(saat.replace(':', '.') + ' · ' + o.ad) + '<span class="fs-ek">' + bicim(tt) + ' kcal</span></div>'
-        + (l.length ? '<table class="ptable"><tbody>' + l.map(function(x){ return '<tr><td>' + esc(x.ad) + (x.alternatif ? '<div class="rcp-by">veya ' + esc(x.alternatif) + '</div>' : '') + '</td><td><span class="kb-kisa">' + esc([x.miktar, x.olcu].filter(Boolean).join(' ')) + '</span></td><td><span class="kb-kisa">' + esc(x.kcal || '—') + ' kcal</span></td></tr>'; }).join('') + '</tbody></table>' : '<p class="fhint">Bu öğün için kalem yok.</p>') + '</div>';
+        + (l.length ? '<table class="ptable"><tbody>' + l.map(function(x){ return '<tr><td>' + esc(x.ad) + (x.alternatif ? '<div class="rcp-by">veya ' + esc(x.alternatif) + '</div>' : '') + (x.not ? '<div class="rcp-by">' + esc(x.not) + '</div>' : '') + '</td><td><span class="kb-kisa">' + esc([x.miktar, x.olcu].filter(Boolean).join(' ')) + '</span></td><td><span class="kb-kisa">' + esc(x.kcal || '—') + ' kcal</span></td></tr>'; }).join('') + '</tbody></table>' : '<p class="fhint">Bu öğün için kalem yok.</p>') + '</div>';
     }).join('');
     h += '<dl class="kb-ozet-dl"><dt>Gün toplamı</dt><dd>' + bicim(t.kcal) + ' / ' + bicim(hedef()) + ' kcal</dd><dt>Makro</dt><dd>P ' + bicim(t.protein) + ' g · K ' + bicim(t.karb) + ' g · Y ' + bicim(t.yag) + ' g</dd></dl>';
     return h;
@@ -561,10 +581,11 @@
     var ad = panoAlan('serbest', 'kalem-adi-zorunlu'), kc = panoAlan('serbest', 'enerji-kcal-zorunlu');
     $$('.frow.has-error', pano).forEach(function(r){ r.classList.remove('has-error'); });
     if (!ad || !ad.value.trim() || !kc || kc.value.trim() === '') { [ad, kc].forEach(function(x){ if (x && !x.value.trim()) x.closest('.frow').classList.add('has-error'); }); bildir('Kalem adı ve enerji zorunlu', null, 'uyari'); return; }
-    var y = eklenecekYer(), olcu = (panoAlan('serbest', 'olcu') || {}).value || '';
-    var k = { gun: y.gun, ogun: y.ogun, saat: ogun(y.ogun).saat, tur: 'serbest', ad: ad.value.trim(), miktar: '1', olcu: olcu || 'porsiyon', kcal: bicim(sayi(kc.value)), protein: bicim(sayi((panoAlan('serbest', 'protein-g') || {}).value), 1), karb: bicim(sayi((panoAlan('serbest', 'karbonhidrat-g') || {}).value), 1), yag: bicim(sayi((panoAlan('serbest', 'yag-g') || {}).value), 1), lif: '0', alternatif: '' };
+    var y = eklenecekYer(), olcu = (panoAlan('serbest', 'olcu') || {}).value || '', mk = panoAlan('serbest', 'miktar'), br = document.querySelector('[data-plan-serbest-birim]');
+    var bc = birimCoz({ ad: 'x', miktar: mk ? mk.value.trim() || '1' : olcu ? '' : '1', olcu: br ? br.dataset.deger || 'porsiyon' : olcu });
+    var k = { gun: y.gun, ogun: y.ogun, saat: ogun(y.ogun).saat, tur: 'serbest', ad: ad.value.trim(), miktar: bc.miktar || '1', birim: bc.birim, olcu: bc.olcu || 'porsiyon', kcal: bicim(sayi(kc.value)), protein: bicim(sayi((panoAlan('serbest', 'protein-g') || {}).value), 1), karb: bicim(sayi((panoAlan('serbest', 'karbonhidrat-g') || {}).value), 1), yag: bicim(sayi((panoAlan('serbest', 'yag-g') || {}).value), 1), lif: '0', alternatif: '' };
     var tr = satirEkle(k);
-    [ad, kc, panoAlan('serbest', 'olcu'), panoAlan('serbest', 'protein-g'), panoAlan('serbest', 'karbonhidrat-g'), panoAlan('serbest', 'yag-g')].forEach(function(x){ if (x) x.value = ''; });
+    [ad, kc, mk, panoAlan('serbest', 'olcu'), panoAlan('serbest', 'protein-g'), panoAlan('serbest', 'karbonhidrat-g'), panoAlan('serbest', 'yag-g')].forEach(function(x){ if (x) x.value = ''; });
     ekleBildir(k, tr);
   }
   if (pano) {
@@ -620,7 +641,7 @@
       else if (c === 'recete-sil') { var i = +q.getAttribute('data-i'), l = receteler(), r = l[i]; window.kbOnay({ tehlike: true, baslik: 'Reçete silinsin mi?', metin: '“' + r.ad + '” Reçetelerimden kaldırılır; plandaki kalemler kalır.', evet: 'Sil', evetIs: function(){ l.splice(i, 1); sakla(RKEY, l); tarifListeCiz(); datalist(); bildir('Reçete silindi', function(){ var m = receteler(); m.splice(i, 0, r); sakla(RKEY, m); tarifListeCiz(); }); } }); }
       else if (c === 'tarif-kaydet') tarifKaydet(true); else if (c === 'tarif-yalniz') tarifKaydet(false); else if (c === 'serbest-ekle') serbestEkle();
       else if (c === 'kategori-tum') { var ks = document.querySelector('[data-plan-besin-kategori]'), kc = document.querySelector('[data-plan-besin-kcal]'); [ks, kc].forEach(function(s){ if (!s) return; var o = s.querySelector('button[data-deger="tumu"]'); if (o) o.click(); }); var ar = document.querySelector('[data-plan-besin-ara]'); if (ar) ar.value = ''; besinListeCiz(); }
-      else if (c === 'serbest-gec') { var sk = document.querySelector('.sa-form-tab[data-panel$="-2"]'); if (sk) sk.click(); }
+      else if (c === 'serbest-gec') { var sk = (pano || document).querySelector('.sa-form-tab[data-panel$="-2"]'); if (sk) sk.click(); }
       return;
     }
     var hz = t.closest('[data-pk-hizli]'); if (hz && k) { kopyaHizli(k, hz.getAttribute('data-pk-hizli')); return; }
@@ -647,5 +668,9 @@
   window.addEventListener('beforeprint', function(){ ozetCiz(); });
 
   sablonOgunleri(); ozetCiz();
-  window.kbPlanKurucu = { satirlar: satirlar, gunSayisi: gunSayisi, alisveris: alisveris, katalog: { besin: BESIN, tarif: TARIF } };
+  function gunYaz(n){ L.setAttribute('data-gun-sayisi', n); sablonOgunleri(); ozetCiz(); }
+  window.kbPlanKurucu = { L: L, satirlar: satirlar, gunSayisi: gunSayisi, gunYaz: gunYaz, alisveris: alisveris, katalog: { besin: BESIN, tarif: TARIF, recete: receteler }, pano: pano,
+    kalem: kalem, satirYaz: satirYaz, satirEkle: satirEkle, yenile: yenile, ozetCiz: ozetCiz, ogunler: OGUN, acikOgunler: acikOgunler, ogun: ogun, gunKalemleri: gunKalemleri, topla: topla, hedef: hedef, gunAd: gunAd,
+    birimler: birimler, birimCoz: birimCoz, hesapla: hesapla, katalogBul: katalogBul, sayi: sayi, bicim: bicim, kopyaAc: kopyaAc, temizle: temizle, tumGunlere: tumGunlere };
+  document.dispatchEvent(new CustomEvent('kb-plan-hazir'));
 })();

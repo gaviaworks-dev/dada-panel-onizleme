@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../cekirdek/css/revize.css?v=9e3b06c4">
 <link rel="stylesheet" href="../cekirdek/css/v3.css?v=f5be6944">
 <link rel="stylesheet" href="../cekirdek/css/panel-ek.css?v=36039c11">
+<link rel="stylesheet" href="program.css?v=9e89041d">
 <!--P:bas--><script src="../cekirdek/js/kayit.js?v=f8b637a3"></script><script src="../cekirdek/js/erken.js?v=1a8b483e"></script><!--/P:bas-->
 </head>
 <body data-sayfa="program.sablonlar">
@@ -25,10 +26,10 @@
 
 <main class="pnl-main" id="icerik">
 <div class="pnl-page-head"><div><h1>Plan Şablonlarım</h1><div class="ph-sub kb-tek">Danışanına atadığında kişiye özel kopyası oluşur.</div></div><div class="ph-actions"><a class="btn btn-ghost btn-sm" href="besinler.html"><i class="fa-solid fa-carrot" aria-hidden="true"></i>Besin Kütüphanesi</a><button type="button" class="btn btn-ghost btn-sm" data-liste-aktar="#psListe" data-aktar-dosya="plan-sablonlari" title="Süzülen kayıtları tablo dosyası olarak indirir"><i class="fa-solid fa-file-export" aria-hidden="true"></i>Dışa Aktar</button><a class="btn btn-acc btn-sm" href="sablon.html?yeni=1"><i class="fa-solid fa-plus" aria-hidden="true"></i>Yeni Şablon</a></div></div>
-<div class="kpi-grid"><div class="kpi-card"><div class="kpi-ico"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div><div><div class="kpi-num">6</div><div class="kpi-lbl">Şablon</div></div></div><a class="kpi-card" href="atamalar.html"><div class="kpi-ico"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></div><div><div class="kpi-num">4</div><div class="kpi-lbl">Süren plan</div><div class="kpi-delta sade">Toplam 8 atama</div></div></a><div class="kpi-card"><div class="kpi-ico"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div><div><div class="kpi-num">%88</div><div class="kpi-lbl">Ortalama uyum</div></div></div></div>
-<section class="pnl-card" id="psListe" data-liste data-liste-ad="şablon" data-sayfa-boy="10" data-v3-liste="sade" aria-labelledby="psListeBas">
+<div class="kpi-grid"><div class="kpi-card"><div class="kpi-ico"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div><div><div class="kpi-num" data-pl-sayi>6</div><div class="kpi-lbl">Şablon</div></div></div><a class="kpi-card" href="atamalar.html"><div class="kpi-ico"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></div><div><div class="kpi-num">4</div><div class="kpi-lbl">Süren plan</div><div class="kpi-delta sade">Toplam 8 atama</div></div></a><div class="kpi-card"><div class="kpi-ico"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div><div><div class="kpi-num">%88</div><div class="kpi-lbl">Ortalama uyum</div></div></div></div>
+<section class="pnl-card" id="psListe" data-liste data-kapak-liste data-liste-ad="şablon" data-sayfa-boy="10" data-v3-liste="sade" aria-labelledby="psListeBas">
 <h2 class="sr-only" id="psListeBas">Plan şablonları</h2>
-<div class="kb-liste-ust"><div class="chips" role="tablist" aria-label="Duruma göre"><button type="button" class="chip is-on" role="tab" aria-selected="true" data-sekme="hepsi">Tümü<span class="ch-cnt">0</span></button><button type="button" class="chip" role="tab" aria-selected="false" data-sekme="yayinda">Yayında<span class="ch-cnt">0</span></button><button type="button" class="chip" role="tab" aria-selected="false" data-sekme="taslak">Taslak<span class="ch-cnt">0</span></button></div></div>
+<div class="kb-liste-ust"><div class="chips" role="tablist" aria-label="Duruma göre"><button type="button" class="chip is-on" role="tab" aria-selected="true" data-sekme="hepsi">Tümü<span class="ch-cnt">0</span></button><button type="button" class="chip" role="tab" aria-selected="false" data-sekme="yayinda">Yayında<span class="ch-cnt">0</span></button><button type="button" class="chip" role="tab" aria-selected="false" data-sekme="onay">Onayda<span class="ch-cnt">0</span></button><button type="button" class="chip" role="tab" aria-selected="false" data-sekme="ozel">Danışana özel<span class="ch-cnt">0</span></button><button type="button" class="chip" role="tab" aria-selected="false" data-sekme="taslak">Taslak<span class="ch-cnt">0</span></button></div></div>
 <div class="filter-bar"><div class="fb-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><label class="sr-only" for="psListeAra">Listede ara</label><input id="psListeAra" type="search" data-liste-ara placeholder="Plan ara" autocomplete="off"></div><div class="kb-secim" data-suz="sure" data-bos="Tümü"><button type="button" class="kb-secim-btn" data-acilir="sz92" aria-expanded="false" aria-haspopup="listbox"><span class="ks-etk">Süre:</span><span class="ks-deger">Tümü</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="pnl-menu kb-secim-menu" id="sz92"><div class="kb-secim-liste" role="listbox"><button type="button" data-deger="" data-ad="Tümü">Tümü</button><button type="button" data-deger="7-gun" data-ad="7 gün">7 gün</button><button type="button" data-deger="14-gun" data-ad="14 gün">14 gün</button></div></div></div><button type="button" class="kb-suz-temizle" data-suz-temizle hidden>Süzgeçleri temizle</button></div>
 
 <div class="ptable-wrap"><table class="ptable"><thead><tr><th class="kb-ana">Plan</th><th>Hedef kalori</th><th>Atama</th><th>Durum</th><th class="kb-gizle-t">Son güncelleme</th><th><span class="sr-only">İşlemler</span></th></tr></thead>
@@ -48,6 +49,7 @@
 </main>
 </div>
 <template id="ceMenu" data-baslik="Örnek menü olarak paylaş" data-alt="Onaydan sonra profilinin İçerikler sekmesinde görünür."><div class="form-grid"><div class="frow"><label for="ceMenuOzet">Vitrin özeti <span class="zorunlu">*</span></label><textarea class="ftext" id="ceMenuOzet" rows="4" maxlength="300" data-duz data-sayac="300|300" data-zorunlu data-zorunlu-metin="Vitrin özeti zorunlu."></textarea><div class="char-meter"><span></span><b>0 / 300</b></div><div class="ferr"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span>Vitrin özeti zorunlu.</span></div></div></div><div class="kb-kap-alt-cubuk"><button type="button" class="btn btn-ghost btn-sm" data-kapat>Vazgeç</button><button type="button" class="btn btn-acc btn-sm" data-ce-gonder data-bildir="Örnek menü onaya gönderildi"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Onaya Gönder</button></div></template>
+<script src="program-liste.js?v=5711e6e5"></script>
 <script src="../cekirdek/js/kabuk.js?v=bb00d666"></script>
 <script src="../cekirdek/js/bilesen.js?v=e7e18aaa"></script>
 <script src="../cekirdek/js/tarih-sec.js?v=38d72125"></script>
@@ -56,8 +58,9 @@
 <script src="../cekirdek/js/kirp.js?v=a60f2851"></script>
 <script src="../cekirdek/js/satir.js?v=7374c0f6"></script>
 <script src="../cekirdek/js/medya.js?v=0b4399bc"></script>
-<script src="../cekirdek/js/dis.js?v=591593f5"></script>
+<script src="../cekirdek/js/dis.js?v=ba055b74"></script>
 <script src="../cekirdek/js/v3.js?v=02145e20"></script>
 <script src="../genel-bakis/canli-eylem.js?v=50c989c8"></script>
+<script src="kapak.js?v=badffbc2"></script>
 </body>
 </html>
