@@ -1,7 +1,9 @@
 /* Üye: rol ve hesap durumu onayı (madde 64). Üye detayında ve Üyeler listesindeki toplu işlemlerde aynı kural.
    Detay    "Rol", "Panel erişimi" ya da "Hesap durumu" açılıştakinden farklıysa kayıt durur. [data-uye-gerekce] boşsa alan hata verir;
             doluysa onay penceresi açılır (üye adı, eski → yeni, gerekçe). Onaylanmadan kayıt sürmez; Vazgeç seçimi geri almaz.
-            Kaydet düğmesi: [data-kaydet] ya da [data-uye-kaydet].
+            Kaydet düğmesi: [data-kaydet] ya da [data-uye-kaydet]. "Kaydet ve Çık" onaydan sonra kaydeder ve çıkar.
+   Panel kullanıcısı (cekirdek/kullanicilar/uye.html): etiketi farklı alan data-uye-alan="Hesap durumu" ile bildirilir. Yalnız o alanı uygulayan
+            düğme <button data-uye-uygula="rol|durum" data-uye-not="sonucu" data-bildir-sonra="…">; data-kod varsa onaydan sonra e-posta kodu sorulur.
    Kısayol  <button data-uye-durum="askida"> ("Askıya Al", "Engelle"): penceredeki [data-uye-gerekce] okunur; pencere yoksa gerekçe onayda yazılır.
    Liste    .kb-toplu içindeki [data-toplu-durum] ve rol / grup penceresi: gerekçe onay penceresinde yazılır. */
 (function(){
@@ -26,7 +28,10 @@
   /* ---------- onay penceresi ---------- */
   var asil = window.kbOnay;
   function temizle(){ if (EK) { EK.remove(); EK = null; } }
-  window.kbOnay = function(o){ temizle(); return asil(o); }; /* başka bir onay açılınca bizim satırlar kalkar */
+  var CIKIS = null;
+  window.kbOnay = function(o){ temizle(); /* başka bir onay açılınca bizim satırlar kalkar */
+    if (o && o.ikinci && /ve Çık$/.test(o.evet || '')) { var is = o.evetIs, y = {}; for (var k in o) y[k] = o[k]; y.evetIs = function(){ CIKIS = is; try { is(); } finally { CIKIS = null; } }; o = y; } /* kaydı biz durdurursak çıkış onaydan sonra sürer */
+    return asil(o); };
   function satir(ad, eski, yeni, metin){
     var d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = ad;
     if (metin != null) { d.className = 'uo-metin'; v.textContent = metin; }
@@ -39,7 +44,7 @@
     var k = document.querySelector('.sa-modal'), l = document.createElement('dl'), yaz = o.gerekce == null; EK = document.createElement('div'); EK.className = 'uo-ek'; l.className = 'uo-liste';
     o.satirlar.slice(0, SINIR).forEach(function(s){ l.appendChild(satir(s.ad, s.eski, s.yeni)); });
     if (o.satirlar.length > SINIR) l.appendChild(satir('Diğerleri', '', (o.satirlar.length - SINIR) + ' üye daha'));
-    if (!yaz) l.appendChild(satir('Gerekçe', '', '', o.gerekce));
+    if (!yaz) l.appendChild(satir('Gerekçe', '', '', o.gerekce)); if (o.not) l.appendChild(satir('Sonuç', '', '', o.not));
     EK.appendChild(l);
     if (yaz) {
       var f = document.createElement('div'); f.className = 'frow';
@@ -51,25 +56,27 @@
 
   /* ---------- üye detayı ---------- */
   function etiket(el){ var r = el.closest('.frow, .sc-field'), l = r && r.querySelector('label:not(.kb-secenek), .flabel'); return l ? kucuk(l.textContent) : ''; }
-  var ALAN = $$('.kb-secim, .kb-secenek-grup', M).filter(function(x){ return !x.closest('template, [data-liste], .kb-toplu') && AD[etiket(x)]; }).map(function(x){ return { el: x, ad: AD[etiket(x)], ilk: null }; });
+  function alanAdi(x){ return x.getAttribute('data-uye-alan') || AD[etiket(x)]; }
+  var ALAN = /[?&]yeni=1/.test(location.search) ? [] : $$('.kb-secim, .kb-secenek-grup, [data-bagla][data-uye-alan]', M).filter(function(x){ return !x.closest('template, [data-liste], .kb-toplu') && alanAdi(x); }).map(function(x){ return { el: x, ad: alanAdi(x), ilk: null }; });
   var DURUM = ALAN.filter(function(a){ return a.ad === 'Hesap durumu'; })[0], GER = $$('[data-uye-gerekce]', M).filter(function(x){ return !x.closest('template'); })[0];
   function secenek(a, v){ return $$(a.el.matches('.kb-secim') ? '.kb-secim-liste [data-deger]' : 'input', a.el).filter(function(x){ return (x.getAttribute('data-deger') || x.value || '') === v; })[0]; }
-  function deger(a){ if (a.el.matches('.kb-secim')) return a.el.getAttribute('data-deger') || ''; var i = a.el.querySelector('input:checked'); return i ? i.value : ''; }
-  function yazi(a, v){ var o = secenek(a, v); return o ? tz(o.getAttribute('data-ad') || (o.matches('input') ? o.closest('label').textContent : o.textContent)) : (v ? v : 'Seçilmemiş'); }
+  function deger(a){ if (a.el.hasAttribute('data-bagla')) return (a.el.kbDeger ? a.el.kbDeger() : (a.el.getAttribute('data-deger') || '').split('|')).filter(Boolean).join(', '); if (a.el.matches('.kb-secim')) return a.el.getAttribute('data-deger') || ''; var i = a.el.querySelector('input:checked'); return i ? i.value : ''; }
+  function yazi(a, v){ var o = !a.el.hasAttribute('data-bagla') && secenek(a, v); return o ? tz(o.getAttribute('data-ad') || (o.matches('input') ? o.closest('label').textContent : o.textContent)) : (v ? v : 'Seçilmemiş'); }
   function koy(a, v){ var o = secenek(a, v); if (!o) return; if (o.matches('input')) { o.checked = true; o.dispatchEvent(new Event('change', { bubbles: true })); return; }
     a.el.setAttribute('data-deger', v); a.el.classList.add('is-dolu'); $$('.kb-secim-liste [data-deger]', a.el).forEach(function(x){ x.classList.toggle('is-sec', x === o); }); var l = a.el.querySelector('.ks-deger'); if (l) l.textContent = yazi(a, v); }
   function taban(){ ALAN.forEach(function(a){ a.ilk = deger(a); }); }
   function farklar(){ return ALAN.filter(function(a){ return deger(a) !== a.ilk; }); }
+  function asilFark(f){ return f.some(function(a){ return a.ad !== 'Kapsam'; }); } /* kapsam tek başına değişince onay istenmez */
   /* ?id= kaydında başlık örnek üyenin adında kalmasın */
-  function baslik(){ var id = new URLSearchParams(location.search).get('id'), D = window.KB_KAYITLAR, R = D && D.r && D.r[id], h = document.querySelector('.pnl-page-head h1'), a = document.querySelector('.pnl-page-head .ph-sub'); if (!R || !h || /^üye (kartı|detayı|düzenle)/i.test(tz(h.textContent))) return;
-    var x = adsade(R.a) || tz(R.a), m = (tz(R.a + ' ' + (R.b || '')).match(/\S+@\S+/) || [])[0]; h.textContent = x; if (a) a.textContent = [m, R.k && R.k.Rol, R.k && R.k.Durum].filter(Boolean).join(' · '); }
+  function baslik(){ var id = new URLSearchParams(location.search).get('id'), D = window.KB_KAYITLAR, R = D && D.r && D.r[id], h = document.querySelector('.pnl-page-head h1'), a = document.querySelector('.pnl-page-head .ph-sub'); if (!R || !h || /^(üye|kullanıcı) (kartı|detayı|düzenle)/i.test(tz(h.textContent))) return;
+    var x = adsade(R.a) || tz(R.a), m = (tz(R.a + ' ' + (R.b || '')).match(/\S+@\S+/) || [])[0]; h.textContent = x; if (a) a.textContent = [m, R.k && R.k.Rol, R.k && R.k.Durum].filter(Boolean).join(' · ') || R.b || a.textContent; }
   function uyeAdi(){ /* ?id= ile açılan kayıt, yoksa sayfa başlığı */
     var id = new URLSearchParams(location.search).get('id'), D = window.KB_KAYITLAR, R = D && D.r && D.r[id]; if (R && adsade(R.a)) return adsade(R.a);
-    var h = tz((document.querySelector('.pnl-page-head h1') || {}).textContent); return /^üye (kartı|detayı|düzenle)/i.test(h) ? tz(tz((document.querySelector('.pnl-page-head .ph-sub') || {}).textContent).split(' · ')[0]) : adsade(h);
+    var h = tz((document.querySelector('.pnl-page-head h1') || {}).textContent); return /^(üye|kullanıcı) (kartı|detayı|düzenle)/i.test(h) ? tz(tz((document.querySelector('.pnl-page-head .ph-sub') || {}).textContent).split(' · ')[0]) : adsade(h);
   }
-  function tehlikeli(v){ return /^(engel|aski)/.test(v); }
+  function tehlikeli(v){ return /^(engel|aski|yasak)/.test(v); }
   function gerekceIste(){ var r = GER.closest('.frow, .sc-field'); window.kbEksikGoster([GER], true); r.classList.add('has-error'); GER.setAttribute('aria-invalid', 'true'); window.kbBildir('Rol ya da hesap durumu değişti: gerekçe yazın', null, 'uyari'); }
-  function yildiz(){ if (!GER) return; var l = GER.closest('.frow, .sc-field').querySelector('label'), s = l.querySelector('.zorunlu'), v = farklar().length > 0; if (v && !s) { s = document.createElement('span'); s.className = 'zorunlu'; s.textContent = '*'; l.appendChild(document.createTextNode(' ')); l.appendChild(s); } if (s) s.hidden = !v; GER.setAttribute('aria-required', v); if (!v) { GER.closest('.frow, .sc-field').classList.remove('has-error'); GER.removeAttribute('aria-invalid'); } }
+  function yildiz(){ if (!GER) return; var l = GER.closest('.frow, .sc-field').querySelector('label'), s = l.querySelector('.zorunlu'), v = asilFark(farklar()); if (v && !s) { s = document.createElement('span'); s.className = 'zorunlu'; s.textContent = '*'; l.appendChild(document.createTextNode(' ')); l.appendChild(s); } if (s) s.hidden = !v; GER.setAttribute('aria-required', v); if (!v) { GER.closest('.frow, .sc-field').classList.remove('has-error'); GER.removeAttribute('aria-invalid'); } }
   if (ALAN.length) {
     taban(); var ilkEl = false;
     ['pointerdown', 'keydown'].forEach(function(t){ document.addEventListener(t, function(e){ if (!ilkEl && e.isTrusted) { ilkEl = true; taban(); } }, true); }); /* açılış bitene kadar başlangıç değeri güncel kalır */
@@ -80,13 +87,23 @@
   }
   function kok(b){ if (b.dataset.dogrula) return document.querySelector(b.dataset.dogrula); var c = b.closest('.kb-kaydet'); return c && document.getElementById(c.getAttribute('data-form-icin')); }
   function kaydet(e, b){
-    var f = farklar(); if (!f.length) return;
+    var f = farklar(); if (!f.length) return; if (!asilFark(f)) { setTimeout(function(){ var c = b.closest('.kb-kaydet'); if (!c || !c.classList.contains('is-kirli')) bitti(f); }, 0); return; }
     var K = kok(b); if (K && window.kbEksikler && window.kbEksikler(K, b.dataset.kaydetTur).length) return; /* zorunlu alan uyarısı önce */
     dur(e); var g = GER ? tz(GER.value) : null; if (GER && !g) { gerekceIste(); return; }
-    var d = f.some(function(a){ return a.ad === 'Hesap durumu'; }), r = f.some(function(a){ return a.ad !== 'Hesap durumu'; });
+    var cik = CIKIS, d = f.some(function(a){ return a.ad === 'Hesap durumu'; }), r = f.some(function(a){ return a.ad !== 'Hesap durumu' && a.ad !== 'Kapsam'; });
     sor({ baslik: (r && d ? 'Rol ve hesap durumu' : d ? 'Hesap durumu' : f.length === 1 ? f[0].ad : 'Rol') + ' değişsin mi?', ad: uyeAdi(), gerekce: g, tehlike: d && tehlikeli(deger(DURUM)),
       satirlar: f.map(function(a){ return { ad: a.ad, eski: yazi(a, a.ilk), yeni: yazi(a, deger(a)) }; }),
-      is: function(){ yeniden(b); var c = b.closest('.kb-kaydet'); if (c && c.classList.contains('is-kirli')) return; taban(); if (GER) GER.value = ''; yildiz(); } });
+      is: function(){ kodla(r && $$('[data-uye-uygula="rol"][data-kod]', M)[0], function(){ yeniden(b); var c = b.closest('.kb-kaydet'); if (c && c.classList.contains('is-kirli')) return; bitti(f); if (cik) cik(); }); } });
+  }
+  function bitti(f){ f.forEach(function(a){ a.ilk = deger(a); }); if (GER) { GER.value = ''; GER.dispatchEvent(new Event('input', { bubbles: true })); } yildiz(); }
+  function kodla(b, is){ if (b && window.kbKod) window.kbKod({ baslik: b.getAttribute('data-kod-baslik') || '', evet: 'Doğrula ve Kaydet', evetIs: is }); else is(); }
+  /* tek alanı hemen uygulayan düğme: Rolü Uygula, Durumu Değiştir */
+  function uygula(e, b){
+    dur(e); var t = b.getAttribute('data-uye-uygula') === 'durum', f = farklar().filter(function(a){ return (a.ad === 'Hesap durumu') === t; }), g = GER ? tz(GER.value) : '';
+    if (!f.length) { window.kbBildir(t ? 'Hesap durumu değişmedi; önce yeni durumu seçin' : 'Rol değişmedi; önce yeni rolü seçin', null, 'bilgi'); return; }
+    if (t && GER && !g) { gerekceIste(); return; }
+    sor({ baslik: (t ? 'Hesap durumu' : f[0].ad) + ' değişsin mi?', ad: uyeAdi(), gerekce: g || null, not: b.getAttribute('data-uye-not'), tehlike: t && tehlikeli(deger(DURUM)), satirlar: f.map(function(a){ return { ad: a.ad, eski: yazi(a, a.ilk), yeni: yazi(a, deger(a)) }; }),
+      is: function(){ kodla(b.hasAttribute('data-kod') && b, function(){ bitti(f); window.kbBildir(b.getAttribute('data-bildir-sonra') || 'Değişiklik uygulandı'); }); } });
   }
   function kisayol(e, b){
     var y = b.getAttribute('data-uye-durum'), p = b.closest('.kb-pencere, .kb-cekmece'); if (!DURUM) return;
@@ -129,6 +146,7 @@
     if (b.matches('.kb-toplu [data-toplu-durum]')) topluDurum(e, b);
     else if (ROLP && b.matches('.kb-pencere .kb-kap-alt-cubuk .btn-acc')) topluRol(e, b);
     else if (b.hasAttribute('data-uye-durum')) kisayol(e, b);
+    else if (ALAN.length && b.hasAttribute('data-uye-uygula')) uygula(e, b);
     else if (ALAN.length && b.matches('[data-kaydet], [data-uye-kaydet]')) kaydet(e, b);
   }, true);
 })();
