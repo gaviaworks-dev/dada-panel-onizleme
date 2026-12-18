@@ -37,3 +37,6 @@
 .pd-ex-tx .pd-ex-not{display:block;color:var(--slate)}
 .pd-gun-not{margin:0;padding:12px 0 4px;font-size:14px;color:var(--slate)}
 @media(max-width:640px){.pd-ex.is-notlu .pd-ex-tx{flex:1 1 calc(100% - 70px)}.pd-ex.is-notlu .pd-ex-sets{margin-left:70px}.pd-ex.is-notlu .pd-ex-go{order:4;margin-left:auto}}
+/* hareketin bölümü: Isınma, Yardımcı, Kardiyo, Soğuma (ana harekette yok) */
+em.ap-bolum{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--fit-tint);color:var(--fit-deep);font-size:12px;font-style:normal;font-weight:700;line-height:1.5;letter-spacing:0;white-space:nowrap;vertical-align:1px}
+.fp-badge.ap-bolum{background:var(--fit-tint);color:var(--fit-deep);border-color:transparent}

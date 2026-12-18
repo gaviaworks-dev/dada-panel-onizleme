@@ -88,7 +88,9 @@
   function tam(v, a, u) { var n = Math.round(+v); return v !== null && v !== '' && isFinite(n) && n >= a && n <= u ? n : 0; }
   function ol(v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
   var TARAF = { 'her-bacak': 'her bacak', 'her-kol': 'her kol', 'her-taraf': 'her taraf' };
-  /* kayıt: {slug, ad, set, "hedef-turu", tekrar:{enaz,encok}, sure:{deger,birim}, taraf} */
+  /* paneldeki bölüm adlarıyla aynı; ana hareketlerde etiket yok */
+  var BOLUM = { isinma: 'Isınma', yardimci: 'Yardımcı', kardiyo: 'Kardiyo', soguma: 'Soğuma' };
+  /* kayıt: {slug, ad, bolum, set, "hedef-turu", tekrar:{enaz,encok}, sure:{deger,birim}, taraf} */
   function hareket(h) {
     if (!h || typeof h !== 'object') return null;
     var ad = metin(h.ad, 120), slug = h.slug, t = ol(h.tekrar), sr = ol(h.sure), dn = ol(h.dinlenme), duz = typeof h.tekrar === 'string' || typeof h.tekrar === 'number' ? String(h.tekrar).match(/\d+/g) || [] : [], sureli = h['hedef-turu'] === 'sure';
@@ -97,7 +99,7 @@
     if (!slug) { slug = 'serbest-' + (sade(ad) || 'hareket'); K.EGZ[slug] = [ad, '', '', '1518611012118-696072aa579a', 1]; }   /* kütüphanede yoksa bağlantısız */
     return {
       slug: slug, ad: ad, set: tam(h.set, 1, 20) || 1, enaz: sureli ? 0 : tam(duz[0] || t.enaz || 0, 1, 1000), encok: sureli ? 0 : tam(duz[1] || t.encok || 0, 1, 1000),
-      sure: sureli ? tam(sr.deger || 0, 1, 3600) : 0, birim: sr.birim === 'dk' ? 'dk' : 'sn', taraf: al(TARAF, h.taraf) || '', not: metin(h.not, 300), dinlenme: sn(dn.deger, dn.birim)
+      sure: sureli ? tam(sr.deger || 0, 1, 3600) : 0, birim: sr.birim === 'dk' ? 'dk' : 'sn', taraf: al(TARAF, h.taraf) || '', bolum: al(BOLUM, h.bolum) || '', not: metin(h.not, 300), dinlenme: sn(dn.deger, dn.birim)
     };
   }
   /* dinlenme saniyesi: boş → null (programın varsayılanı), 0 → dinlenme yok */
@@ -132,7 +134,7 @@
         var l = haftaGunleri(a.gunKaydi, w), son = l.reduce(function (t, x) { return x.bos ? t : x.no; }, 0), gun = [];
         for (var n = 1; n <= son; n++) {
           var g = l.filter(function (x) { return x.no === n; })[0];
-          gun.push(!g || g.bos ? { no: n, dinlenme: true, gunAd: GUN_AD[n], aciklama: g ? g.aciklama : '' } : { no: n, gunAd: GUN_AD[n], aciklama: g.aciklama, ad: g.ad, alan: g.alan, sure: g.sure || a.seans, hareketler: g.ex.map(function (x) { var b = K.EGZ[x.slug], y = yuk(x, w, a); return { slug: x.slug, ad: x.ad, kas: b[1], tur: b[2], foto: F + b[3] + Q, baglantisiz: !!b[4], set: y.set, deger: y.deger, sure: y.sure, taraf: x.taraf, not: x.not, dinlenme: x.dinlenme == null ? a.dinlenme : x.dinlenme }; }) });
+          gun.push(!g || g.bos ? { no: n, dinlenme: true, gunAd: GUN_AD[n], aciklama: g ? g.aciklama : '' } : { no: n, gunAd: GUN_AD[n], aciklama: g.aciklama, ad: g.ad, alan: g.alan, sure: g.sure || a.seans, hareketler: g.ex.map(function (x) { var b = K.EGZ[x.slug], y = yuk(x, w, a); return { slug: x.slug, ad: x.ad, kas: b[1], tur: b[2], foto: F + b[3] + Q, baglantisiz: !!b[4], set: y.set, deger: y.deger, sure: y.sure, taraf: x.taraf, bolum: x.bolum, not: x.not, dinlenme: x.dinlenme == null ? a.dinlenme : x.dinlenme }; }) });
         }
         H.push({ no: w, faz: a.faz[w - 1] || '', gunler: gun });
       }

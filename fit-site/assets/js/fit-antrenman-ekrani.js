@@ -19,10 +19,10 @@
   function duyur(t) { canli.textContent = t; }
 
   /* ---------- antrenmanı kur ---------- */
-  function hareket(o) {   /* {slug, ad, kas, set, deger, dinlenme, planNo, taraf, not} · dinlenme 0 = ara yok */
+  function hareket(o) {   /* {slug, ad, kas, set, deger, dinlenme, planNo, taraf, bolum, not} · dinlenme 0 = ara yok */
     var E = KAT.EGZ[o.slug] || [], olc = A.olcum(o.slug, o.deger), v = A.hedefSayi(o.deger) || (olc === 'sure' ? 30 : 10), on = A.onceki(o.slug), setler = [];
     for (var i = 0; i < (o.set || 3); i++) { var e = on && on.hareket.olcum === olc ? on.hareket.setler[Math.min(i, on.hareket.setler.length - 1)] : null; setler.push({ v: v, kg: e && A.sayi(e.kg) ? e.kg : '', z: null, bitti: false }); }
-    return { slug: o.slug, ad: o.ad || E[0] || o.slug, kas: o.kas || E[1] || '', olcum: olc, sayfa: !!E[0] && !E[4], hedef: ((o.set || 3) > 1 ? (o.set || 3) + ' × ' + (o.deger || v + (olc === 'sure' ? ' sn' : '')) : String(o.deger || v)) + (o.taraf ? ' · ' + o.taraf : ''), not: o.not || '', dinlenme: o.dinlenme === 0 ? 0 : +o.dinlenme || null, planNo: o.planNo == null ? null : o.planNo, setler: setler };
+    return { slug: o.slug, ad: o.ad || E[0] || o.slug, kas: o.kas || E[1] || '', olcum: olc, sayfa: !!E[0] && !E[4], hedef: ((o.set || 3) > 1 ? (o.set || 3) + ' × ' + (o.deger || v + (olc === 'sure' ? ' sn' : '')) : String(o.deger || v)) + (o.taraf ? ' · ' + o.taraf : ''), bolum: o.bolum || '', not: o.not || '', dinlenme: o.dinlenme === 0 ? 0 : +o.dinlenme || null, planNo: o.planNo == null ? null : o.planNo, setler: setler };
   }
   function tekHareket(slug) { var E = KAT.EGZ[slug]; if (!E || E[4]) return null; return A.yeni(E[0], { tur: 'egzersiz', slug: slug }, [hareket({ slug: slug })]); }
   function programGunu(slug, hafta, gun) {
@@ -54,7 +54,7 @@
 
   /* ---------- çizim ---------- */
   function baslik(t, alt) { el('antBaslik').textContent = t; el('antAlt').textContent = alt; document.title = t + ' — Antrenman | DadaFit'; }
-  function liste(x) { return '<ul class="satirlar">' + x.hareketler.map(function (h, i) { return '<li class="satir"><span class="no">' + (i + 1) + '</span><div><b>' + esc(h.ad) + '</b><span>' + (h.kas ? esc(h.kas) + ' · ' : '') + esc(h.hedef) + '</span></div></li>'; }).join('') + '</ul>'; }
+  function liste(x) { return '<ul class="satirlar">' + x.hareketler.map(function (h, i) { return '<li class="satir"><span class="no">' + (i + 1) + '</span><div><b>' + esc(h.ad) + (h.bolum ? ' <em class="ap-bolum">' + esc(h.bolum) + '</em>' : '') + '</b><span>' + (h.kas ? esc(h.kas) + ' · ' : '') + esc(h.hedef) + '</span></div></li>'; }).join('') + '</ul>'; }
 
   function ciz() {
     kap.hidden = false;
@@ -64,7 +64,7 @@
     var html = '<div class="kutu ant-ust"><div class="kutu-bas"><h3>Hareket ' + (s.i + 1) + '/' + s.hareketler.length + ' · ' + esc(h.ad) + '</h3><button class="btn btn-ghost ant-saat" type="button" data-is="saat" aria-label="Antrenman süresi, ' + (on ? 'duraklat' : 'sürdür') + '">' + ik(on ? 'pause' : 'play') + ' <span id="antSure">' + SAAT.metin(SAAT.sn(s.saat)) + '</span></button></div>' +
       '<div class="olcer" role="progressbar" aria-valuemin="0" aria-valuemax="' + t + '" aria-valuenow="' + b + '" aria-label="Biten set" style="--o:' + Math.round(b / t * 100) + '"><i></i></div><p class="kucuk">' + b + '/' + t + ' set bitti' + (on ? '' : ' · süre duraklatıldı') + '</p></div>';
     if (onay) html += '<div class="kutu ant-onay" role="alertdialog" aria-labelledby="antOnayB"><h3 id="antOnayB">' + (b ? 'Antrenmanı bitirelim mi?' : 'Henüz biten set yok') + '</h3><p>' + (b ? (t - b) + ' set işaretlenmedi. Yalnız bitirdiğin ' + b + ' set kaydedilir.' : 'Bitirdiğin set olmadan kayıt açılmaz. Antrenmanı silebilir ya da devam edebilirsin.') + '</p><div class="sira ust">' + (b ? '<button class="btn btn-fit" type="button" data-is="bitir">' + ik('flag-checkered') + ' Bitir ve kaydet</button>' : '<button class="btn btn-fit" type="button" data-is="sil">' + ik('trash') + ' Antrenmanı sil</button>') + '<button class="btn btn-ghost" type="button" data-is="vazgec">Devam et</button></div></div>';
-    html += '<div class="iki-kolon esit ant-govde"><div class="yigin"><div class="kutu ant-hareket"><div class="kutu-bas"><h3>' + esc(h.ad) + '</h3></div><div class="sira">' + (h.kas ? '<span class="fp-badge off">' + esc(h.kas) + '</span>' : '') + '<span class="fp-badge off">Hedef ' + esc(h.hedef) + '</span><span class="fp-badge off">' + (dinlenmeSn(h) ? 'Dinlenme ' + dinlenmeSn(h) + ' sn' : 'Dinlenme yok') + '</span></div>' + (h.not ? '<p>' + esc(h.not) + '</p>' : '') +
+    html += '<div class="iki-kolon esit ant-govde"><div class="yigin"><div class="kutu ant-hareket"><div class="kutu-bas"><h3>' + esc(h.ad) + '</h3></div><div class="sira">' + (h.bolum ? '<span class="fp-badge ap-bolum">' + esc(h.bolum) + '</span>' : '') + (h.kas ? '<span class="fp-badge off">' + esc(h.kas) + '</span>' : '') + '<span class="fp-badge off">Hedef ' + esc(h.hedef) + '</span><span class="fp-badge off">' + (dinlenmeSn(h) ? 'Dinlenme ' + dinlenmeSn(h) + ' sn' : 'Dinlenme yok') + '</span></div>' + (h.not ? '<p>' + esc(h.not) + '</p>' : '') +
       (h.sayfa ? '<p><a href="egzersiz-detay-v1.html?slug=' + h.slug + '#nasil-yapilir">Nasıl yapılır?</a></p>' : '') + '<div class="sira ust ant-gez">' + (s.hareketler.length < 2 ? '' : '<button class="btn btn-ghost" type="button" data-is="geri"' + (s.i ? '' : ' disabled') + '>' + ik('arrow-left') + ' Önceki</button><button class="btn btn-ghost" type="button" data-is="ileri"' + (s.i < s.hareketler.length - 1 ? '' : ' disabled') + '>Sonraki ' + ik('arrow-right') + '</button>') + '<button class="btn btn-ghost" type="button" data-is="degistir" aria-expanded="' + degis + '">' + ik('shuffle') + ' Hareketi Değiştir</button></div></div>' + (degis ? cizDegistir(h) : '') + '</div><div class="yigin">';
     if (s.mola) html += '<div class="kutu koyu ant-mola"><span class="adim-no">Dinlenme</span><div class="sayac" id="antMola" role="timer" aria-live="off">' + SAAT.metin(molaKalan()) + '</div><p>' + (n > -1 ? 'Sıradaki: ' + esc(h.ad) + ' · Set ' + (n + 1) + '/' + h.setler.length : siradakiHareket() > -1 ? 'Sıradaki: ' + esc(s.hareketler[siradakiHareket()].ad) : '') + '</p><div class="sira ust"><button class="btn btn-ghost" type="button" data-is="mola-eksi">−15 sn</button><button class="btn btn-ghost" type="button" data-is="mola-arti">+15 sn</button><button class="btn btn-fit" type="button" data-is="mola-gec">' + ik('forward') + ' Dinlenmeyi Geç</button></div></div>';
     if (n > -1) {
@@ -150,7 +150,7 @@
     if (s && is !== 'set') alanlar();
     if (b.hasAttribute('data-geri-al')) { var x = H().setler[+b.getAttribute('data-geri-al')]; x.bitti = false; x.an = null; s.mola = null; }
     else if (b.hasAttribute('data-set-sil')) H().setler.splice(+b.getAttribute('data-set-sil'), 1);
-    else if (b.hasAttribute('data-sec')) { var h = H(), y = b.getAttribute('data-sec'), g = h.setler.length; s.hareketler[s.i] = hareket({ slug: y, set: g, deger: A.olcum(y) === h.olcum || (A.olcum(y) !== 'sure' && h.olcum !== 'sure') ? String(h.setler[0].v) + (h.olcum === 'sure' ? ' sn' : '') : null, dinlenme: h.dinlenme }); degis = false; }
+    else if (b.hasAttribute('data-sec')) { var h = H(), y = b.getAttribute('data-sec'), g = h.setler.length; s.hareketler[s.i] = hareket({ slug: y, bolum: h.bolum, set: g, deger: A.olcum(y) === h.olcum || (A.olcum(y) !== 'sure' && h.olcum !== 'sure') ? String(h.setler[0].v) + (h.olcum === 'sure' ? ' sn' : '') : null, dinlenme: h.dinlenme }); degis = false; }
     else if (is === 'basla') return basla(aday);
     else if (is === 'eski') return basla(A.acik());
     else if (is === 'yeni') { var es = A.acik(); SAAT.dur(es.saat); A.bitir(es); A.acikSil(); return basla(aday); }
@@ -168,7 +168,7 @@
     else if (is === 'bitir-sor') onay = true;
     else if (is === 'vazgec') onay = false;
     else if (is === 'bitir') return bitir();
-    else if (is === 'sil') { A.acikSil(); s = null; onay = false; aday = kur(); }
+    else if (is === 'sil') { clearInterval(tik); tik = null; A.acikSil(); s = null; onay = false; aday = kur(); }
     else return;
     sakla(); ciz();
     if (is === 'bitir-sor') { var o = kap.querySelector('.ant-onay'); o.scrollIntoView({ block: 'center' }); o.querySelector('button').focus({ preventScroll: true }); }

@@ -842,7 +842,7 @@ body.ed-calisiyor .mentor-fab{display:none}
 @media(max-width:1024px){.iki-kolon.ant-govde{display:flex !important;flex-direction:column-reverse;gap:20px}.iki-kolon.ant-govde>.yigin{width:100%}}
 @media(max-width:640px){
   .ant-hareket .sira.ant-gez,.ant-mola .sira{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important}
-  .ant-gez>.btn,.ant-mola .sira>.btn{width:100% !important}
+  .ant-gez>.btn,.ant-mola .sira>.btn{width:100% !important;min-width:0 !important}
   .ant-gez>.btn:last-child,.ant-mola .sira>.btn:last-child{grid-column:1/-1}
   .ant-alan{gap:8px}
 }
