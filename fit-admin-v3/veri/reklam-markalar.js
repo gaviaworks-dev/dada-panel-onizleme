@@ -1,5 +1,5 @@
 /* Reklam markaları: Reklam Verenler ve Kreatifler listelerindeki örnek kayıtlardan. Kayıt başına kimlik: logo, amblem, renk, banner zemini.
-   Boş alan: markada kayıtlı değil. kreatifler: [kayıt, ad, marka] — "N kreatif etkilenir" sayısı buradan hesaplanır. */
+   Boş alan: markada kayıtlı değil. kreatifler: [kayıt, ad, marka, gösterim, tıklama] (ölçüm yoksa son ikisi yazılmaz) — "N kreatif etkilenir" sayısı buradan hesaplanır. */
 window.KB_REKLAM = {
  markalar: [
   {"id": "nike", "ad": "Nike", "veren": "Nike", "renk": "#111111", "logo": "nike-logo.svg", "amblem": "nike-amblem.svg", "zemin": "nike-zemin.svg"},

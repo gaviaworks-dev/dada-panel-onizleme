@@ -1,5 +1,5 @@
 /* Reklam markaları: Reklam Verenler ve Kreatifler listelerindeki örnek kayıtlardan. Kayıt başına kimlik: logo, amblem, renk, banner zemini.
-   Boş alan: markada kayıtlı değil. kreatifler: [kayıt, ad, marka] — "N kreatif etkilenir" sayısı buradan hesaplanır. */
+   Boş alan: markada kayıtlı değil. kreatifler: [kayıt, ad, marka, gösterim, tıklama] (ölçüm yoksa son ikisi yazılmaz) — "N kreatif etkilenir" sayısı buradan hesaplanır. */
 window.KB_REKLAM = {
  markalar: [
   {"id": "alpro", "ad": "Alpro", "veren": "Alpro", "renk": "#1F7A3D", "logo": "alpro-logo.svg", "amblem": "alpro-amblem.svg", "zemin": "alpro-zemin.svg"},
@@ -26,26 +26,26 @@ window.KB_REKLAM = {
   {"id": "veggy", "ad": "Veggy", "veren": "", "renk": "#00964F", "logo": "veggy-logo.svg", "amblem": "veggy-amblem.svg", "zemin": "veggy-zemin.svg"}
  ],
  kreatifler: [
-  ["al-p4-pinar", "AL-P4 · Pınar", "Pınar"],
-  ["al-p3-sutas", "AL-P3 · Sütaş", "Sütaş"],
-  ["ds-b1-end-macrocenter", "DS-B1-END · Macrocenter", "Macrocenter"],
-  ["mg-rota-n1-veggy", "MG-ROTA-N1 · Veggy", "Veggy"],
-  ["mg-konu-n1-sutas", "MG-KONU-N1 · Sütaş", "Sütaş"],
-  ["sg-n1-dr-sch-r", "SG-N1 · Dr. Schär", "Dr. Schär"],
-  ["ob-d1-end-eti-lifalif", "OB-D1-END · Eti Lifalif", "Eti Lifalif"],
-  ["ob-d1-decathlon", "OB-D1 · Decathlon", "Decathlon"],
-  ["zd-b1-side-pinar", "ZD-B1-SIDE · Pınar", "Pınar"],
-  ["kk-d1-side-talia-snacks", "KK-D1-SIDE · Talia Snacks", "Talia Snacks"],
-  ["bu-b1-end-bigjoy-sports", "BU-B1-END · Bigjoy Sports", "Bigjoy Sports"],
-  ["bu-b1-veggy", "BU-B1 · Veggy", "Veggy"],
-  ["db-b1-end-erikli", "DB-B1-END · Erikli", "Erikli"],
-  ["db-b1-hardline-nutrition", "DB-B1 · Hardline Nutrition", "Hardline Nutrition"],
-  ["sh-b1-pinar", "SH-B1 · Pınar", "Pınar"],
-  ["sg-b1-end-saf-nutrition", "SG-B1-END · Saf Nutrition", "Saf Nutrition"],
-  ["sg-b1-dr-sch-r", "SG-B1 · Dr. Schär", "Dr. Schär"],
-  ["ar-n1-pinar", "AR-N1 · Pınar", "Pınar"],
-  ["mo-b1-end-bigjoy-sports", "MO-B1-END · Bigjoy Sports", "Bigjoy Sports"],
-  ["mo-n1-decathlon", "MO-N1 · Decathlon", "Decathlon"]
+  ["al-p4-pinar", "AL-P4 · Pınar", "Pınar", 0, 0],
+  ["al-p3-sutas", "AL-P3 · Sütaş", "Sütaş", 0, 0],
+  ["ds-b1-end-macrocenter", "DS-B1-END · Macrocenter", "Macrocenter", 0, 0],
+  ["mg-rota-n1-veggy", "MG-ROTA-N1 · Veggy", "Veggy", 0, 0],
+  ["mg-konu-n1-sutas", "MG-KONU-N1 · Sütaş", "Sütaş", 0, 0],
+  ["sg-n1-dr-sch-r", "SG-N1 · Dr. Schär", "Dr. Schär", 0, 0],
+  ["ob-d1-end-eti-lifalif", "OB-D1-END · Eti Lifalif", "Eti Lifalif", 0, 0],
+  ["ob-d1-decathlon", "OB-D1 · Decathlon", "Decathlon", 0, 0],
+  ["zd-b1-side-pinar", "ZD-B1-SIDE · Pınar", "Pınar", 0, 0],
+  ["kk-d1-side-talia-snacks", "KK-D1-SIDE · Talia Snacks", "Talia Snacks", 0, 0],
+  ["bu-b1-end-bigjoy-sports", "BU-B1-END · Bigjoy Sports", "Bigjoy Sports", 0, 0],
+  ["bu-b1-veggy", "BU-B1 · Veggy", "Veggy", 0, 0],
+  ["db-b1-end-erikli", "DB-B1-END · Erikli", "Erikli", 0, 0],
+  ["db-b1-hardline-nutrition", "DB-B1 · Hardline Nutrition", "Hardline Nutrition", 0, 0],
+  ["sh-b1-pinar", "SH-B1 · Pınar", "Pınar", 0, 0],
+  ["sg-b1-end-saf-nutrition", "SG-B1-END · Saf Nutrition", "Saf Nutrition", 0, 0],
+  ["sg-b1-dr-sch-r", "SG-B1 · Dr. Schär", "Dr. Schär", 0, 0],
+  ["ar-n1-pinar", "AR-N1 · Pınar", "Pınar", 0, 0],
+  ["mo-b1-end-bigjoy-sports", "MO-B1-END · Bigjoy Sports", "Bigjoy Sports", 0, 0],
+  ["mo-n1-decathlon", "MO-N1 · Decathlon", "Decathlon", 0, 0]
  ],
  kampanyalar: {"Eti Lifalif": "Eti Lifalif", "Corny": "Corny", "Humm Organic": "Humm Organic", "Dr. Schär": "Dr. Schär", "Alpro": "Alpro", "Saf Nutrition": "Saf Nutrition", "Baca Organik": "Baca Organik", "Pınar": "Pınar", "Sütaş": "Sütaş", "Hardline Nutrition": "Hardline Nutrition"}
 };

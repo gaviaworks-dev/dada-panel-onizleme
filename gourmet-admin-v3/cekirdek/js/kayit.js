@@ -2350,6 +2350,17 @@ window.PANEL = {
     "gyy"
    ]
   },
+  "reklam.kreatif-nokta": {
+   "baslik": "Kreatif Noktaları",
+   "ikon": "fa-image",
+   "modul_ad": "Reklam (Gourmet alt ekranları)",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
   "reklam.onizleme": {
    "baslik": "Önizleme",
    "ikon": "fa-image",

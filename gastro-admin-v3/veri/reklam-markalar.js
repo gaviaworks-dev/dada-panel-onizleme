@@ -1,5 +1,5 @@
 /* Reklam markaları: Reklam Verenler ve Kreatifler listelerindeki örnek kayıtlardan. Kayıt başına kimlik: logo, amblem, renk, banner zemini.
-   Boş alan: markada kayıtlı değil. kreatifler: [kayıt, ad, marka] — "N kreatif etkilenir" sayısı buradan hesaplanır. */
+   Boş alan: markada kayıtlı değil. kreatifler: [kayıt, ad, marka, gösterim, tıklama] (ölçüm yoksa son ikisi yazılmaz) — "N kreatif etkilenir" sayısı buradan hesaplanır. */
 window.KB_REKLAM = {
  markalar: [
   {"id": "a101", "ad": "A101", "veren": "A101", "renk": "", "logo": "a101-logo.svg", "amblem": "", "zemin": ""},
@@ -39,28 +39,28 @@ window.KB_REKLAM = {
   {"id": "pin-drinks", "ad": "Pin Drinks", "veren": "PIN", "renk": "#153158", "logo": "pin-drinks-logo.svg", "amblem": "pin-drinks-amblem.svg", "zemin": "pin-drinks-zemin.svg"}
  ],
  kreatifler: [
-  ["211", "Pin Drinks · VI-ESLIK · Cool Lime", "Pin Drinks"],
-  ["210", "Kanal · Getir", "Getir"],
-  ["209", "Kanal · A101 Kapıda", "A101 Kapıda"],
-  ["192", "GTV örnek · VI-B1", "Pınar"],
-  ["191", "GTV örnek · VK-N1", "KRUPS"],
-  ["190", "PIN Cool Lime · TD-ESLIK", "PIN"],
-  ["186", "AL-P3 · Migros Hemen", "Migros Hemen"],
-  ["185", "TD-PHOTO · Tefal Ingenio", "Tefal"],
-  ["184", "DN-P1 · Tefal Ingenio", "Tefal"],
-  ["183", "TD-SB2 · Tefal Ingenio", "Tefal"],
-  ["182", "OB-DONUSTURUCU · Tefal Ingenio", "Tefal"],
-  ["181", "OB-FIRIN · Tefal Ingenio", "Tefal"],
-  ["180", "TD-SIPARIS-YS · Torku Banada", "Torku"],
-  ["179", "TD-LISTE-PARTNER · Torku Banada", "Torku"],
-  ["178", "AL-P1 · Torku Banada", "Torku"],
-  ["177", "TD-SHOP · Torku Banada", "Torku"],
-  ["176", "KT-M1 · Söke", "Söke"],
-  ["175", "TL-M1 · Söke", "Söke"],
-  ["174", "TD-SB1 · Söke", "Söke"],
-  ["173", "TD-PHOTO · Banvit · Piliç Göğüs", "Banvit"],
-  ["172", "TD-PHOTO · Bağdat · Pul Biber", "Bağdat"],
-  ["171", "Yemeksepeti Market · Malzeme sipariş kanalı", "Yemeksepeti Market"]
+  ["211", "Pin Drinks · VI-ESLIK · Cool Lime", "Pin Drinks", 0, 0],
+  ["210", "Kanal · Getir", "Getir", 0, 0],
+  ["209", "Kanal · A101 Kapıda", "A101 Kapıda", 0, 0],
+  ["192", "GTV örnek · VI-B1", "Pınar", 0, 0],
+  ["191", "GTV örnek · VK-N1", "KRUPS", 22, 1],
+  ["190", "PIN Cool Lime · TD-ESLIK", "PIN", 0, 0],
+  ["186", "AL-P3 · Migros Hemen", "Migros Hemen", 45, 0],
+  ["185", "TD-PHOTO · Tefal Ingenio", "Tefal", 22, 1],
+  ["184", "DN-P1 · Tefal Ingenio", "Tefal", 0, 0],
+  ["183", "TD-SB2 · Tefal Ingenio", "Tefal", 0, 0],
+  ["182", "OB-DONUSTURUCU · Tefal Ingenio", "Tefal", 0, 0],
+  ["181", "OB-FIRIN · Tefal Ingenio", "Tefal", 0, 0],
+  ["180", "TD-SIPARIS-YS · Torku Banada", "Torku", 0, 0],
+  ["179", "TD-LISTE-PARTNER · Torku Banada", "Torku", 0, 0],
+  ["178", "AL-P1 · Torku Banada", "Torku", 0, 0],
+  ["177", "TD-SHOP · Torku Banada", "Torku", 56, 0],
+  ["176", "KT-M1 · Söke", "Söke", 0, 0],
+  ["175", "TL-M1 · Söke", "Söke", 0, 0],
+  ["174", "TD-SB1 · Söke", "Söke", 30, 1],
+  ["173", "TD-PHOTO · Banvit · Piliç Göğüs", "Banvit", 9, 0],
+  ["172", "TD-PHOTO · Bağdat · Pul Biber", "Bağdat", 0, 0],
+  ["171", "Yemeksepeti Market · Malzeme sipariş kanalı", "Yemeksepeti Market", 0, 0]
  ],
  kampanyalar: {"Tefal Ingenio (demo)": "Tefal", "Tat Domates Salçası (demo)": "Tat", "Pınar Süt 1 L (demo)": "Pınar", "Sütaş Kaymaklım Yoğurt (demo)": "Sütaş", "Orkide Sıvı Yağlar (demo)": "Orkide", "Söke Geleneksel Un (demo)": "Söke", "Bağdat Pul Biber (demo)": "Bağdat", "SuperFresh Sebze Sote (demo)": "SuperFresh", "Pastavilla Penne Rigate (demo)": "Pastavilla", "CarrefourSA Online Market (demo)": "CarrefourSA", "Dardanel Zeytinyağlı Ton (demo)": "Dardanel", "Uber Eats Teslimat Partneri (demo)": "Uber Eats", "A101 Aldın Aldın (demo)": "A101", "Arzum OKKA Master Grind (demo)": "Arzum", "Bosch Buzdolapları (demo)": "Bosch", "Namet Antrikot (demo)": "Namet", "Karaca Sofra (demo)": "Karaca", "Torku Banada (demo)": "Torku", "Sarelle Fındık Ezmesi (demo)": "Sarelle", "Yemeksepeti Market Teslimat Partneri (demo)": "Yemeksepeti Market", "Duru Bulgur (demo)": "Duru", "FİLE Harras Lezzetleri (demo)": "FİLE", "Banvit Piliç Göğüs (demo)": "Banvit", "Migros Sanal Market (demo)": "Migros", "Doğadan Matcha (demo)": "Doğadan", "Dimes Şeftali Nektarı (demo)": "Dimes", "Uber Eats · side demosu": "Uber Eats", "Dimes · standart biçim demosu": "Dimes", "Namet · standart biçim demosu": "Namet", "Tefal · standart biçim demosu": "Tefal", "Migros · side demosu": "Migros", "Arçelik Fibona Ankastre Fırın": "Arçelik", "Karaca Gastro Scale Mutfak Tartısı": "Karaca", "Komili Natürel Sızma Zeytinyağı": "Komili", "PIN Cool Lime · Yanında ne iyi gider (demo)": "PIN", "Pin Drinks · Gastro TV (demo)": "PIN", "Teslimat kanalı · A101 Kapıda (demo)": "A101"}
 };

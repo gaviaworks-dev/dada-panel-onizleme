@@ -482,3 +482,14 @@ body .dp-sohbet .dp-akis>*{flex:none}
   body .dp-sohbet .dp-hazir{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   body .dp-sohbet .dp-hazir>*{flex:none}
 }
+
+/* ---------- 65 · sayfa üstündeki bölüm sekmeleri dört markada aynı şerit; liste başlığındaki Kolonlar düğmesi yanındaki çiplerle aynı boyda ---------- */
+body :is(.kb-segment,.kb-seg-serit,.kb-liste-sekme>.sa-form-tabs){display:flex;width:max-content;max-width:100%;gap:2px;padding:3px;margin:0 0 18px;border:1px solid var(--line);border-radius:var(--r-dg);background:var(--paper);overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+body :is(.kb-segment,.kb-seg-serit,.kb-liste-sekme>.sa-form-tabs) .sa-form-tab{flex:0 0 auto;height:36px;min-height:36px;margin:0;padding:0 14px;border:0;border-radius:8px;font-size:var(--fs-13);color:var(--slate-2);background:none;justify-content:center}
+body :is(.kb-segment,.kb-seg-serit,.kb-liste-sekme>.sa-form-tabs) .sa-form-tab.is-on{background:var(--slate);color:var(--paper)}
+body :is(.kb-segment,.kb-seg-serit,.kb-liste-sekme>.sa-form-tabs) .sa-form-tab.is-on i{color:inherit}
+body :is(.kb-segment,.kb-seg-serit,.kb-liste-sekme>.sa-form-tabs) .sa-form-tab::after{display:none}
+@media(max-width:1024px){body :is(.kb-segment,.kb-seg-serit,.kb-liste-sekme>.sa-form-tabs) .sa-form-tab{height:44px;min-height:44px}}
+body .btn[data-liste-kolon]{padding:7px 14px;font-size:var(--fs-12-5);font-weight:var(--fw-orta);color:var(--slate-2);gap:6px;box-shadow:none}
+@media(max-width:1024px){body .pnl-main .btn[data-liste-kolon]{min-height:35px}}
+body .pnl-main .kb-gorsel-kucuk.fm-bos .kg-acts{justify-content:flex-start;align-items:flex-start;text-align:left}

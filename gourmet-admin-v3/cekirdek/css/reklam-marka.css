@@ -83,3 +83,7 @@ tr[data-durum="cop"] .row-acts .rkm-copte{display:inline-flex}
 .rkm-alan-ac i{font-size:11px}
 .rkm-alan-not{margin:6px 0 0;color:var(--ink);font-weight:var(--fw-yari)}
 @media(max-width:1024px){.rkm-alan-ac{min-height:44px}}
+/* reklam veren ve kampanya penceresindeki kreatif kartları */
+.rkm-kartlar{display:grid;gap:12px}
+.rkm-kartlar .fhint{margin:0 0 6px}
+.rkm-ek+.kb-kap-alt-cubuk{margin-top:18px}

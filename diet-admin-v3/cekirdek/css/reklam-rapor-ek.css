@@ -1,0 +1,50 @@
+/* Performans ve Metrikler + Reklam Raporları · panele özel ek (dört panelde aynı dosya) */
+.rr-kim-satir{padding:16px 22px;margin-bottom:16px;overflow:visible}
+.rr-kim-sec{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rr-kim-bas{margin-right:4px;font-size:var(--fs-13);font-weight:var(--fw-kalin);color:var(--slate)}
+.rr-secim{min-width:0;max-width:320px}
+.rr-secim .kb-secim-btn{max-width:100%;min-width:0}
+.rr-secim .ks-deger{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rr-secim .kb-secim-menu{width:max-content;min-width:260px;max-width:min(380px,calc(100vw - 48px))}
+.rr-secim .kb-secim-liste button small{display:block;margin-top:2px;font-size:var(--fs-11-5);font-weight:var(--fw-orta);color:var(--muted);white-space:normal}
+.rr-secim .kb-secim-liste button.rr-disi{display:none}
+.rr-kim-ozet{display:flex;gap:8px;margin:12px 0 0;font-size:var(--fs-13);line-height:1.5;color:var(--muted)}
+.rr-kim-ozet i{margin-top:4px;color:var(--acc-ink)}
+.rr-kim-ozet b{color:var(--slate)}
+/* kartın altında rakamın sahibi */
+.rr-kim{margin-top:4px;font-size:var(--fs-11-5);line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.kpi-card>div:last-child{min-width:0}
+.rp-kpi .kpi-delta.sade{color:var(--muted)}
+.rr-alt{display:block;margin-top:3px;font-size:var(--fs-12);font-weight:var(--fw-orta);letter-spacing:0;color:var(--muted)}
+.rr-alt:empty{display:none}
+/* formül ipucu */
+.rr-ipucu{position:relative;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin:-6px 0 -6px 2px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font-size:var(--fs-12);cursor:help;vertical-align:middle}
+.rr-ipucu::after{content:"";position:absolute;inset:-10px}
+.rr-ipucu:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.rr-balon{position:absolute;z-index:30;left:50%;bottom:calc(100% + 6px);width:max-content;max-width:230px;padding:9px 11px;border-radius:10px;background:var(--slate);color:#fff;font-size:var(--fs-12);font-weight:var(--fw-orta);line-height:1.45;text-align:left;transform:translateX(-50%);visibility:hidden;opacity:0;transition:opacity .12s;pointer-events:none}
+.rr-ipucu.is-acik .rr-balon,.rr-ipucu:focus-visible .rr-balon{visibility:visible;opacity:1}
+@media(hover:hover){.rr-ipucu:hover .rr-balon{visibility:visible;opacity:1}}
+.rr-bant{align-items:center;margin-bottom:16px}
+.rr-bant>i{margin-top:0}
+.rr-bant .btn{flex:none;margin-left:auto}
+/* reklam verenin göreceği belge */
+.rr-belge{position:relative;min-height:240px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--line)}
+.rr-belge iframe{display:block;width:794px;border:0;transform-origin:0 0;pointer-events:none}
+#rp-veren-gorunum>.pnl-card{margin-bottom:16px}
+.rr-goster{border-top:1px solid var(--line)}
+.rr-goster [data-rr-belge]{margin-top:16px}
+@media(max-width:767px){
+  .rr-kim-satir{padding:14px 16px 16px}
+  .rr-kim-bas,.rr-secim,.rr-kim-sec>.btn{flex:1 1 100%;max-width:none;margin:0}
+  .rr-secim .kb-secim-btn{width:100%;justify-content:flex-start}
+  .rr-secim .kb-secim-btn>i{margin-left:auto}
+  .rr-bant{flex-wrap:wrap}.rr-bant>span{flex:1 1 70%}.rr-bant .btn{flex:1 1 100%;margin:0}
+  .rr-balon{max-width:170px}
+}
+/* Performans süzgeç satırı: liste araç satırıyla aynı ölçü (reklam-marka.css'in genel kuralı buraya uygulanmaz) */
+.pnl-main .rp-sayfa[data-rp=performans] .pnl-card .filter-bar.kb-arac.kb-arac{height:auto;min-height:64px;margin:0;padding:12px 22px;justify-content:space-between}
+.pnl-main .rp-sayfa[data-rp=performans] .pnl-card .filter-bar.kb-arac.kb-arac>.kb-arac-sag{flex:0 1 auto;justify-content:flex-end;margin-left:auto}
+@media(max-width:767px){
+  .pnl-main .rp-sayfa[data-rp=performans] .pnl-card .filter-bar.kb-arac.kb-arac{padding:12px 16px}
+  .rp-sayfa[data-rp=performans] .kb-arac [data-rp-sec=donem] .ks-etk{display:none}
+}

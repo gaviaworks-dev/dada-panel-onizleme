@@ -159,6 +159,26 @@
       + '<div class="kb-kap-alt-cubuk">' + (h ? '<a class="btn btn-acc btn-sm" href="' + esc(h) + '">' + (d ? ik('fa-pen') + 'Düzenle' : ik('fa-chart-line') + 'Raporu Aç') + '</a>' : b ? '<button type="button" class="btn btn-acc btn-sm" data-rkm-duzenle>' + ik('fa-pen') + 'Düzenle</button>' : '') + '</div>';
     window.kbAc('rkOnizleme', 'pencere', function(P){ var x = P.querySelector('[data-rkm-duzenle]'); if (x) x.addEventListener('click', function(){ window.kbKapat(); setTimeout(function(){ b.click(); }, 60); }); });
   }
+  /* Reklam verenler (#rkVerenler) ve kampanyalar (#rkKampListe): pencereye istatistik ve kreatif önizlemesi eklenir; sayılar Kreatifler listesindeki satırların toplamıdır */
+  function rkmEk(tr, tur){
+    var ad = tz(((tr.querySelector('td.kb-ana') || tr).querySelector('.rcp-name') || {}).textContent) || tr.getAttribute('data-baslik') || '', d = window.KB_REKLAM_ONIZLEME, L, kod = tz((tr.querySelector('.rcp-by') || {}).textContent).split(' · ')[0], k = kucuk(ad);
+    if (tur === 'veren') L = V.kreatifler.filter(function(x){ var m = markaBul(x[2]); return kucuk(x[2]) === k || (m && kucuk(m.veren) === k); });
+    else { var c = d && (d.kampanyalar.filter(function(x){ return kod && x.kod === kod; })[0] || d.kampanyalar.filter(function(x){ return kucuk(x.ad) === k; })[0]); L = (c ? c.kreatif : []).map(function(x){ return V.kreatifler.filter(function(y){ return y[0] === x.id; })[0] || [x.id, x.ad, c.firma]; }); }
+    var O = L.filter(function(x){ return x.length > 4; }), g = O.reduce(function(a, x){ return a + x[3]; }, 0), t = O.reduce(function(a, x){ return a + x[4]; }, 0), say = function(n){ return n.toLocaleString('tr-TR'); };
+    var I = tur === 'kampanya' ? [] : [['Kreatif', L.length ? L.length + ' kreatif' : 'Yok']]; if (L.length && I.length) { I.push(['Gösterim', O.length ? say(g) : 'Ölçüm yok']); if (O.length) I.push(['Tıklama', say(t)]); if (g) I.push(['Tıklama oranı', '%' + (t / g * 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })]); }
+    rkmEk.n = L.length; var KL = L.map(function(x){ return [x, kreatifKaydi(x[0]).k]; }).sort(function(a, b){ return (b[1].gorsel || b[1].baslik ? 1 : 0) - (a[1].gorsel || a[1].baslik ? 1 : 0); }).slice(0, 3);
+    return (I.length ? '<h3 class="rkm-alt-bas">İstatistik</h3><dl class="kb-ozet-dl">' + I.map(function(s){ return '<dt>' + s[0] + '</dt><dd>' + s[1] + '</dd>'; }).join('') + '</dl>' : '') + (L.length ? '<h3 class="rkm-alt-bas">Önizleme</h3><div class="rkm-kartlar">' + KL.map(function(x){ return '<div><p class="fhint">' + esc(x[0][1]) + '</p>' + kreatifKart(x[1], x[0][2]) + '</div>'; }).join('') + '</div>' + (L.length > 3 ? '<p class="fhint">ve ' + (L.length - 3) + ' kreatif daha</p>' : '') : '');
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#rkVerenler .row-acts button, #rkKampListe .row-acts button, #rkSektorler .row-acts button'); if (!b || !b.querySelector('.fa-eye')) return; var tr = b.closest('tr[data-satir]'), tur = b.closest('#rkVerenler') ? 'veren' : b.closest('#rkSektorler') ? 'sektor' : 'kampanya', n = 0;
+    (function ekle(){ var P = $$('.kb-pencere').filter(function(x){ return x.getClientRects().length; })[0], d = P && P.querySelector('.kb-ozet-dl, dl'); if (!d) { if (n++ < 20) setTimeout(ekle, 30); return; } if (P.querySelector('.rkm-ek')) return;
+      if (tur === 'sektor') { /* kısa sektör penceresi (Fit): markaların adı ve üst sektör eklenir */
+        var Q = window.KB_SEKTOR, sn = Q && Q.sektorler.filter(function(x){ return kucuk(x.ad) === kucuk((tr.querySelector('.rcp-name') || {}).textContent); })[0], dm = $$('dt', d).filter(function(x){ return tz(x.textContent) === 'Marka'; })[0]; if (!sn || !dm || d.hasAttribute('data-rkm')) return; d.setAttribute('data-rkm', '');
+        var us = Q.sektorler.filter(function(x){ return x.id === sn.ust; })[0], mr = Q.verenler.filter(function(x){ return x.sektor === sn.id; }).map(function(x){ return x.ad; });
+        dm.insertAdjacentHTML('beforebegin', '<dt>Üst sektör</dt><dd>' + (us ? esc(us.ad) : '—') + '</dd>'); if (mr.length) dm.nextElementSibling.insertAdjacentHTML('beforeend', '<div class="fhint">' + esc(ve(mr)) + '</div>'); return;
+      }
+      var y = document.createElement('div'); y.className = 'rkm-ek'; y.innerHTML = rkmEk(tr, tur); y.setAttribute('data-n', rkmEk.n); var alt = d.parentNode.querySelector(':scope > .kb-kap-alt-cubuk'); if (tur === 'kampanya') { var kn = y.getAttribute('data-n'), dk = $$('dt', d).filter(function(x){ return tz(x.textContent) === 'Kreatif'; })[0]; if (dk && +kn && /yok/i.test(dk.nextElementSibling.textContent)) dk.nextElementSibling.textContent = kn + ' kreatif'; else if (!dk && +kn) d.insertAdjacentHTML('beforeend', '<dt>Kreatif</dt><dd>' + kn + ' kreatif</dd>'); } d.parentNode.insertBefore(y, alt); })();
+  }, true);
   /* Kreatifler listesi ([data-rk-kreatifler]): dört markada aynı pencere · özet, gösterim, önizleme · veri: veri/reklam-onizleme.js ve satırın kendi kaydı */
   function kreatifKaydi(id){ var d = window.KB_REKLAM_ONIZLEME, r = null; if (d) d.kampanyalar.forEach(function(c){ c.kreatif.forEach(function(k){ if (k.id === id) r = { k: k, c: c }; }); }); return r || { k: {}, c: {} }; }
   function kreatifKart(k, marka){
@@ -248,10 +268,13 @@
     F.addEventListener('click', hatirla, true); F.addEventListener('keydown', hatirla, true);
     new MutationObserver(baglanti).observe(A, { attributes: true, attributeFilter: ['data-deger'] }); baglanti(); setTimeout(denetle, 60);
   });
-  /* Fit: noktalar nokta.html'de düzenlenir; önizleme noktaları ve toplamı aynı kayıttan okur */
+  /* noktalar kendi sayfasında düzenlenir (Fit nokta.html, Gourmet kreatif-nokta.html); önizleme aynı kayıttan okur. [data-rkm-nokta-ozet] özetini burası çizer */
   kur('[data-rk-noktalar]', function(S){
-    var K = S.querySelector('[data-nokta-ozet]'), t = ayar(S, ['toplam-satiri']), V2 = window.KB_NOKTALAR || {}; if (!K) return;
-    var k = V2[KID] || (YENI ? null : V2[K.getAttribute('data-nokta-ozet')]); if (!k) return;
+    var K = S.querySelector('[data-nokta-ozet], [data-rkm-nokta-ozet]'), t = ayar(S, ['toplam-satiri']), V2 = window.KB_NOKTALAR || {}; if (!K) return;
+    var oz = K.getAttribute('data-rkm-nokta-ozet'), kid = V2[KID] ? KID : YENI || KID ? '' : K.getAttribute('data-nokta-ozet') || oz, k = V2[kid];
+    if (oz) K.innerHTML = k ? '<div class="nko"><span class="nko-sahne">' + (k.gorsel ? '<img src="' + esc(k.gorsel) + '" alt="' + esc(k.ad) + '" loading="lazy">' : '<span class="nko-bos">' + ik('fa-image') + 'Görsel yok</span>') + k.n.map(function(n, i){ return '<span class="nko-nokta" style="left:' + n.x / 10 + '%;top:' + n.y / 10 + '%" aria-hidden="true">' + (i + 1) + '</span>'; }).join('') + '</span><div class="nko-yan"><b class="nko-ad">' + k.n.length + ' nokta</b><ol class="nko-liste">' + k.n.map(function(n){ return '<li>' + esc(n.e) + '<span>' + esc(n.dugme || '') + '</span></li>'; }).join('') + '</ol><a class="btn btn-ghost btn-sm" href="' + esc(K.getAttribute('data-duzenle')) + '?id=' + encodeURIComponent(kid) + '">' + ik('fa-location-dot') + 'Noktaları Düzenle</a></div></div>'
+      : YENI || !KID ? '<p class="fhint">Noktalar kreatif kaydedildikten sonra eklenir.</p>' : '<p class="fhint">Bu kreatifte nokta yok.</p><a class="btn btn-ghost btn-sm" href="' + esc(K.getAttribute('data-duzenle')) + '?id=' + encodeURIComponent(KID) + '">' + ik('fa-location-dot') + 'Nokta Ekle</a>';
+    if (!k) return;
     S.insertAdjacentHTML('beforeend', '<table hidden data-rkm-nokta><tbody>' + k.n.map(function(n){ return '<tr data-satir="' + esc(n.e) + '" data-deger-x="' + n.x + '" data-deger-y="' + n.y + '" data-deger-mx="' + n.mx + '" data-deger-my="' + n.my + '" data-deger-baslik="' + esc(n.e) + '" data-deger-metin="' + esc(n.marka) + '"></tr>'; }).join('') + '</tbody></table>');
     function toplam(){ var b = K.querySelector('.nko-toplam b'); if (t) t.value = b && /\d/.test(b.textContent) ? 'Toplam ' + tz(b.textContent) : ''; }
     toplam(); setTimeout(toplam, 0);
