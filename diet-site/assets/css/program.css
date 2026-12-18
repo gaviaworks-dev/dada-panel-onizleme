@@ -27,3 +27,5 @@
 @media(min-width:641px){#programDetay .kunye.c4{grid-template-columns:repeat(var(--kunye-n,4),minmax(0,1fr))}}
 @media(max-width:820px){.bp-ust .bolum-bas>div{display:block}.bp-ust .bolum-araclar{margin-top:var(--bosluk-16)}}
 @media screen and (max-width:640px){#bpHafta .hafta-ogun{flex:1 1 100%}}
+.ogun-kalemleri .pk-not{white-space:pre-line;color:var(--murekkep-yumusak)}
+.ogun-kalemleri .pk-not::before{content:"Not: ";font-weight:var(--agirlik-kalin)}

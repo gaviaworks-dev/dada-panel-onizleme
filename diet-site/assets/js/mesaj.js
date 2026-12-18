@@ -110,7 +110,7 @@
     function rehber(id){ return (V.rehber || []).filter(function(k){ return k.id === id; })[0]; }
     function tohum(k){ return (k.mesajlar || []).map(function(m, i){
       var x = {}; Object.keys(m).forEach(function(a){ x[a] = m[a]; }); x.id = m.id || 'ornek-' + k.id + '-' + i; x.danisan = k.id; x.ornek = 1;
-      if (D.duzen[x.id] != null) x.metin = D.duzen[x.id]; if (D.okunan[x.id]) x.okundu = D.okunan[x.id]; if (x.okundu === undefined) x.okundu = true; return x; }); }
+      if (D.duzen[x.id] != null) x.metin = D.duzen[x.id]; if (D.okunan[x.id]) x.okundu = D.okunan[x.id]; else if (U && x.okundu === false && M.some(function(y){ return y.danisan === k.id && y.yon === 'uzman'; })) x.okundu = true; if (x.okundu === undefined) x.okundu = true; return x; }); }
     function mesajlar(id){
       var k = kisi(id), a = (k ? tohum(k) : []).concat(M.filter(function(m){ return m.danisan === id; })), sil = D.silinen[id], yeni = {};
       a.forEach(function(m){ if (!m.ornek && m.yanitId && m.degerlendirme) yeni[m.yanitId] = 1; });
@@ -174,6 +174,7 @@
       }).join('') || '<p class="mj-yok">' + (a ? 'Aramana uyan sohbet yok.' : kutu === 'ek' ? (B.tur === 'video' ? 'Video gönderen yok.' : 'Fotoğraf gönderen yok.') : kutu === 'arsiv' ? 'Arşivde sohbet yok.' : kutu === 'okunmamis' ? 'Okunmamış mesaj yok.' : 'Henüz sohbet yok.') + '</p>';
       if (odak) { var f = Array.prototype.filter.call(Lk.children, function(x){ return x.getAttribute('data-kisi') === odak; })[0]; if (f) f.focus({ preventScroll: true }); }
       q('.mj-sekme').querySelectorAll('.mj-cip').forEach(function(c){ var t = c.getAttribute('data-kutu'), s = c.querySelector('.mj-say'); c.setAttribute('aria-pressed', t === kutu); s.hidden = !say[t]; s.textContent = say[t] || ''; });
+      document.dispatchEvent(new CustomEvent('dada-mesaj', { detail: { anahtar:ANAHTAR, taraf:taraf, okunmamis:say.okunmamis } })); /* menü rozeti ve Genel Bakış kartı (dis.js) */
     }
 
     /* ---------- yazışma ---------- */
@@ -250,12 +251,12 @@
       if (x.tur === 'foto') { el = new Image(); el.onload = function(){ x.kapak = kapakCiz(el, el.naturalWidth, el.naturalHeight); son(); }; el.onerror = function(){ x.acilmaz = 1; son(); }; el.src = x.url; return; }
       el = document.createElement('video'); el.muted = true; el.playsInline = true; el.preload = 'auto';
       el.onloadedmetadata = function(){ if (isFinite(el.duration)) { x.sure = el.duration; if (x.sure > SURE + .5) return son(); } el.currentTime = Math.min(.3, (x.sure || 1) / 2); };
-      el.onseeked = function(){ x.kapak = kapakCiz(el, el.videoWidth, el.videoHeight); if (!x.sure && isFinite(el.duration)) x.sure = el.duration; son(); }; el.onerror = function(){ x.acilmaz = 1; son(); }; el.src = x.url; el.load();
+      el.onseeked = function(){ setTimeout(function(){ x.kapak = kapakCiz(el, el.videoWidth, el.videoHeight); if (!x.sure && isFinite(el.duration)) x.sure = el.duration; son(); }, 120); }; /* iPhone kareyi sarma bittikten biraz sonra çizer; hemen alınırsa kapak siyah kalır */ el.onerror = function(){ x.acilmaz = 1; son(); }; el.src = x.url; el.load();
     }); }
     function dosyalar(liste, etiketli){
       if (!acik) return; var gelen = [];
       Array.prototype.forEach.call(liste, function(f){
-        var tur = /^image\//.test(f.type) ? 'foto' : /^video\//.test(f.type) ? 'video' : 'dosya';
+        var uz = f.type ? '' : uzanti(f.name), tur = /^image\//.test(f.type) || /^(jpe?g|png|webp|gif|heic)$/.test(uz) ? 'foto' : /^video\//.test(f.type) || /^(mp4|mov|m4v|webm)$/.test(uz) ? 'video' : 'dosya';
         if (tur === 'dosya' && BELGE.split(',').indexOf('.' + uzanti(f.name)) < 0) return bildir('“' + f.name + '” gönderilemez. Fotoğraf, video, PDF, Word, Excel ya da metin dosyası seç.', null, 'uyari');
         if (etiketli && tur !== B.tur) return bildir(B.ad + ' için ' + (B.tur === 'video' ? 'video' : 'fotoğraf') + ' seç.', null, 'uyari');
         if (f.size > SINIR[tur] * 1048576) return bildir('“' + f.name + '” ' + boyut(f.size) + '. ' + { video:'Video', foto:'Fotoğraf', dosya:'Belge' }[tur] + ' en çok ' + SINIR[tur] + ' MB olabilir.', null, 'uyari');
@@ -265,7 +266,7 @@
       if (!P) P = { d:[], i:0, bekle:0 }; P.bekle++; onizle();
       Promise.all(gelen.map(olcum)).then(function(){
         if (!P || acik !== kim) return; P.bekle--;
-        gelen.forEach(function(x){ if (x.tur === 'video' && x.sure > SURE + .5) { URL.revokeObjectURL(x.url); bildir('“' + x.f.name + '” ' + sureYaz(x.sure) + ' sürüyor. Video en çok 60 saniye olabilir.', null, 'uyari'); } else { P.d.push(x); P.i = P.d.length - 1; } });
+        gelen.forEach(function(x){ if (x.tur === 'video' && x.sure > SURE + .5) { URL.revokeObjectURL(x.url); bildir('“' + x.f.name + '” ' + sureYaz(x.sure) + ' sürüyor. Video en çok 60 saniye olabilir.', null, 'uyari'); } else if (x.tur === 'foto' && x.acilmaz) { URL.revokeObjectURL(x.url); bildir('“' + x.f.name + '” açılamadı. JPG ya da PNG fotoğraf seç.', null, 'uyari'); } else { P.d.push(x); P.i = P.d.length - 1; } });
         if (!P.d.length && !P.bekle) onizleKapat(); else onizle();
       });
     }
@@ -397,7 +398,7 @@
       ciz(); i.addEventListener('input', ciz); setTimeout(function(){ i.focus(); }, 80); l.addEventListener('click', function(e){ var b = e.target.closest('[data-kisi]'); if (!b) return; p.kapat(); kisiAc(b.getAttribute('data-kisi')); setTimeout(function(){ G.focus(); }, 60); });
     }
     function kisiAc(id, ad){ var r = rehber(id); if (!kisi(id)) { if (!r && !ad) return false; kisiEkle(id, r ? r.ad : ad, r ? r.alt : 'Yeni talep', r ? r.uye : 1).acildi = Date.now(); } delete D.arsiv[id]; delete D.silinen[id]; if (kutu !== 'hepsi') kutu = 'hepsi'; girisAc(id); return true; }
-    function girisAc(id){ if (dar && !K.classList.contains('is-acik')) history.pushState({ mj:1 }, ''); ac(id); }
+    function girisAc(id){ if (dar && !K.classList.contains('is-acik') && !(history.state && history.state.mj)) history.pushState({ mj:1 }, ''); ac(id); }
     function ilkAc(){ var f = Lk.querySelector('.mj-kisi') || (listele(), Lk.querySelector('.mj-kisi')); if (f) ac(f.getAttribute('data-kisi')); }
 
     /* ---------- olaylar ---------- */
@@ -440,11 +441,14 @@
     if (ekId && acik) setTimeout(function(){ git(bul('ornek-' + ekId) ? 'ornek-' + ekId : ekId); }, 250);
     if (prm.has('paket-oner') && window.kbAc && document.getElementById('sbPaket')) setTimeout(function(){ window.kbAc('sbPaket', 'pencere'); }, 80);
     if (window.ResizeObserver) new ResizeObserver(olc).observe(K); else window.addEventListener('resize', olc);
-    return (K._mj = { ac: kisiAc, yenile: tazele, okunmamis: function(){ return KISI.reduce(function(n, k){ return n + (D.arsiv[k.id] ? 0 : okunmamis(k.id)); }, 0); } });
+    return (K._mj = { ac: kisiAc, yenile: tazele, okunmamis: function(){ return KISI.filter(function(k){ return !D.arsiv[k.id] && okunmamis(k.id); }).length; } });
   }
 
   /* başka sayfadaki rozet için: DadaMesaj.say('fit', 'danisan', 'zeynep-arslan') → okunmamış mesaj sayısı */
   window.DadaMesaj = { kur: kur, say: function(anahtar, taraf, danisan){ try { return JSON.parse(localStorage.getItem('dadaMesaj:' + anahtar) || '[]').filter(function(m){ return m && m.yon !== taraf && !m.okundu && (!danisan || m.danisan === danisan); }).length; } catch (e) { return 0; } } };
-  function hazir(){ document.querySelectorAll('[data-mesaj]').forEach(kur); }
+  /* Genel Bakış: data-mj-bekler="fit|elif-sahin|goblet-squat" satırı uzman yanıtlayınca kalkar (üçüncü parça ek; yoksa sohbetin son mesajı) */
+  function bekleyenler(){ document.querySelectorAll('[data-mj-bekler]').forEach(function(e){ var p = e.getAttribute('data-mj-bekler').split('|'), L = []; try { L = JSON.parse(localStorage.getItem('dadaMesaj:' + p[0]) || '[]'); } catch (x) {} if (!Array.isArray(L)) L = [];
+    e.hidden = L.some(function(m){ return m && m.danisan === p[1] && m.yon === 'uzman' && (p[2] ? m.yanitId === 'ornek-' + p[2] && m.degerlendirme : !m.degerlendirme && !m.yanitId); }); }); }
+  function hazir(){ document.querySelectorAll('[data-mesaj]').forEach(kur); if (document.querySelector('[data-mj-bekler]')) { bekleyenler(); window.addEventListener('storage', bekleyenler); window.addEventListener('pageshow', bekleyenler); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hazir); else hazir();
 })();

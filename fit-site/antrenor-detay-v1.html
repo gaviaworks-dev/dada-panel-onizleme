@@ -1001,7 +1001,7 @@ body[data-fit-over="1"] section.cp-top{height:auto !important;min-height:var(--b
           </div>
         </a>
 
-        <a class="prog-card" href="program-detay-v1.html">
+        <a class="prog-card" href="#seanslar">
           <div class="prog-media" style="background-image:url('https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
             <span class="prog-level"><i class="fa-solid fa-user-check"></i> Birebir</span>
             <span class="prog-dur"><i class="fa-solid fa-calendar-day"></i> Aylık</span>
@@ -1010,7 +1010,7 @@ body[data-fit-over="1"] section.cp-top{height:auto !important;min-height:var(--b
           <div class="prog-body">
             <p>Tamamen sana özel plan, haftalık görüntülü seans ve seans arası mesajla sürekli destek.</p>
             <div class="prog-feats"><span>4 seans / ay</span><span>Kişiye özel</span><span>Sınırsız mesaj</span></div>
-            <div class="prog-foot"><span class="price">Aylık <b>₺4.800</b></span><span class="go">Programı Gör <i class="fa-solid fa-arrow-right"></i></span></div>
+            <div class="prog-foot"><span class="price">Aylık <b>₺4.800</b></span><span class="go">Seansları Gör <i class="fa-solid fa-arrow-right"></i></span></div>
           </div>
         </a>
       </div>
@@ -1557,6 +1557,10 @@ body[data-fit-over="1"] section.cp-top{height:auto !important;min-height:var(--b
       if(aptH){aptH.kapat();return;}
       aptModal.classList.remove('show');aptOv.classList.remove('show');document.body.style.overflow='';if(window.__bnUpdate)window.__bnUpdate();}
     window.__aptClose = closeApt;
+    /* Birebir antrenörlük program değil hizmet: kart (ya da #seanslar adresi) Seanslar sekmesini açar */
+    function seansAc(e){ var t=document.querySelector('.fit-tab[data-tab="seanslar"]'); if(!t)return; if(e)e.preventDefault(); t.click(); t.focus({preventScroll:true}); t.scrollIntoView({block:'center'}); }
+    document.querySelectorAll('a.prog-card[href="#seanslar"]').forEach(function(k){ k.addEventListener('click',seansAc); });
+    if(location.hash==='#seanslar')setTimeout(seansAc,300);
     var ctaBook=document.getElementById('ctaBook');
     if(ctaBook)ctaBook.addEventListener('click',function(){openApt(ctaBook);});
 

@@ -3183,7 +3183,7 @@ body[data-roles~="antrenor"] .pf-actions > .pf-panel{
             <div class="prog-foot"><span class="price">Paket <b>₺3.200</b></span><span class="go">Programı Gör <i class="fa-solid fa-arrow-right"></i></span></div>
           </div>
         </a>
-        <a class="prog-card" href="program-detay-v1.html">
+        <a class="prog-card" id="atBirebir" role="button" href="#">
           <div class="prog-media" style="background-image:url('https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
             <span class="prog-level"><i class="fa-solid fa-user-check"></i> Birebir</span>
             <span class="prog-dur"><i class="fa-solid fa-calendar-day"></i> Aylık</span>
@@ -3192,7 +3192,7 @@ body[data-roles~="antrenor"] .pf-actions > .pf-panel{
           <div class="prog-body">
             <p>Tamamen sana özel plan, haftalık görüntülü seans ve seans arası mesajla sürekli destek.</p>
             <div class="prog-feats"><span>4 seans / ay</span><span>Kişiye özel</span><span>Sınırsız mesaj</span></div>
-            <div class="prog-foot"><span class="price">Aylık <b>₺4.800</b></span><span class="go">Programı Gör <i class="fa-solid fa-arrow-right"></i></span></div>
+            <div class="prog-foot"><span class="price">Aylık <b>₺4.800</b></span><span class="go">Randevu Al <i class="fa-solid fa-arrow-right"></i></span></div>
           </div>
         </a>
       </div>
@@ -4189,6 +4189,8 @@ body[data-roles~="antrenor"] .pf-actions > .pf-panel{
   function close(){atH.kapat();}
   var ob=document.getElementById('atOpenApt'); if(ob)ob.addEventListener('click',function(){open(null,ob);});
   var cl=document.getElementById('atClient'); if(cl)cl.addEventListener('click',function(){open(0,cl);});      // Danışan Ol → tanışma preset
+  var bo=document.getElementById('atBirebir');   // birebir antrenörlük program değil hizmet: randevu adımı, hizmet seçili
+  if(bo){ bo.addEventListener('click',function(e){e.preventDefault();open(4800,bo);}); bo.addEventListener('keydown',function(e){if(e.key===' '){e.preventDefault();open(4800,bo);}}); }
   var bc=document.getElementById('atBandClient'); if(bc)bc.addEventListener('click',function(){open(0,bc);});
   m.querySelectorAll('#atAptSvc input').forEach(function(i){i.addEventListener('change',refresh);});
   m.querySelectorAll('.apt-day').forEach(function(d){
