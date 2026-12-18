@@ -25,7 +25,7 @@
 
 <main class="pnl-main" id="icerik">
 <div class="pnl-page-head"><div><h1>Değerlendirmeler</h1><div class="ph-sub kb-tek">Yanıtın yorumun altında herkese açık görünür.</div></div><div class="ph-actions"><button type="button" class="btn btn-ghost btn-sm" data-liste-aktar="#deListe" data-aktar-dosya="degerlendirmeler" title="Süzülen kayıtları tablo dosyası olarak indirir"><i class="fa-solid fa-file-export" aria-hidden="true"></i>Dışa Aktar</button></div></div>
-<div class="kpi-grid"><div class="kpi-card"><div class="kpi-ico"><i class="fa-solid fa-star" aria-hidden="true"></i></div><div><div class="kpi-num">4,9</div><div class="kpi-lbl">Ortalama puan</div><div class="kpi-delta sade">38 değerlendirme</div></div></div><div class="kpi-card"><div class="kpi-ico"><i class="fa-solid fa-thumbs-up" aria-hidden="true"></i></div><div><div class="kpi-num">%97</div><div class="kpi-lbl">Tavsiye oranı</div><div class="kpi-delta sade">38 değerlendirme</div></div></div><div class="kpi-card"><div class="kpi-ico"><i class="fa-solid fa-reply" aria-hidden="true"></i></div><div><div class="kpi-num">2</div><div class="kpi-lbl">Yanıt bekleyen</div></div></div><div class="kpi-card"><div class="kpi-ico"><i class="fa-solid fa-flag" aria-hidden="true"></i></div><div><div class="kpi-num">1</div><div class="kpi-lbl">İncelemede</div></div></div></div>
+<div class="kpi-grid"><div class="kpi-card"><div class="kpi-ico"><i class="fa-solid fa-star" aria-hidden="true"></i></div><div><div class="kpi-num" data-ls-puan="#deListe|ort">4,2</div><div class="kpi-lbl">Ortalama puan</div><div class="kpi-delta sade" data-ls-puan="#deListe|adet">5 değerlendirme</div></div></div><div class="kpi-card"><div class="kpi-ico"><i class="fa-solid fa-thumbs-up" aria-hidden="true"></i></div><div><div class="kpi-num" data-ls-puan="#deListe|tavsiye">%80</div><div class="kpi-lbl">Tavsiye oranı</div><div class="kpi-delta sade" data-ls-puan="#deListe|adet">5 değerlendirme</div></div></div><div class="kpi-card"><div class="kpi-ico"><i class="fa-solid fa-reply" aria-hidden="true"></i></div><div><div class="kpi-num">2</div><div class="kpi-lbl">Yanıt bekleyen</div></div></div><div class="kpi-card"><div class="kpi-ico"><i class="fa-solid fa-flag" aria-hidden="true"></i></div><div><div class="kpi-num">1</div><div class="kpi-lbl">İncelemede</div></div></div></div>
 <section class="pnl-card" id="deListe" data-liste data-liste-ad="değerlendirme" data-sayfa-boy="10" data-v3-liste="sade" aria-labelledby="deListeBas">
 <h2 class="sr-only" id="deListeBas">Değerlendirmeler</h2>
 <div class="kb-liste-ust"><div class="chips" role="tablist" aria-label="Duruma göre"><button type="button" class="chip is-on" role="tab" aria-selected="true" data-sekme="hepsi">Tümü<span class="ch-cnt">0</span></button><button type="button" class="chip" role="tab" aria-selected="false" data-sekme="yanit-bekliyor">Yanıt bekliyor<span class="ch-cnt">0</span></button><button type="button" class="chip" role="tab" aria-selected="false" data-sekme="yanitlandi">Yanıtlandı<span class="ch-cnt">0</span></button><button type="button" class="chip" role="tab" aria-selected="false" data-sekme="incelemede">İncelemede<span class="ch-cnt">0</span></button></div></div>
@@ -44,7 +44,7 @@
 </table></div>
 <div class="pager"><div class="pager-info">—</div><div class="pager-btns"><button type="button" class="pg-btn" disabled aria-label="Önceki sayfa"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button type="button" class="pg-btn is-on" aria-current="page">1</button><button type="button" class="pg-btn" data-bildir-pg aria-label="Sonraki sayfa"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div></div>
 </section>
-<section class="pnl-card"><div class="pc-head"><h2 class="pc-title"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i>Puan Dağılımı</h2></div><div class="dp-cubuklar"><div class="dp-cubuk"><span>5 yıldız</span><i style="--oran:92%"></i><b>35</b></div><div class="dp-cubuk"><span>4 yıldız</span><i style="--oran:5%"></i><b>2</b></div><div class="dp-cubuk"><span>3 yıldız</span><i style="--oran:0%"></i><b>0</b></div><div class="dp-cubuk"><span>2 yıldız</span><i style="--oran:3%"></i><b>1</b></div><div class="dp-cubuk"><span>1 yıldız</span><i style="--oran:0%"></i><b>0</b></div></div></section></main>
+<section class="pnl-card"><div class="pc-head"><h2 class="pc-title"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i>Puan Dağılımı</h2></div><div class="dp-cubuklar" data-ls-dagilim="#deListe"><div class="dp-cubuk"><span>5 yıldız</span><i style="--oran:60%"></i><b>3</b></div><div class="dp-cubuk"><span>4 yıldız</span><i style="--oran:20%"></i><b>1</b></div><div class="dp-cubuk"><span>3 yıldız</span><i style="--oran:0%"></i><b>0</b></div><div class="dp-cubuk"><span>2 yıldız</span><i style="--oran:20%"></i><b>1</b></div><div class="dp-cubuk"><span>1 yıldız</span><i style="--oran:0%"></i><b>0</b></div></div></section></main>
 </div>
 <script src="../cekirdek/js/kabuk.js?v=bb00d666"></script>
 <script src="../cekirdek/js/bilesen.js?v=e7e18aaa"></script>
@@ -54,7 +54,8 @@
 <script src="../cekirdek/js/kirp.js?v=a60f2851"></script>
 <script src="../cekirdek/js/satir.js?v=7374c0f6"></script>
 <script src="../cekirdek/js/medya.js?v=0b4399bc"></script>
-<script src="../cekirdek/js/dis.js?v=9aa977f1"></script>
+<script src="../cekirdek/js/dis.js?v=591593f5"></script>
 <script src="../cekirdek/js/v3.js?v=02145e20"></script>
+<script src="../veri/liste-sayac.js?v=ec00c6fa"></script>
 </body>
 </html>

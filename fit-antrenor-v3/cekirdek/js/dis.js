@@ -700,7 +700,7 @@
 
 /* ---- madde 74 · haftalık check-in ortak kaydı (iki panelde aynı; fark yalnız AYAR) ----
    Danışanın siteden gönderdiği kayıt localStorage'da durur (docs: checkin-sozlesme). Liste, ayrıntı, Genel Bakış ve menü rozeti buradan okur.
-   Örnek kayıtlara yazılan yanıt yalnız bu oturumda durur. Gerçek sistemde hepsi sunucudan gelir. */
+   Örnek kayda yanıt yazılınca o kayıt da "ornek-" kimliğiyle aynı depoya girer; oturum bitince durur, sitede de görünür. Gerçek sistemde hepsi sunucudan gelir. */
 (function(){
   'use strict';
   var AYAR = {"depo": "dadaCheckin:fit", "oturum": "check-in-fit-antrenor", "ilk": {"zeynep-arslan": "2026-11-30", "elif-sahin": "2026-11-09", "mert-kaya": "2026-10-26", "can-ozturk": "2026-11-30", "deniz-yildiz": "2026-09-21", "selin-koc": "2026-10-12"}, "bekleyen": [["zeynep-arslan", 3], ["elif-sahin", 5]]};
@@ -711,11 +711,12 @@
   function duzelt(k){
     if (!k || !yaziMi(k.id) || !yaziMi(k.danisan) || !/^[a-z0-9-]+$/.test(k.danisan) || !/^\d{4}-\d\d-\d\d$/.test(k.hafta) || !tarihMi(k.gonderim)) return null;
     var o = {}, b = k.olcu || {}; ['bel', 'kalca', 'gogus', 'kol', 'bacak'].forEach(function(a){ var v = sayi(b[a], 1, 400); if (v != null) o[a] = v; });
+    var yg = sayi(b.yag, 1, 80), ag = k.agri && typeof k.agri === 'object' && typeof k.agri.var === 'boolean' ? { var: k.agri.var, yer: yaziMi(k.agri.yer) ? k.agri.yer : '' } : null; if (yg != null) o.yag = yg;
     var kilo = sayi(k.kilo, 1, 500), uyku = sayi(k.uyku, 0, 24), en = sayi(k.enerji, 1, 5), uy = sayi(k.uyum, 0, 100); if (kilo == null || uyku == null || en == null || uy == null) return null;
     var y = k.yanit && yaziMi(k.yanit.metin) && k.yanit.metin ? { metin: k.yanit.metin, gonderim: tarihMi(k.yanit.gonderim) ? k.yanit.gonderim : k.gonderim } : null;
     return { id: k.id, danisan: k.danisan, ad: yaziMi(k.ad) && k.ad ? k.ad : k.danisan, hafta: k.hafta, gonderim: k.gonderim, kilo: kilo, olcu: o, uyku: uyku, enerji: en, uyum: uy, su: sayi(k.su, 0, 30), not: yaziMi(k.not) ? k.not : '',
       foto: (Array.isArray(k.foto) ? k.foto : []).filter(function(f){ return f && /^(on|yan|arka)$/.test(f.aci) && yaziMi(f.url) && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(f.url); }),
-      his: /^(iyi|orta|zor)$/.test(k.his) ? k.his : '', agri: yaziMi(k.agri) ? k.agri : '', durum: y && k.durum === 'yanitlandi' ? 'yanitlandi' : 'yanit-bekliyor', yanit: y };
+      his: /^(iyi|orta|zor)$/.test(k.his) ? k.his : '', agri: ag, durum: y && k.durum === 'yanitlandi' ? 'yanitlandi' : 'yanit-bekliyor', yanit: y };
   }
   function ham(){ try { var l = JSON.parse(localStorage.getItem(AYAR.depo)); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
   function kayitlar(){ return ham().map(duzelt).filter(Boolean); }
@@ -725,16 +726,17 @@
   /* kaçıncı hafta: danışanın ilk check-in haftasına göre */
   function kacinci(kisi, hafta, L){ var ilk = AYAR.ilk[kisi] || L.filter(function(k){ return k.danisan === kisi; }).map(function(k){ return k.hafta; }).sort()[0]; return Math.floor(gunFark(hafta, ilk) / 7) + 1; }
   function bekleyen(){
-    var L = kayitlar(), S = oturum(), var_ = {}; L.forEach(function(k){ var_[k.danisan + '-' + kacinci(k.danisan, k.hafta, L)] = 1; });
+    var L = kayitlar(), var_ = {}; L.forEach(function(k){ var_[k.danisan + '-' + kacinci(k.danisan, k.hafta, L)] = 1; });
     var p = L.filter(function(k){ return k.durum === 'yanit-bekliyor' && kacinci(k.danisan, k.hafta, L) > 0; }).map(function(k){ return { kisi: k.danisan, h: kacinci(k.danisan, k.hafta, L), not: k.not }; }).sort(function(a, b){ return b.h - a.h; });
-    return p.concat(AYAR.bekleyen.filter(function(b){ var id = b[0] + '-' + b[1]; return !var_[id] && !(S[id] && S[id].yanit); }).map(function(b){ return { kisi: b[0], h: b[1], not: null }; }));
+    return p.concat(AYAR.bekleyen.filter(function(b){ var id = b[0] + '-' + b[1]; return !var_[id]; }).map(function(b){ return { kisi: b[0], h: b[1], not: null }; }));
   }
   window.ciOrtak = { kayitlar: kayitlar, kacinci: kacinci, bekleyen: bekleyen, oturum: oturum,
-    /* siteden gelen kayda yanıt: yalnız durum ve yanit alanları değişir; y boşsa kayıt yeniden yanıt bekler */
-    yanitla: function(id, y){
-      var l = ham(), k = l.filter(function(x){ return x && x.id === id; })[0]; if (!k) return false; k.yanit = y || null; k.durum = y ? 'yanitlandi' : 'yanit-bekliyor';
-      try { localStorage.setItem(AYAR.depo, JSON.stringify(l)); } catch (e) { return false; } haber(); return true; },
-    oturumaYaz: function(d){ try { sessionStorage.setItem(AYAR.oturum, JSON.stringify(d)); } catch (e) { return false; } haber(); return true; } };
+    /* yanıt: siteden gelen kayıtta yalnız durum ve yanit değişir, y boşsa kayıt yeniden yanıt bekler. Örnek kayıt (ornek) ilk yanıtta depoya eklenir, yanıt geri alınınca çıkar */
+    yanitla: function(id, y, ornek){
+      var l = ham(), k = l.filter(function(x){ return x && x.id === id; })[0];
+      if (!k && ornek && y) { k = ornek; l.push(k); l.sort(function(a, b){ return String(b && b.gonderim).localeCompare(String(a && a.gonderim)); }); }
+      if (!k) return /^ornek-/.test(id) && !y; if (/^ornek-/.test(id) && !y) l = l.filter(function(x){ return x !== k; }); k.yanit = y || null; k.durum = y ? 'yanitlandi' : 'yanit-bekliyor';
+      try { localStorage.setItem(AYAR.depo, JSON.stringify(l)); } catch (e) { return false; } haber(); return true; } };
   function rozet(){
     var B = bekleyen();
     Array.prototype.forEach.call(document.querySelectorAll('.sa-mlink[data-sayfa="danisan.check-in"]'), function(m){ var r = m.querySelector('.pl-cnt'); if (!r) { r = document.createElement('span'); r.className = 'pl-cnt'; m.appendChild(r); } r.textContent = B.length; r.hidden = !B.length; });
