@@ -48,18 +48,18 @@ window.KB_TAKVIM.canli = {
    {"aralik": [], "acik": []}
  ]},
  seanslar: [
-  {"id": "2026-12-07-10-00", "tarih": "2026-12-07", "bas": "10.00", "bit": "10.45", "tur": "online", "ad": "Gizem Yalçın", "tam": "Gizem Yalçın", "danisan": "gizem-yalcin", "konu": "Randevu", "durum": "tamamlandi"},
-  {"id": "2026-12-08-14-00", "tarih": "2026-12-08", "bas": "14.00", "bit": "15.00", "tur": "yuz", "ad": "Ceren Duman", "tam": "Ceren Duman", "danisan": "ceren-duman", "konu": "Randevu", "durum": "tamamlandi"},
-  {"id": "2026-12-09-11-00", "tarih": "2026-12-09", "bas": "11.00", "bit": "11.45", "tur": "online", "ad": "Dada Üye", "tam": "Dada Üye", "danisan": "dada-uye", "konu": "Randevu", "durum": "gelmedi"},
-  {"id": "2026-12-10-15-00", "tarih": "2026-12-10", "bas": "15.00", "bit": "15.45", "tur": "online", "ad": "Alp Doğru", "tam": "Alp Doğru", "danisan": "alp-dogru", "konu": "Randevu", "durum": "tamamlandi"},
-  {"id": "2026-12-11-16-00", "tarih": "2026-12-11", "bas": "16.00", "bit": "17.00", "tur": "yuz", "ad": "Gizem Yalçın", "tam": "Gizem Yalçın", "danisan": "gizem-yalcin", "konu": "Randevu", "durum": "tamamlandi"},
-  {"id": "2026-12-13-14-00", "tarih": "2026-12-13", "bas": "14.00", "bit": "14.45", "tur": "online", "ad": "Dada Üye", "tam": "Dada Üye", "danisan": "dada-uye", "konu": "Randevu", "durum": "sonuc-bekliyor"},
-  {"id": "2026-12-13-18-00", "tarih": "2026-12-13", "bas": "18.00", "bit": "19.00", "tur": "yuz", "ad": "Ceren Duman", "tam": "Ceren Duman", "danisan": "ceren-duman", "konu": "Randevu", "durum": "planlandi"},
-  {"id": "2026-12-14-10-00", "tarih": "2026-12-14", "bas": "10.00", "bit": "11.00", "tur": "yuz", "ad": "Dada Üye", "tam": "Dada Üye", "danisan": "dada-uye", "konu": "Randevu", "durum": "planlandi"},
-  {"id": "2026-12-14-11-00", "tarih": "2026-12-14", "bas": "11.00", "bit": "11.45", "tur": "online", "ad": "Alp Doğru", "tam": "Alp Doğru", "danisan": "alp-dogru", "konu": "Randevu", "durum": "planlandi"},
-  {"id": "2026-12-14-14-00", "tarih": "2026-12-14", "bas": "14.00", "bit": "14.45", "tur": "online", "ad": "Gizem Yalçın", "tam": "Gizem Yalçın", "danisan": "gizem-yalcin", "konu": "Randevu", "durum": "planlandi"},
-  {"id": "2026-12-15-15-00", "tarih": "2026-12-15", "bas": "15.00", "bit": "16.00", "tur": "yuz", "ad": "Ceren Duman", "tam": "Ceren Duman", "danisan": "ceren-duman", "konu": "Randevu", "durum": "planlandi"},
-  {"id": "2026-12-16-09-00", "tarih": "2026-12-16", "bas": "09.00", "bit": "09.45", "tur": "online", "ad": "Alp Doğru", "tam": "Alp Doğru", "danisan": "alp-dogru", "konu": "Randevu", "durum": "planlandi"}
+  {"id": "07-12-2026-10-00", "tarih": "2026-12-07", "bas": "10.00", "bit": "10.45", "tur": "online", "ad": "Gizem Yalçın", "tam": "Gizem Yalçın", "danisan": "gizem-yalcin", "konu": "Randevu", "durum": "tamamlandi"},
+  {"id": "08-12-2026-14-00", "tarih": "2026-12-08", "bas": "14.00", "bit": "15.00", "tur": "yuz", "ad": "Ceren Duman", "tam": "Ceren Duman", "danisan": "ceren-duman", "konu": "Randevu", "durum": "tamamlandi"},
+  {"id": "09-12-2026-11-00", "tarih": "2026-12-09", "bas": "11.00", "bit": "11.45", "tur": "online", "ad": "Dada Üye", "tam": "Dada Üye", "danisan": "dada-uye", "konu": "Randevu", "durum": "gelmedi"},
+  {"id": "10-12-2026-15-00", "tarih": "2026-12-10", "bas": "15.00", "bit": "15.45", "tur": "online", "ad": "Alp Doğru", "tam": "Alp Doğru", "danisan": "alp-dogru", "konu": "Randevu", "durum": "tamamlandi"},
+  {"id": "11-12-2026-16-00", "tarih": "2026-12-11", "bas": "16.00", "bit": "17.00", "tur": "yuz", "ad": "Gizem Yalçın", "tam": "Gizem Yalçın", "danisan": "gizem-yalcin", "konu": "Randevu", "durum": "tamamlandi"},
+  {"id": "13-12-2026-14-00", "tarih": "2026-12-13", "bas": "14.00", "bit": "14.45", "tur": "online", "ad": "Dada Üye", "tam": "Dada Üye", "danisan": "dada-uye", "konu": "Randevu", "durum": "sonuc-bekliyor"},
+  {"id": "13-12-2026-18-00", "tarih": "2026-12-13", "bas": "18.00", "bit": "19.00", "tur": "yuz", "ad": "Ceren Duman", "tam": "Ceren Duman", "danisan": "ceren-duman", "konu": "Randevu", "durum": "planlandi"},
+  {"id": "14-12-2026-10-00", "tarih": "2026-12-14", "bas": "10.00", "bit": "11.00", "tur": "yuz", "ad": "Dada Üye", "tam": "Dada Üye", "danisan": "dada-uye", "konu": "Randevu", "durum": "planlandi"},
+  {"id": "14-12-2026-11-00", "tarih": "2026-12-14", "bas": "11.00", "bit": "11.45", "tur": "online", "ad": "Alp Doğru", "tam": "Alp Doğru", "danisan": "alp-dogru", "konu": "Randevu", "durum": "planlandi"},
+  {"id": "14-12-2026-14-00", "tarih": "2026-12-14", "bas": "14.00", "bit": "14.45", "tur": "online", "ad": "Gizem Yalçın", "tam": "Gizem Yalçın", "danisan": "gizem-yalcin", "konu": "Randevu", "durum": "planlandi"},
+  {"id": "15-12-2026-15-00", "tarih": "2026-12-15", "bas": "15.00", "bit": "16.00", "tur": "yuz", "ad": "Ceren Duman", "tam": "Ceren Duman", "danisan": "ceren-duman", "konu": "Randevu", "durum": "planlandi"},
+  {"id": "16-12-2026-09-00", "tarih": "2026-12-16", "bas": "09.00", "bit": "09.45", "tur": "online", "ad": "Alp Doğru", "tam": "Alp Doğru", "danisan": "alp-dogru", "konu": "Randevu", "durum": "planlandi"}
  ],
  kapali: []
 };

@@ -130,3 +130,5 @@ td>.toggle:has(input:disabled){opacity:.5}
 @media(max-width:760px){.filter-bar.kb-arac[data-donem]{height:auto;flex-wrap:wrap;gap:8px;padding-top:12px;padding-bottom:12px}[data-donem]>div{flex:1 1 100%;justify-content:flex-start}[data-donem] .chips{overflow-x:auto}}
 @media(max-width:1024px){[data-donem] .chip{min-height:44px}}
 @media(max-width:640px){.pe-kart-not{padding-left:16px;padding-right:16px}}
+/* madde 70: telefonda son yanıt zamanı Kabul Et düğmesine yapışmasın */
+@media(max-width:760px){#lTalep td.m-durum .kb-alt-not{display:block;max-width:calc(100% - 14px);white-space:normal}}

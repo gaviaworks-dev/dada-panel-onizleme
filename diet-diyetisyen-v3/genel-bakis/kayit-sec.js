@@ -37,6 +37,16 @@
       nitelik(e); if (e.content) degis(e.content, L);
     });
   }
+  /* Yeni Talepler'de kabul edilen üye (oturum kaydı dp_talepler, cekirdek/js/dis.js madde 70): kayıt yeni başlayan danışan gibi açılır */
+  function yeniDanisan(L, id){
+    var T = {}, O = L['gizem-yalcin'], d; try { T = JSON.parse(sessionStorage.getItem('dp_talepler') || '{}'); } catch (e) {} d = T[id]; if (!O || !d || !d.gecmis || d.sonuc !== 'kabul') return null;
+    var F = { 'Aylık Koçluk': ['7.500 ₺', '8 / 8'], 'Tek Randevu': ['900 ₺', '1 / 1'], '8 Görüşme Paketi': ['6.400 ₺', '8 / 8'], '12 Görüşme Paketi': ['9.000 ₺', '12 / 12'], 'Tanışma Görüşmesi': ['Ücretsiz', '1 / 1'], 'Online Plan': ['2.400 ₺', '—'] }[d.paket] || ['—', '—'];
+    var K = JSON.parse(JSON.stringify(O)); K.h = d.tam; K.alt = d.hedef + ' · ' + d.paket; K.d = [['Melis Karaca', d.tam], ['melis-karaca', id]];
+    K.a['Hedef türü'] = { 'Sağlıklı kilo alma': 'kilo-almak', 'Kilo yönetimi': 'kilo-vermek' }[d.hedef] || 'saglikli-beslenmek'; K.a['Başlangıç tarihi'] = '2026-12-12'; K.a['Alerji ya da hassasiyet'] = /^(Yok|Paylaşmadı)?$/.test(d.alerji || '') ? '' : d.alerji;
+    K.g['#dnPlanL tbody'] = ''; K.g['#dnRanL tbody'] = '<tr data-satir="ilk" data-durum="aktif"><td class="kb-ana"><div class="rcp-cell"><div class="rcp-id"><div class="rcp-name">' + d.ilk + '</div></div></div></td><td class="m-alt" data-etk="Görüşme"><span class="kb-kisa">' + d.gorusme + '</span></td><td class="m-alt" data-etk="Not"><span class="kb-kisa">—</span></td><td class="m-durum" data-etk="Durum"><span class="pstat ok">Onaylandı</span></td><td class="m-eylem"></td></tr>';
+    Object.assign(K.o, { 'Kalan randevu': F[1], 'Başlangıç': '12.12.2026', 'Şehir': d.sehir, 'Sıradaki adım': 'Görüşmeye hazırlan', 'Sıradaki görüşme': d.ilk, 'Paket tutarı': F[0], 'Ödeme': d.odeme || (F[0] === 'Ücretsiz' ? '—' : 'Ödeme bekleniyor') });
+    return K;
+  }
   if (!M) return;
   if (Q.get('yeni') === '1') {
     var dk = Q.get('danisan') || '', df = dk && satir('Danışan'), ds = df && df.querySelector('.kb-secim');
@@ -45,7 +55,7 @@
     if (so) { ss.setAttribute('data-yeni-deger', sk); window.addEventListener('load', function(){ var g = satir('Plan adı'), i = g && g.querySelector('input'); if (i && !i.value) { i.value = so.getAttribute('data-ad'); i.dispatchEvent(new Event('input', { bubbles: true })); } }); }
     return;
   }
-  var V = document.querySelector('[data-kayitlar]'), K = V && JSON.parse(V.textContent)[Q.get('id')]; if (!K) return;
+  var V = document.querySelector('[data-kayitlar]'), KL = V ? JSON.parse(V.textContent) : {}, K = KL[Q.get('id')] || yeniDanisan(KL, Q.get('id')); if (!K) return;
   M.setAttribute('data-kayit-varsayilan', Q.get('id')); /* kaydı bu betik doldurdu; ortak kayit-doldur.js üstüne yazmasın */
   if (K.d) { degis(M, K.d); hepsi('body template').forEach(function(t){ if (M.contains(t)) return; degis(t, K.d); degis(t.content, K.d); }); }
   var h = M.querySelector('.pnl-page-head h1'), s = M.querySelector('.pnl-page-head .ph-sub');

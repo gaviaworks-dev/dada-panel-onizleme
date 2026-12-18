@@ -1,4 +1,6 @@
 /* Görüşme notları (sayfaya özel; çekirdek değil): danışanın sekmesindeki zaman akışı (danisan.html) ve tek notun sayfası (not.html).
+   Başka sayfalar da bu iki dosyayı yükleyince akışa yazar: seans/randevu sayfası (#seansForm, #randevuForm) ve "Görüşme sonucu" penceresi kendiliğinden bağlanır;
+   Mesajlar'daki hızlı not window.gnEkle({ danisan, metin, paylas, sabit }) çağırır.
    Kayıtlar gorusme-notlari-veri.js içinde (window.GN). Çekirdek betiklerinden ÖNCE yüklenir: not.html alanları bileşenler kurulmadan dolar.
    Bu önizlemede sunucu yok: eklenen, düzenlenen, silinen not tarayıcı oturumunda kalır; gerçek sistemde kayıt sunucuya gider.
    Adres: danisan.html?id=<danışan>&sekme=notlar (ya da #notlar) · &not=yeni[&seans=<seans>] ekleme penceresini açar · &not=<not> o nota iner. */
@@ -23,13 +25,18 @@
   function hepsi(){ var d = oku(), L = A.notlar.filter(function(n){ return !d[n.id]; }); Object.keys(d).forEach(function(k){ if (!d[k].yok) L.push(d[k]); }); return L; }
   function notBul(id){ return hepsi().filter(function(n){ return n.id === id; })[0]; }
   function sakla(n){ var d = oku(); d[n.id] = n; yazDepo(d); }
-  function seansBul(id){ id = String(id || '').replace(/[. ]/g, '-'); return A.seanslar.filter(function(s){ return s.id === id; })[0]; }
+  function seansDepo(){ try { return JSON.parse(sessionStorage.getItem(DEPO + ':seans')) || {}; } catch (e) { return {}; } }
+  function seansSakla(s){ var d = seansDepo(); d[s.id] = s; try { sessionStorage.setItem(DEPO + ':seans', JSON.stringify(d)); } catch (e) {} }
+  function seanslar(){ var d = seansDepo(); return A.seanslar.filter(function(s){ return !d[s.id]; }).concat(Object.keys(d).map(function(k){ return d[k]; })); }
+  function seansHtml(s){ return s.nh || (s.n ? '<p>' + esc(s.n) + '</p>' : ''); }
+  function bugun(){ var b = window.kbSimdi ? window.kbSimdi() : null, n = b ? new Date(b.y, b.a, b.g) : new Date(); return n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2); }
+  function seansBul(id){ id = String(id || '').replace(/[. ]/g, '-'); return seanslar().filter(function(s){ return s.id === id; })[0]; }
   function adres(kisi, ek){ return 'danisan.html?id=' + encodeURIComponent(kisi) + '&sekme=notlar' + (ek ? '&' + ek : ''); }
   function seansYaz(s){ return gunYaz(s.t) + ' ' + s.s + ' · ' + s.tur + ' · ' + s.yer; }
   /* not eklenebilecek seanslar: yapılmış ya da günü gelmiş olanlar; istenen seans her durumda listede */
   function seansListe(kisi, istenen){
-    var b = window.kbSimdi ? window.kbSimdi() : null, n = b ? new Date(b.y, b.a, b.g) : new Date(), bugun = n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2);
-    return A.seanslar.filter(function(s){ return s.k === kisi && (s.id === istenen || (s.t <= bugun && !/^(iptal-edildi|ertelendi|gelmedi|onay-bekliyor)$/.test(s.d))); }).sort(function(x, y){ return (y.t + y.s).localeCompare(x.t + x.s); });
+    var bg = bugun();
+    return seanslar().filter(function(s){ return s.k === kisi && (s.id === istenen || (s.t <= bg && !/^(iptal-edildi|ertelendi|gelmedi|onay-bekliyor)$/.test(s.d))); }).sort(function(x, y){ return (y.t + y.s).localeCompare(x.t + x.s); });
   }
 
   /* ---------------- form alanları: danışan sekmesindeki pencere ve not.html aynı alanları kullanır ---------------- */
@@ -59,12 +66,44 @@
   function topla(kok, n){
     function al(a){ return $('[data-gn-alan="' + a + '"]', kok); }
     var s = seansBul(al('seans').getAttribute('data-deger')), E = $('.ke-alan', al('not')), kt = al('tarih'), d = al('danisan');
-    return { id: n.id || 'not-' + Date.now().toString(36), danisan: d ? d.getAttribute('data-deger') : n.danisan, seans: s ? s.id : '', tarih: s ? s.t : gunOku($('.kt-deger', kt).textContent), yer: s ? '' : al('yer').getAttribute('data-deger'),
+    return { id: n.id || 'not-' + Date.now().toString(36), danisan: d ? d.getAttribute('data-deger') : n.danisan, seans: s ? s.id : '', hizli: s ? 0 : n.hizli || 0, tarih: s ? s.t : gunOku($('.kt-deger', kt).textContent), yer: s ? '' : al('yer').getAttribute('data-deger'),
       baslik: al('baslik').value.trim(), not: E._kbEditor ? E._kbEditor.getHTML() : E.innerHTML, karar: al('karar').value.trim(), sonraki: al('sonraki').value.trim(), paylas: al('paylas').checked, sabit: !!(al('sabit') && al('sabit').checked) };
   }
   document.addEventListener('kb-secim', function(e){
     var S = e.target.closest && e.target.closest('[data-gn-alan="seans"]'); if (S) elden(S.closest('.kb-kap-govde, form, [data-form]'), S.getAttribute('data-deger') === 'yok');
   });
+
+  /* eski liste: ⋯ menüsündeki Danışan Kartı, menünün açıldığı satırdaki danışana gider */
+  document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('[data-gn-kart]'), m = a && a.closest('.kb-diger-menu'), r = m && m._satir; if (r) a.href = adres(r.getAttribute('data-danisan')); }, true);
+
+  /* ---------------- başka sayfalardan akışa yazma ---------------- */
+  window.gnEkle = function(o){ /* hızlı not: seansı yok, bugünün tarihiyle */
+    var m = String(o.metin || '').trim(); if (!m || !A.kisi[o.danisan]) return false;
+    sakla({ id: 'not-' + Date.now().toString(36), danisan: o.danisan, seans: '', tarih: bugun(), yer: '', baslik: 'Hızlı not', hizli: 1, not: m.split(/\n+/).map(function(x){ return '<p>' + esc(x) + '</p>'; }).join(''), karar: '', sonraki: '', paylas: !!o.paylas, sabit: !!o.sabit }); return true;
+  };
+  function sonucId(b){ var m = b.closest('.kb-diger-menu'), r = (m && m._satir) || b.closest('tr[data-satir], .act-row, [data-ce-oge]'), a = r && (r.querySelector('a[href*="randevu.html?id="]') || (r.matches('a[href*="randevu.html?id="]') && r)); return r ? (r.getAttribute('data-satir') || (a && new URL(a.href).searchParams.get('id')) || '') : Q.get('id') || A.ilkSeans; }
+  var sonucIs = '';
+  document.addEventListener('click', function(e){ /* "Görüşme sonucu" penceresindeki özet seansın notuna eklenir */
+    var t = e.target.closest && e.target; if (!t) return; var b = t.closest('[data-ce-ac="ceSonuc"]'); if (b) { sonucIs = sonucId(b); return; }
+    b = t.closest('[data-ce-gonder]'); var k = b && b.closest('.kb-pencere, .kb-cekmece'), o = k && $('#ceSonucOzet', k), v = o && o.value.trim(); if (!v || window.kbEksikler($('.kb-kap-govde', k)).length) return;
+    var s = seansBul(sonucIs); if (!s) return; s = Object.assign({}, s); var d = $('[data-ce-ad="sonuc"]', k); if (d) s.d = d.getAttribute('data-deger');
+    var eski = seansHtml(s); s.nh = eski + '<p>' + esc(v).replace(/\n/g, '<br>') + '</p>'; s.n = duz(s.nh); seansSakla(s);
+  }, true);
+  var SF = $('#seansForm, #randevuForm');
+  if (SF) {
+    var SM = $('#icerik'), syeni = Q.get('yeni') === '1', sid = syeni ? '' : Q.get('id') || A.ilkSeans, st = sid && seansDepo()[sid], sE = $('.kb-editor[data-editor-ad="' + A.seansAlan + '"] .ke-alan', SF);
+    var et = function(ad){ var b = $('[aria-label="' + ad + '"]', SM); return b && b.closest('.kb-secim, .kb-tarih-sec'); };
+    if (st) { if (sE) sE.innerHTML = seansHtml(st); if (et(A.seansDurum)) secim(et(A.seansDurum), st.d); } /* bu oturumda yazılan not sayfaya geri gelir */
+    window.addEventListener('load', function(){
+      var kb = $('.kb-kaydet [data-kaydet]', SM); if (!kb || !sE) return;
+      kb.addEventListener('click', function(){
+        if (window.kbEksikler(SF).length) return; var html = sE._kbEditor ? sE._kbEditor.getHTML() : sE.innerHTML, n = duz(html), tarih = gunOku($('.kt-deger', et('Tarih')).textContent), saat = $('.kt-deger', et('Saat')).textContent.trim(), kim = et('Danışan').getAttribute('data-deger'), eski = seansBul(sid), p = $('input[aria-label="Özeti danışanla paylaş"]', SF);
+        if (!sid) sid = gunYaz(tarih).replace(/\./g, '-') + '-' + saat.replace('.', '-') + (seansBul(gunYaz(tarih) + ' ' + saat) ? '-' + kim : '');
+        var y = { id: sid, k: kim, t: tarih, s: saat, tur: $('.ks-deger', et('Tür')).textContent.trim(), yer: $('.ks-deger', et('Yer')).textContent.trim(), d: et(A.seansDurum).getAttribute('data-deger'), n: n, nh: n ? html : '' }; if (p && n) y.p = p.checked ? 1 : 0; if (!eski || eski.yeni) y.yeni = 1; seansSakla(y);
+      });
+    });
+    return;
+  }
 
   /* ---------------- not.html: tek not ---------------- */
   var F = $('[data-gn-form]');
@@ -100,12 +139,13 @@
   /* ---------------- danisan.html: sekme ---------------- */
   var K = $('[data-gn]'); if (!K) return;
   var kisi = A.kisi[Q.get('id')] ? Q.get('id') : A.varsayilan, akis = $('[data-gn-akis]', K), ara = $('[data-gn-ara]', K), copK = $('[data-gn-cop]', K), SINIR = 20, sinir = SINIR, copAcik = false;
+  if (Q.get('id') === A.varsayilan) $('#icerik').setAttribute('data-kayit-varsayilan', A.varsayilan); /* sayfanın kendi örneği zaten bu danışan; ortak doldurma üstüne yazmasın */
   var P = K.closest('.sa-form-panel'), sekme = $('.sa-form-tab[data-panel="' + P.id + '"]');
 
   function satirlar(){
     var N = hepsi().filter(function(n){ return n.danisan === kisi; }), bagli = {}; N.forEach(function(n){ if (n.seans) bagli[n.seans] = 1; });
     /* seansın kendi sayfasında yazılmış not: görüşme notu yoksa akışta kendi satırı olur, varsa o notun altında görünür */
-    A.seanslar.forEach(function(s){ if (s.k === kisi && s.n && s.d === 'tamamlandi' && !bagli[s.id]) N.push({ kaynak: 1, id: 'seans-' + s.id, seans: s.id, tarih: s.t, not: '<p>' + esc(s.n) + '</p>' }); });
+    seanslar().forEach(function(s){ if (s.k === kisi && s.n && !bagli[s.id]) N.push({ kaynak: 1, id: 'seans-' + s.id, seans: s.id, tarih: s.t, not: seansHtml(s), paylas: s.p }); });
     return N.map(function(n){ var s = seansBul(n.seans); return { n: n, s: s, sira: n.tarih + (s ? s.s : '') + n.id }; }).sort(function(x, y){ return y.sira.localeCompare(x.sira); });
   }
   function metin(x){ var n = x.n, s = x.s; return kucuk([n.baslik, duz(n.not), n.karar, n.sonraki, gunYaz(n.tarih), s && s.tur, s ? s.yer : A.yer[n.yer], s && s.n, n.kaynak ? '' : n.paylas ? 'Danışanla paylaşıldı' : A.ozel].join(' ')); }
@@ -115,9 +155,9 @@
     return '<li class="gn-not" data-gn-not="' + esc(n.id) + '" tabindex="-1">' +
       '<div class="gn-zaman"><b>' + gunYaz(n.tarih) + '</b><span>' + haftaGunu(n.tarih) + (s ? ' ' + s.s : '') + '</span></div>' +
       '<div class="gn-ic"><div class="gn-ust"><div class="gn-bas">' + (n.kaynak || n.baslik ? '<h3>' + esc(n.kaynak ? A.seansNotu : n.baslik) + '</h3>' : '') +
-      '<p class="gn-seans">' + (s ? '<a class="kb-bag" href="' + esc(A.seansSayfa + s.id) + '">' + esc(s.tur) + '</a>' : '<span>' + A.seansYok + '</span>') + (yer ? '<span>' + esc(yer) + '</span>' : '') + (n.kaynak ? '' : '<span>' + (n.paylas ? 'Danışanla paylaşıldı' : A.ozel) + '</span>') + (n.sabit ? '<span>Sabitlendi</span>' : '') + '</p></div>' +
+      '<p class="gn-seans">' + (s ? (s.yeni ? '<span>' + esc(s.tur) + '</span>' : '<a class="kb-bag" href="' + esc(A.seansSayfa + s.id) + '">' + esc(s.tur) + '</a>') : '<span>' + (n.hizli ? 'Mesajlar’dan eklendi' : A.seansYok) + '</span>') + (yer ? '<span>' + esc(yer) + '</span>' : '') + (n.kaynak && n.paylas == null ? '' : '<span>' + (n.paylas ? 'Danışanla paylaşıldı' : A.ozel) + '</span>') + (n.sabit ? '<span>Sabitlendi</span>' : '') + '</p></div>' +
       (n.kaynak ? '' : '<div class="row-acts"><a class="ia-btn" href="not.html?id=' + encodeURIComponent(n.id) + '" data-gn-duzenle aria-label="Notu düzenle" title="Düzenle"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button type="button" class="ia-btn danger" data-gn-kaldir aria-label="' + A.silAd + '" title="' + A.silAd + '"><i class="fa-solid fa-trash" aria-hidden="true"></i></button></div>') + '</div>' +
-      '<dl class="gn-metin">' + bolum('Ne konuşuldu', n.not, true) + bolum('Alınan kararlar', n.karar) + bolum('Sonraki adım', n.sonraki) + (s && s.n && !n.kaynak && !ayni ? bolum(A.seansNotu, s.n) : '') + '</dl></div></li>';
+      '<dl class="gn-metin">' + bolum('Ne konuşuldu', n.not, true) + bolum('Alınan kararlar', n.karar) + bolum('Sonraki adım', n.sonraki) + (s && s.n && !n.kaynak && !ayni ? bolum(A.seansNotu, seansHtml(s), true) : '') + '</dl></div></li>';
   }
   function bos(ikon, bas, alt){ return '<div class="pnl-empty"><div class="pe-ico"><i class="fa-solid ' + ikon + '" aria-hidden="true"></i></div><h2>' + bas + '</h2><p>' + alt + '</p></div>'; }
   function ciz(){
