@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="../cekirdek/css/revize.css?v=df9a4387">
 <link rel="stylesheet" href="../cekirdek/css/gourmet-olcu.css?v=1d7704ff">
 <link rel="stylesheet" href="../cekirdek/css/v3.css?v=f5be6944">
+<link rel="stylesheet" href="isletme-gorsel.css?v=b9252e0e">
 <!--P:bas--><script src="../cekirdek/js/kayit.js?v=55b4d187"></script><script src="../cekirdek/js/erken.js?v=a3cd03f8"></script><!--/P:bas-->
 </head>
 <body data-sayfa="mekan.fotograflar">
@@ -29,7 +30,7 @@
 
 
 <div id="galeriForm" data-form aria-label="Fotoğraflar">
-<section class="pnl-card" data-liste data-liste-ad="fotoğraf" data-dp-kalici-sil="galeriden kalkar." data-kayit-notu="sayfayı kaydedince onaya gider" data-satir-form="sfFoto" data-satir-isik data-tek-kapak="kapak" data-sirali data-sira-yaz="{n}. sıra" data-satir-baslik="aciklama" data-sayfa-boy="20" aria-labelledby="lmekanfoto0Bas">
+<section class="pnl-card" data-liste data-liste-ad="fotoğraf" data-dp-kalici-sil="galeriden kalkar." data-kayit-notu="sayfayı kaydedince onaya gider" data-satir-form="sfFoto" data-satir-isik data-tek-kapak="kapak" data-ig-galeri data-sirali data-sira-yaz="{n}. sıra" data-satir-baslik="aciklama" data-sayfa-boy="20" aria-labelledby="lmekanfoto0Bas">
 <h2 class="sr-only" id="lmekanfoto0Bas">Galeri</h2>
 
 <div class="kb-liste-ust"><div class="chips" role="tablist" aria-label="Duruma göre"><button type="button" class="chip is-on" role="tab" aria-selected="true" data-sekme="hepsi">Tümü<span class="ch-cnt">0</span></button><button type="button" class="chip" role="tab" aria-selected="false" data-sekme="yayinda">Yayında<span class="ch-cnt">0</span></button><button type="button" class="chip" role="tab" aria-selected="false" data-sekme="bekliyor">Onay bekliyor<span class="ch-cnt">0</span></button><button type="button" class="chip" role="tab" aria-selected="false" data-sekme="reddedildi">Reddedildi<span class="ch-cnt">0</span></button></div></div>
@@ -56,29 +57,29 @@
 <div class="frow kb-tam"><div class="toggle-row"><span>Kapak fotoğrafı<small>Editör onayından sonra değişir</small></span><label class="toggle"><input type="checkbox" data-alan="kapak" data-evet="Kapak" data-hayir="—" aria-label="Kapak fotoğrafı"><span class="toggle-track"></span><span class="toggle-thumb"></span></label></div></div>
 </div>
 </template>
-
-</div><div class="kb-kaydet" data-form-icin="galeriForm"><div class="kk-durum"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span data-yeni-metin="Henüz kaydedilmedi">Kaydedildi</span></div><div class="kk-sag"><button type="button" class="btn btn-acc btn-sm" data-kaydet data-kaydet-metin="Güncellendi" data-bildir="Fotoğraflar güncellendi; yeni fotoğraf ve kapak değişikliği editör onayına gönderildi" data-yeni-bildir="Fotoğraflar oluşturuldu"><i class="fa-solid fa-check" aria-hidden="true"></i><span data-yeni-metin="Kaydet">Güncelle</span></button></div></div>
+<section class="pnl-card"><div class="form-sec" id="bol-logo"><div class="form-sec-tt"><i class="fa-solid fa-image" aria-hidden="true"></i>Kapak ve Logo</div><p class="ig-mekan">Düzenlenen mekân: <b data-ig-mekan>Kıyı Balık Lokantası</b>. Üst menüden değiştirebilirsin.</p><div class="ig-ikili"><div class="ig-kutu"><span class="ig-resim is-bos" data-ig="kapak"><i class="fa-solid fa-image" aria-hidden="true"></i></span><div><b>Kapak fotoğrafı</b><span class="ig-yazi" data-ig-durum="kapak">Yüklenmedi</span></div></div><div class="ig-kutu"><span class="ig-resim is-bos" data-ig="logo"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span><div><b>Logo</b><span class="ig-yazi" data-ig-durum="logo">Yüklenmedi</span></div></div></div><div class="ig-git"><a class="btn btn-ghost btn-sm" href="index.html#bol-gorsel"><i class="fa-solid fa-pen" aria-hidden="true"></i>Mekân Bilgileri’nde değiştir</a></div></div></section></div><div class="kb-kaydet" data-form-icin="galeriForm"><div class="kk-durum"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span data-yeni-metin="Henüz kaydedilmedi">Kaydedildi</span></div><div class="kk-sag"><button type="button" class="btn btn-acc btn-sm" data-kaydet data-kaydet-metin="Güncellendi" data-bildir="Fotoğraflar güncellendi; yeni fotoğraf ve kapak değişikliği editör onayına gönderildi" data-yeni-bildir="Fotoğraflar oluşturuldu"><i class="fa-solid fa-check" aria-hidden="true"></i><span data-yeni-metin="Kaydet">Güncelle</span></button></div></div>
 <template id="tplFotoOnizle" data-baslik="Mekân sayfasında böyle görünür" data-alt="Kapak + ilk galeri kareleri · yalnız onaylı (yayında) fotoğraflar">
 <div class="sc-stack">
-<div class="rcp-thumb" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:center/cover url(../veri/gorsel/fit-kapak.svg)" role="img" aria-label="Kapak: Teras ve Moda koyu"></div>
+<div class="rcp-thumb" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:center/cover url(../veri/gorsel/fit-kapak.svg)" role="img" data-ig-onizle aria-label="Kapak fotoğrafı"></div>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
 <div class="rcp-thumb" style="display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:10px;background:center/cover url(../veri/gorsel/fit-kapak.svg)" role="img" aria-label="Günün balık tezgâhı"></div>
 <div class="rcp-thumb" style="display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:10px;background:center/cover url(../veri/gorsel/fit-kapak.svg)" role="img" aria-label="Ege otlu zeytinyağlılar"></div>
 <div class="rcp-thumb" style="display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:10px;background:center/cover url(../veri/gorsel/fit-kapak.svg)" role="img" aria-label="Salon"></div>
 </div>
-<p class="fhint">Yalnız yayındaki fotoğraflar görünür; ilk onaylı fotoğraf kapaktır.</p>
+<p class="fhint">Galeriden yalnız yayındaki fotoğraflar görünür. Kapak yüklenmediyse ilk onaylı fotoğraf kapak olur.</p>
 </div>
 </template>
 </main>
 </div>
+<script src="isletme-gorsel.js?v=621f6ab5" data-marka="gourmet" data-isletme="kiyi-balik-lokantasi"></script>
 <script src="../cekirdek/js/kabuk.js?v=bb00d666"></script>
-<script src="../cekirdek/js/bilesen.js?v=ed3ef701"></script>
+<script src="../cekirdek/js/bilesen.js?v=7b189e6b"></script>
 <script src="../cekirdek/js/tarih-sec.js?v=3ffd755b"></script>
 <script src="../cekirdek/js/form.js?v=f85d36a8"></script>
 <script src="../cekirdek/js/alan.js?v=3aa3f69b"></script>
 <script src="../cekirdek/js/kirp.js?v=ff5140c4"></script>
 <script src="../cekirdek/js/satir.js?v=7374c0f6"></script>
-<script src="../cekirdek/js/medya.js?v=75eb8244"></script>
+<script src="../cekirdek/js/medya.js?v=a2ee4411"></script>
 <script src="../cekirdek/js/dis.js?v=4e145d61"></script>
 <script src="../cekirdek/js/v3.js?v=02145e20"></script>
 </body>

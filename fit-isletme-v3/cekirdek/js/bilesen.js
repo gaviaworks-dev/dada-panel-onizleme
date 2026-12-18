@@ -71,6 +71,7 @@
     if(el.hasAttribute('data-slaytlar')) return !el.querySelector('.kb-slayt');
     if(el.hasAttribute('data-sirali-havuz')) return !el.querySelector('[data-siralanir] > .km-satir');
     if(el.classList.contains('kb-dosya')) return !el.querySelector('.kb-dosya-oge:not(.is-yukleniyor)');
+    if(el.hasAttribute('data-ft-gorsel')) return !el.classList.contains('is-dolu'); /* medya.js görsel alanı: içinde [data-gorsel-hedef] yok, dolu olsa da boş sayılıyordu */
     if(el.hasAttribute('data-gorsel-alan')){ var gb = el.querySelector('[data-gorsel-bos]'); if(gb && !gb.hidden) return true; return Array.prototype.every.call(el.querySelectorAll('[data-gorsel-hedef]'), function(h){ return !h.style.backgroundImage || h.style.backgroundImage === 'none'; }); }
     if(el.classList.contains('kb-tarih-sec')) return !(el.querySelector('.kt-deger') || {}).textContent || !!el.querySelector('.kt-bos');
     if(el.querySelector('input[type=radio],input[type=checkbox]')) return !el.querySelector('input:checked');

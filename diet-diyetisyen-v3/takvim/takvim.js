@@ -3,6 +3,7 @@
      seans  : {id, tarih:"2026-12-14", bas:"08.00", bit:"09.00", ad, yer:"online|yuz-yuze", durum}
      musait : {gun:0 (Pazartesi), bas, bit, tur:"online|yuz|ikisi"}     kapali : {bas, bit, ad}
    Takvim ve Liste aynı dönemi gösterir. Sekme, görünüm ve tarih adreste durur: ?sekme=liste&gorunum=ay&tarih=2026-12-16
+   Hafta ve Gün: her saat ayrı yuvarlak hücre, 07.00–21.00 hepsi görünür; kutu içinde kaydırma yoktur, yalnız sayfa kayar.
    Ay görünümü: hücrede saat ve ad, sığmayınca "+2 daha"; güne dokununca Gün görünümü. Telefonda nokta ve altta seçili günün listesi. */
 (function(){
   'use strict';
@@ -12,7 +13,7 @@
   var AY = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'], GN = ['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'], GK = ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
   var TUR = { online: 'Online', yuz: 'Yüz yüze', ikisi: 'İkisi de' }, BOSALAN = { 'iptal-edildi': 1, ertelendi: 1 };
   var SOZ = T.getAttribute('data-tk-soz') || 'seans', DETAY = T.getAttribute('data-tk-detay'), q = new URLSearchParams(location.search);
-  var dar = window.matchMedia('(max-width:640px)'), dokun = window.matchMedia('(max-width:1024px), (pointer:coarse)');
+  var dar = window.matchMedia('(max-width:640px)');
   function iki(n){ return ('0' + n).slice(-2); }
   function iso(d){ return d.getFullYear() + '-' + iki(d.getMonth() + 1) + '-' + iki(d.getDate()); }
   function tarih(s){ var p = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''), d = p && new Date(+p[1], +p[2] - 1, +p[3]); return d && iso(d) === s ? d : null; }
@@ -24,7 +25,7 @@
   function sayi(n){ return String(Math.round(n * 10) / 10).replace('.', ','); }
   var BUGUN = tarih(T.getAttribute('data-tk-bugun')), ACILIS = tarih(T.getAttribute('data-tk-acilis')) || BUGUN, VARSAYILAN = dar.matches ? 'gun' : 'hafta';
   var GORUNUM = $$('[data-tk-gorunum]', T).map(function(b){ return b.getAttribute('data-tk-gorunum'); });
-  var gun = tarih(q.get('tarih')) || ACILIS, gor = GORUNUM.indexOf(q.get('gorunum')) >= 0 ? q.get('gorunum') : VARSAYILAN, acik = {};
+  var gun = tarih(q.get('tarih')) || ACILIS, gor = GORUNUM.indexOf(q.get('gorunum')) >= 0 ? q.get('gorunum') : VARSAYILAN;
 
   function pzt(){ return ekle(gun, -gunNo(gun)); }
   function ayBas(){ return new Date(gun.getFullYear(), gun.getMonth(), 1); }
@@ -39,50 +40,54 @@
     return P;
   }
 
-  /* ---- saat ekseni: haftanın hiçbir gününde açık ya da dolu olmayan saatler tek ince satıra iner; dokununca açılır ---- */
-  function eksen(){
-    var H = [], i, ilk = pzt(), bas = 7 * 60, bit = 22 * 60, dolu = {};
-    function isle(a, b){ bas = Math.min(bas, Math.floor(a / 60) * 60); bit = Math.max(bit, Math.ceil(b / 60) * 60); for (var h = Math.floor(a / 60); h * 60 < b; h++) dolu[h] = 1; }
-    VERI.musait.forEach(function(m){ isle(dk(m.bas), dk(m.bit)); });
-    for (i = 0; i < 7; i++) seanslar(ekle(ilk, i)).forEach(function(s){ isle(dk(s.bas), dk(s.bit)); });
-    for (i = bas / 60; i < bit / 60; i++) { var son = H[H.length - 1]; if (dolu[i] || acik[i]) H.push({ a: i * 60, b: i * 60 + 60, tam: !dolu[i] }); else if (son && son.serit) son.b = i * 60 + 60; else H.push({ a: i * 60, b: i * 60 + 60, serit: true }); }
-    return H;
+  /* ---- hafta ve gün: 07.00–21.00 her saat bir satır; daha erken ya da geç açık saat ya da seans varsa satır eklenir ---- */
+  function saatler(G){
+    var bas = 7, bit = 22, H = []; function isle(a, b){ bas = Math.min(bas, Math.floor(a / 60)); bit = Math.max(bit, Math.ceil(b / 60)); }
+    VERI.musait.forEach(function(m){ isle(dk(m.bas), dk(m.bit)); }); G.forEach(function(d){ seanslar(d).forEach(function(s){ isle(dk(s.bas), dk(s.bit)); }); });
+    for (var i = bas; i < bit; i++) H.push(i); return H;
   }
-  function yer(E, m){ for (var i = 0; i < E.length; i++) if (m <= E[i].b) return E[i].y + (Math.max(m, E[i].a) - E[i].a) / (E[i].b - E[i].a) * E[i].h; return E.boy; }
-
+  /* aynı saate değen seanslar tek kutuda alt alta durur; uzun seans kapladığı saatler kadar uzar */
+  function kumeler(d){
+    var K = []; seanslar(d).forEach(function(s){ var a = Math.floor(dk(s.bas) / 60), b = Math.ceil(dk(s.bit) / 60), k = K[K.length - 1]; if (k && a < k.b) { k.b = Math.max(k.b, b); k.L.push(s); } else K.push({ a: a, b: b, L: [s] }); });
+    return K;
+  }
+  function kisaAd(ad){ var p = ad.trim().split(/\s+/); return dar.matches && gor === 'hafta' && p.length > 1 ? p[0] + ' ' + p[p.length - 1].charAt(0) + '.' : ad; }
+  function seansKutu(s, ad){
+    var on = s.durum === 'onay-bekliyor', tam = dk(s.bas) % 60 === 0 && dk(s.bit) % 60 === 0, z = s.bas + '–' + s.bit;
+    return '<a class="tk-seans' + (on ? ' is-onay' : '') + '" href="' + DETAY + '?id=' + s.id + '" title="' + z + ' · ' + esc(s.ad) + (on ? ' · Onay bekliyor' : '') + '" aria-label="' + ad + ' ' + z + ' · ' + esc(s.ad) + (on ? ' · Onay bekliyor' : '') + ', aç"><b>' + esc(kisaAd(s.ad)) + '</b><span' + (tam ? ' class="sr-only"' : '') + '>' + z + '</span></a>';
+  }
   function izgara(){
-    var G = gor === 'gun' ? [gun] : GN.map(function(_, i){ return ekle(pzt(), i); }), E = eksen(), serit = E.filter(function(e){ return e.serit; }).length, satir = E.length - serit, S = dokun.matches ? 32 : 22;
-    KAP.style.maxHeight = ''; var ust = KAP.getBoundingClientRect().top + window.scrollY, pay = window.innerHeight - ust - 42 - 12 - 12, enAz = dokun.matches ? 46 : 34, boy = Math.max(enAz, Math.min(dokun.matches ? 46 : 64, Math.floor((pay - serit * S) / satir))), y = 0;
-    E.forEach(function(e){ e.y = y; e.h = e.serit ? S : boy; y += e.h; }); E.boy = y;
-    if (!dokun.matches && y > pay) KAP.style.maxHeight = Math.max(360, pay + 54) + 'px';
-    var h = '<div class="tk-bas tk-kose"></div>' + G.map(function(d){ var b = iso(d) === iso(BUGUN); return '<div class="tk-bas' + (b ? ' is-bugun' : '') + '"' + (b ? ' aria-current="date"' : '') + '><span class="sr-only">' + GN[gunNo(d)] + '</span><span aria-hidden="true">' + (gor === 'gun' ? GN[gunNo(d)] : GK[gunNo(d)]) + '</span><small>' + d.getDate() + ' ' + AY[d.getMonth()].slice(0, 3) + (b ? ' · Bugün' : '') + '</small></div>'; }).join('');
-    h += '<div class="tk-saatler" style="height:' + y + 'px">' + E.map(function(e){ return e.serit ? '' : '<span style="top:' + e.y + 'px">' + saat(e.a) + (e.tam ? '<button type="button" data-tk-daralt="' + e.a / 60 + '" aria-label="Boş saatleri daralt" title="Daralt"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button>' : '') + '</span>'; }).join('') + '</div>';
-    G.forEach(function(d){
-      var g = gunNo(d), k = kapali(d), ad = GN[g] + ' ' + d.getDate() + ' ' + AY[d.getMonth()];
-      h += '<div class="tk-gun' + (k ? ' is-izin' : '') + (iso(d) === iso(BUGUN) ? ' is-bugun' : '') + '" role="group" aria-label="' + ad + (k ? ' · ' + esc(k.ad) : '') + '" style="height:' + y + 'px">';
-      E.forEach(function(e){ if (!e.serit) h += '<i class="tk-cizgi" style="top:' + e.y + 'px"></i>'; });
-      if (k) h += '<span class="tk-izin">İzin<small>' + esc(k.ad) + '</small></span>';
-      bos(d).forEach(function(p){ /* açık aralık saat başlarından bölünür: her parça dokunulabilir */
-        for (var a = p[0]; a < p[1];) { var b = Math.min(p[1], (Math.floor(a / 60) + 1) * 60), ya = yer(E, a), yb = yer(E, b); if (b - a >= 15) h += '<button type="button" class="tk-bos" data-tur="' + p[2] + '" data-tarih="' + iso(d) + '" data-bas="' + saat(a) + '" data-bit="' + saat(b) + '" style="top:' + (ya + 1.5) + 'px;height:' + (yb - ya - 3) + 'px" aria-label="' + ad + ' ' + saat(a) + '–' + saat(b) + ' · ' + TUR[p[2]] + ', ' + SOZ + ' planla">' + (yb - ya >= 18 ? TUR[p[2]] : '') + '</button>'; a = b; } });
-      var L = seanslar(d), serbest = []; L.forEach(function(s){ var i = 0; while (serbest[i] > dk(s.bas)) i++; serbest[i] = dk(s.bit); s._k = i; });
-      L.forEach(function(s){ var ya = yer(E, dk(s.bas)), yb = yer(E, dk(s.bit)), n = L.filter(function(x){ return dk(x.bas) < dk(s.bit) && dk(x.bit) > dk(s.bas); }).reduce(function(m, x){ return Math.max(m, x._k + 1); }, 1);
-        h += '<a class="tk-seans' + (s.durum === 'onay-bekliyor' ? ' is-onay' : '') + (yb - ya < 34 ? ' is-kisa' : '') + '" href="' + DETAY + '?id=' + s.id + '" style="top:' + (ya + 1.5) + 'px;height:' + (yb - ya - 3) + 'px;left:calc(3px + ' + s._k * 100 / n + '%);width:calc(' + 100 / n + '% - 6px)" title="' + s.bas + '–' + s.bit + ' · ' + esc(s.ad) + '" aria-label="' + ad + ' ' + s.bas + '–' + s.bit + ' · ' + esc(s.ad) + (s.durum === 'onay-bekliyor' ? ' · Onay bekliyor' : '') + ', aç"><b>' + esc(s.ad) + '</b><span>' + s.bas + '–' + s.bit + '</span></a>'; });
+    var G = gor === 'gun' ? [gun] : GN.map(function(_, i){ return ekle(pzt(), i); }), H = saatler(G), h = '<div class="tk-kose"></div>';
+    function alan(a, b, n){ return 'grid-area:' + (a - H[0] + 2) + '/' + (n + 2) + '/' + (b - H[0] + 2) + '/' + (n + 3); }
+    H.forEach(function(s, i){ h += '<div class="tk-saat" style="grid-area:' + (i + 2) + '/1">' + saat(s * 60) + '</div>'; });
+    G.forEach(function(d, n){
+      var g = gunNo(d), k = kapali(d), bg = iso(d) === iso(BUGUN), ad = GN[g] + ' ' + d.getDate() + ' ' + AY[d.getMonth()], K = kumeler(d), P = bos(d), dolu = {};
+      h += '<div class="tk-gun' + (k ? ' is-izin' : '') + (bg ? ' is-bugun' : '') + '" role="group" aria-label="' + ad + (k ? ' · ' + esc(k.ad) : '') + '">';
+      h += '<div class="tk-bas' + (bg ? ' is-bugun' : '') + '" style="grid-area:1/' + (n + 2) + '"' + (bg ? ' aria-current="date"' : '') + '><span class="sr-only">' + GN[g] + '</span><span aria-hidden="true">' + (gor === 'gun' ? GN[g] : GK[g]) + '</span><small>' + d.getDate() + ' ' + AY[d.getMonth()].slice(0, 3) + (bg ? '<i> · Bugün</i>' : '') + '</small></div>';
+      K.forEach(function(x){ for (var i = x.a; i < x.b; i++) dolu[i] = x; });
+      if (k && !K.length) { h += '<div class="tk-kapali tk-izin" style="' + alan(H[0], H[H.length - 1] + 1, n) + '"><b>İzin</b>' + esc(k.ad) + '</div></div>'; return; }
+      H.forEach(function(s){
+        var x = dolu[s], a = s * 60, b = a + 60;
+        if (x) { if (x.a === s) h += '<div class="tk-kutu" style="' + alan(x.a, x.b, n) + '">' + x.L.map(function(v){ return seansKutu(v, ad); }).join('') + '</div>'; return; }
+        var B = P.map(function(p){ return [Math.max(a, p[0]), Math.min(b, p[1]), p[2]]; }).filter(function(p){ return p[1] - p[0] >= 15; });
+        if (!B.length) { h += '<div class="tk-kapali" style="' + alan(s, s + 1, n) + '" aria-hidden="true">' + (k ? 'İzin' : '–') + '</div>'; return; }
+        h += '<div class="tk-kutu" style="' + alan(s, s + 1, n) + '">' + B.map(function(p){ var z = saat(p[0]) + '–' + saat(p[1]);
+          return '<button type="button" class="tk-bos" data-tur="' + p[2] + '" data-tarih="' + iso(d) + '" data-bas="' + saat(p[0]) + '" data-bit="' + saat(p[1]) + '" title="' + z + ' · ' + TUR[p[2]] + '" aria-label="' + ad + ' ' + z + ' · ' + TUR[p[2]] + ', ' + SOZ + ' planla">' + TUR[p[2]] + (p[1] - p[0] < 60 ? '<span>' + z + '</span>' : '') + '</button>'; }).join('') + '</div>';
+      });
       h += '</div>';
     });
-    E.forEach(function(e){ if (e.serit) h += '<button type="button" class="tk-serit" data-tk-ac="' + e.a / 60 + '-' + e.b / 60 + '" style="top:' + e.y + 'px;height:' + e.h + 'px"><span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i>' + saat(e.a) + '–' + saat(e.b) + ' kapalı</span></button>'; });
-    IZ.className = 'tk-izgara is-' + gor; IZ.style.setProperty('--tk-gun', G.length); IZ.innerHTML = h;
+    IZ.className = 'tk-izgara is-' + gor; IZ.innerHTML = h;
   }
 
   /* ---- ay: pazartesiden başlayan tam haftalar; komşu ayın günleri soluk ---- */
   function boslukVar(d){ return bos(d).some(function(p){ return p[1] - p[0] >= 15; }); }
   function ayCiz(){
-    var a = ayBas(), ilk = ekle(a, -gunNo(a)), son = donem()[1], hafta = Math.ceil((gunNo(a) + son.getDate()) / 7), mini = dar.matches, h = '', i;
-    KAP.style.maxHeight = ''; var ust = KAP.getBoundingClientRect().top + window.scrollY, pay = window.innerHeight - ust - 30 - 24, boy = mini ? 52 : Math.max(76, Math.min(130, Math.floor(pay / hafta))), sig = Math.max(1, Math.floor((boy - 30) / 21));
+    var a = ayBas(), ilk = ekle(a, -gunNo(a)), son = donem()[1], hafta = Math.ceil((gunNo(a) + son.getDate()) / 7), mini = dar.matches, sig = 3, h = '', i;
     h += GK.map(function(k, n){ return '<div class="tk-bas" role="columnheader"><span class="sr-only">' + GN[n] + '</span><span aria-hidden="true">' + k + '</span></div>'; }).join('');
     for (i = 0; i < hafta * 7; i++) {
       var d = ekle(ilk, i), t = iso(d), L = seanslar(d), k = kapali(d), dis = d.getMonth() !== a.getMonth(), bg = t === iso(BUGUN), secili = mini && t === iso(gun), ad = d.getDate() + ' ' + AY[d.getMonth()] + ' ' + GN[gunNo(d)];
       var oz = (L.length ? L.length + ' ' + SOZ : k ? 'İzin, ' + k.ad : SOZ + ' yok') + (bg ? ', bugün' : ''), goster = L.length > sig ? L.slice(0, Math.max(0, sig - 1)) : L;
-      h += '<div class="tk-hucre' + (dis ? ' is-dis' : '') + (bg ? ' is-bugun' : '') + (secili ? ' is-sec' : '') + (k ? ' is-izin' : '') + '" data-tk-gun="' + t + '" style="height:' + boy + 'px">';
+      h += '<div class="tk-hucre' + (dis ? ' is-dis' : '') + (bg ? ' is-bugun' : '') + (secili ? ' is-sec' : '') + (k ? ' is-izin' : '') + '" data-tk-gun="' + t + '">';
       h += '<button type="button" class="tk-no" data-tk-gunac="' + t + '"' + (bg ? ' aria-current="date"' : '') + (mini ? ' aria-pressed="' + secili + '"' : '') + ' aria-label="' + esc(ad + ' · ' + oz) + (mini ? '' : ' · günü aç') + '">' + d.getDate() + (mini && L.length ? '<span class="tk-noktalar" aria-hidden="true">' + L.slice(0, 3).map(function(s){ return '<i' + (s.durum === 'onay-bekliyor' ? ' class="is-onay"' : '') + '></i>'; }).join('') + '</span>' : '') + '</button>';
       if (!mini) {
         if (k) h += '<span class="tk-ay-izin" title="' + esc(k.ad) + '">İzin · ' + esc(k.ad) + '</span>';
@@ -153,8 +158,6 @@
     var b;
     if ((b = e.target.closest('[data-tk-git]'))) git(+b.getAttribute('data-tk-git'));
     else if ((b = e.target.closest('[data-tk-gorunum]'))) { gor = b.getAttribute('data-tk-gorunum'); ciz(); adres(); }
-    else if ((b = e.target.closest('[data-tk-ac]'))) { var p = b.getAttribute('data-tk-ac').split('-'); for (var i = +p[0]; i < +p[1]; i++) acik[i] = 1; izgara(); }
-    else if ((b = e.target.closest('[data-tk-daralt]'))) { acik = {}; izgara(); }
     else if ((b = e.target.closest('.tk-bos'))) planla(b);
     else if ((b = e.target.closest('[data-tk-planla]'))) gunPlanla(b.getAttribute('data-tk-planla'));
     else if ((b = e.target.closest('[data-tk-gunac]'))) gunAc(b.getAttribute('data-tk-gunac'));
@@ -190,7 +193,6 @@
   }
   /* müsaitlik ya da seans başka sekmede değişince takvim de yenilenir */
   if (ORTAK) document.addEventListener('kb-takvim', function(){ VERI = ORTAK(); kayitAl(); if (esle) esle(); else ciz(); });
-  var bekle; window.addEventListener('resize', function(){ clearTimeout(bekle); bekle = setTimeout(function(){ if (sekme() === 'takvim') izgaraCiz(); }, 120); });
+  dar.addEventListener('change', function(){ if (sekme() === 'takvim') izgaraCiz(); });
   setTimeout(function(){ ciz(); adres(); }, 0);
-  window.addEventListener('load', function(){ if (sekme() === 'takvim') izgaraCiz(); }); /* yazı tipi gelince üst yükseklik değişebilir */
 })();

@@ -37,6 +37,7 @@
     var al = function(x){ return M.querySelector('[data-alan-id="' + x + '"]'); }, px = /(\d{2,4})×(\d{2,4})(?!\s*\/)/.exec(R.o), or_ = /(\d{1,2}):(\d{1,2})/.exec(R.o), BOY = { '4:5': [960, 1200], '16:9': [1600, 900], '4:3': [1200, 900] }, kom = /^Komşu kart/.test(R.o), b2 = px ? [px[1], px[2]] : or_ ? BOY[or_[0]] : kom ? BOY['4:3'] : null;
     [['olcu-masaustu-mobil', R.o], ['gorsel-orani', or_ ? or_[0] : kom ? '4:3 kart görseli' : ''], ['genislik', b2 ? b2[0] : ''], ['yukseklik', b2 ? b2[1] : '']].forEach(function(x){ var e = al(x[0]); if (e) yaz(e, x[1]); });
   }
+  var ILLER = $$('input[data-il]', M).map(function(e){ return [e, k(e.value)]; });
   /* 2 · sütun adı alan adıyla aynıysa */
   var kol = {}; Object.keys(R.k).forEach(function(x){ kol[k(x)] = R.k[x]; });
   function bul(sc, ad){ ad = k(ad); return $$('.kb-secim-liste [data-deger]', sc).filter(function(b){ return k(b.getAttribute('data-ad') || b.textContent) === ad; })[0]; }
@@ -44,6 +45,11 @@
     if (dolu.indexOf(el) > -1 || gizli(el) || /checkbox|radio|file/.test(el.type)) return; var e = etiket(el), v = kol[e]; if (v == null) return;
     if (el.hasAttribute('data-renk') || el.type === 'email' || el.type === 'url') return; if (el.type === 'number' || el.matches('[data-para], [data-tam]')) { v = v.replace(/[^\d,]/g, '').replace(',', '.'); if (!v) return; }
     yaz(el, v);
+  });
+  /* il kayıttan gelip değiştiyse ve kayıtta ilçe yoksa örnek kaydın ilçesi kalmaz (İzmir / Kadıköy olmasın) */
+  ILLER.forEach(function(x){
+    if (k(x[0].value) === x[1]) return;
+    $$('input[data-ilce="' + x[0].getAttribute('data-il') + '"]', M).forEach(function(i){ if (dolu.indexOf(i) < 0 && i.value && x[0].closest('[data-form]') === i.closest('[data-form]')) yaz(i, ''); });
   });
   /* 3 · seçim kutuları: sütun, yoksa satırdaki tek eşleşen seçenek */
   $$('.kb-secim[data-deger]', M).forEach(function(sc){

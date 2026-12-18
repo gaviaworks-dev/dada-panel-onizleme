@@ -467,3 +467,30 @@ document.addEventListener('click', function(e){
   if (is === 'ac') { ekle('', kisi + ' talebi yeniden açtı'); hal('info', 'Yeniden açıldı', false); window.kbBildir('Talep yeniden açıldı'); return; }
   window.kbOnay({ baslik: 'Talep kapatılsın mı?', metin: b.getAttribute('data-metin'), evet: 'Talebi Kapat', evetIs: function(){ ekle('', kisi + ' talebi kapattı'); hal('off', 'Kapatıldı', true); window.kbBildir('Talep kapatıldı'); } });
 });
+
+/* ---- madde 82 · okunmamış mesaj sayısı (antrenör ve diyetisyen panelindekiyle aynı; fark AYAR, menü adı ve Genel Bakış kartının olmaması) ----
+   Menüdeki Mesajlar rozeti sohbetteki "Okunmamış" ile aynı kaynaktan sayar: okunmamış mesajı olan, arşivde olmayan sohbetler.
+   AYAR.ilk: örnek yazışmalardaki okunmamış mesajlar. Gerçek sistemde sayı sunucudan gelir. */
+(function(){
+  'use strict';
+  var AYAR = {"depo": "dadaMesaj:fit-isletme", "ilk": {"ayse-demir": ["ornek-ayse-demir-3"], "zeynep-arslan": ["ornek-zeynep-arslan-0"]}};
+  function al(d, k, bos){ try { return JSON.parse(d.getItem(k)) || bos; } catch (e) { return bos; } }
+  function say(){
+    var L = al(localStorage, AYAR.depo, []), D = al(sessionStorage, AYAR.depo + ':uzman', {}), K = {}, Y = {}, d = function(a, id){ return (D[a] || {})[id]; };
+    if (!Array.isArray(L)) L = []; L = L.filter(function(m){ return m && m.id && m.danisan; });
+    L.forEach(function(m){ if (m.yon === 'uzman') Y[m.danisan] = 1; });
+    Object.keys(AYAR.ilk).forEach(function(k){ if (!Y[k] && !d('silinen', k) && AYAR.ilk[k].some(function(id){ return !d('okunan', id) && !d('silMsj', id); })) K[k] = 1; });
+    L.forEach(function(m){ var s = d('silinen', m.danisan); if (m.yon !== 'uzman' && !m.okundu && !(s && new Date(m.tarih) <= new Date(s))) K[m.danisan] = 1; });
+    Object.keys(D.okunmadi || {}).forEach(function(k){ K[k] = 1; });
+    return Object.keys(K).filter(function(k){ return !d('arsiv', k); }).length;
+  }
+  function rozet(){
+    var n = say();
+    Array.prototype.forEach.call(document.querySelectorAll('.sa-mlink[data-sayfa="talep.mesajlar"] .pl-cnt'), function(x){ x.textContent = n; x.hidden = !n; });
+  }
+  document.addEventListener('dada-mesaj', rozet);
+  window.addEventListener('storage', function(e){ if (!e.key || e.key === AYAR.depo) rozet(); });
+  window.addEventListener('pageshow', rozet);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rozet); else rozet();
+})();
+/* ---- /madde 82 mesaj sayısı ---- */

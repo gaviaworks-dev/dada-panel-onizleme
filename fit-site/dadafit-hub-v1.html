@@ -786,6 +786,7 @@ body:not(.is-auth) .hb-bugun-kap,body:not(.is-auth) .hb-bugun{display:none}
 <link rel="stylesheet" href="assets/css/fit-type.css" />
 <!-- Ortak bileşenler + şablon ekleri (brif · Tur 1) -->
 <link rel="stylesheet" href="assets/css/fit-ortak.css" />
+<link rel="stylesheet" href="assets/css/fit-isletme-gorsel.css" />
 <!-- 🔴 ALT ÇUBUK BİLEŞENİ — EN SON YÜKLENİR. `:where()` kapsamı özgüllüğü
      kabuğunkiyle eşitler; eşitlikte sonra yüklenen kazanır, o yüzden bu
      satır kabuk CSS'inden SONRA gelmek zorunda. Tek kaynak:
@@ -1195,7 +1196,7 @@ body:not(.is-auth) .hb-bugun-kap,body:not(.is-auth) .hb-bugun{display:none}
     <div class="yalniz-ornek">
       <div class="hub-grid">
         <a class="hub-card salon-kart" href="salon-detay-v1.html">
-          <div class="hub-media foto" style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&q=80&auto=format&fit=crop')"><span class="salon-partner"><i class="fa-solid fa-handshake" aria-hidden="true"></i> Partner</span></div>
+          <div class="hub-media foto" data-isletme-logo="ornek-spor-merkezi" data-isletme-kapak="ornek-spor-merkezi" data-isletme-sus style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&q=80&auto=format&fit=crop')"><span class="salon-partner"><i class="fa-solid fa-handshake" aria-hidden="true"></i> Partner</span></div>
           <div class="hub-body">
             <h4>Örnek Spor Merkezi</h4>
             <ul class="salon-brans"><li>Fitness</li><li>Pilates</li><li>Yoga</li></ul>
@@ -1376,6 +1377,7 @@ body:not(.is-auth) .hb-bugun-kap,body:not(.is-auth) .hb-bugun{display:none}
 <script src="assets/js/fit-shell.js"></script>
 <script src="assets/js/fit-ortak.js"></script>
 <script src="assets/js/fit-mesaj.js"></script>
+<script src="assets/js/fit-isletme-gorsel.js"></script>
 <script src="assets/js/fit-rota-veri.js"></script>
 <script>window.KESIF={tip:"rota",sayfa:"vitrin"};</script>
 <script src="assets/js/fit-kesif.js"></script>

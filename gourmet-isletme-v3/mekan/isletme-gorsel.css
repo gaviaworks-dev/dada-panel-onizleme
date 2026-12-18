@@ -1,0 +1,18 @@
+/* İşletme kapağı ve logosu (madde 86) · iki işletme panelinde birebir aynı dosya */
+.ft-medya[data-alan-id="logo"] .kg-resim{width:96px;background-color:var(--white,#fff);border:1px solid var(--line)}
+.ft-medya[data-alan-id="logo"] .fm-bos-kutu{width:96px;aspect-ratio:1}
+.ig-ikili{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ig-kutu{display:flex;align-items:center;gap:14px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:var(--radius-md)}
+.ig-kutu>div{min-width:0}.ig-kutu b{display:block;font-size:var(--fs-13-5);color:var(--slate)}.ig-kutu .ig-yazi{display:block;margin-top:2px;font-size:var(--fs-12);color:var(--muted);overflow-wrap:anywhere}
+.ig-resim{flex:none;display:grid;place-items:center;width:112px;aspect-ratio:16/9;border:1px solid var(--line);border-radius:var(--radius-sm,10px);background:var(--white,#fff) center/cover no-repeat;color:var(--acc);font-size:var(--fs-16,16px)}
+.ig-resim[data-ig="logo"]{width:63px;aspect-ratio:1;background-size:contain}
+.ig-resim.is-bos{background-color:rgba(var(--acc-rgb),.1);border-color:transparent}.ig-resim:not(.is-bos)>i{display:none}
+.ig-git{margin-top:14px}
+.ig-mekan{margin:0 0 14px;padding:10px 12px;border-radius:var(--radius-sm,10px);background:rgba(var(--acc-rgb),.08);color:var(--slate);font-size:var(--fs-13);overflow-wrap:anywhere}
+.ig-mini{display:inline-block;flex:none;width:22px;height:22px;margin-right:8px;vertical-align:middle;border:1px solid var(--line);border-radius:6px;background:var(--white,#fff) center/contain no-repeat}
+.pm-role.ig-rol{padding-left:21px;background:left center/16px 16px no-repeat}
+#galeriForm>.pnl-card:has(#bol-logo){margin-top:20px}
+.ig-mini.is-kapak{width:36px;background-size:cover}
+.kb-secim-btn.ig-var>.ks-ikon{display:none}.kb-secim-btn.ig-var>.ig-mini{margin-right:0}
+.act-ico.ig-ico{border:1px solid var(--line);background:var(--white,#fff) center/cover no-repeat}.act-ico.ig-ico>i{display:none}
+@media(max-width:760px){.ig-ikili{grid-template-columns:minmax(0,1fr);gap:12px}.ig-git .btn{width:100%;min-height:44px;justify-content:center}.ft-medya[data-alan-id="kapak"] .kg-acts .btn,.ft-medya[data-alan-id="logo"] .kg-acts .btn{min-height:44px}}
