@@ -1,0 +1,68 @@
+{
+ "_aciklama": "Panel kabuğunun örnek verisi. Gerçek kişi ya da anahtar içermez.",
+ "simdi": {
+  "tarih": "2026-12-12",
+  "gun": "Cumartesi",
+  "saat": "09.30"
+ },
+ "personalar": {
+  "super": {
+   "ad": "Kerem Aydın",
+   "bas_harf": "KA",
+   "unvan": "Örnek Spor Merkezi · İşletme Yetkilisi",
+   "eposta": "kerem.aydin@ornek-spor.ornek"
+  }
+ },
+ "rozetler": {
+  "talep": 4,
+  "mesaj": 2,
+  "yorum": 2
+ },
+ "bildirimler": [
+  {
+   "saat": "08.40",
+   "ikon": "fa-ticket",
+   "tur": "warm",
+   "baslik": "Yeni deneme dersi talebi",
+   "metin": "Elif Şahin · Reformer Pilates · Per 10.00",
+   "hedef": "talep.deneme-talepleri",
+   "okunmadi": true
+  },
+  {
+   "saat": "08.12",
+   "ikon": "fa-star",
+   "tur": "info",
+   "baslik": "Yeni yorum",
+   "metin": "Deniz Yıldız 4 yıldız verdi",
+   "hedef": "talep.yorumlar",
+   "okunmadi": true
+  },
+  {
+   "saat": "Dün",
+   "ikon": "fa-comments",
+   "tur": "info",
+   "baslik": "Yeni mesaj",
+   "metin": "Ayşe Demir: Öğrenci üyeliği için belge gerekli mi?",
+   "hedef": "talep.mesajlar",
+   "okunmadi": true
+  },
+  {
+   "saat": "Dün",
+   "ikon": "fa-circle-check",
+   "tur": "ok",
+   "baslik": "Görsel onaylandı",
+   "metin": "Havuz · 2 görsel yayında",
+   "hedef": "salon.gorseller",
+   "okunmadi": false
+  },
+  {
+   "saat": "1 Ara",
+   "ikon": "fa-file-invoice",
+   "tur": "ok",
+   "baslik": "Fatura kesildi",
+   "metin": "Öne Çıkan Paket · Aralık 2026",
+   "hedef": "isletme.faturalar",
+   "okunmadi": false
+  }
+ ]
+}
