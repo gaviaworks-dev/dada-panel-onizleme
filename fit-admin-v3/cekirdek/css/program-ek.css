@@ -51,3 +51,5 @@
 /* kademe penceresi: koşul cümlesi */
 .pe-kosul{display:flex;gap:10px;align-items:flex-start;margin:0 0 18px;padding:12px 14px;border-radius:10px;background:rgba(var(--acc-rgb),.08);color:var(--ink);font-size:var(--fs-13);line-height:1.5}
 .pe-kosul>i{margin-top:3px;color:var(--acc)}
+/* kapak başlığı öbür alan adlarıyla aynı görünür */
+#pDetay .form-sec>.flabel{display:block;font-size:var(--fs-12-5);font-weight:var(--fw-kalin);color:var(--slate-2);line-height:1.55;margin:0 0 -12px}

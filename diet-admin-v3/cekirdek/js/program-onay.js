@@ -134,16 +134,17 @@
 
   /* ---------- liste ---------- */
   function hucre(th, x, sinif){ /* sütun adına göre; bilinmeyen sütun boş kalır */
-    var a = alanlar(x.r), h = kucuk(th.textContent), td = el('td', sinif), s = function(t){ if (!t) td.classList.add('m-yok'); td.appendChild(el('span', 'kb-kisa', t || '—')); };
+    var a = alanlar(x.r), h = kucuk(th.textContent), td = el('td', sinif), s = function(t){ if (!t && HAZIR) td.classList.add('m-yok'); td.appendChild(el('span', 'kb-kisa', t || '—')); };
     var hf = tz(a['sure-hafta'] || a.hafta), gn = tz(a['haftada-kac-gun'] || a.gun), kr = [hf && hf + ' hafta', gn && 'haftada ' + gn + ' gün'].filter(Boolean).join(' · ');
     if (h === 'süre' || h === 'kurgu') s(kr); else if (h === 'seviye') { var sv = tz(a.seviye), M = { '1': 'Başlangıç', '2': 'Orta', '3': 'İleri' }; s(M[sv] || sv); } else if (h === 'zorluk') s(tz(a.seviye)); else if (h === 'hedef') s(tz([].concat(a.hedef || [])[0]));
-    else if (h === 'durum') { var d = DURUM[durumu(x.r)] || ['—', 'off']; td.classList.remove('kb-gizle-t'); td.classList.add('m-durum'); td.appendChild(el('span', 'pstat ' + d[1], d[0])); if (x.r.durum === 'onay-bekliyor' && degisiklik(x.r)) td.appendChild(el('span', 'kb-alt-not', 'Yayındaki programda değişiklik')); }
+    else if (h === 'durum') { var d = DURUM[durumu(x.r)] || ['—', 'off']; td.classList.remove('kb-gizle-t'); td.appendChild(el('span', 'pstat ' + d[1], d[0])); if (x.r.durum === 'onay-bekliyor' && degisiklik(x.r)) td.appendChild(el('span', 'kb-alt-not', 'Yayındaki programda değişiklik')); }
     else if (h === 'son güncelleme') td.appendChild(el('span', 'kb-tarih', tarih(nesne(x.r.karar) && x.r.karar.zaman || x.r.gonderim) || '—')); else s(''); return td;
   }
+  var HAZIR = false, HUCRE = []; /* panelin ham satırındaki hücre sınıfları; telefondaki yerleri (m-alt, m-durum, m-eylem) sayfada hazırsa alınır, değilse çekirdek verir */
   function satirKur(T, x){
     var tr = el('tr', 'po-satir'), ad = adi(x), git = C.form + '?onay=' + encodeURIComponent(x.id), d = durumu(x.r), u = C.uzman + ': ' + sahibi(x.r), g = 'Gönderim: ' + (tarih(x.r.gonderim) || 'tarih yok');
     tr.setAttribute('data-satir', 'uzman-' + x.id); tr.setAttribute('data-durum', d); tr.setAttribute('data-baslik', ad); tr.setAttribute('data-href', git); tr.setAttribute('data-uzman', uzmanKod(x.r)); tr.setAttribute('data-ara', [ad, u, (DURUM[d] || [''])[0], tz(alanlar(x.r)[C.spot])].join(' '));
-    var or = $('tbody[data-satirlar] tr[data-satir]:not(.po-satir)', T), sinif = function(i, th){ return or && or.cells[i] ? or.cells[i].className : th.className; }; /* hücre sınıfları panelin kendi satırından: telefonda aynı yerleşim */
+    var sinif = function(i, th){ return HUCRE[i] == null ? th.className : HUCRE[i]; };
     $$('th', T.tHead).forEach(function(th, i, L){
       if (th.classList.contains('kb-sec-hucre')) { tr.appendChild(el('td', 'kb-sec-hucre')); return; } /* toplu işlemler uzmanın programına uygulanmaz */
       if (i === L.length - 1) { var e = el('td', sinif(i, th)), k = el('div', 'row-acts'), a = bag('ia-btn', x.r.durum === 'onay-bekliyor' ? 'fa-clipboard-check' : 'fa-eye', '', git); a.title = x.r.durum === 'onay-bekliyor' ? 'İncele' : 'Görüntüle'; a.setAttribute('aria-label', a.title + ': ' + ad); k.appendChild(a); e.appendChild(k); tr.appendChild(e); return; }
@@ -164,7 +165,7 @@
   function liste(L){
     var T = $('table', L), B = $('tbody[data-satirlar]', L), U = $('.kb-liste-ust .chips', L); if (!T || !B || !U) return;
     var c = el('button', 'chip', 'Onay bekleyen'), y = $('[data-sekme="yayinda"]', U); c.type = 'button'; c.setAttribute('role', 'tab'); c.setAttribute('aria-selected', 'false'); c.setAttribute('data-sekme', 'onay-bekliyor'); c.appendChild(el('span', 'ch-cnt', '0')); U.insertBefore(c, y || null);
-    $$('tr[data-satir]', B).forEach(function(r){ r.setAttribute('data-uzman', 'panel'); }); var SZ = suzgec(L);
+    $$('tr[data-satir]', B).forEach(function(r){ r.setAttribute('data-uzman', 'panel'); }); var SZ = suzgec(L), or = $('tr[data-satir]', B); HAZIR = !!T.closest('[data-v3-liste]'); HUCRE = or ? Array.prototype.map.call(or.cells, function(c){ return HAZIR ? c.className : tz(c.className.replace(/(^|\s)m-[\w-]+/g, ' ')); }) : [];
     function kur(){ suzgecDoldur(SZ); $$('tr.po-satir', B).forEach(function(r){ r.remove(); }); var f = document.createDocumentFragment(); hepsi().forEach(function(x){ f.appendChild(satirKur(T, x)); }); B.insertBefore(f, B.firstChild); }
     kur(); yenileIs.push(function(){ kur(); L.dispatchEvent(new CustomEvent('kb-liste-yenile', { bubbles: true })); });
   }
@@ -234,6 +235,8 @@
       Object.keys(y[i]).forEach(function(k){ if (k !== 'ic' && e[i][k] !== y[i][k]) F.push([s + ' · ' + k, e[i][k], y[i][k]]); }); if (y[i].ic) farkPlan(s, kat + 1, e[i].ic, y[i].ic, F); }
   }
   var BILDIRIM = [['push-baslik', 'Bildirim başlığı'], ['push-metin', 'Bildirim metni'], ['bildirim-telefon', 'Telefon bildirimi'], ['bildirim-web', 'Web bildirimi'], ['bildirim-gorseli', 'Bildirim görseli'], ['bildirim-zamani', 'Bildirim zamanı'], ['bildirim-tarihi', 'Bildirim tarihi']];
+  /* tarih yalnız "zamanla" seçiliyken anlamlıdır */
+  function bildirimOku(A, k){ var v = al(A, k); if (k === 'bildirim-tarihi' && al(A, 'bildirim-zamani') !== 'zamanla') return ''; return k === 'bildirim-zamani' ? { hemen: 'Onaylanınca', zamanla: 'Zamanlı' }[v] || tz(v) : goster(null, v); }
   function bildirimYaz(B, A){ if (!B) return; function kutu(i, v){ if (!i || typeof v !== 'boolean') return; i.checked = v; i.toggleAttribute('checked', v); }
     var K = $$('.kb-secenek-grup input[type=checkbox]', B), R = $$('input[type=radio][name="bZaman"]', B), z = $('#bZamanSec', B), s = A['bildirim-zamani'] === 'zamanla'; kutu(K[0], A['bildirim-telefon']); kutu(K[1], A['bildirim-web']); kutu($('input[aria-label="Bildirim görseli"]', B), A['bildirim-gorseli']);
     if (R.length === 2) { kutu(R[0], !s); kutu(R[1], s); if (z) z.hidden = !s; } var T = $('.kb-tarih-sec', B); if (T && s) T.setAttribute('data-deger', tz(A['bildirim-tarihi'])); }
@@ -242,15 +245,21 @@
     var e = onayliAlan(x.r), y = alanlar(x.r), F = [], G = {}; if (!degisiklik(x.r)) return null;
     if (kapakDegisti(x.r)) F.push(['Kapak', gorsel(x.r.onayliKapak), kapagi(x), $('.form-layout [data-ft-gorsel][data-alan-id="kapak"]') || null, true]); if (!e) return F;
     formAlanlari(document).forEach(function(f){ if (G[f.k] || f.k === 'durum' || f.k === 'kapak') return; G[f.k] = true; var p = al(e, f.k), r = al(y, f.k); if (esit(p, r)) return; var a = goster(f.e, p), b = goster(f.e, r), br = BIRIM[f.k]; if (br) { if (/^[\d.,]+$/.test(a)) a += ' ' + br; if (/^[\d.,]+$/.test(b)) b += ' ' + br; } if (a !== b) F.push([etiket(f.e) || f.k, a, b, f.e]); });
-    if (!DIET) BILDIRIM.forEach(function(b){ var p = al(e, b[0]), r = al(y, b[0]); if (G[b[0]] || esit(p, r)) return; var g = function(v){ return b[0] === 'bildirim-zamani' ? { hemen: 'Onaylanınca', zamanla: 'Zamanlı' }[v] || tz(v) : goster(null, v); }; if (g(p) !== g(r)) F.push([b[1], g(p), g(r)]); });
+    BILDIRIM.forEach(function(b){ if (G[b[0]]) return; var p = bildirimOku(e, b[0]), r = bildirimOku(y, b[0]); if (p !== r) F.push([b[1], p, r]); });
     farkPlan('', 0, dizi(x.r.onayli.gunler).map(gunOku), dizi(x.r.gunler).map(gunOku), F); return F;
   }
 
   /* Diet: plan ayrı kurgu ekranında durduğu için onay sayfasında kendi sekmesinde okunur */
+  function sekmeEkle(M, id, ad, ik, sonda){ /* admin formunda karşılığı olmayan bölüm için okunur sekme; içini döndürür */
+    var L = $$('.sa-form-tabs .sa-form-tab', M), y = sonda ? L[L.length - 1] : L[0], p1 = y && document.getElementById(y.getAttribute('data-panel')); if (!p1) return null; var b = el('button', 'sa-form-tab'), p = el('div', 'sa-form-panel'), s = el('div', 'form-sec'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', 'false'); b.setAttribute('data-panel', id); b.appendChild(ikon(ik)); b.appendChild(document.createTextNode(ad));
+    p.id = id; p.setAttribute('role', 'tabpanel'); p.hidden = true; p.setAttribute('data-po', ''); y.parentNode.insertBefore(b, y.nextSibling); p1.parentNode.insertBefore(p, p1.nextSibling); p.appendChild(s); return s;
+  }
+  function bildirimSekmesi(M, A){
+    var D = BILDIRIM.map(function(b){ return [b[1], bildirimOku(A, b[0])]; }).filter(function(x){ return x[1]; }), s = D.length && sekmeEkle(M, 'pBildirim', 'Bildirim', 'fa-bell', true); if (!s) return;
+    var dl = el('dl', 'po-fark'); D.forEach(function(x){ var r = el('div'); r.appendChild(el('dt', '', x[0])); r.appendChild(el('dd', '', x[1])); dl.appendChild(r); }); s.appendChild(dl);
+  }
   function planSekmesi(M, G){
-    var T = $('.sa-form-tabs', M), ilk = T && $('.sa-form-tab', T), p1 = ilk && document.getElementById(ilk.getAttribute('data-panel')); if (!p1) return; var b = el('button', 'sa-form-tab'), p = el('div', 'sa-form-panel'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', 'false'); b.setAttribute('data-panel', 'poPlan'); b.appendChild(ikon('fa-calendar-days')); b.appendChild(document.createTextNode('Haftalık Plan'));
-    p.id = 'poPlan'; p.setAttribute('role', 'tabpanel'); p.hidden = true; p.setAttribute('data-po', ''); ilk.parentNode.insertBefore(b, ilk.nextSibling); p1.parentNode.insertBefore(p, p1.nextSibling);
-    var s = el('div', 'form-sec'); p.appendChild(s); G = dizi(G); if (!G.length) { s.appendChild(el('p', 'fhint', 'Gönderimde plan günü yok.')); return; }
+    var s = sekmeEkle(M, 'poPlan', 'Haftalık Plan', 'fa-calendar-days'); if (!s) return; G = dizi(G); if (!G.length) { s.appendChild(el('p', 'fhint', 'Gönderimde plan günü yok.')); return; }
     G.forEach(function(g, i){
       var o = gunOku(g), top = 0, var1 = false; dizi(g.ogunler).forEach(function(x){ dizi(x.kalemler).forEach(function(k){ if (typeof k.kcal === 'number') { top += k.kcal; var1 = true; } }); });
       var D = el('details', 'po-gun'), m = el('summary'); if (!i) D.open = true; m.appendChild(el('b', '', o['Gün başlığı'] || (i + 1) + '. gün')); m.appendChild(el('span', '', [o.ic.length + ' öğün', var1 && sayi(Math.round(top)) + ' kcal'].filter(Boolean).join(' · '))); m.appendChild(ikon('fa-chevron-down')); D.appendChild(m);
@@ -296,7 +305,7 @@
     formAlanlari(M).forEach(function(f){ if (f.k === 'durum' || f.e.matches('[data-ft-gorsel]')) return; var v = al(A, f.k); if (f.cok && Array.isArray(v)) v = v[f.n]; if (v === undefined && f.e.matches('.kb-secim[data-yeni-deger]')) v = f.e.getAttribute('data-yeni-deger'); yazAlan(f.e, v); });
     var kp = kapagi(x); $$('.form-layout [data-ft-gorsel]', M).forEach(function(e){ var bu = kp && (e.getAttribute('data-alan-id') === 'kapak'); if (bu) { e.setAttribute('data-ornek', kp.ad || 'kapak'); e.setAttribute('data-ornek-url', kp.url); } else { e.removeAttribute('data-ornek'); e.removeAttribute('data-ornek-url'); } });
     var plan = $('#blGun', M) ; if (plan) { plan.removeAttribute('data-en-az'); $$('[data-en-az]', plan).forEach(function(e){ e.removeAttribute('data-en-az'); }); window.programForm.gunleriYaz(dizi(x.r.gunler)); } /* haftalık planı iki formun ortak yazıcısı doldurur */ else if (DIET) planSekmesi(M, x.r.gunler);
-    $$('[data-alan^="push-baslik"]', M).forEach(function(e){ yazAlan(e, A['push-baslik'] || 'Yeni program: ' + ad); }); $$('[data-alan^="push-metin"]', M).forEach(function(e){ yazAlan(e, A['push-metin'] || ''); }); bildirimYaz($('#pBildirim', M), A);
+    $$('[data-alan^="push-baslik"]', M).forEach(function(e){ yazAlan(e, A['push-baslik'] || 'Yeni program: ' + ad); }); $$('[data-alan^="push-metin"]', M).forEach(function(e){ yazAlan(e, A['push-metin'] || ''); }); if (DIET) bildirimSekmesi(M, A); else bildirimYaz($('#pBildirim', M), A);
     var ds = $('.form-layout .kb-secim[data-alan-id="durum"]', M); if (ds) { var gr = ds.closest('.sc-field,.frow'); gr.classList.add('po-durum'); ds.hidden = true; $$('.fhint,.dd-i', gr).forEach(function(e){ e.hidden = true; }); var hp = el('span', 'pstat'); hp.setAttribute('data-po', 'durum'); gr.appendChild(hp); } $$('.form-layout .pc-head .status-dot', M).forEach(function(e){ e.hidden = true; });
 
     /* kaynak şeridi */

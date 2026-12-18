@@ -24,5 +24,3 @@
 .kb-gelismis[open]>summary i:last-child{transform:rotate(180deg)}
 .kb-gel-govde{margin-top:14px}
 .kb-altyazi{margin-top:14px}
-/* kapak başlığı öbür alan adlarıyla aynı görünür */
-#pDetay .form-sec>.flabel{display:block;font-size:var(--fs-12-5);font-weight:var(--fw-kalin);color:var(--slate-2);line-height:1.55;margin:0 0 -12px}

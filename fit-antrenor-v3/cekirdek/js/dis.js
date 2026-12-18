@@ -434,6 +434,7 @@
     if (/danisan\.html$/.test(h[0]) && ad) q.set('id', slug(ad)); else if (ad) q.set('danisan', slug(ad));
     if (a.hasAttribute('data-dp-iade')) { q.delete('danisan'); q.set('konu', 'İade talebi · ' + (((r.querySelector('.rcp-by') || r).textContent.match(/DFT-S-\d+/) || [''])[0])); }
     if (a.hasAttribute('data-tasi')) q.set(a.getAttribute('data-tasi'), r.getAttribute('data-baslik'));
+    if (a.hasAttribute('data-tasi-kayit')) q.set(a.getAttribute('data-tasi-kayit'), r.getAttribute('data-satir'));
     a.href = h[0] + (q.toString() ? '?' + q : '');
   }, true);
 

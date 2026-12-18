@@ -35,7 +35,7 @@
     var kopyalar = function () {
       satirlar().forEach(function (r) {
         var id = r.getAttribute('data-satir'), m = /^(.+)-kopya-\d+$/.exec(id), adres = 'sablon.html?id=' + encodeURIComponent(id); if (!m || r.getAttribute('data-href') === adres) return;
-        var e = kayit(m[1]) || (HZ.alan[m[1]] ? { alan: HZ.alan[m[1]], gunler: HZ.gunler } : null); if (!e) return; var alan = JSON.parse(JSON.stringify(e.alan)); alan['program-adi'] = r.getAttribute('data-baslik'); alan.adres = ''; alan.ozel_durum = 'taslak';
+        var e = kayit(m[1]) || (HZ.alan[m[1]] ? { alan: HZ.alan[m[1]], gunler: HZ.gunler[m[1]] } : null); if (!e) return; var alan = JSON.parse(JSON.stringify(e.alan)); alan['program-adi'] = r.getAttribute('data-baslik'); alan.adres = ''; alan.ozel_durum = 'taslak';
         if (alan['push-baslik'] === 'Yeni program: ' + e.alan['program-adi']) alan['push-baslik'] = 'Yeni program: ' + alan['program-adi'];
         if (!yaz(id, { durum: 'taslak', ozel: e.ozel !== false, sahip: e.sahip || HZ.sahip, alan: alan, gunler: JSON.parse(JSON.stringify(e.gunler || [])), gonderim: null, karar: null, onayli: null, zaman: new Date().toISOString() })) { r.remove(); setTimeout(function () { bildir('Kopya kaydedilemedi: tarayıcının kayıt alanı kapalı ya da dolu.', 'hata'); L.dispatchEvent(new CustomEvent('kb-liste-yenile', { bubbles: true })); }, 0); return; }
         YK.push(id); r.setAttribute('data-href', adres); Array.prototype.forEach.call(r.querySelectorAll('a[href^="sablon.html"]'), function (b) { b.href = adres; });
