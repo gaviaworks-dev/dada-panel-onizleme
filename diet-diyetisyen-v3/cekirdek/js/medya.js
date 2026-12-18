@@ -37,7 +37,7 @@
     i.src = u; }
   /* "16:9" → 16/9 · "1200×630" → en sade oran yazısı */
   function oranYaz(olcu){ var m = String(olcu || '').match(/(\d+)×(\d+)/); if (!m) return null; var a = +m[1], b = +m[2], r = a / b, hazir = [[1, '1:1'], [16 / 9, '16:9'], [16 / 10, '16:10'], [4 / 3, '4:3'], [3 / 2, '3:2'], [2 / 3, '2:3'], [3 / 4, '3:4'], [4 / 5, '4:5'], [1.91, '1.91:1'], [2.4, '2.4:1'], [8 / 3, '8:3']];
-    var h = hazir.filter(function(x){ return Math.abs(x[0] - r) < .012; })[0]; return { oran: h ? h[1] : r.toFixed(2) + ':1', px: [a, b] }; }
+    var h = hazir.filter(function(x){ return Math.abs(x[0] - r) < .012; })[0]; return { oran: h ? h[1] : (+r.toFixed(2)) + ':1', px: [a, b] }; }
   function cssOran(o){ return String(o).replace(':', '/'); }
   /* sayfa kurulurken sessiz; kullanıcı değiştirince form "Kaydedilmemiş değişiklikler var" durumuna geçer */
   var HAZIR = false; setTimeout(function(){ HAZIR = true; }, 0);

@@ -340,8 +340,8 @@
     var kirli = false;
     function kirlet(){ if(kirli) return; kirli = true; if(cubuk){ cubuk.classList.add('is-kirli'); cubuk.querySelector('.kk-durum i').className = 'fa-solid fa-circle-dot'; } if(durum) durum.textContent = 'Kaydedilmemiş değişiklikler var'; }
     F.addEventListener('input', function(e){ if(window.kbGezinme && window.kbGezinme(e.target)) return; /* EK11 K1: gezinme/süzme/seçme kirletmez */ if(e.isTrusted || e.target.closest('.kb-tarih-sec,.kb-cip-girdi,.kb-editor') || (e.target.closest('[data-ft-gorsel],[data-ft-kareler],[data-ft-video],.kb-dosya,[data-gorsel-alan],.kb-slaytlar') && !window.kbKuruluyor && document.readyState !== 'loading')) kirlet(); /* EK10: medya eylemi (havuzdan seç, kaldır, kırp, dosya) kirletir; bileşen kurulumundaki sentetik olay kirletmez */ });
-    F.addEventListener('kb-secim', function(e){ if(window.kbGezinme && window.kbGezinme(e.target)) return; kirlet(); }); /* EK11 K1 */
-    var dokun = function(){ if(!window.kbDolduruluyor) kirlet(); }; F.addEventListener('kb-gorsel', dokun); F.addEventListener('kb-degisti', dokun); /* kayıt açılışta doldurulurken kirlenmez */ /* V3: görsel seçme, kırpma, kaldırma, sıralama, kayıt bağlama */
+    F.addEventListener('kb-secim', function(e){ if(window.kbGezinme && window.kbGezinme(e.target)) return; if(window.kbKuruluyor || window.kbDolduruluyor) return; kirlet(); }); /* EK11 K1 */
+    var dokun = function(){ if(!window.kbDolduruluyor && !window.kbKuruluyor) kirlet(); }; F.addEventListener('kb-gorsel', dokun); F.addEventListener('kb-degisti', dokun); /* kayıt açılışta doldurulurken kirlenmez */ /* V3: görsel seçme, kırpma, kaldırma, sıralama, kayıt bağlama */
     /* KURAL · tarayıcı kutusu yok: panel içindeki her geçiş (menü, bağlantı, "…'e dön", çıkış) panelin kendi onay penceresiyle sorulur
        (aşağıda kbGecisOnayla). Tarayıcının kendi kutusu YALNIZ kaçınılmaz durumda kalır: sekmeyi kapatma, sayfayı yenileme, adres
        çubuğundan başka yere gitme — bunlar sayfanın dışında olduğu için panel penceresi açılamaz. Panel penceresinden onaylanan geçişte

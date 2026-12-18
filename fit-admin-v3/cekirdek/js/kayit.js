@@ -391,6 +391,19 @@ window.PANEL = {
     "kat-ed"
    ]
   },
+  "hareket.rehber-ana-sayfa": {
+   "baslik": "Rehber Ana Sayfası",
+   "ikon": "fa-book-open",
+   "modul_ad": "Hareket Merkezi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
   "hareket.sozluk": {
    "baslik": "Spor Sözlüğü",
    "ikon": "fa-spell-check",
@@ -715,6 +728,18 @@ window.PANEL = {
     "finans"
    ]
   },
+  "antrenor.iade-talebi": {
+   "baslik": "İade Talebi",
+   "ikon": "fa-user-tie",
+   "modul_ad": "Antrenör ve Satış",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "satis",
+    "finans"
+   ]
+  },
   "antrenor.antrenor": {
    "baslik": "Antrenör Profili",
    "ikon": "fa-user-tie",
@@ -943,6 +968,18 @@ window.PANEL = {
     "finans"
    ]
   },
+  "antrenor.profil-degisikligi": {
+   "baslik": "Profil Değişikliği",
+   "ikon": "fa-user-pen",
+   "modul_ad": "Antrenör ve Satış",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "satis",
+    "finans"
+   ]
+  },
   "antrenor.seanslar": {
    "baslik": "Seans ve Randevular",
    "ikon": "fa-calendar-check",
@@ -1070,6 +1107,19 @@ window.PANEL = {
     "kat-ed"
    ]
   },
+  "kesif.salon-degisikligi": {
+   "baslik": "Salon Değişikliği",
+   "ikon": "fa-building-circle-check",
+   "modul_ad": "Keşif",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
   "kesif.salon-basvuru": {
    "baslik": "Salon Başvurusu",
    "ikon": "fa-building-circle-check",
@@ -1085,6 +1135,19 @@ window.PANEL = {
   },
   "kesif.sahiplenme": {
    "baslik": "Sahiplenme Talepleri",
+   "ikon": "fa-hand",
+   "modul_ad": "Keşif",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
+  "kesif.sahiplenme-talebi": {
+   "baslik": "Sahiplenme Talebi",
    "ikon": "fa-hand",
    "modul_ad": "Keşif",
    "hazir": true,
@@ -1122,8 +1185,34 @@ window.PANEL = {
     "kat-ed"
    ]
   },
+  "kesif.deneme-dersi": {
+   "baslik": "Deneme Dersi Talebi",
+   "ikon": "fa-ticket",
+   "modul_ad": "Keşif",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
   "kesif.isletme-paketleri": {
    "baslik": "Listeleme Paketleri",
+   "ikon": "fa-crown",
+   "modul_ad": "Keşif",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
+  "kesif.isletme-paketi": {
+   "baslik": "Listeleme Paketi Düzenle",
    "ikon": "fa-crown",
    "modul_ad": "Keşif",
    "hazir": true,
@@ -2619,6 +2708,39 @@ window.PANEL = {
     "gyy"
    ]
   },
+  "reklam.ulke": {
+   "baslik": "Ülke Düzenle",
+   "ikon": "fa-table-cells-large",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "reklam.defter-satiri": {
+   "baslik": "Defter Satırı Düzenle",
+   "ikon": "fa-table-cells-large",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "reklam.arsiv": {
+   "baslik": "Reklam Veren Arşivi",
+   "ikon": "fa-table-cells-large",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
   "reklam.verenler": {
    "baslik": "Reklam Verenler",
    "ikon": "fa-building",
@@ -2663,6 +2785,17 @@ window.PANEL = {
     "gyy"
    ]
   },
+  "reklam.nokta": {
+   "baslik": "Nokta Düzenle",
+   "ikon": "fa-location-crosshairs",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
   "reklam.veren": {
    "baslik": "Reklam Veren",
    "ikon": "fa-briefcase",
@@ -2696,6 +2829,17 @@ window.PANEL = {
     "gyy"
    ]
   },
+  "reklam.paket": {
+   "baslik": "Paket Düzenle",
+   "ikon": "fa-box-open",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
   "reklam.takvim": {
    "baslik": "Rezervasyon Takvimi",
    "ikon": "fa-calendar-days",
@@ -2718,6 +2862,28 @@ window.PANEL = {
     "gyy"
    ]
   },
+  "reklam.sektor": {
+   "baslik": "Sektör Düzenle",
+   "ikon": "fa-industry",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "reklam.sehir": {
+   "baslik": "Şehir Düzenle",
+   "ikon": "fa-industry",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
   "reklam.rapor": {
    "baslik": "Rapor",
    "ikon": "fa-file-lines",
@@ -2731,6 +2897,17 @@ window.PANEL = {
   },
   "reklam.komisyon": {
    "baslik": "Komisyon",
+   "ikon": "fa-percent",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "reklam.komisyon-ayarlari": {
+   "baslik": "Komisyon Ayarları",
    "ikon": "fa-percent",
    "modul_ad": "Reklam Satışı",
    "hazir": true,
@@ -2764,6 +2941,17 @@ window.PANEL = {
   },
   "reklam.sponsorluk": {
    "baslik": "Sponsorlar",
+   "ikon": "fa-handshake",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "reklam.sponsorluk-form": {
+   "baslik": "İş Birliği Düzenle",
    "ikon": "fa-handshake",
    "modul_ad": "Reklam Satışı",
    "hazir": true,

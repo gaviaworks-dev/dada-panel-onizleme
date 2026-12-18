@@ -436,3 +436,5 @@ textarea.ftext[data-buyuyen]{min-height:92px;max-height:50vh;resize:vertical;ove
 .kb-ayar-ac{margin-left:auto;display:inline-flex;align-items:center;gap:12px;min-height:36px;padding:0 4px;border:0;background:none;font:inherit;font-weight:var(--fw-normal,400);color:var(--muted);cursor:pointer}
 .kb-ayar-ac>i{font-size:var(--fs-12,12px);color:var(--muted);transition:transform .18s var(--ease)}
 .kb-ayar-ac[aria-expanded=true]>i{transform:rotate(180deg)}
+/* ---- alan açıklama balonu (rk-i / rk-b) ---- */
+.rk-i{display:inline-block;vertical-align:middle;margin:-8px 0 -8px 4px}.rk-i>button{display:inline-grid;place-items:center;width:28px;height:28px;border:0;background:none;color:var(--muted);font-size:13px;cursor:pointer;border-radius:var(--radius-sm)}.rk-i>button:hover,.rk-i>button[aria-expanded="true"]{color:var(--acc)}:has(>.rk-b){position:relative}.pnl-menu.rk-b{left:0;right:auto;width:320px;max-width:min(100%,calc(100vw - 32px));min-width:0;padding:12px 14px;font-size:var(--fs-13);font-weight:400;line-height:1.5;white-space:normal;color:var(--slate)}@media(pointer:coarse){.rk-i{margin:-12px 0 -12px 2px}.rk-i>button{width:40px;height:40px}}

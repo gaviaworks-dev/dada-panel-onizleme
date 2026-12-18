@@ -1,7 +1,7 @@
 /* Reklam sektörleri (Fit, Gastro, Gourmet, Diet) · veri: veri/reklam-sektorler.js (window.KB_SEKTOR)
    Kural canlıdaki RezervasyonKurallari ile aynıdır: üst sektör de sayılır, en katı işaret kazanır (serbest < kısıtlı < yasak).
    1) Reklam veren formu   .kb-secim[data-alan-id="sektor"]  seçenekler sektör listesinden, aramalı ve zorunlu.
-   2) Kreatif ve kampanya  seçili reklam verenin sektörü: kısıtlı → uyarı, kaydedince durum "İncelemede"; yasak → kaydedilemez; serbest → hiçbir şey.
+   2) Kreatif ve kampanya  seçili reklam verenin sektörü: kısıtlı → uyarı, kaydedince durum kreatifte "İncelemede", kampanyada "Onay bekliyor"; yasak → kaydedilemez; serbest → hiçbir şey.
    3) Sektör listesi       marka sayısı reklam verenlerden sayılır, tıklanınca Reklam Verenler o sektörle süzülü açılır.
    v3.js ve reklam-marka.js'ten sonra bağlanır. */
 (function(){
@@ -70,7 +70,7 @@
   (function(){
     var sc = $('[data-form] .kb-secim[data-alan-id="reklam-veren"], [data-form] .kb-secim[data-alan-id="veren"], [data-form] .kb-secim[data-alan-id="reklam_veren_id"]'), F = sc && sc.closest('[data-form]'), A = document.querySelector('main') || document, D = F && ($('.kb-secim[data-alan-id="durum"]', F) || $('.side-card .kb-secim[data-alan-id="durum"]', A)); if (!D) return; /* durum sağ sütunda, formun dışında */
     var C = $('.kb-kaydet[data-form-icin="' + F.id + '"]'), kampanya = /kampanya/.test(document.body.getAttribute('data-sayfa') || ''), tur = kampanya ? 'kampanya' : 'kreatif', CANLI = /^(aktif|yayinda|planlandi|onay[-_]bekliyor)$/;
-    var L = D._skL = $('.kb-secim-liste', D), BIT = $$('button[data-deger]', L).filter(function(b){ return /^(aktif|yayinda)$/.test(b.getAttribute('data-deger')); })[0], ince = null, onceki = '', incelendi = false, onayla = false, hal = null, marka = null;
+    var L = D._skL = $('.kb-secim-liste', D), HAZIR = kampanya && $$('button[data-deger]', L).filter(function(b){ return /^onay[-_]bekliyor$/.test(b.getAttribute('data-deger')); })[0] || null, HEDEF = HAZIR ? HAZIR.getAttribute('data-deger') : 'incelemede', HAD = HAZIR ? HAZIR.getAttribute('data-ad') || tz(HAZIR.textContent) : 'İncelemede', BIT = $$('button[data-deger]', L).filter(function(b){ return /^(aktif|yayinda)$/.test(b.getAttribute('data-deger')); })[0], ince = HAZIR, onceki = '', incelendi = false, onayla = false, hal = null, marka = null;
     var B = document.createElement('div'); B.className = 'kb-bant sk-bant'; B.setAttribute('role', 'status'); B.hidden = true; B.style.marginTop = '12px'; sc.closest('.frow').insertAdjacentElement('beforeend', B);
     function durum(){ return D.getAttribute('data-deger') || ''; }
     function verenAdi(){
@@ -78,17 +78,17 @@
       if (/^kampanya/.test(d)) { var ka = k && k.getAttribute('data-deger') ? tz($('.ks-deger', k).textContent).replace(/^KAMP-[\w-]+ · /, '') : ''; ad = ((window.KB_REKLAM || {}).kampanyalar || {})[ka] || ''; }
       return ad === '—' ? '' : ad;
     }
-    function inceOl(){ /* "İncelemede" yalnız kısıtlı sektörde seçenek olur */
+    function inceOl(){ /* kreatifte "İncelemede" yalnız kısıtlı sektörde seçenek olur; kampanyanın kendi "Onay bekliyor" durumu vardır */
       if (ince) return; ince = document.createElement('button'); ince.type = 'button'; ince.setAttribute('data-deger', 'incelemede'); ince.setAttribute('data-ad', 'İncelemede'); ince.setAttribute('data-sinif', 'wait'); ince.textContent = 'İncelemede';
       ince.addEventListener('click', function(){ secimYaz(D, ince); $('.kb-secim-btn', D).click(); }); L.appendChild(ince);
     }
-    function inceGit(){ if (!ince) return; if (durum() === 'incelemede') secimYaz(D, $('button[data-deger="' + onceki + '"]', L)); ince.remove(); ince = null; incelendi = false; }
+    function inceGit(){ if (HAZIR) { incelendi = false; return; } if (!ince) return; if (durum() === 'incelemede') secimYaz(D, $('button[data-deger="' + onceki + '"]', L)); ince.remove(); ince = null; incelendi = false; }
     function bak(){
       var ad = verenAdi(), v = ad && verenAd(ad), s = v && sektor(v.sektor), k = s && kural(s), yeni = !ad ? '' : !s ? 'bilinmiyor' : k.durum, m = '', cins = 'uyari', ikon = 'fa-triangle-exclamation';
       if (marka !== ad) { incelendi = false; marka = ad; } hal = yeni;
       if (hal === 'kisitli') {
-        inceOl(); var bitti = durum() === 'incelemede';
-        m = '<b>' + esc(ad) + '</b> kısıtlı bir sektörde (' + esc(k.ad) + '). ' + (bitti ? (kampanya && $('[data-rk-karar="onayla"]', A) ? 'İnceleme bitince “Onayla” ile yayına alın.' : 'İnceleme bitince durumu “' + esc(BIT.getAttribute('data-ad')) + '” yapıp kaydedin.') : incelendi ? 'İncelendi.' : 'Kaydedince durum “İncelemede” olur; inceleme bitmeden yayına alınamaz.');
+        inceOl(); var bitti = durum() === HEDEF;
+        m = '<b>' + esc(ad) + '</b> kısıtlı bir sektörde (' + esc(k.ad) + '). ' + (bitti ? (kampanya && $('[data-rk-karar="onayla"]', A) ? 'İnceleme bitince “Onayla” ile yayına alın.' : 'İnceleme bitince durumu “' + esc(BIT.getAttribute('data-ad')) + '” yapıp kaydedin.') : incelendi ? 'İncelendi.' : 'Kaydedince durum “' + esc(HAD) + '” olur; inceleme bitmeden yayına alınamaz.');
       } else inceGit();
       if (hal === 'yasak') { cins = 'tehlike'; ikon = 'fa-ban'; m = '<b>' + esc(k.ad) + '</b> sektörü yasak; ' + esc(ad) + ' için ' + tur + ' kaydedilemez.'; }
       if (hal === 'bilinmiyor') { cins = 'bilgi'; ikon = 'fa-circle-info'; m = v ? '<b>' + esc(ad) + '</b> için sektör seçilmemiş. <a href="' + esc(KOK + V.form + encodeURIComponent(v.kayit)) + '">Sektörü Seç</a>' : '<b>' + esc(ad) + '</b> Reklam Verenler listesinde yok; sektörü bilinmiyor.'; }
@@ -101,25 +101,25 @@
       else if (b._skKilit) { b._skKilit = 0; b.classList.remove('is-pasif'); b.removeAttribute('aria-disabled'); b.removeAttribute('title'); if (eski) eski(); } }); }
     var eski = window.kbPasifGuncelle; window.kbPasifGuncelle = function(){ if (eski) eski(); if (hal === 'yasak') kilit(); }; window.addEventListener('load', function(){ setTimeout(bak, 0); });
 
-    /* kaydetmeden hemen önce: yasakta durdur, kısıtlıda durumu İncelemede yap */
+    /* kaydetmeden hemen önce: yasakta durdur, kısıtlıda durumu inceleme durumuna al */
     window.addEventListener('click', function(e){
       var b = e.target.closest && e.target.closest('[data-kaydet], [data-rk-karar]'); if (!b || dugmeler().indexOf(b) < 0) return;
       if (hal === 'yasak') { e.preventDefault(); e.stopImmediatePropagation(); if (window.kbBildir) window.kbBildir(metin(), null, 'uyari'); return; }
       if (hal !== 'kisitli') return; var kr = b.getAttribute('data-rk-karar'), tas = b.getAttribute('data-kaydet-tur') === 'taslak';
       if (kr === 'onayla') { onayla = true; return; }
       if (window.kbEksikler && window.kbEksikler(F, b.getAttribute('data-kaydet-tur') || undefined).length) return;
-      if (kr || incelendi || durum() === 'incelemede' || !(CANLI.test(durum()) || (YENI && !tas))) return;
-      onceki = durum(); secimYaz(D, ince); var m = b.getAttribute('data-bildir'); b.setAttribute('data-bildir', (kampanya ? 'Kampanya' : 'Kreatif') + ' kaydedildi; durumu İncelemede'); setTimeout(function(){ if (m === null) b.removeAttribute('data-bildir'); else b.setAttribute('data-bildir', m); bak(); }, 0);
+      if (kr || incelendi || durum() === HEDEF || !(CANLI.test(durum()) || (YENI && !tas))) return;
+      onceki = durum(); secimYaz(D, ince); var m = b.getAttribute('data-bildir'); b.setAttribute('data-bildir', (kampanya ? 'Kampanya' : 'Kreatif') + ' kaydedildi; durumu ' + HAD); setTimeout(function(){ if (m === null) b.removeAttribute('data-bildir'); else b.setAttribute('data-bildir', m); bak(); }, 0);
     }, true);
     D.addEventListener('click', function(e){ if (e.isTrusted) onayla = false; });
     var son = durum();
     /* kart başındaki durum rozeti (Diet kampanya) seçimle aynı kalır */
     function rozet(){ $$('[data-rk-durum-rozet]').forEach(function(r){
       var ad = tz($('.ks-deger', D).textContent); if (tz(r.textContent) === ad) return;
-      if (durum() === 'incelemede') { if (!r._skSinif) r._skSinif = r.className; r.className = 'pstat wait'; } else if (r._skSinif) { r.className = r._skSinif; r._skSinif = ''; }
+      if (durum() === HEDEF) { if (!r._skSinif) r._skSinif = r.className; r.className = 'pstat wait'; } else if (r._skSinif) { r.className = r._skSinif; r._skSinif = ''; } else if (/^(aktif|yayinda)$/.test(durum())) r.className = 'pstat ok';
       r.textContent = ad; }); }
     D.addEventListener('kb-secim', function(){ setTimeout(rozet, 0); });
-    D.addEventListener('kb-secim', function(){ var d = durum(); if (ince) ince.classList.toggle('is-sec', d === 'incelemede'); if (CANLI.test(d) && (son === 'incelemede' || onayla)) incelendi = true; if (d !== son && d === 'incelemede') incelendi = false; son = d; onayla = false; bak(); });
+    D.addEventListener('kb-secim', function(){ var d = durum(); if (ince) ince.classList.toggle('is-sec', d === HEDEF); if (d !== HEDEF && CANLI.test(d) && (son === HEDEF || onayla)) incelendi = true; if (d !== son && d === HEDEF) incelendi = false; son = d; onayla = false; bak(); });
     F.addEventListener('kb-secim', function(e){ if (e.target !== D) setTimeout(bak, 0); }); bak(); setTimeout(bak, 80);
   })();
 })();
