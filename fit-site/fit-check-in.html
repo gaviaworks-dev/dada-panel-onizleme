@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Haftalık Check-in — DadaFit</title>
+<link rel="icon" type="image/svg+xml" href="../fit-ortak/kanon/varlik/dadafit-isaret.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../fit-ortak/kanon/varlik/dadafit-isaret-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../fit-ortak/kanon/varlik/dadafit-isaret-180.png" />
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link rel="stylesheet" href="../fit-ortak/kanon/tokenlar.css" />
+<link rel="stylesheet" href="../fit-ortak/kanon/markalar/fit.css" />
+<link rel="stylesheet" href="assets/css/fit-shell.css" />
+<link rel="stylesheet" href="assets/css/fit-mesaj.css" />
+<style>
+/* SAYFA CSS — Haftalık check-in. Yerleşim assets/css/fit-check-in.css'te;
+   bileşenler assets/css/fit-ortak.css + fit-shell.css'te. */
+.lib-top{--lib-img:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1680&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-16');--lib-pos:center 40%}
+@media (max-width:1024px){ .sec{padding:var(--sec-pad) 0} }
+
+</style>
+
+<link rel="stylesheet" href="assets/css/fit-type.css" />
+<!-- Ortak bileşenler + şablon ekleri (brif) -->
+<link rel="stylesheet" href="assets/css/fit-ortak.css" />
+
+<link rel="stylesheet" href="../fit-ortak/kanon/alt-cubuk.css">
+<link rel="stylesheet" href="../fit-ortak/kanon/hero.css">
+<link rel="stylesheet" href="assets/css/fit-duzen.css" />
+<link rel="stylesheet" href="assets/css/fit-check-in.css" />
+</head>
+<body data-brand="fit" data-fit-page="fit-check-in">
+
+<div id="fitShellTop"></div>
+
+<main class="page-main" id="pageMain">
+
+<section class="lib-top">
+  <div class="wrap">
+    <nav class="lib-crumb" aria-label="Sayfa yolu">
+      <a href="dadafit-hub-v1.html" class="crumb-home"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="sr-only">DadaFit ana sayfa</span></a>
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      <a href="fit-antrenorum.html">Antrenörüm</a>
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      <span class="cur">Haftalık check-in</span>
+    </nav>
+    <span class="eyebrow"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Antrenörüm</span>
+    <h1>Haftalık check-in</h1>
+    <p class="lib-sub">Haftanı antrenörüne anlat; yanıtını da burada gör.</p>
+  </div>
+</section>
+
+<section class="sec sec-fit" style="background:var(--bg-white)">
+  <div class="wrap"><div class="ci-kolon"><div>
+    <div class="hr-note" style="margin:0 0 20px"><i class="fa-solid fa-flask" aria-hidden="true"></i><p><b>Önizleme:</b> Yazdıkların ve fotoğrafların yalnız bu tarayıcıda durur, internete gönderilmez. Antrenör panelini aynı tarayıcıda açarsan check-in’in orada görünür.</p></div>
+    <div id="ciSayfa"></div>
+  </div></div></div>
+</section>
+
+</main>
+
+<div id="fitShellBottom"></div>
+
+<script src="assets/js/fit-shell.js"></script>
+<script src="assets/js/fit-ortak.js"></script>
+<script src="assets/js/fit-mesaj.js"></script>
+<script src="assets/js/fit-check-in.js"></script>
+
+</body>
+</html>

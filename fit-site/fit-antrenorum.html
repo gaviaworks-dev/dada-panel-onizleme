@@ -19924,6 +19924,9 @@ body{ background:var(--zemin); font-family:var(--yuz); }
 <!-- Ortak bileşenler + şablon ekleri (brif · Tur 1) -->
 <link rel="stylesheet" href="assets/css/fit-ortak.css">
 <link rel="stylesheet" href="assets/css/fit-duzen.css" />
+<link rel="stylesheet" href="assets/css/fit-check-in.css" />
+<link rel="stylesheet" href="assets/css/mesaj.css" />
+<link rel="stylesheet" href="assets/css/fit-sohbet.css" />
 </head>
 <body data-brand="fit" data-fit-page="egzersizlerim-v1" data-fit-hero-kind="liste" class="is-auth" data-roles="kullanici">
 <a id="fitSkip" class="skip-link atlama-baglantisi" href="#pageMain">İçeriğe atla</a>
@@ -20527,6 +20530,10 @@ body{ background:var(--zemin); font-family:var(--yuz); }
 <section class="fp-body">
   <div class="wrap kap">
 
+    <div class="fit-sohbet" data-fit-sohbet></div>
+    <p class="fit-sohbet-not">Bu bir önizleme. Mesajların ve dosyaların yalnız bu tarayıcıda durur, internete gönderilmez.</p>
+    <!-- Eski yazışma ekranı (birden çok antrenör, arama). Madde 77: yerini ortak sohbet bileşeni aldı; silinmedi. -->
+    <div hidden data-canlida-durur>
     <!-- ===== DÜRÜSTLÜK ŞERİDİ — sayfanın TAMAMI için TEK kalem ==========
          Kit §11: maket ekran başında tek dürüst şerit taşır, düğme başına
          rozet serpilmez. Kalem kabuğun `.hr-note`u — yeni sınıf üretilmedi.
@@ -20558,6 +20565,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
     <!-- ===== YAZIŞMALAR ===== -->
     <div id="msjKok"><div class="fp-card bos-durum msj-kol"><span class="bos-ikon"><i class="fa-solid fa-user-tie" aria-hidden="true"></i></span><h4>Henüz antrenörün yok</h4><p>Yazışma randevuyla açılır: bir antrenörden hizmet aldığında sohbetiniz burada başlar.</p><a class="dugme birincil" href="antrenorler-v1.html">Antrenörlere göz at</a></div></div>
 
+    </div>
   </div>
 </section>
 
@@ -20817,12 +20825,12 @@ body{ background:var(--zemin); font-family:var(--yuz); }
 <div class="iki-kolon" style="margin-top:var(--bosluk-16)"><div class="yigin">
   <div class="kutu " ><div class="kutu-bas"><h3>Antrenörün ve aktif paketin</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><div class="ag-bas"><span class="ag-ava ava-notr" aria-hidden="true" style="width:48px;height:48px"><i class="fa-solid fa-user" aria-hidden="true"></i></span><div class="ag-kim"><b>Örnek Antrenör</b><small>Plan + mesaj + görüntülü görüşme · kalan 18 gün</small></div></div></div>
   <div class="kutu " ><div class="kutu-bas"><h3>Bu haftanın planı</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><ul class="satirlar"><li class="satir "><span class="no">1</span><div><b>Pazartesi · Tüm vücut</b><span>30 dk</span></div><span class="son">Tamam</span></li><li class="satir "><span class="no">2</span><div><b>Çarşamba · Mobilite</b><span>15 dk</span></div></li><li class="satir "><span class="no">3</span><div><b>Cuma · Alt vücut</b><span>30 dk</span></div></li></ul></div>
-  <div class="kutu" data-d="aktif bitiyor"><div class="kutu-bas"><h3>Mesajlar</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><div class="balon">Bu hafta squat formun çok iyi; dinlenmeyi 15 saniye kısaltalım.<small>Örnek Antrenör · dün</small></div><div class="balon ben">Tamam, cuma günü deneyip yazarım.<small>Sen · dün</small></div><label class="sr-only" for="atMesaj">Mesaj</label><textarea class="kanit-not" id="atMesaj" placeholder="Mesaj yaz; fotoğraf ya da video ekleyebilirsin"></textarea><div class="sira ust"><button class="btn btn-fit" type="button" ><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Gönder</button><button class="btn btn-ghost" type="button" ><i class="fa-solid fa-paperclip" aria-hidden="true"></i> Fotoğraf / Video</button></div><p class="kucuk">Mesajlaşma yalnızca koçluk ilişkisi olan kişiler arasındadır.</p></div>
-  <div class="kutu" data-d="mesajyok"><div class="kutu-bas"><h3>Mesajlar</h3></div><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-comments" aria-hidden="true"></i></div><h3>Henüz mesaj yok</h3><p>İlk mesajı sen yaz; antrenörün genelde aynı gün döner.</p><button class="btn btn-fit" type="button" ><i class="fa-solid fa-pen" aria-hidden="true"></i> Mesaj Yaz</button></div></div>
+  <div class="kutu" data-d="aktif bitiyor"><div class="kutu-bas"><h3>Mesajlar</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><div class="balon">Bu hafta squat formun çok iyi; dinlenmeyi 15 saniye kısaltalım.<small>Örnek Antrenör · dün</small></div><div class="balon ben">Tamam, cuma günü deneyip yazarım.<small>Sen · dün</small></div><div class="sira ust"><a class="btn btn-fit" href="mesajlarim-v1.html?auth=1&amp;ac=1"><i class="fa-solid fa-comments" aria-hidden="true"></i> Mesajları Aç<span class="fit-sohbet-say" data-mesaj-say hidden></span></a></div><p class="kucuk">Mesajlaşma yalnızca koçluk ilişkisi olan kişiler arasındadır.</p></div>
+  <div class="kutu" data-d="mesajyok"><div class="kutu-bas"><h3>Mesajlar</h3></div><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-comments" aria-hidden="true"></i></div><h3>Henüz mesaj yok</h3><p>İlk mesajı sen yaz; antrenörün genelde aynı gün döner.</p><a class="btn btn-fit" href="mesajlarim-v1.html?auth=1&amp;ac=1"><i class="fa-solid fa-pen" aria-hidden="true"></i> Mesaj Yaz</a></div></div>
 </div><div class="yigin">
-  <div class="kutu " ><div class="kutu-bas"><h3>Form videosu ve geri bildirim</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><div class="yer-tutucu video"><i class="fa-solid fa-video" aria-hidden="true"></i>Form videon</div><div class="balon" style="margin-top:var(--bosluk-12);max-width:100%">Dizlerin içe düşüyor; ayak uçlarını biraz dışa çevir.<small>Antrenörün yazılı yorumu · videonun altında görünür</small></div><div class="sira ust"><button class="btn btn-fit" type="button" ><i class="fa-solid fa-upload" aria-hidden="true"></i> Form Videosu Gönder</button></div></div>
-  <div class="kutu " ><div class="kutu-bas"><h3>Randevular</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><ul class="satirlar"><li class="satir "><i class="fa-solid fa-video" aria-hidden="true"></i><div><b>Görüntülü görüşme</b><span>Perşembe 19:00</span></div></li><li class="satir "><i class="fa-solid fa-calendar" aria-hidden="true"></i><div><b>Sonraki check-in</b><span>Pazar</span></div></li></ul></div>
-  <div class="kutu " ><div class="kutu-bas"><h3>Haftalık check-in</h3></div><div class="fk-field"><label class="fk-label" for="atCi">Bu hafta nasıl geçti?</label><textarea class="fk-textarea" id="atCi" placeholder="Enerjin, uykun, zorlandığın hareketler"></textarea></div><div class="karolar uc" data-secim="tek" role="group" aria-label="Hafta değerlendirmesi"><button class="karo" type="button" aria-pressed="true"><i class="fa-solid fa-face-smile" aria-hidden="true"></i>İyi</button><button class="karo" type="button" aria-pressed="false"><i class="fa-solid fa-face-meh" aria-hidden="true"></i>Orta</button><button class="karo" type="button" aria-pressed="false"><i class="fa-solid fa-face-frown" aria-hidden="true"></i>Zor</button></div><div class="sira ust"><button class="btn btn-fit" type="button" ><i class="fa-solid fa-check" aria-hidden="true"></i> Check-in Gönder</button></div></div>
+  <div class="kutu " ><div class="kutu-bas"><h3>Form videosu ve geri bildirim</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><div class="yer-tutucu video"><i class="fa-solid fa-video" aria-hidden="true"></i>Form videon</div><div class="balon" style="margin-top:var(--bosluk-12);max-width:100%">Dizlerin içe düşüyor; ayak uçlarını biraz dışa çevir.<small>Antrenörün yazılı yorumu · videonun altında görünür</small></div><div class="sira ust"><a class="btn btn-fit" href="mesajlarim-v1.html?auth=1&amp;ac=1"><i class="fa-solid fa-video" aria-hidden="true"></i> Mesajlardan Gönder</a></div><p class="kucuk">Mesaj kutusundaki ataç düğmesinden "Form videosu"nu seç. Antrenörünün düzeltmesi de aynı sohbette görünür.</p></div>
+  <div class="kutu " ><div class="kutu-bas"><h3>Randevular</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><ul class="satirlar"><li class="satir "><i class="fa-solid fa-video" aria-hidden="true"></i><div><b>Görüntülü görüşme</b><span>Perşembe 19:00</span></div></li><li class="satir "><i class="fa-solid fa-calendar" aria-hidden="true"></i><div><b>Sonraki check-in</b><span>Pazar</span></div><span class="son"><a class="btn btn-ghost" href="fit-check-in.html">Aç</a></span></li></ul></div>
+  <div class="kutu" id="check-in" data-checkin-kutu="tam"><div class="kutu-bas"><h3>Haftalık check-in</h3></div><div class="sira ust"><a class="btn btn-fit" href="fit-check-in.html"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Check-in’i Doldur</a></div></div>
 </div></div></div>
   </div>
 </section>
@@ -23976,6 +23984,9 @@ function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 
 </script>
 <script src="assets/js/fit-ortak.js"></script>
+<script src="assets/js/fit-check-in.js"></script>
+<script src="assets/js/fit-sohbet.js"></script>
+<script src="assets/js/mesaj.js"></script>
 <script>
 /* Revize 35 · Antrenörüm › Antrenör Bilgileri: yalnız çalıştığın antrenörler, dar sütunda alt alta.
    Satır antrenörün kendi sayfasını açar (antrenor-detay-v1.html?slug=…). Liste boşsa "Bir antrenörle başla" boş durumu.

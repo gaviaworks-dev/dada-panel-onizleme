@@ -35,6 +35,8 @@
 <link rel="stylesheet" href="../fit-ortak/kanon/alt-cubuk.css">
 <link rel="stylesheet" href="../fit-ortak/kanon/hero.css">
 <link rel="stylesheet" href="assets/css/fit-duzen.css" />
+<link rel="stylesheet" href="assets/css/mesaj.css" />
+<link rel="stylesheet" href="assets/css/fit-sohbet.css" />
 </head>
 <body data-brand="fit" data-fit-page="mesajlarim-v1">
 
@@ -57,6 +59,11 @@
 <section class="fp-body">
   <div class="wrap">
 
+    <h1 class="fit-sohbet-bas">Mesajlarım</h1>
+<div class="fit-sohbet" data-fit-sohbet></div>
+    <p class="fit-sohbet-not">Bu bir önizleme. Mesajların ve dosyaların yalnız bu tarayıcıda durur, internete gönderilmez.</p>
+    <!-- Eski yazışma ekranı (birden çok antrenör, arama). Madde 77: yerini ortak sohbet bileşeni aldı; silinmedi. -->
+    <div hidden data-canlida-durur>
     <!-- ===== DÜRÜSTLÜK ŞERİDİ — sayfanın TAMAMI için TEK kalem ==========
          Kit §11: maket ekran başında tek dürüst şerit taşır, düğme başına
          rozet serpilmez. Kalem kabuğun `.hr-note`u — yeni sınıf üretilmedi.
@@ -88,6 +95,7 @@
     <!-- ===== YAZIŞMALAR ===== -->
     <div id="msjKok"></div>
 
+    </div>
   </div>
 </section>
 </div>
@@ -326,5 +334,7 @@
 })();
 </script>
 
+<script src="assets/js/fit-sohbet.js"></script>
+<script src="assets/js/mesaj.js"></script>
 </body>
 </html>

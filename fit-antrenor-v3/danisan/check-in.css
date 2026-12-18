@@ -38,3 +38,6 @@ button.ci-poz{cursor:zoom-in}button.ci-poz:hover{border-color:var(--acc)}button.
 @media(max-width:900px){.ci-pozlar{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.ci-grafikler{grid-template-columns:minmax(0,1fr)}.ci-olcu .ci-ilk{display:none}.ci-olcu td:nth-last-child(2),.ci-olcu thead th:nth-last-child(2){padding-right:0}
   .pc-head:has(.ci-gez){flex-wrap:wrap}.ci-gez{width:100%;margin:0}.ci-gez .btn{flex:1;justify-content:center}.ci-gonder .btn{width:100%;justify-content:center}.ci-gecmis{padding:11px 16px;min-height:44px}}
+.ci-yok{margin:0;font-size:var(--fs-13-5);color:var(--muted)}.ci-yanit>[hidden],.ci-gonder [hidden],.ci-olcu[hidden]{display:none}
+.ci-yanit-form{display:grid;gap:14px}.ci-yanit-form>*{margin:0}.ci-gonder>span{display:inline-flex;gap:8px;flex-wrap:wrap}.ci-yanit>#ciDuzenle{justify-self:end}
+@media(max-width:640px){.ci-gonder>span{width:100%}.ci-gonder>span .btn{flex:1}}

@@ -1,0 +1,19 @@
+/* Üye mesajları: ortak sohbet bileşeninin (mesaj.css) Fit rengi ve sayfadaki yeri */
+.mj,.mj-perde,.mj-pg{--mj-vurgu:var(--fit-deep);--mj-vurgu-ust:#fff;--mj-vurgu-yazi:var(--fit-deep);--mj-yuzey:var(--paper);--mj-zemin:#f7f7f6;--mj-cizgi:var(--line);--mj-metin-rengi:var(--slate);--mj-soluk:#5f5f5f;--r-dg:10px;--r-etk:6px;--mj-kat:10}
+.fit-sohbet{max-width:980px;margin-inline:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden}
+.fit-sohbet .mj{--mj-yukseklik:clamp(460px,calc(100dvh - 220px),780px)}
+.fit-sohbet-not{max-width:980px;margin:12px auto 0;font-size:12.5px;color:var(--metin-ikincil,#5f5f5f);text-align:center}
+.fit-sohbet-say{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;padding:0 6px;border-radius:6px;background:var(--fit-deep);color:#fff;font-size:11.5px;font-weight:700}
+.fit-sohbet-say[hidden]{display:none}
+/* telefonda açık sohbet tam ekrandır: başlık, alt çubuk ve yüzen düğmelerin üstüne çıkar */
+html.mj-kilit .modul-govde:has(.mj.is-dar.is-acik){z-index:1000}
+html.mj-kilit .fit-pane:has(.mj.is-dar.is-acik){animation:none}
+/* Mesajlar sayfası: sohbet ilk ekranda dursun diye kapak, kimlik kartı ve sayaçlar bu sayfada gösterilmez (öteki hesap sayfalarında durur) */
+[data-fit-page="mesajlarim-v1"] :is(.fp-kapak,.fp-kimlik,.cp-stats){display:none}
+[data-fit-page="mesajlarim-v1"] .fp-profil{padding-bottom:0}
+[data-fit-page="mesajlarim-v1"] .fp-body{padding-top:12px}
+[data-fit-page="mesajlarim-v1"] .fit-sohbet{max-width:none}
+[data-fit-page="mesajlarim-v1"] .fit-sohbet .mj{--mj-yukseklik:clamp(460px,calc(100dvh - 276px),900px)}
+/* Mentor düğmesi sohbetin ek düğmesinin üstüne binmesin */
+[data-fit-page="mesajlarim-v1"] #mentorFab,body:has(#antAlt-pane-ant-mesaj:not([hidden])) #mentorFab{display:none !important}
+.fit-sohbet-bas{margin:0 0 12px;font-size:26px;line-height:1.2}
