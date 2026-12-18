@@ -1,0 +1,5 @@
+/* Reklam performansı ve reklam raporu sekmeleri (rapor-sekme.js); kâğıtta bütün kartlar görünür */
+@media screen{.rps-gizli{display:none!important}}
+@media print{.rps-not{display:none}}
+.rps-sekme{margin-bottom:16px}
+.rps-sekme~.pnl-card,.rp-ek>.pnl-card:first-child{margin-top:0}

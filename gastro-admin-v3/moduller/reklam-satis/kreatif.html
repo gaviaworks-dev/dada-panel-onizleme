@@ -82,7 +82,7 @@ Yoğurt</textarea><span class="fhint">Her satıra bir malzeme. Boşsa stok oran�
 </main>
 </div>
 <script src="../../cekirdek/js/kabuk.js?v=bb00d666"></script>
-<script src="../../cekirdek/js/bilesen.js?v=412154cb"></script>
+<script src="../../cekirdek/js/bilesen.js?v=f59fc0fe"></script>
 <script src="../../cekirdek/js/tarih-sec.js?v=3df3a561"></script>
 <script data-rk-esit>/* ?alan=<kod|no|anahtar> (canlı: alan_id): yeni kreatifte alan ön seçili; çekirdek kurulmadan önce yazılır */(function(){var v=new URLSearchParams(location.search).get("alan");if(!v)return;var S=document.querySelector('.kb-secim[data-alan-id="alan"]');if(!S)return;var b=Array.prototype.filter.call(S.querySelectorAll(".kb-secim-liste button"),function(x){return x.getAttribute("data-deger")===v||x.getAttribute("data-no")===v||x.getAttribute("data-anahtar")===v;})[0];if(!b)return;Array.prototype.forEach.call(S.querySelectorAll(".is-sec"),function(x){x.classList.remove("is-sec");});b.classList.add("is-sec");S.setAttribute("data-deger",b.getAttribute("data-deger"));S.setAttribute("data-yeni-deger",b.getAttribute("data-deger"));S.classList.add("is-dolu");S.querySelector(".ks-deger").textContent=b.getAttribute("data-ad");})();</script>
 <script src="../../cekirdek/js/form.js?v=242bfeae"></script>
