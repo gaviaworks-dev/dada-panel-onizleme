@@ -1,0 +1,78 @@
+﻿Reklam veren;Kıyı Zeytinyağı
+Kampanya;Sızma Hasat Lansmanı
+Kampanya kodu;KAMP-GOURMET-DEMO-01
+Dönem;01.11.2026 – 30.11.2026
+Karşılaştırma;02.10.2026 – 31.10.2026
+ÖRNEK VERİ;"Demo kampanya; gerçek ölçüm değildir."
+
+Bölüm;Ad;Ayrıntı;Sunulan;Görünür gösterim;Döngü gösterimi;Tıklama;CTR %
+Toplam;Dönem;;18414;13060;1828;174;1,33
+Toplam;Önceki dönem;;16603;11776;1648;160;1,36
+Yerleşim;Mekânlar listesi · Liste arası kart;mekan-liste.liste-arasi;7941;5400;756;61;1,13
+Yerleşim;Ana sayfa · Vitrin;ana-sayfa.vitrin;5000;3900;546;52;1,33
+Yerleşim;Mekân detayı · Kapak noktası;mekan-detay.kapak-nokta;2838;2100;294;47;2,24
+Yerleşim;Gurme Lezzetler listesi · Liste arası kart;lezzet-liste.liste-arasi;2635;1660;232;14;0,84
+Sayfa türü;Mekânlar;;7941;5400;756;61;1,13
+Sayfa türü;Ana sayfa;;5000;3900;546;52;1,33
+Sayfa türü;Mekân detay;;2838;2100;294;47;2,24
+Sayfa türü;Gurme Lezzetler;;2635;1660;232;14;0,84
+Mekân;Levan;;;149;;4;2,68
+Mekân;Zeferan Restaurant;;;111;;2;1,80
+Mekân;Bebek Balıkçı;;;103;;2;1,94
+Mekân;Avlu Restaurant;;;99;;2;2,02
+Mekân;Sky Safran;;;95;;2;2,11
+Mekân;Narımor Urla;;;88;;2;2,27
+Cihaz;Mobil;;11731;8320;1165;121;1,45
+Cihaz;Masaüstü;;5555;3940;551;41;1,04
+Cihaz;Tablet;;1128;800;112;12;1,50
+Web ve uygulama;Web;;12845;9110;1275;118;1,30
+Web ve uygulama;Uygulama · iOS;;3158;2240;314;33;1,47
+Web ve uygulama;Uygulama · Android;;2411;1710;239;23;1,35
+Dil;Türkçe;;15284;10840;1517;151;1,39
+Dil;İngilizce;;2425;1720;241;18;1,05
+Dil;Almanca;;705;500;70;5;1,00
+Konum;İstanbul;Türkiye;8742;6200;868;92;1,48
+Konum;İzmir;Türkiye;4089;2900;406;38;1,31
+Konum;Ankara;Türkiye;3017;2140;299;27;1,26
+Konum;Antalya;Türkiye;2566;1820;255;17;0,93
+Üyelik;Misafir;;12549;8900;1246;107;1,20
+Üyelik;Ücretsiz üye;;5865;4160;582;67;1,61
+Kreatif;Hasat kartı;Mekânlar listesi · Liste arası kart · ML-FEED;7941;5400;756;61;1,13
+Kreatif;Hasat üst bant;Ana sayfa · Vitrin · AS-T1;5000;3900;546;52;1,33
+Kreatif;Hasat kapak noktası;Mekân detayı · Kapak noktası · MD-PHOTO;2838;2100;294;47;2,24
+Kreatif;Hasat kartı · Lezzetler;Gurme Lezzetler listesi · Liste arası kart · LL-FEED;2635;1660;232;14;0,84
+Etkileşim;Kapak noktası açma;Mekân kapağı;;;;128;
+Elenen;Bot imzası ve hız kuralı (olay);69
+Elenen;Gösterimsiz tıklama (olay);39
+
+Gün;Sunulan;Görünür gösterim;Döngü gösterimi;Tıklama;CTR %;Günlük tekil
+2026-11-01;722;512;72;6;1,17;366
+2026-11-02;543;385;54;5;1,30;275
+2026-11-03;509;361;50;4;1,11;258
+2026-11-04;534;379;53;6;1,58;271
+2026-11-05;553;392;55;5;1,28;280
+2026-11-06;584;414;58;6;1,45;296
+2026-11-07;698;495;69;6;1,21;354
+2026-11-08;694;492;69;6;1,22;351
+2026-11-09;532;377;53;5;1,33;269
+2026-11-10;522;370;52;5;1,35;264
+2026-11-11;605;429;60;6;1,40;306
+2026-11-12;615;436;61;6;1,38;311
+2026-11-13;581;412;58;6;1,46;294
+2026-11-14;654;464;65;7;1,51;331
+2026-11-15;706;501;70;6;1,20;358
+2026-11-16;547;388;54;5;1,29;277
+2026-11-17;579;411;57;6;1,46;294
+2026-11-18;543;385;54;5;1,30;275
+2026-11-19;594;421;59;6;1,43;301
+2026-11-20;622;441;62;6;1,36;315
+2026-11-21;706;501;70;7;1,40;358
+2026-11-22;754;535;75;7;1,31;382
+2026-11-23;618;438;61;6;1,37;313
+2026-11-24;589;418;58;5;1,20;299
+2026-11-25;610;433;61;5;1,15;309
+2026-11-26;565;401;56;6;1,50;286
+2026-11-27;619;439;61;6;1,37;314
+2026-11-28;701;497;70;7;1,41;355
+2026-11-29;712;505;71;6;1,19;361
+2026-11-30;603;428;60;6;1,40;306

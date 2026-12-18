@@ -1,0 +1,2 @@
+/* Noktalı görsellerin noktaları · kreatif formundaki salt okunur özet; düzenleme reklam/kreatif-nokta.html */
+window.KB_NOKTALAR={"hasat-ust-bant":{"ad":"Hasat üst bant","marka":"Kıyı Zeytinyağı","gorsel":"","n":[{"e":"Şefin tavası","marka":"Sızma zeytinyağı 1 L","x":420,"y":610,"mx":"380","my":"560","dugme":"Sipariş et"},{"e":"Meze tabağı","marka":"Zeytinyağlı mezeler","x":700,"y":380,"mx":"","my":"","dugme":"Keşfet"}]}};

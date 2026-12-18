@@ -1,0 +1,72 @@
+﻿Reklam veren;Çıtır Fırın
+Kampanya;Fırın Sabahları
+Kampanya kodu;KAMP-GOURMET-DEMO-07
+Dönem;01.09.2026 – 30.09.2026
+Karşılaştırma;02.08.2026 – 31.08.2026
+ÖRNEK VERİ;"Demo kampanya; gerçek ölçüm değildir."
+
+Bölüm;Ad;Ayrıntı;Sunulan;Görünür gösterim;Döngü gösterimi;Tıklama;CTR %
+Toplam;Dönem;;9566;6304;883;64;1,02
+Yerleşim;Ana sayfa · Şerit 1;ana-sayfa.serit.1;4597;2873;402;26;0,90
+Yerleşim;Etkinlikler listesi · Liste arası kart;etkinlik-liste.liste-arasi;3494;2314;324;25;1,08
+Yerleşim;Etkinlik detayı · Kenar kutusu 1;etkinlik-detay.kenar.1;1475;1117;157;13;1,16
+Sayfa türü;Ana sayfa;;4597;2873;402;26;0,90
+Sayfa türü;Etkinlikler;;3494;2314;324;25;1,08
+Sayfa türü;Etkinlik detay;;1475;1117;157;13;1,16
+Etkinlik;Uluslararası Helal Ekspo / Dünya Helal Zirvesi 2026;;;346;;4;1,16
+Etkinlik;Urla Hasat Şenliği;;;246;;3;1,22
+Etkinlik;Kahve Festivali;;;201;;2;1,00
+Cihaz;Mobil;;6830;4501;630;46;1,02
+Cihaz;Masaüstü;;2372;1563;219;16;1,02
+Cihaz;Tablet;;364;240;34;2;0,83
+Web ve uygulama;Web;;6696;4413;618;45;1,02
+Web ve uygulama;Uygulama · iOS;;1626;1072;150;11;1,03
+Web ve uygulama;Uygulama · Android;;1244;819;115;8;0,98
+Dil;Türkçe;;8131;5358;751;56;1,05
+Dil;İngilizce;;1052;694;97;6;0,86
+Dil;Almanca;;383;252;35;2;0,79
+Konum;İstanbul;Türkiye;4018;2648;371;29;1,10
+Konum;İzmir;Türkiye;1817;1198;168;12;1,00
+Konum;Ankara;Türkiye;1339;883;124;9;1,02
+Konum;Antalya;Türkiye;957;630;88;6;0,95
+Konum;Bursa;Türkiye;574;378;53;3;0,79
+Konum;Diğer;;861;567;79;5;0,88
+Üyelik;Misafir;;6505;4287;600;41;0,96
+Üyelik;Ücretsiz üye;;3061;2017;283;23;1,14
+Kreatif;Fırın sabahları şeridi;Ana sayfa · Şerit 1 · AS-M1;4597;2873;402;26;0,90
+Kreatif;Fırın sabahları kartı;Etkinlikler listesi · Liste arası kart · EL-FEED;3494;2314;324;25;1,08
+Kreatif;Fırın sabahları kutusu;Etkinlik detayı · Kenar kutusu 1 · ED-SB1;1475;1117;157;13;1,16
+Elenen;Bot imzası ve hız kuralı (olay);33
+Elenen;Gösterimsiz tıklama (olay);15
+
+Gün;Sunulan;Görünür gösterim;Döngü gösterimi;Tıklama;CTR %;Günlük tekil
+2026-09-01;270;178;25;2;1,12;127
+2026-09-02;303;200;28;2;1,00;143
+2026-09-03;320;211;30;2;0,95;151
+2026-09-04;316;208;29;2;0,96;149
+2026-09-05;352;232;33;2;0,86;166
+2026-09-06;343;226;32;3;1,33;161
+2026-09-07;290;191;27;2;1,05;136
+2026-09-08;282;186;26;2;1,08;133
+2026-09-09;275;181;25;2;1,10;129
+2026-09-10;282;186;26;2;1,08;133
+2026-09-11;331;218;31;2;0,92;156
+2026-09-12;361;238;33;2;0,84;170
+2026-09-13;395;260;36;3;1,15;186
+2026-09-14;282;186;26;2;1,08;133
+2026-09-15;296;195;27;2;1,03;139
+2026-09-16;287;189;26;2;1,06;135
+2026-09-17;319;210;29;2;0,95;150
+2026-09-18;332;219;31;2;0,91;156
+2026-09-19;360;237;33;2;0,84;169
+2026-09-20;373;246;34;3;1,22;176
+2026-09-21;314;207;29;2;0,97;148
+2026-09-22;294;194;27;2;1,03;139
+2026-09-23;311;205;29;2;0,98;146
+2026-09-24;310;204;29;2;0,98;146
+2026-09-25;328;216;30;2;0,93;154
+2026-09-26;364;240;34;3;1,25;171
+2026-09-27;351;231;32;2;0,87;165
+2026-09-28;323;213;30;2;0,94;152
+2026-09-29;276;182;26;2;1,10;130
+2026-09-30;326;215;30;2;0,93;154

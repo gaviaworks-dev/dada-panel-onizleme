@@ -1,0 +1,79 @@
+﻿Reklam veren;Volta Elektrikli
+Kampanya;Volta Şarj Durakları
+Kampanya kodu;KAMP-GOURMET-DEMO-05
+Dönem;01.11.2026 – 30.11.2026
+Karşılaştırma;02.10.2026 – 31.10.2026
+ÖRNEK VERİ;"Demo kampanya; gerçek ölçüm değildir."
+
+Bölüm;Ad;Ayrıntı;Sunulan;Görünür gösterim;Döngü gösterimi;Tıklama;CTR %
+Toplam;Dönem;;11095;8750;1225;137;1,57
+Toplam;Önceki dönem;;10002;7888;1105;126;1,60
+Yerleşim;Dada Route · Sponsorlu durak;dada-route.durak;5200;3900;546;62;1,59
+Yerleşim;Dada Route · Sponsorlu şarj;dada-route.sarj;3373;2800;392;57;2,04
+Yerleşim;Dada Route · Rota başı tanıtım;dada-route.tanitim;2522;2050;287;18;0,88
+Sayfa türü;Dada Route;;11095;8750;1225;137;1,57
+Güzergâh;İstanbul → Bursa;;;1024;;17;1,66
+Güzergâh;İzmir → Çeşme;;;744;;13;1,75
+Güzergâh;Ankara → Kapadokya;;;613;;10;1,63
+Güzergâh;Antalya → Kaş;;;446;;7;1,57
+Cihaz;Mobil;;7922;6248;875;99;1,58
+Cihaz;Masaüstü;;2751;2170;304;34;1,57
+Cihaz;Tablet;;422;332;46;4;1,20
+Web ve uygulama;Web;;7767;6125;858;95;1,55
+Web ve uygulama;Uygulama · iOS;;1886;1488;208;25;1,68
+Web ve uygulama;Uygulama · Android;;1442;1137;159;17;1,50
+Dil;Türkçe;;9431;7438;1041;120;1,61
+Dil;İngilizce;;1220;962;135;13;1,35
+Dil;Almanca;;444;350;49;4;1,14
+Konum;İstanbul;Türkiye;4660;3675;515;61;1,66
+Konum;İzmir;Türkiye;2108;1663;233;26;1,56
+Konum;Ankara;Türkiye;1553;1225;172;19;1,55
+Konum;Antalya;Türkiye;1109;875;122;12;1,37
+Konum;Bursa;Türkiye;666;525;73;8;1,52
+Konum;Diğer;;999;787;110;11;1,40
+Üyelik;Misafir;;7545;5950;833;88;1,48
+Üyelik;Ücretsiz üye;;3550;2800;392;49;1,75
+Kreatif;Volta şarj durağı;Dada Route · Sponsorlu durak · RT-DURAK;5200;3900;546;62;1,59
+Kreatif;Volta şarj kartı;Dada Route · Sponsorlu şarj · RT-SARJ;3373;2800;392;57;2,04
+Kreatif;Volta rota başı tanıtım;Dada Route · Rota başı tanıtım · RT-TANITIM;2522;2050;287;18;0,88
+Dada Route;Dada Route · Sponsorlu durak;Güzergâha Ekle 121 · Eklenen durak 94 · Etkileşim 226;;3900;;62;1,59
+Dada Route;Dada Route · Sponsorlu şarj;Güzergâha Ekle 101 · Eklenen durak 78 · Etkileşim 199;;2800;;57;2,04
+Dada Route;Dada Route · Rota başı tanıtım;Güzergâha Ekle 8 · Eklenen durak 4 · Etkileşim 170;;2050;;18;0,88
+Seçenek ve nokta;Harita pini;Sponsorlu şarj;;;;244;
+Seçenek ve nokta;Araç modeli seçici;Menzile göre öneri;;;;196;
+Seçenek ve nokta;Menzil: 300 km altı;Seçenek;;;;89;
+Seçenek ve nokta;Menzil: 300–450 km;Seçenek;;;;66;
+Elenen;Bot imzası ve hız kuralı (olay);46
+Elenen;Gösterimsiz tıklama (olay);31
+
+Gün;Sunulan;Görünür gösterim;Döngü gösterimi;Tıklama;CTR %;Günlük tekil
+2026-11-01;420;331;46;5;1,51;236
+2026-11-02;352;278;39;4;1,44;199
+2026-11-03;325;256;36;4;1,56;183
+2026-11-04;363;286;40;4;1,40;204
+2026-11-05;347;274;38;4;1,46;196
+2026-11-06;364;287;40;5;1,74;205
+2026-11-07;387;305;43;5;1,64;218
+2026-11-08;446;352;49;6;1,70;251
+2026-11-09;316;249;35;4;1,61;178
+2026-11-10;328;259;36;4;1,54;185
+2026-11-11;326;257;36;4;1,56;184
+2026-11-12;369;291;41;5;1,72;208
+2026-11-13;357;282;40;4;1,42;201
+2026-11-14;393;310;44;5;1,61;221
+2026-11-15;445;351;49;5;1,42;251
+2026-11-16;363;286;40;4;1,40;204
+2026-11-17;312;246;35;4;1,63;176
+2026-11-18;354;279;39;5;1,79;199
+2026-11-19;352;278;39;4;1,44;199
+2026-11-20;377;297;42;5;1,68;212
+2026-11-21;417;329;46;5;1,52;235
+2026-11-22;411;324;45;5;1,54;231
+2026-11-23;325;256;36;4;1,56;183
+2026-11-24;365;288;40;5;1,74;206
+2026-11-25;326;257;36;4;1,56;184
+2026-11-26;383;302;42;5;1,66;216
+2026-11-27;374;295;41;5;1,69;211
+2026-11-28;429;338;47;5;1,48;241
+2026-11-29;413;326;46;5;1,53;233
+2026-11-30;356;281;39;4;1,42;201
