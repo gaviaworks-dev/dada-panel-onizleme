@@ -127,7 +127,7 @@ window.GN = {
    "s": "18.00",
    "tur": "Birebir randevu",
    "yer": "Yüz yüze",
-   "d": "planlandi",
+   "d": "sonuc-bekliyor",
    "n": ""
   },
   {

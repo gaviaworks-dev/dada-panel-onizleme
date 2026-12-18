@@ -6,16 +6,24 @@
   var onay = /[?&]kip=onay/.test(location.search), yeni = /[?&]yeni=1/.test(location.search);
   function hepsi(s, k){ return Array.prototype.slice.call((k || document).querySelectorAll(s)); }
   /* satır menüsü: yalnız o satırın durumunda geçerli işlemler */
-  var GOSTER = { 'yayinda': /Yayından kaldır/, 'onay-bekliyor': /Yayından kaldır/, 'reddedildi': /onaya gönder/, 'yayinda-degil': onay ? /onaya gönder/ : /Yeniden yayınla/ };
+  var GOSTER = { 'yayinda': /Yayından kaldır/, 'onay-bekliyor': /Yayından kaldır/, 'reddedildi': /onaya gönder/, 'yayinda-degil': onay ? /onaya gönder/ : /Yeniden yayınla/, 'cop': /geri al/ };
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('[data-diger]'), r = b && b.closest('tr[data-satir]'); if (!r) return;
     var k = GOSTER[r.getAttribute('data-durum')]; if (!k) return;
     hepsi('.kb-diger-menu button').forEach(function(x){ x.hidden = !k.test(x.textContent); });
   }, true);
-  /* satılmış paket silinmez */
+  /* satılmış paket çöpe taşınmaz: toplu seçimde satılmış olanlar seçimden çıkar */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#pkListe [data-toplu="cop"]'); if (!b) return;
+    var S = hepsi('#pkListe tr[data-satir][data-satilmis]').filter(function(r){ var k = r.querySelector('.kb-onay-kutu'); return k && k.checked; }); if (!S.length) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    S.forEach(function(r){ var k = r.querySelector('.kb-onay-kutu'); k.checked = false; k.dispatchEvent(new Event('change', { bubbles: true })); });
+    window.kbBildir(S.length === 1 ? 'Satılmış paket çöpe taşınmaz; seçimden çıkarıldı. Yayından kaldırabilirsin' : 'Satılmış ' + S.length + ' paket çöpe taşınmaz; seçimden çıkarıldı. Yayından kaldırabilirsin', null, 'uyari');
+  }, true);
+  /* kayıt sayfası: satılmış paket çöpe taşınmaz */
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('[data-paket-sil]'); if (!b) return;
-    e.preventDefault(); e.stopImmediatePropagation(); window.kbBildir('Satılmış paket silinmez; yayından kaldırabilirsin', null, 'uyari');
+    e.preventDefault(); e.stopImmediatePropagation(); window.kbBildir('Satılmış paket çöpe taşınmaz; yayından kaldırabilirsin', null, 'uyari');
   }, true);
   if (!onay) return;
   hepsi('[data-kip-onay]').forEach(function(x){ x.textContent = x.getAttribute('data-kip-onay'); });

@@ -42,9 +42,9 @@
     var T = {}, O = L['gizem-yalcin'], d; try { T = JSON.parse(sessionStorage.getItem('dp_talepler') || '{}'); } catch (e) {} d = T[id]; if (!O || !d || !d.gecmis || d.sonuc !== 'kabul') return null;
     var F = { 'Aylık Koçluk': ['7.500 ₺', '8 / 8'], 'Tek Randevu': ['900 ₺', '1 / 1'], '8 Görüşme Paketi': ['6.400 ₺', '8 / 8'], '12 Görüşme Paketi': ['9.000 ₺', '12 / 12'], 'Tanışma Görüşmesi': ['Ücretsiz', '1 / 1'], 'Online Plan': ['2.400 ₺', '—'] }[d.paket] || ['—', '—'];
     var K = JSON.parse(JSON.stringify(O)); K.h = d.tam; K.alt = d.hedef + ' · ' + d.paket; K.d = [['Melis Karaca', d.tam], ['melis-karaca', id]];
-    K.a['Hedef türü'] = { 'Sağlıklı kilo alma': 'kilo-almak', 'Kilo yönetimi': 'kilo-vermek' }[d.hedef] || 'saglikli-beslenmek'; K.a['Başlangıç tarihi'] = '2026-12-12'; K.a['Alerji ya da hassasiyet'] = /^(Yok|Paylaşmadı)?$/.test(d.alerji || '') ? '' : d.alerji;
+    K.a['Hedef türü'] = { 'Sağlıklı kilo alma': 'kilo-almak', 'Kilo yönetimi': 'kilo-vermek' }[d.hedef] || 'saglikli-beslenmek'; K.a['Başlangıç tarihi'] = '2026-12-14'; K.a['Alerji ya da hassasiyet'] = /^(Yok|Paylaşmadı)?$/.test(d.alerji || '') ? '' : d.alerji;
     K.g['#dnPlanL tbody'] = ''; K.g['#dnRanL tbody'] = '<tr data-satir="ilk" data-durum="aktif"><td class="kb-ana"><div class="rcp-cell"><div class="rcp-id"><div class="rcp-name">' + d.ilk + '</div></div></div></td><td class="m-alt" data-etk="Görüşme"><span class="kb-kisa">' + d.gorusme + '</span></td><td class="m-alt" data-etk="Not"><span class="kb-kisa">—</span></td><td class="m-durum" data-etk="Durum"><span class="pstat ok">Onaylandı</span></td><td class="m-eylem"></td></tr>';
-    Object.assign(K.o, { 'Kalan randevu': F[1], 'Başlangıç': '12.12.2026', 'Şehir': d.sehir, 'Sıradaki adım': 'Görüşmeye hazırlan', 'Sıradaki görüşme': d.ilk, 'Paket tutarı': F[0], 'Ödeme': d.odeme || (F[0] === 'Ücretsiz' ? '—' : 'Ödeme bekleniyor') });
+    Object.assign(K.o, { 'Kalan randevu': F[1], 'Başlangıç': '14.12.2026', 'Şehir': d.sehir, 'Sıradaki adım': 'Görüşmeye hazırlan', 'Sıradaki görüşme': d.ilk, 'Paket tutarı': F[0], 'Ödeme': d.odeme || (F[0] === 'Ücretsiz' ? '—' : 'Ödeme bekleniyor') });
     return K;
   }
   if (!M) return;

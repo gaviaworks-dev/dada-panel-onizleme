@@ -16,6 +16,7 @@
   function adres(s){ return tz(s).toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 100); }
   function alanlar(){ return $$('[data-alan-id]', F).filter(function(e){ return !e.closest('[data-pf-liste],[data-ft-gorsel],[data-plan-ekle]'); }); }
   function alan(ad){ return $('[data-alan-id="' + ad + '"], [data-alan-id="' + ad + '[]"]', F); }
+  function bAd(x){ return tz(x) ? 'Yeni program: ' + tz(x) : ''; }
   function anahtar(e){ return e.getAttribute('data-alan-id').replace(/\[\]$/, ''); }
 
   /* biçimli metin: yalnız düz yazı etiketleri kalır, öznitelik taşınmaz */
@@ -37,6 +38,8 @@
     alanlar().forEach(function(e){
       var ad = anahtar(e); if (!Object.prototype.hasOwnProperty.call(a, ad)) return; var v = a[ad];
       if (e.matches('input[type="checkbox"]')) { e.checked = !!v; e.toggleAttribute('checked', !!v); }
+      else if (e.getAttribute('role') === 'radiogroup') $$('input', e).forEach(function(r){ r.checked = r.value === v; r.toggleAttribute('checked', r.checked); });
+      else if (e.classList.contains('kb-tarih-sec')) e.setAttribute('data-deger', v || '');
       else if (e.classList.contains('kb-secim')) secimYaz(e, String(v == null ? '' : v));
       else if (e.hasAttribute('data-bagla')) e.setAttribute('data-deger', (Array.isArray(v) ? v : [v]).map(String).filter(Boolean).join('|'));
       else if (e.classList.contains('kb-editor')) $('.ke-alan', e).innerHTML = temiz(v);
@@ -73,7 +76,8 @@
     alanlar().forEach(function(e){
       var ad = anahtar(e);
       if (e.matches('input[type="checkbox"]')) a[ad] = e.checked;
-      else if (e.classList.contains('kb-secim')) a[ad] = e.dataset.deger || '';
+      else if (e.getAttribute('role') === 'radiogroup') a[ad] = ($('input:checked', e) || {}).value || '';
+      else if (e.matches('.kb-secim,.kb-tarih-sec')) a[ad] = e.dataset.deger || '';
       else if (e.hasAttribute('data-bagla')) a[ad] = e.kbDeger ? e.kbDeger() : [];
       else if (e.classList.contains('kb-editor')) { var k = $('.ke-alan', e), h = k._kbEditor ? k._kbEditor.getHTML() : k.innerHTML; a[ad] = bosMu(h) ? '' : temiz(h); }
       else if (e.type === 'number') a[ad] = e.value.trim() === '' ? null : +e.value;
@@ -166,6 +170,10 @@
     /* adres: boşsa addan önerilir; elle yazılırsa dokunulmaz */
     var sl = alan('slug'), ad = alan('ad'), elle = !!(sl && sl.value); if (sl && ad) {
       var on = function(){ if (!elle) { sl.value = adres(ad.value); sl.dispatchEvent(new Event('input', { bubbles: true })); } }; ad.addEventListener('input', on); sl.addEventListener('input', function(e){ if (e.isTrusted) elle = !!sl.value; }); sl.addEventListener('blur', function(){ sl.value = adres(sl.value); }); on();
+    }
+    /* bildirim başlığı: elle yazılana kadar plan adını izler */
+    var bb = alan('bildirim-baslik'), bElle = !!(KAYIT && KAYIT.alan && KAYIT.alan['bildirim-baslik'] && KAYIT.alan['bildirim-baslik'] !== bAd(KAYIT.alan.ad)); if (bb && ad) {
+      var by = function(){ if (!bElle) { bb.value = bAd(ad.value); bb.dispatchEvent(new Event('input', { bubbles: true })); } }; ad.addEventListener('input', by); bb.addEventListener('input', function(e){ if (e.isTrusted) bElle = !!tz(bb.value); }); by();
     }
     if (OZEL) OZEL.addEventListener('change', kartCiz);
     $$('[data-pf-ata]').forEach(function(x){ if (KIMLIK) x.href = 'atama.html?yeni=1&sablon=' + encodeURIComponent(KIMLIK); });

@@ -132,3 +132,5 @@ td>.toggle:has(input:disabled){opacity:.5}
 @media(max-width:640px){.pe-kart-not{padding-left:16px;padding-right:16px}}
 /* madde 70: telefonda son yanıt zamanı Kabul Et düğmesine yapışmasın */
 @media(max-width:760px){#lTalep td.m-durum .kb-alt-not{display:block;max-width:calc(100% - 14px);white-space:normal}}
+/* çöp: çöpteki satırda yalnız geri alma, öbür satırlarda yalnız çöpe taşıma */
+tr[data-durum="cop"] [data-sil],tr:not([data-durum="cop"]) [data-cop-menu]{display:none}
