@@ -1,0 +1,68 @@
+/* =====================================================================
+   TEMA · DadaFit — YALNIZCA RENK VE LOGO. Yazı tipi, köşe, boşluk ve bileşen dili
+   burada DEĞİL, cekirdek/css/kabuk.css içindedir (Dada Haber paneliyle aynı çekirdek).
+   ===================================================================== */
+:root{
+  /* marka — DadaFit mavisi #0093D0 (sitedeki --marka; ölçüm: dadafit-hub-v1 gövdesi). Skala bu renkten türetildi:
+     400 = sitedeki --fit-deep (%77,5 koyu), 500 = --fit-ink, 600 = --fit-deeper.
+     Beyaz metin #0093D0 üstünde 3,4:1 kaldığı için dolu zeminlerde 400 (#0072A1 · 5,2:1) kullanılır. */
+  --marka-10:#F0F8FC; --marka-25:#DFF1F9; --marka-50:#BFE3F3; --marka-100:#8CCDEA; --marka-200:#4AB2DE;
+  --marka-300:#0093D0; --marka-400:#0072A1; --marka-500:#00638C; --marka-600:#005172; --marka-700:#00405B;
+  --marka-800:#002A3C; --marka-900:#00151E;
+  --acc:var(--marka-400);
+  --acc-deep:var(--marka-500);
+  --acc-rgb:0,114,161;
+  --acc-ink:var(--marka-500);
+  --on-acc:#FFFFFF;
+
+  --btn-bg:var(--marka-400);
+  --btn-fg:#FFFFFF;
+  --btn-bg-hover:var(--marka-500);
+
+  /* nötrler */
+  --ink:#121212;
+  --slate:#121212;
+  --slate-2:#494949;
+  --muted:#6B6B6B;
+  --line:#ECECEC;
+  --line-2:#DEDEDE;
+  --paper:#FFFFFF;
+  --bg:#F7F7F7;
+  --golge-rgb:18,18,18;
+  --perde:rgba(18,18,18,.5);
+
+  /* anlamsal (rozet, uyarı, delta) */
+  --ok:#19750A;       --ok-tint:#E6F3E2;
+  --warn:#9A5B00;     --warn-tint:#FFF1D6;
+  --danger:#C8102E;   --danger-tint:#FBE7EA; --danger-deep:#A30D25;
+  --info:#0D6B8A;     --info-tint:#E2F1F6;
+
+  /* yan menü (koyu) */
+  --menu-bg:#141414;
+  --menu-glow:rgba(var(--acc-rgb),.10);
+  --on-menu:rgba(255,255,255,.80);
+  --on-menu-mut:rgba(255,255,255,.52);
+  --on-menu-faint:rgba(255,255,255,.40);
+  --menu-hair:rgba(255,255,255,.09);
+  --menu-hover:rgba(255,255,255,.06);
+  --menu-hover-fg:#FFFFFF;
+  --menu-active-bg:var(--acc);
+  --menu-active-fg:#FFFFFF;
+  --menu-active-icon:#FFFFFF;
+  --menu-active-cnt-bg:#FFFFFF;
+  --menu-active-cnt-fg:var(--acc);
+  --menu-accent:var(--marka-200);
+  --menu-cnt-bg:var(--acc);
+  --menu-cnt-fg:#FFFFFF;
+  --sig-filter:brightness(0) invert(1);
+
+}
+
+/* logo — sitenin kelime işareti (kanon/varlik/dadafit-kelime.svg · viewBox 1129,594×288,296 · oran ≈ 3,92) */
+:root{--logo-oran:3.92}
+.kb-logo{background-image:url("dadafit.svg")}
+.kb-logo-isaret{background-image:url("dadafit.svg")}
+.kb-logo-acik{background-image:url("dadafit-koyu.svg")}
+
+/* dokunma hedefi (bütün sayfalar tema dosyasını yükler): tablet ve telefonda düğmeler en az 44 px */
+@media(max-width:1024px){.pnl-main .btn{min-height:44px}}

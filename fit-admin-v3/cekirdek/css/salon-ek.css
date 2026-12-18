@@ -1,0 +1,54 @@
+/* Fit Admin · salon formları ve listeleme paketi (davranış: cekirdek/js/salon-ek.js, isletme-paket-ek.js)
+   Çalışma saatleri bloğu salon sahibinin panelindekiyle aynıdır (fit-isletme-v3/cekirdek/css/dis.css · .dp-saat*). */
+.dp-saat-blok{border:1px solid var(--line);border-radius:var(--r-kart,14px);margin-bottom:18px}
+.dp-saat-blok>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 22px;font-size:var(--fs-13-5);font-weight:var(--fw-kalin);color:var(--slate)}
+.dp-saat-blok>summary::-webkit-details-marker{display:none}
+.dp-saat-blok>summary i:first-child{color:var(--acc)}
+.dp-saat-blok>summary span{margin-left:auto;font-size:var(--fs-12);font-weight:var(--fw-orta);color:var(--muted);text-align:right}
+.dp-saat-blok>summary .fa-chevron-down{color:var(--muted);transition:.2s}
+.dp-saat-blok[open]>summary .fa-chevron-down{transform:rotate(180deg)}
+.dp-saat-hizli{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 22px 10px}
+.dp-saat-hizli .chip{min-height:36px}
+.dp-saatler{padding:0 22px 14px}
+.dp-saat{display:grid;grid-template-columns:104px 112px minmax(0,1fr);align-items:center;gap:12px;padding:6px 0;min-height:56px;border-bottom:1px solid var(--line)}
+.dp-saat:last-child{border-bottom:0}
+.dp-saat>b{font-size:var(--fs-13-5);color:var(--slate)}
+.dp-acik{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;user-select:none}
+.dp-acik-yazi{font-size:var(--fs-13);font-weight:var(--fw-yari);color:var(--ok);min-width:48px}
+.dp-saat.is-kapali :is(.dp-acik-yazi),.dp-saat.is-kapali>b{color:var(--muted)}
+.dp-saat .ds-aralik{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;max-width:420px}
+.dp-saat .ds-aralik .kb-tarih-sec,.dp-saat .ds-aralik .kb-tarih-btn{width:100%;min-width:0}
+.dp-saat .ds-kapali{font-size:var(--fs-13);color:var(--muted)}
+.dp-saat .ds-hata{grid-column:1/-1;font-size:var(--fs-12);color:var(--danger);font-weight:var(--fw-yari)}
+.dp-saat .ds-hata[hidden]{display:none}
+.dp-saat.is-kapali .ds-aralik{display:none}.dp-saat:not(.is-kapali) .ds-kapali{display:none}
+.dp-saat.is-hata .kb-tarih-btn{border-color:var(--danger)}
+.se-724{padding:10px 22px;border-top:1px solid var(--line)}
+.dp-saat-blok.is-724 :is(.dp-saat-hizli,.dp-saatler){display:none}
+@media(max-width:1024px){.dp-saat-hizli .chip{min-height:44px}}
+@media(max-width:640px){
+  .dp-saat-blok>summary{flex-wrap:wrap;padding-left:16px;padding-right:16px}
+  .dp-saat-blok>summary span{order:3;flex:1 1 100%;margin:0;text-align:left}.dp-saat-blok>summary .fa-chevron-down{margin-left:auto}
+  .dp-saatler,.dp-saat-hizli,.se-724{padding-left:16px;padding-right:16px}
+  .dp-saat{grid-template-columns:minmax(0,1fr) auto;row-gap:4px;padding:10px 0}
+  .dp-saat .ds-aralik,.dp-saat .ds-kapali{grid-column:1/-1;max-width:none}
+  .dp-acik{justify-content:flex-end}.dp-acik-yazi{order:-1;min-width:0}
+}
+/* en az – en çok fiyat */
+.se-fiyat{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.se-fiyat .finput{width:100%}
+/* paket özellikleri */
+.se-ozellik+.se-ozellik{margin-top:18px}
+.se-ozellik>.flabel{display:block;margin-bottom:8px}
+.se-ozellik .kb-secenek-kart>span{display:block;min-width:0;flex:1}
+.se-ozellik .kb-secenek-kart small{line-height:1.45}
+.se-yok{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:6px;background:var(--warn-tint);color:var(--warn);font-style:normal;font-size:var(--fs-11);font-weight:var(--fw-yari);white-space:nowrap}
+.se-ayrac{margin-top:18px}
+.ph-sub.se-aciklama{max-width:74ch;line-height:1.5}
+a.rcp-name{color:inherit;text-decoration:none}a.rcp-name:hover{color:var(--acc-ink,var(--acc));text-decoration:underline}
+.se-ozellik>.flabel{font-size:var(--fs-13);font-weight:var(--fw-yari);color:var(--slate)}
+/* "Yok": özellik kapalıyken kayda giden değer; ekranda seçilmez */
+[data-se-deneme] .kb-secenek:has(input[value="yok"]){display:none}
+@media (max-width:640px){#bol-iletisim .kb-uclu>.frow:has(.kb-tel){grid-column:1/-1}}
+.kb-secenek-grup[data-alan-id="ozellikler"] .kb-secenek{white-space:normal !important;line-height:1.35}
+[data-se-deneme]{--sg-n:2 !important;--sg-c:2 !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important}

@@ -1,0 +1,43 @@
+/* ÇAPRAZ MARKA KARTLARI · liste ve düzenle. Dört yönetim panelinde aynı dosya. --ck = seçilen markanın rengi */
+.ck-thumb{display:grid;place-items:center;background:color-mix(in srgb,var(--ck) 12%,var(--paper));color:var(--ck)}
+.ck-thumb>i{color:var(--ck)!important;font-size:var(--fs-16)}
+.ck-marka{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.ck-marka.is-bos{background:var(--bg)}
+.ck-logo{display:flex;align-items:center;height:22px}
+.ck-logo img{height:20px;width:auto;display:block}
+.ck-renk{width:22px;height:22px;border-radius:6px;background:var(--ck);flex:none}
+.ck-not{font-size:var(--fs-12-5);color:#5b6472;min-width:0}
+.ck-marka.is-bos .ck-not{color:var(--muted)}
+.ck-yazi-logo{display:inline-flex;align-items:center;gap:7px;color:var(--ck);font-weight:700;font-size:15px}
+.ck-cipler{display:flex;flex-wrap:wrap;gap:8px}
+.ck-cipler .chip{margin:0}
+.ck-kural-ozet{display:flex;gap:9px;align-items:flex-start;margin-top:16px;padding:11px 13px;border-radius:10px;background:var(--bg);font-size:var(--fs-13);line-height:1.5}
+.ck-kural-ozet i{margin-top:3px;color:var(--acc)}
+.ck-komsu{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.ck-komsu .fhint a{color:var(--acc);font-weight:600}
+[data-ck-kipte][hidden],[data-ck-satir][hidden]{display:none!important}
+.ck-yayin{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:12px}
+/* önizleme: sitedeki bölüm başlığı + kart; site açık zeminli olduğu için renkler sabit */
+.ck-oniz{--i:#16202b;--s:#5b6472;--c:#e3e7ec;padding:16px;border-radius:10px;border:1px solid var(--line);background:#f6f7f9;color:var(--i)}
+.ck-bolum{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.ck-bolum:empty{display:none}
+.ck-bolum>b{font-size:17px;line-height:1.3;color:var(--i);overflow-wrap:anywhere}
+.ck-bolum>p{margin:0;font-size:13px;line-height:1.5;color:var(--s)}
+.ck-ust{font-size:12px;font-weight:700;color:var(--ck)}
+.ck-ust-logo img{height:17px;width:auto;display:block}
+.ck-tumu,.ck-dugme{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--ck)}
+.ck-kart{overflow:hidden;border:1px solid var(--c);border-radius:14px;background:#fff}
+.ck-resim{position:relative;aspect-ratio:16/9;background:#e9ecf0 center/cover no-repeat}
+.ck-cip{padding:4px 8px;border-radius:6px;background:#fff;color:var(--i);font-size:11.5px;font-weight:700}
+.ck-resim .ck-cip{position:absolute;left:10px;top:10px}
+.ck-cip.is-duz{align-self:flex-start;background:color-mix(in srgb,var(--ck) 12%,#fff);color:var(--ck)}
+.ck-govde{display:flex;flex-direction:column;gap:9px;padding:16px}
+.ck-marka-ad{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--ck)}
+.ck-govde h3{margin:0;font-size:16px;line-height:1.35;color:var(--i);overflow-wrap:anywhere}
+.ck-govde h3.is-bos{color:#98a1ad}
+.ck-govde p{margin:0;font-size:13.5px;line-height:1.5;color:var(--s);overflow-wrap:anywhere}
+.ck-dugme{padding-top:10px;border-top:1px solid var(--c)}
+@media(max-width:640px){.ck-cipler .chip{min-height:44px}.ck-marka{flex-wrap:wrap}}
+/* rehber düzenle: "bu sayfada gösterme" satırı */
+.ck-satir{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ck-satir .toggle-row{flex:1 1 320px;margin:0}

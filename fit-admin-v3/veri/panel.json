@@ -1,0 +1,296 @@
+{
+ "_aciklama": "Panel kabuğunun örnek verisi (üst bar bildirimleri, personalar, menü rozetleri). Gerçek kişi ya da anahtar içermez.",
+ "simdi": {
+  "tarih": "2026-12-12",
+  "gun": "Cumartesi",
+  "saat": "09.30"
+ },
+ "personalar": {
+  "satis": {
+   "ad": "Örnek Antrenör 1",
+   "bas_harf": "ÖA",
+   "unvan": "Antrenör ve Satış Sorumlusu",
+   "eposta": "ornek.antrenor1@dadafit.ornek"
+  },
+  "destek": {
+   "ad": "Örnek Antrenör 11",
+   "bas_harf": "ÖA",
+   "unvan": "Destek Uzmanı",
+   "eposta": "ornek.antrenor11@dadafit.ornek"
+  },
+  "finans": {
+   "ad": "Örnek Antrenör 2",
+   "bas_harf": "ÖA",
+   "unvan": "Finans Sorumlusu",
+   "eposta": "ornek.antrenor2@dadafit.ornek"
+  },
+  "super": {
+   "ad": "Örnek Yönetici 1",
+   "bas_harf": "ÖY",
+   "unvan": "Süper Admin",
+   "eposta": "ornek.yonetici1@dadafit.ornek"
+  },
+  "gyy": {
+   "ad": "Örnek Editör 15",
+   "bas_harf": "ÖE",
+   "unvan": "İçerik Müdürü",
+   "eposta": "ornek.editor15@dadafit.ornek"
+  },
+  "editor": {
+   "ad": "Örnek Editör 11",
+   "bas_harf": "ÖE",
+   "unvan": "Hareket Editörü",
+   "eposta": "ornek.editor11@dadafit.ornek"
+  },
+  "kat-ed": {
+   "ad": "Örnek Editör 12",
+   "bas_harf": "ÖE",
+   "unvan": "Spor Editörü",
+   "eposta": "ornek.editor12@dadafit.ornek"
+  },
+  "sosyal": {
+   "ad": "Örnek Editör 14",
+   "bas_harf": "ÖE",
+   "unvan": "Sosyal Medya Uzmanı",
+   "eposta": "ornek.editor14@dadafit.ornek"
+  },
+  "analist": {
+   "ad": "Örnek Analist 1",
+   "bas_harf": "ÖA",
+   "unvan": "Analist",
+   "eposta": "ornek.analist1@dadafit.ornek"
+  }
+ },
+ "rozetler": {
+  "onay_bekleyen": 8,
+  "destek_acik": 4,
+  "sosyal_hata": 2,
+  "sistem_bildirim": 1
+ },
+ "bildirimler": [
+  {
+   "saat": "09.24",
+   "ikon": "fa-clipboard-check",
+   "tur": "warm",
+   "baslik": "İçerik onayı bekliyor",
+   "metin": "Yeni egzersiz anlatımı editör onayına düştü",
+   "hedef": "uye.icerik-onaylari",
+   "okunmadi": true
+  },
+  {
+   "saat": "09.10",
+   "ikon": "fa-life-ring",
+   "tur": "info",
+   "baslik": "Yeni destek talebi",
+   "metin": "Apple Health adım verisi iki gündür gelmiyor",
+   "hedef": "uye.destek",
+   "okunmadi": true
+  },
+  {
+   "saat": "08.45",
+   "ikon": "fa-user-check",
+   "tur": "info",
+   "baslik": "Antrenör başvurusu",
+   "metin": "Örnek Antrenör 12 başvuru belgelerini tamamladı",
+   "hedef": "antrenor.antrenorler",
+   "okunmadi": true
+  },
+  {
+   "saat": "08.02",
+   "ikon": "fa-credit-card",
+   "tur": "ok",
+   "baslik": "Paket alımı tamamlandı",
+   "metin": "Örnek Antrenör 11 · aylık koçluk paketi",
+   "hedef": "antrenor.paket-alimlari",
+   "okunmadi": false
+  },
+  {
+   "saat": "07.30",
+   "ikon": "fa-heart-pulse",
+   "tur": "ok",
+   "baslik": "Gece görevleri tamamlandı",
+   "metin": "Yedekleme ve arama dizini güncellendi",
+   "hedef": "sistem-sagligi.ana",
+   "okunmadi": false
+  },
+  {
+   "saat": "Dün",
+   "ikon": "fa-scale-balanced",
+   "tur": "info",
+   "baslik": "Yasal metin sürümü yayımlandı",
+   "metin": "Gizlilik Politikası yeni sürümü yürürlükte",
+   "hedef": "yasal-metinler.liste",
+   "okunmadi": false
+  }
+ ],
+ "medya_havuzu": {
+  "_not": "DadaFit medya havuzu. Görseller fit-gorsel-pilot karelerinden (onay bekliyor).",
+  "kok": "veri/gorsel/",
+  "kucuk": "veri/gorsel/kucuk/",
+  "gorseller": [
+   {
+    "dosya": "egzersiz-chin-up.jpg",
+    "ad": "Barfiks çekişi",
+    "klasor": "DadaFit",
+    "kaynak": "DadaFit görsel pilotu",
+    "olcu": "1600×1200",
+    "etiket": {
+     "kategori": "Egzersiz",
+     "kisiler": [],
+     "etiketler": [
+      "barfiks",
+      "sırt",
+      "salon"
+     ]
+    }
+   },
+   {
+    "dosya": "egzersiz-kettlebell-swing.jpg",
+    "ad": "Kettlebell",
+    "klasor": "DadaFit",
+    "kaynak": "DadaFit görsel pilotu",
+    "olcu": "1600×1200",
+    "etiket": {
+     "kategori": "Ekipman",
+     "kisiler": [],
+     "etiketler": [
+      "kettlebell",
+      "kuvvet"
+     ]
+    }
+   },
+   {
+    "dosya": "fittesti-denge.jpg",
+    "ad": "Tek ayak denge testi",
+    "klasor": "DadaFit",
+    "kaynak": "DadaFit görsel pilotu",
+    "olcu": "1600×900",
+    "etiket": {
+     "kategori": "Fit testi",
+     "kisiler": [],
+     "etiketler": [
+      "denge",
+      "test",
+      "salon"
+     ]
+    }
+   },
+   {
+    "dosya": "olusturucu-bant-rig.jpg",
+    "ad": "Antrenman istasyonu",
+    "klasor": "DadaFit",
+    "kaynak": "DadaFit görsel pilotu",
+    "olcu": "1600×686",
+    "etiket": {
+     "kategori": "Salon",
+     "kisiler": [],
+     "etiketler": [
+      "rig",
+      "bant",
+      "salon"
+     ]
+    }
+   },
+   {
+    "dosya": "program-dambil-tam-vucut.jpg",
+    "ad": "Dambıl ve mat",
+    "klasor": "DadaFit",
+    "kaynak": "DadaFit görsel pilotu",
+    "olcu": "1600×900",
+    "etiket": {
+     "kategori": "Ekipman",
+     "kisiler": [],
+     "etiketler": [
+      "dambıl",
+      "mat",
+      "ev"
+     ]
+    }
+   },
+   {
+    "dosya": "program-evde-hiit.jpg",
+    "ad": "Evde HIIT · squat",
+    "klasor": "DadaFit",
+    "kaynak": "DadaFit görsel pilotu",
+    "olcu": "1600×900",
+    "etiket": {
+     "kategori": "Program",
+     "kisiler": [],
+     "etiketler": [
+      "HIIT",
+      "squat",
+      "ev"
+     ]
+    }
+   },
+   {
+    "dosya": "program-kosuya-ilk-adim.jpg",
+    "ad": "Parkta koşu",
+    "klasor": "DadaFit",
+    "kaynak": "DadaFit görsel pilotu",
+    "olcu": "1600×900",
+    "etiket": {
+     "kategori": "Program",
+     "kisiler": [],
+     "etiketler": [
+      "koşu",
+      "açık hava"
+     ]
+    }
+   },
+   {
+    "dosya": "rehber-isinma-esneme.jpg",
+    "ad": "Isınma ve esneme",
+    "klasor": "DadaFit",
+    "kaynak": "DadaFit görsel pilotu",
+    "olcu": "1600×900",
+    "etiket": {
+     "kategori": "Egzersiz",
+     "kisiler": [],
+     "etiketler": [
+      "esneme",
+      "ısınma"
+     ]
+    }
+   }
+  ],
+  "etiket_havuzu": {
+   "kategoriler": [
+    "Egzersiz",
+    "Program",
+    "Fit testi",
+    "Ekipman",
+    "Salon",
+    "Etkinlik",
+    "Kampanya"
+   ],
+   "kisiler": [
+    {
+     "ad": "DadaFit",
+     "kisaltma": "",
+     "tur": "Kurum"
+    }
+   ],
+   "etiketler": [
+    "HIIT",
+    "açık hava",
+    "bant",
+    "barfiks",
+    "dambıl",
+    "denge",
+    "esneme",
+    "ev",
+    "kettlebell",
+    "koşu",
+    "kuvvet",
+    "mat",
+    "rig",
+    "salon",
+    "squat",
+    "sırt",
+    "test",
+    "ısınma"
+   ]
+  }
+ }
+}
