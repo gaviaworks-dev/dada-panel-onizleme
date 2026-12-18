@@ -1,0 +1,1 @@
+window.KB_KAYITLAR={"b":"2","a":"","w":[],"r":{"2":{"a":"Diyetisyen Melis Karaca","b":"","t":["₺2.970,00 3 hakediş","İnceleniyor","12.12.2026 16:33"],"k":{"Tutar":"₺2.970,00 3 hakediş","Durum":"İnceleniyor","Talep":"12.12.2026 16:33"},"s":"Diyetisyen Melis Karaca İnceleniyor"}}};

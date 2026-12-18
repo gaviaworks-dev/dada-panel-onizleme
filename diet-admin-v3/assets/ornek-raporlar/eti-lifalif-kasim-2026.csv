@@ -1,0 +1,92 @@
+﻿Reklam veren;Eti Lifalif
+Kampanya;Eti Lifalif
+Kampanya kodu;KAMP-DIET-DEMO-01
+Dönem;01.11.2026 – 30.11.2026
+Karşılaştırma;02.10.2026 – 31.10.2026
+ÖRNEK VERİ;"Demo kampanya; gerçek ölçüm değildir."
+
+Bölüm;Ad;Ayrıntı;Sunulan;Görünür gösterim;Döngü gösterimi;Tıklama;CTR %
+Toplam;Dönem;;273649;177600;5328;2004;1,13
+Toplam;Önceki dönem;;246771;160157;4804;1839;1,15
+Yerleşim;Besin Kütüphanesi · Üst şerit;ansiklopedi-liste.ust;111777;61800;1854;412;0,67
+Yerleşim;Ana sayfa · Vitrin;ana-sayfa.vitrin;66463;52300;1569;571;1,09
+Yerleşim;Program sayfası · Üst şerit;program-detay.ust;52258;34100;1023;498;1,46
+Yerleşim;Hesaplayıcı · Sonuç altı;hesaplayici.sonuc-alti;43151;29400;882;523;1,78
+Sayfa türü;Besinler;;111777;61800;1854;412;0,67
+Sayfa türü;Ana sayfa;;66463;52300;1569;571;1,09
+Sayfa türü;Programlar;;52258;34100;1023;498;1,46
+Sayfa türü;Hesaplayıcılar;;43151;29400;882;523;1,78
+Program;Akdeniz Tipi Beslenme;;;8184;;124;1,52
+Program;Hafif Başlangıç;;;7161;;107;1,49
+Program;16:8 Aralıklı Oruç;;;6138;;87;1,42
+Program;Öğrenci Dostu Menü;;;4433;;65;1,47
+Program;Yüksek Proteinli Hafta;;;3069;;47;1,53
+Program;Glutensiz Hafta;;;2046;;27;1,32
+Besin;Acılı Ezme;;;3770;;26;0,69
+Besin;Acı Bakla;;;3584;;24;0,67
+Besin;Yulaf Ezmesi;;;3214;;23;0,72
+Besin;Avokado;;;2843;;18;0,63
+Besin;Kefir;;;2534;;17;0,67
+Besin;Chia Tohumu;;;2225;;15;0,67
+Hesaplayıcı;Beden Kitle İndeksi;;;9114;;154;1,69
+Hesaplayıcı;Günlük Kalori İhtiyacı;;;8232;;158;1,92
+Hesaplayıcı;Bazal Metabolizma Hızı;;;4704;;84;1,79
+Hesaplayıcı;Su İhtiyacı;;;3528;;64;1,81
+Hesaplayıcı;Makro Dağılımı;;;2352;;41;1,74
+Hesaplayıcı;İdeal Kilo;;;1470;;24;1,63
+Cihaz;Mobil;;195385;126806;3804;1441;1,14
+Cihaz;Masaüstü;;67865;44045;1321;496;1,13
+Cihaz;Tablet;;10399;6749;203;67;0,99
+Web ve uygulama;Web;;273649;177600;5328;2004;1,13
+Dil;Türkçe;;256136;166234;4987;1909;1,15
+Dil;İngilizce;;10672;6926;208;65;0,94
+Dil;Almanca;;4652;3019;90;21;0,70
+Dil;Rusça;;2189;1421;43;9;0,63
+Konum;İstanbul;Türkiye;93041;60384;1812;717;1,19
+Konum;Türkiye;Şehir bilinmiyor;60203;39072;1172;464;1,19
+Konum;Ankara;Türkiye;32838;21312;639;245;1,15
+Konum;İzmir;Türkiye;24628;15984;480;177;1,11
+Konum;Bursa;Türkiye;13682;8880;266;91;1,02
+Konum;Antalya;Türkiye;12314;7992;240;80;1,00
+Konum;Almanya;;8210;5328;160;44;0,83
+Konum;Diğer;;28733;18648;559;186;1,00
+Üyelik;Misafir;;188818;122544;3676;1405;1,15
+Üyelik;Ücretsiz üye;;84831;55056;1652;599;1,09
+Kreatif;Lifalif · Üst şerit;Besin Kütüphanesi · Üst şerit · AN-B1;111777;61800;1854;412;0,67
+Kreatif;Lifalif · Yulaf;Ana sayfa · Vitrin · AS-HERO;66463;52300;1569;571;1,09
+Kreatif;Lifalif · Program;Program sayfası · Üst şerit · PR-B1;52258;34100;1023;498;1,46
+Kreatif;Lifalif · Sonuç;Hesaplayıcı · Sonuç altı · HS-B1;43151;29400;882;523;1,78
+Elenen;Bot imzası ve hız kuralı (olay);942
+Elenen;Gösterimsiz tıklama (olay);454
+
+Gün;Sunulan;Görünür gösterim;Döngü gösterimi;Tıklama;CTR %;Günlük tekil
+2026-11-01;11120;7217;217;82;1,14;3798
+2026-11-02;7686;4988;150;56;1,12;2625
+2026-11-03;8160;5296;159;59;1,11;2787
+2026-11-04;8425;5468;164;67;1,23;2878
+2026-11-05;8145;5286;159;56;1,06;2782
+2026-11-06;8797;5709;171;59;1,03;3005
+2026-11-07;9619;6243;187;73;1,17;3286
+2026-11-08;11063;7180;215;89;1,24;3779
+2026-11-09;7892;5122;154;55;1,07;2696
+2026-11-10;8445;5481;164;66;1,20;2885
+2026-11-11;8892;5771;173;62;1,07;3037
+2026-11-12;9037;5865;176;68;1,16;3087
+2026-11-13;9077;5891;177;61;1,04;3101
+2026-11-14;10679;6931;208;85;1,23;3648
+2026-11-15;9920;6438;193;66;1,03;3388
+2026-11-16;7961;5167;155;59;1,14;2719
+2026-11-17;8484;5506;165;66;1,20;2898
+2026-11-18;9308;6041;181;72;1,19;3179
+2026-11-19;8619;5594;168;62;1,11;2944
+2026-11-20;9353;6070;182;65;1,07;3195
+2026-11-21;10498;6813;204;71;1,04;3586
+2026-11-22;10020;6503;195;74;1,14;3423
+2026-11-23;7989;5185;156;56;1,08;2729
+2026-11-24;8263;5363;161;62;1,16;2823
+2026-11-25;8886;5767;173;61;1,06;3035
+2026-11-26;8647;5612;168;67;1,19;2954
+2026-11-27;9421;6114;183;70;1,14;3218
+2026-11-28;10693;6940;208;80;1,15;3653
+2026-11-29;10513;6823;205;81;1,19;3591
+2026-11-30;8037;5216;157;54;1,04;2745
