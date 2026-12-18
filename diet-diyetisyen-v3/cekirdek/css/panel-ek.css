@@ -1,6 +1,7 @@
 /* Diyetisyen paneli V3 · panele özgü küçük düzeltmeler (ortak çekirdeğe dokunmaz) */
-.dash-2.pe-esit{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
-.pe-sekmeli>.sa-form-tabs{margin:0 0 16px}
+.dash-2.pe-esit{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+/* rapor sayfası: sekme ve dönem tek kartta, altında sekmenin kartları (admin Sistem Raporu ile aynı) */
+.rp-sayfa>.pnl-card:first-child,.rp-sayfa .kpi-grid{margin-bottom:16px}.rp-sayfa>.pnl-card:first-child .filter-bar{border-bottom:0}.rp-sayfa>.sa-form-panel{padding:0}
 .pe-sag{margin-left:auto;display:inline-flex;gap:8px}
 .act-info b>a{color:inherit;text-decoration:none}.act-info b>a:hover{color:var(--acc-ink)}
 .act-row .row-acts{display:flex;gap:8px;flex:none}
@@ -29,11 +30,11 @@ a.dp-dilim{display:grid;place-items:center;text-align:center;text-decoration:non
 .dp-dilim:disabled{cursor:default}.dp-dilim.is-izin{background:var(--bg);border-style:dashed}
 .form-sec .dp-tur-sec,.form-sec .dp-lejant,.form-sec .dp-hafta-kap{padding-left:0;padding-right:0}
 .pe-yan{display:inline-flex;gap:8px;flex-wrap:wrap}.pe-yan[hidden]{display:none}.pe-not{margin:0;font-size:var(--fs-13);line-height:1.5;color:var(--slate)}.pe-not b{display:block}
-.pnl-card .form-sec .pnl-card.pe-ic{border:0!important;box-shadow:none;border-radius:0;background:none;margin:0 -22px;overflow:visible}
+.form-sec .pe-ic{margin:0 -22px}
 .pe-arac{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:0 22px 12px}.pe-arac .kb-secim{min-width:130px}
 .pe-sonda{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap}
 .form-sec .chips{flex-wrap:wrap}
-@media(max-width:760px){.pnl-card .form-sec .pnl-card.pe-ic{margin:0 -16px}.pe-sag{flex-wrap:wrap}.pe-arac .pe-sag{margin-left:0}.pe-arac{padding:0 16px 12px}}
+@media(max-width:760px){.form-sec .pe-ic{margin:0 -16px}.pe-sag{flex-wrap:wrap}.pe-arac .pe-sag{margin-left:0}.pe-arac{padding:0 16px 12px}}
 tr[data-deger-alternatif=""] .pe-alt,tr:not([data-deger-alternatif]) .pe-alt{display:none}
 [data-plan-uyari] .kb-bant+.kb-bant{margin-top:8px}
 @media(min-width:761px){.pe-ic .ptable th.kb-ana,.pe-ic .ptable td.kb-ana{width:auto!important;min-width:0!important;max-width:230px}.pe-ic .ptable td.m-alt{white-space:nowrap}.pe-ic .ptable :is(th,td){padding-left:10px;padding-right:10px}.pe-ic .ptable :is(th,td):first-child{padding-left:22px}.pe-ic .ptable :is(th,td):last-child{padding-right:22px}.pe-ic .ptable td.m-alt .kb-kisa{display:inline;white-space:nowrap}}
@@ -58,7 +59,7 @@ tr[data-deger-alternatif=""] .pe-alt,tr:not([data-deger-alternatif]) .pe-alt{dis
 .pe-veri-yok{margin:0;padding:10px 0;font-size:var(--fs-13);color:var(--muted)}.kpi-num.is-yok{color:var(--muted)}
 .pe-kart-not{margin:0;padding:0 22px 16px;font-size:var(--fs-12-5);color:var(--muted)}
 .dp-cubuklar.pe-para .dp-cubuk{grid-template-columns:minmax(70px,120px) minmax(0,1fr) 84px}.dp-cubuklar.pe-para .dp-cubuk b{white-space:nowrap}
-.pe-sekmeli .sa-form-panel>.pnl-card+.pnl-card{margin-top:16px}
+.rp-sayfa>.sa-form-panel>.pnl-card+.pnl-card{margin-top:16px}
 /* profilde görünüm */
 .pe-oz{display:flex;flex-direction:column;gap:4px;max-width:360px;padding:16px;border:1px solid var(--line);border-radius:var(--r-dg)}.pe-oz i{font-style:normal}.pe-oz b{font-size:var(--fs-15);color:var(--slate)}.pe-oz span{font-size:var(--fs-13);color:var(--muted)}.pe-oz strong{font-size:var(--fs-15);color:var(--acc-ink)}
 [data-liste][data-gorunum="izgara"] .rcp-cell>.dk-harf{margin:12px 0 0 48px}
@@ -88,7 +89,7 @@ td>.toggle:has(input:disabled){opacity:.5}
 /* form içindeki listede telefonda kartın bütün alanları görünür (ölçümde bel, kalemde miktar ve enerji) */
 @media(max-width:640px){.form-sec section.pnl-card[data-liste][data-v3-liste] tr[data-satir]>td.m-alt{display:block!important}}
 /* telefonda liste başında iki düğme varsa yalnız simge kalır (ad okunur); yoksa "Tümü" sekmesinin üstüne biniyordu */
-@media(max-width:760px){.kb-arac .pe-sag{flex-wrap:nowrap}.kb-arac .pe-sag .btn:not(:only-child){width:44px;padding:0;gap:0;justify-content:center;font-size:0}.kb-arac .pe-sag .btn:not(:only-child) i{font-size:var(--fs-14,14px);margin:0}.pe-kart-not{padding-left:16px;padding-right:16px}}
+@media(max-width:760px){.kb-arac-sag:has(>.btn~.btn)>.btn{width:44px;padding:0;gap:0;justify-content:center;font-size:0}.kb-arac-sag:has(>.btn~.btn)>.btn i{font-size:var(--fs-14,14px);margin:0}.pe-kart-not{padding-left:16px;padding-right:16px}}
 /* plan kurucu, telefon: besin ve tarif tablosu kutuya sığar; gün toplamları iki satıra iner (Karb., Yağ, Lif ekran dışında kalıyordu) */
 @media(max-width:700px){
   .ptable-wrap .ptable:has(>[data-plan-besinler],>[data-plan-tarifler]) :is(th,td):is(:first-child,:last-child,*){padding-left:8px!important;padding-right:8px!important}
@@ -106,3 +107,26 @@ td>.toggle:has(input:disabled){opacity:.5}
   .ptable>[data-plan-toplam]>tr>td:nth-child(6)::before{content:"Yağ"}
   .ptable>[data-plan-toplam]>tr>td:nth-child(7)::before{content:"Lif"}
 }
+/* ---- revizyon 66: admin V3 ile aynı parçalar ---- */
+/* yazışma (admin Destek Talebi) */
+.kb-yazisma{display:grid;gap:10px}
+.kb-mesaj{max-width:min(640px,92%);padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.kb-mesaj.is-ekip{justify-self:end;background:rgba(var(--acc-rgb),.08);border-color:rgba(var(--acc-rgb),.22)}
+.kb-mesaj.pe-tam{max-width:none}
+.kb-mesaj header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px;font-size:var(--fs-13)}
+.kb-mesaj time{margin-left:auto;color:var(--muted);font-size:var(--fs-12)}
+.kb-mesaj p{margin:0;font-size:var(--fs-14);line-height:1.55;overflow-wrap:anywhere}
+/* mesajlar: liste aramasıyla aynı kutu */
+.dp-kisi-ara .fb-search{position:relative}
+.dp-kisi-ara .fb-search>i{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:var(--fs-13);color:var(--muted);pointer-events:none}
+.dp-kisi-ara .fb-search input{width:100%;height:38px;padding:0 12px 0 34px;font:inherit;font-size:var(--fs-13);font-weight:var(--fw-orta);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm)}
+.dp-kisi-ara .fb-search input::placeholder{color:var(--muted)}
+.dp-kisi-ara .fb-search input:focus{outline:none;border-color:var(--acc);background:var(--paper);box-shadow:0 0 0 3px rgba(var(--acc-rgb),.16)}
+@media(max-width:1024px){.dp-kisi-ara .fb-search input{height:44px;font-size:16px}}
+/* bildirim tercihleri: tablo başlığı liste başlığı gibi */
+.dp-bildirim thead th{padding-top:11px;padding-bottom:11px;font-size:var(--fs-11);font-weight:var(--fw-kalin);letter-spacing:.07em;text-transform:uppercase;background:var(--bg)}
+.dp-tercih-kart{overflow:hidden}
+/* dönem satırı telefonda iki satır: dönemler, altında karşılaştırma notu */
+@media(max-width:760px){.filter-bar.kb-arac[data-donem]{height:auto;flex-wrap:wrap;gap:8px;padding-top:12px;padding-bottom:12px}[data-donem]>div{flex:1 1 100%;justify-content:flex-start}[data-donem] .chips{overflow-x:auto}}
+@media(max-width:1024px){[data-donem] .chip{min-height:44px}}
+@media(max-width:640px){.pe-kart-not{padding-left:16px;padding-right:16px}}

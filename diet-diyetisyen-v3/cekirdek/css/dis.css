@@ -235,6 +235,7 @@
 .pnl-page-head{align-items:flex-start;gap:12px 16px;flex-wrap:wrap}
 .pnl-page-head>div:first-child{flex:1 1 320px;min-width:0}
 .pnl-page-head .ph-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin-left:auto}
+@media(min-width:641px){.pnl-page-head{align-items:flex-end;gap:12px 18px}.pnl-page-head .ph-actions{gap:10px}}
 @media(max-width:640px){.pnl-page-head .ph-actions{justify-content:flex-start;margin-left:0;width:100%}}
 
 .finput.ft-tarih{min-height:44px;font-variant-numeric:tabular-nums}

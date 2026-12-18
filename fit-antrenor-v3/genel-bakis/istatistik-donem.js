@@ -4,7 +4,7 @@
    Aramada kullanılan data-ara'da sayı yoktur (tam ad, hedef, durum); dönemle değişmez. */
 (function(){
   'use strict';
-  var kap = document.querySelector('.dp-donem[data-donem]'), kaynak = document.querySelector('script[data-donem-veri]');
+  var kap = document.querySelector('[data-donem]'), kaynak = document.querySelector('script[data-donem-veri]');
   if (!kap || !kaynak) return;
   var V = JSON.parse(kaynak.textContent);
   function $$(s, k){ return Array.prototype.slice.call((k || document).querySelectorAll(s)); }

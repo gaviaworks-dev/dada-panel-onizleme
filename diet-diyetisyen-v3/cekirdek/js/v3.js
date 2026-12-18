@@ -513,3 +513,18 @@
   function hepsi(){ Array.prototype.forEach.call(document.querySelectorAll('.pnl-main table.ptable'), kurT); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(hepsi, 0); }); else setTimeout(hepsi, 0);
 })();
+
+/* 72 · sohbet: açılan konuşma ve eklenen mesaj en altta görünür; sayfa kaymaz, yalnız mesaj alanı kayar */
+(function(){
+  'use strict';
+  function alt(a){ if (!a.hidden) a.scrollTop = a.scrollHeight; }
+  function kur(){
+    document.querySelectorAll('.dp-sohbet [data-dp-akis]').forEach(function(a){
+      if (a._alt) return; a._alt = 1; alt(a);
+      new MutationObserver(function(){ alt(a); requestAnimationFrame(function(){ alt(a); }); }).observe(a, { childList: true, attributes: true, attributeFilter: ['hidden'] });
+      a.addEventListener('load', function(){ alt(a); }, true);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();
+  window.addEventListener('load', kur);
+})();

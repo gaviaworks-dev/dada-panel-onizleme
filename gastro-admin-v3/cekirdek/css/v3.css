@@ -438,3 +438,47 @@ textarea.ftext[data-buyuyen]{min-height:92px;max-height:50vh;resize:vertical;ove
 .kb-ayar-ac[aria-expanded=true]>i{transform:rotate(180deg)}
 /* ---- alan açıklama balonu (rk-i / rk-b) ---- */
 .rk-i{display:inline-block;vertical-align:middle;margin:-8px 0 -8px 4px}.rk-i>button{display:inline-grid;place-items:center;width:28px;height:28px;border:0;background:none;color:var(--muted);font-size:13px;cursor:pointer;border-radius:var(--radius-sm)}.rk-i>button:hover,.rk-i>button[aria-expanded="true"]{color:var(--acc)}:has(>.rk-b){position:relative}.pnl-menu.rk-b{left:0;right:auto;width:320px;max-width:min(100%,calc(100vw - 32px));min-width:0;padding:12px 14px;font-size:var(--fs-13);font-weight:400;line-height:1.5;white-space:normal;color:var(--slate)}@media(pointer:coarse){.rk-i{margin:-12px 0 -12px 2px}.rk-i>button{width:40px;height:40px}}
+
+/* ---------- 69 · kart görünümü: listeye data-kart-etiketli; kart = listedeki bütün sütunlar, etiketi solda (td[data-etk]) değeri sağda ---------- */
+[data-liste][data-kart-etiketli][data-gorunum="izgara"] .ptable tbody[data-satirlar]{grid-template-columns:repeat(auto-fill,minmax(min(100%,256px),1fr));gap:16px;padding:16px 22px}
+[data-liste][data-kart-etiketli][data-gorunum="izgara"] tbody tr[data-satir]{padding:16px;border-radius:var(--r-kart);overflow:visible}
+[data-liste][data-kart-etiketli][data-gorunum="izgara"] tbody tr[data-satir]>td{width:auto;min-width:0;max-width:none}
+[data-liste][data-kart-etiketli][data-gorunum="izgara"] tbody tr[data-satir]>td.kb-ana{padding:0 36px 12px 0;overflow:visible;white-space:normal}
+[data-liste][data-kart-etiketli][data-gorunum="izgara"] td.kb-ana[data-dar]::after{content:none}
+[data-liste][data-kart-etiketli][data-gorunum="izgara"] td.kb-ana .rcp-cell{flex-direction:row;align-items:center;gap:12px}
+[data-liste][data-kart-etiketli][data-gorunum="izgara"] td.kb-ana .rcp-id{padding:0;min-width:0}
+[data-liste][data-kart-etiketli][data-gorunum="izgara"] td.kb-ana :is(.rcp-name,.rcp-by,.kb-alt-not){white-space:normal;overflow-wrap:anywhere}
+[data-liste][data-kart-etiketli][data-gorunum="izgara"] tbody tr[data-satir]>td.kb-sec-hucre{top:14px;right:12px;left:auto;background:none;box-shadow:none;width:28px}
+[data-liste][data-kart-etiketli][data-gorunum="izgara"] tbody tr[data-satir]>td[data-etk]:not(.kb-kolon-gizli){display:grid!important;grid-template-columns:88px minmax(0,1fr);column-gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:var(--fs-13);color:var(--slate);white-space:normal;overflow:visible}
+[data-liste][data-kart-etiketli][data-gorunum="izgara"] tbody tr[data-satir]>td[data-etk]::before{content:attr(data-etk)!important;grid-column:1;font-size:var(--fs-12);color:var(--muted)}
+[data-liste][data-kart-etiketli][data-gorunum="izgara"] tbody tr[data-satir]>td[data-etk]>*{grid-column:2;justify-self:start;max-width:100%;white-space:normal}
+[data-liste][data-kart-etiketli][data-gorunum="izgara"] tbody tr[data-satir]>td:last-child{margin-top:auto;padding:10px 0 0;border-top:1px solid var(--line)}
+[data-liste][data-kart-etiketli][data-gorunum="izgara"] td:last-child .row-acts{justify-content:flex-end}
+@media(max-width:640px){[data-liste][data-kart-etiketli][data-gorunum="izgara"] .ptable tbody[data-satirlar]{padding:16px}}
+[data-liste][data-kart-etiketli][data-gorunum="izgara"] td.kb-ana .rcp-cell>.dk-harf{margin:0}
+
+/* ---------- 71 · düğme, çip, sekme pili ve hızlı yanıtlar tek köşe (10px); küçük etiketler 6px. Anahtar, ilerleme çubuğu, avatar ve telefon önizlemesi yuvarlak kalır ---------- */
+body :is(.btn,.chip,.ia-btn),body .pnl-menu .kt-hizli-ust button,body :is(.dp-hazir button,.dp-yaz-btn,.dp-ek-indir,.dp-ses-oynat),body .dp-yaz textarea{border-radius:var(--r-dg)}
+body :is(.dp-gun,.dp-marka-ek,.pe-tag,.dk-say,.kb-platform-diger .kb-say){border-radius:var(--r-etk)}
+
+/* ---------- 72 · sohbet: yükseklik sabit; başlık üstte, hızlı yanıt ve mesaj kutusu altta durur, yalnız mesajlar (ve kişi listesi) kendi içinde kayar ---------- */
+body .dp-sohbet{height:clamp(480px,calc(100vh - 204px),900px);height:clamp(480px,calc(100dvh - 204px),900px);min-height:0;grid-template-rows:minmax(0,1fr)}
+body .dp-sohbet>:is(.dp-kisiler,.dp-konu){min-height:0;display:flex;flex-direction:column}
+body .dp-sohbet .dp-kisiler>*,body .dp-sohbet .dp-konu>*{flex:none}
+body .dp-sohbet .dp-kisi-liste{flex:1 1 0;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain}
+body .dp-sohbet .dp-akis:not([hidden]){flex:1 1 0;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain}
+body .dp-sohbet .dp-akis>*{flex:none}
+@media(max-width:1024px){
+  body .dp-sohbet{height:auto;grid-template-rows:none}
+  body .dp-sohbet .dp-kisi-liste{flex:none;max-height:244px}
+  body .dp-sohbet .dp-konu{height:clamp(440px,calc(100vh - 96px),760px);height:clamp(440px,calc(100dvh - 96px),760px)}
+}
+@media(max-width:640px){ /* telefonda mesajlara yer açılır: başlık düğmeleri ikon, hızlı yanıtlar tek satırda yana kayar */
+  body .dp-sohbet .dp-konu-bas{flex-wrap:nowrap}
+  body .dp-sohbet .dp-konu-bas>div:first-child{min-width:0}
+  body .dp-sohbet .dp-konu-bas .dk-sag{flex-wrap:nowrap}
+  body .dp-sohbet .dp-konu-bas .dk-sag>.btn{width:44px;height:44px;padding:0;gap:0;justify-content:center;font-size:0}
+  body .dp-sohbet .dp-konu-bas .dk-sag>.btn i{font-size:var(--fs-14)}
+  body .dp-sohbet .dp-hazir{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  body .dp-sohbet .dp-hazir>*{flex:none}
+}

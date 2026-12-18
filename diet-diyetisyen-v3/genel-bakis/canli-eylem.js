@@ -71,7 +71,7 @@
     if (n < 1) { bildir('İndirilecek kayıt yok', null, 'uyari'); return; }
     var csv = satirlar.map(function(r){ return r.map(hucre).join(';'); }).join('\r\n');
     var etk = (document.querySelector('.sa-form-tab.is-on') || {}).innerText;
-    var dnm = document.querySelector('.dp-donem[data-donem] .chip.is-on');
+    var dnm = document.querySelector('[data-donem] .chip.is-on');
     var ad = (b.getAttribute('data-ce-csv') || 'disa-aktarim') + (dnm ? '-' + dnm.textContent.trim().toLowerCase().replace(/ü/g, 'u').replace(/\s+/g, '-') : '') + (etk && !t ? '-' + etk.trim().toLocaleLowerCase('tr').replace(/[^a-z0-9çğıöşü]+/g, '-') : '') + '-' + new Date().toISOString().slice(0, 10) + '.csv';
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' })); a.download = ad;
     document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.parentNode && a.parentNode.removeChild(a); }, 500);

@@ -267,6 +267,18 @@
     sayac();
   });
 
+  /* ---- talep eden üyenin bilgileri: yalnız talepte paylaştıkları (danışan olunca kaydı açılır) ---- */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-dp-profil]'), T = b && b.closest('.dp-talep'); if (!T || !window.kbAc) return;
+    var m = T.querySelectorAll('.dt-meta > span'), t = function(x){ return x ? x.textContent.trim() : '—'; };
+    window.kbAc('talepProfil', 'pencere', function(k){
+      var y = { paket: t(T.querySelector('.pstat:not(.dt-sonuc)')), mesaj: t(T.querySelector('p')), hedef: t(m[0]), yer: t(m[1]), tarih: t(m[2]) };
+      k.querySelector('h2').textContent = t(T.querySelector('b'));
+      her('[data-p]', function(x){ x.textContent = y[x.getAttribute('data-p')]; }, k);
+      k.querySelector('[data-p-mesaj]').href = T.querySelector('a[data-hedef="danisan.sohbet"]').href;
+    });
+  });
+
   /* ---- talep kabul / ret ---- */
   her('.dp-talep', function(T){
     her('[data-dp-karar]', function(b){ b.addEventListener('click', function(){
@@ -520,7 +532,7 @@
     var t = e.target.closest && e.target.closest('[data-dp-destek],[data-dp-tumu],[data-dp-oturum-kapat]'); if (!t) return; var x;
     if (t.hasAttribute('data-dp-destek')) {
       var is = t.getAttribute('data-dp-destek'), Y = document.getElementById('dsYazisma'), a = document.getElementById('dsYanit'), kisi = Y.getAttribute('data-kisi'), P = document.querySelector('[data-dp-destek-durum] .pstat');
-      var ekle = function(ad, metin){ var n = window.kbSimdi ? window.kbSimdi() : null, d = document.createElement('div'), p = document.createElement('p'), z = document.createElement('time'); d.className = 'dp-balon'; if (ad) { var c = document.createElement('b'); c.textContent = ad; d.appendChild(c); } p.textContent = metin; z.textContent = n ? iki(n.g) + '.' + iki(n.a + 1) + '.' + n.y + ' ' + iki(n.h) + '.' + iki(n.m) : 'Şimdi'; d.appendChild(p); d.appendChild(z); Y.appendChild(d); };
+      var ekle = function(ad, metin){ var n = window.kbSimdi ? window.kbSimdi() : null, d = document.createElement('article'), h = document.createElement('header'), p = document.createElement('p'), z = document.createElement('time'); d.className = 'kb-mesaj'; if (ad) { var c = document.createElement('b'); c.textContent = ad; h.appendChild(c); } p.textContent = metin; z.textContent = n ? iki(n.g) + '.' + iki(n.a + 1) + '.' + n.y + ' ' + iki(n.h) + '.' + iki(n.m) : 'Şimdi'; h.appendChild(z); d.appendChild(h); d.appendChild(p); Y.appendChild(d); };
       var hal = function(sinif, yazi, kapali){ P.className = 'pstat ' + sinif; P.textContent = yazi; document.querySelector('.dp-yanit').hidden = kapali; her('[data-dp-destek="kapat"]', function(b){ b.hidden = kapali; }); her('[data-dp-destek="ac"]', function(b){ b.hidden = !kapali; }); };
       if (is === 'yanit') { var v = a.value.trim(); if (!v) { bildir('Önce yanıtını yaz'); a.focus(); return; } ekle(kisi, v); a.value = ''; a.dispatchEvent(new Event('input', { bubbles: true })); hal('info', 'Açık', false); bildir('Yanıtın DadaFit ekibine gönderildi'); return; }
       if (is === 'ac') { ekle('', kisi + ' talebi yeniden açtı'); hal('info', 'Açık', false); bildir('Talep yeniden açıldı'); return; }

@@ -268,8 +268,8 @@
     var b = e.target.closest && e.target.closest('[data-dp-destek]'); if (!b) return;
     var Y = document.getElementById('dsYazisma'), a = document.getElementById('dsYanit'), kisi = Y.getAttribute('data-kisi'), P = document.querySelector('[data-dp-destek-durum] .pstat'), son = document.querySelector('[data-dp-destek-son]'), kapali = Y.hasAttribute('data-kapali');
     function iki(s){ return ('0' + s).slice(-2); }
-    function ekle(ad, metin){ var n = window.kbSimdi ? window.kbSimdi() : null, d = document.createElement('div'), p = document.createElement('p'), z = document.createElement('time'), t = n ? iki(n.g) + '.' + iki(n.a + 1) + '.' + n.y + ' ' + iki(n.h) + '.' + iki(n.m) : 'Şimdi'; d.className = 'dp-balon';
-      if (ad) { var c = document.createElement('b'); c.textContent = ad; d.appendChild(c); } p.textContent = metin; z.textContent = t; d.appendChild(p); d.appendChild(z); Y.appendChild(d); if (son) son.textContent = t; }
+    function ekle(ad, metin){ var n = window.kbSimdi ? window.kbSimdi() : null, d = document.createElement('article'), h = document.createElement('header'), p = document.createElement('p'), z = document.createElement('time'), t = n ? iki(n.g) + '.' + iki(n.a + 1) + '.' + n.y + ' ' + iki(n.h) + '.' + iki(n.m) : 'Şimdi'; d.className = 'kb-mesaj';
+      if (ad) { var c = document.createElement('b'); c.textContent = ad; h.appendChild(c); } p.textContent = metin; z.textContent = t; h.appendChild(z); d.appendChild(h); d.appendChild(p); Y.appendChild(d); if (son) son.textContent = t; }
     function hal(sinif, yazi, k){ P.className = 'pstat ' + sinif; P.textContent = yazi; Y.toggleAttribute('data-kapali', k); her('[data-dp-destek="kapat"]', function(x){ x.hidden = k; }); her('[data-dp-destek="yanit"] span', function(x){ x.textContent = k ? 'Yanıtla ve Yeniden Aç' : 'Yanıtı Gönder'; }); }
     if (b.getAttribute('data-dp-destek') === 'yanit') {
       var v = a.value.trim(), h = !v ? 'Yanıtını yaz.' : v.length < 10 ? 'En az 10 karakter yaz.' : ''; alanHata(a, h); if (h) { a.focus(); return; }

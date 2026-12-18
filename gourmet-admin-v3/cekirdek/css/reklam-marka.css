@@ -58,3 +58,28 @@ tr[data-durum="cop"] .row-acts .rkm-copte{display:inline-flex}
 .rkm-kart-ic span{font-size:var(--fs-12-5);opacity:.85}
 .rkm-kart-ic i{margin-top:4px;padding:6px 12px;border-radius:10px;background:#16181B;color:#FFFFFF;font-style:normal;font-size:var(--fs-12-5);font-weight:var(--fw-yari)}
 .rkm-kart em{position:absolute;right:10px;bottom:8px;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.9);color:#16181B;font-style:normal;font-size:var(--fs-11)}
+/* markadan gelen görseller: yalnız Değiştir; markada yoksa adı yazar */
+.rkm-markadan .kg-acts>.btn:not([data-fm-yukle]){display:none}
+.rkm-markadan>.fm-bos{border-style:solid}
+.rkm-markadan .fm-bos-kutu{padding:8px;font-size:var(--fs-13);font-weight:var(--fw-kalin);line-height:1.25;text-align:center;color:var(--ink);overflow:hidden;overflow-wrap:anywhere}
+/* tür kartları: tek satırda kayan şerit */
+.rkm-serit{min-width:0}
+.rkm-serit-ust{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;margin-bottom:8px}
+.rkm-serit-ust .flabel{margin:0}
+.rkm-oklar{display:flex;gap:8px}
+.rkm-oklar[hidden]{display:none}
+.rkm-oklar button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--slate);font-size:13px;cursor:pointer}
+.rkm-oklar button:hover:not(:disabled){border-color:var(--line-2);color:var(--ink)}
+.rkm-oklar button:disabled{opacity:.4;cursor:default}
+.rkm-oklar button:focus-visible{outline:3px solid rgba(var(--acc-rgb),.4);outline-offset:2px}
+.rkm-serit .rk-kaliplar{display:flex;gap:10px;margin:0 -4px;padding:4px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rkm-serit .rk-kaliplar::-webkit-scrollbar{display:none}
+.rkm-serit .rk-kaliplar>button{flex:0 0 160px;scroll-snap-align:start}
+@media(max-width:640px){.rkm-serit .rk-kaliplar>button{flex-basis:142px}.rkm-oklar button{width:44px;height:44px}}
+/* reklam alanı seçiminin yanındaki bağlantı ve tek satır açıklama */
+.rkm-alan-ac{display:inline-flex;align-items:center;gap:6px;margin-left:12px;font-size:var(--fs-12-5);text-decoration:none}
+.rkm-alan-ac[hidden],.rkm-alan-not[hidden]{display:none}
+.rkm-alan-ac:hover{text-decoration:underline}
+.rkm-alan-ac i{font-size:11px}
+.rkm-alan-not{margin:6px 0 0;color:var(--ink);font-weight:var(--fw-yari)}
+@media(max-width:1024px){.rkm-alan-ac{min-height:44px}}

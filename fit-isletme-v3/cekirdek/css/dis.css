@@ -453,8 +453,8 @@
 .dp-seyir i{display:block;width:100%;max-width:72px;background:var(--acc);border-radius:4px 4px 0 0}
 .dp-seyir b{font-size:var(--fs-13);color:var(--slate);font-variant-numeric:tabular-nums}
 .dp-seyir span{font-size:var(--fs-12);color:var(--muted);text-align:center;border-top:1px solid var(--line);width:100%;padding-top:6px}
-.dp-liste-sekme>.sa-form-tabs{border:1px solid var(--line);border-radius:var(--r-kart);background:var(--paper);margin-bottom:12px}
-.dp-liste-sekme>.sa-form-panel{padding:0}
+.dp-sekme-kart .sa-form-panel>.pnl-card,.dp-sekme-kart .sa-form-panel>.pnl-card:hover{border:0;border-radius:0;box-shadow:none;margin:0;background:none}
+.dp-sekme-kart>.sa-form-panel{padding:0}
 @media(max-width:640px){.dp-seyir{gap:10px;padding:0}}
 body:has(#pBanka:not([hidden])) .kb-kaydet{display:none}
 .kb-giris-satir button.kb-bag{min-height:40px;padding:0 4px}

@@ -10,11 +10,11 @@
    Sekme (.sa-form-tab) BURADA YOK: aktif çizgisi alt kenar (border-bottom); köşe verilince çizgi hilale döner (Ekip revize 7). */
 .btn,.btn-sm,.btn-acc,.btn-ghost,.btn-danger,.ia-btn,.pg-btn,.row-acts button,.row-acts a,
 .pnl-menu .kt-hizli-ust button,.ksp-ys .ksp-dk-dug,.serp-fav,.kb-eposta-dugme,
-.pnl-search,.pnl-me,.pnl-bell,.sa-mlink,.sa-msec,button.chip{ border-radius:var(--r-dugme) !important; }
+.pnl-search,.pnl-me,.pnl-bell,.sa-mlink,.sa-msec,.chip{ border-radius:var(--r-dugme) !important; }
 .finput,.ftext,select.finput,textarea.ftext{ border-radius:var(--r-dugme) !important; }
 
 /* etiketler, rozetler, sayaçlar */
-.pstat,.chip,.pl-cnt,.pnl-empty .pe-tag,.kb-platform-diger .kb-say,.etiket,.rozet{ border-radius:var(--r-etiket) !important; }
+.pstat,.pl-cnt,.pnl-empty .pe-tag,.kb-platform-diger .kb-say,.etiket,.rozet{ border-radius:var(--r-etiket) !important; }
 
 /* kartlar ve kart gibi kaplar */
 .pnl-card,.kpi-card,.kb-pencere,.ft-pencere,.sa-toast,.kb-cekmece-kart{ border-radius:var(--r-kart) !important; }

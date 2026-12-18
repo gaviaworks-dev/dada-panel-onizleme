@@ -3,6 +3,8 @@
 (function(){
   'use strict';
   var D = window.KB_KAYITLAR, id = new URLSearchParams(location.search).get('id'); if (!D || !id) return;
+  /* sayfa kendi tam kayıtlarını taşıyorsa listedeki kısaltılmış bilgi üstüne yazılmaz */
+  var TAM = document.getElementById('dpKayitlar'); if (TAM) try { if (Object.prototype.hasOwnProperty.call(JSON.parse(TAM.textContent), id)) return; } catch (e) {}
   var $$ = function(s, k){ return Array.prototype.slice.call((k || document).querySelectorAll(s)); };
   function tz(x){ return String(x == null ? '' : x).replace(/\s+/g, ' ').trim(); }
   function k(x){ return tz(x).toLocaleLowerCase('tr').replace(/\s*\*$/, ''); }
