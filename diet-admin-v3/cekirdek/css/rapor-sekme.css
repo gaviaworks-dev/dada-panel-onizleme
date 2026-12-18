@@ -1,5 +1,9 @@
-/* Reklam performansı ve reklam raporu sekmeleri (rapor-sekme.js); kâğıtta bütün kartlar görünür */
+/* Reklam performansı, reklam raporu (rapor-sekme.js) ve reklam formlarının sekmeleri; kâğıtta bütün kartlar görünür */
 @media screen{.rps-gizli{display:none!important}}
 @media print{.rps-not{display:none}}
 .rps-sekme{margin-bottom:16px}
 .rps-sekme~.pnl-card,.rp-ek>.pnl-card:first-child{margin-top:0}
+/* kreatif formu: seçilen türün özel bölümü yoksa Türe Özel sekmesi görünmez */
+[data-sekmeli]:not(:has(#pTur>.form-sec:not([hidden]))) .sa-form-tab[data-panel="pTur"]{display:none}
+/* sekme kapalıyken gizlenen kaydırma oklarının yeri korunur; sekme açılınca satır zıplamaz */
+[data-sekmeli] .rkm-oklar[hidden]{display:flex!important;visibility:hidden}
