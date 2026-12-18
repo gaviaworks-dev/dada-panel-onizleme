@@ -44,8 +44,9 @@
     try { var a = indexedDB.open('dadaOnizleme', 1); a.onupgradeneeded = function(){ a.result.createObjectStore('dosya'); }; a.onerror = a.onblocked = function(){ olmadi(a.error); };
       a.onsuccess = function(){ try { var t = a.result.transaction('dosya', 'readwrite'), r = is(t.objectStore('dosya')); t.oncomplete = function(){ a.result.close(); tamam(r && r.result); }; t.onerror = t.onabort = function(){ a.result.close(); olmadi(t.error); }; } catch (e) { olmadi(e); } };
     } catch (e) { olmadi(e); } }); }
-  function dosyaYaz(k, b){ return db(function(d){ return d.put(b, k); }); }
-  function dosyaOku(k){ return k ? db(function(d){ return d.get(k); }).catch(function(){ return null; }) : Promise.resolve(null); }
+  /* gizli sekmede Safari Blob saklamaz: aynı içerik { tampon, tip } olarak yazılır, okurken Blob'a döner */
+  function dosyaYaz(k, b){ return db(function(d){ return d.put(b, k); }).catch(function(){ return new Response(b).arrayBuffer().then(function(t){ return db(function(d){ return d.put({ tampon:t, tip:b.type }, k); }); }); }); }
+  function dosyaOku(k){ return k ? db(function(d){ return d.get(k); }).then(function(v){ return v && v.tampon ? new Blob([v.tampon], { type: v.tip }) : v; }).catch(function(){ return null; }) : Promise.resolve(null); }
   function dosyaSil(k){ return db(function(d){ return d.delete(k); }).catch(function(){}); }
 
   /* ---------- pencere: panelde çekirdeğin penceresi, sitede kendi penceresi ---------- */

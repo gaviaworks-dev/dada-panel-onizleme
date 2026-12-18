@@ -198,6 +198,7 @@
   /* hafta w için bir hareketin set × tekrar değeri: tekrar her iki haftada `artis` kadar artar, programın ikinci yarısında bir set eklenir; son hafta "yük azaltma"ysa set bir azalır */
   function yuk(p, e, w) {
     var set = e[1], t = e[2], sonFaz = p.faz[w - 1] || '';
+    if (p.sabit) return { set: set, deger: sureMi(t) ? sureMetni(t) : t + '', sure: sureMi(t) };   /* antrenör şablonu: yazılan set ve tekrar her hafta aynen kalır */
     if (/yük azaltma/i.test(sonFaz)) set = Math.max(1, set - 1);
     else if (w > Math.ceil(p.hafta / 2) && set < 5 && !sureMi(t)) set++;
     if (sureMi(t)) {
@@ -214,24 +215,26 @@
       for (var d = 1; d <= son; d++) {
         if (p.gunler.indexOf(d) < 0) { gun.push({ no: d, dinlenme: true, gunAd: GUN_AD[d] }); continue; }
         var s = p.sablon[i % p.sablon.length]; i++;
-        gun.push({ no: d, gunAd: GUN_AD[d], ad: s.ad, alan: s.alan, sure: p.seans, hareketler: s.ex.map(function (e) { var b = EGZ[e[0]] || [e[0], '', '', '1518611012118-696072aa579a', 1], y = yuk(p, e, w); return { slug: e[0], ad: b[0], kas: b[1], tur: b[2], foto: F + b[3] + Q, baglantisiz: !!b[4], set: y.set, deger: y.deger, sure: y.sure }; }) });
+        gun.push({ no: d, gunAd: GUN_AD[d], ad: s.ad, alan: s.alan, sure: p.seans, hareketler: s.ex.map(function (e) { var b = EGZ[e[0]] || [e[0], '', '', '1518611012118-696072aa579a', 1], y = yuk(p, e, w); return { slug: e[0], ad: e[3] || b[0], kas: b[1], tur: b[2], foto: F + b[3] + Q, baglantisiz: !!b[4], set: y.set, deger: y.deger, sure: y.sure }; }) });
       }
       H.push({ no: w, faz: p.faz[w - 1] || '', gunler: gun });
     }
     return H;
   }
   var KAT = {};
-  P.forEach(function (p) {
+  function kac(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function hazirla(p) {
     p.tur = 'Hazır Program · ' + p.seviye + (p.erisim === 'Pro' ? ' · Pro' : '');
     var m = p.ad.match(/^(\d+\s*(?:Haftalık|Hafta))\s+(.*)$/);
-    p.baslik = m ? m[1] + ' <span class="accent">' + m[2] + '</span>' : '<span class="accent">' + p.ad + '</span>';
+    p.baslik = m ? kac(m[1]) + ' <span class="accent">' + kac(m[2]) + '</span>' : '<span class="accent">' + kac(p.ad) + '</span>';
     p.antrenman = p.hafta * p.gunler.length;
     p.gunHafta = p.gunler.length;
     p.href = 'program-detay-v1.html?slug=' + p.slug;
-    p.fotoUrl = F + p.foto + '?w=1680&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-14';
-    p.plan = function () { return plan(p); };
+    p.fotoUrl = !p.foto ? '' : F + p.foto + '?w=1680&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-14';
+    p.plan = function () { return p.planla ? p.planla(GUN_AD, F, Q) : plan(p); };   /* antrenör şablonunun günleri kendi kaydından kurulur */
     KAT[p.slug] = p;
-  });
+  }
+  P.forEach(hazirla);
   /* Ekipman: hareketlerin ekipmanı egzersiz kütüphanesi kartlarıyla aynıdır; adlar canlıdaki 17 kalemlik listedir.
      Kütüphanede kaydı olmayan hareketin (yürüyüş, esneme…) ekipmanı bilinmez, sayılmaz. */
   var EKIPMAN = { ekipmansiz: 'Ekipmansız', dambil: 'Dambıl', halter: 'Halter', kettlebell: 'Kettlebell', direncbandi: 'Direnç bandı', kablo: 'Kablo', sabitmakine: 'Sabit makine', askibandi: 'Askı bandı', sagliktopu: 'Sağlık topu', pilatestopu: 'Pilates topu', step: 'Step', bench: 'Bench', barfiksbari: 'Barfiks barı', atlamaipi: 'Atlama ipi', foamroller: 'Foam roller', evesyasi: 'Ev eşyası', mat: 'Mat' };
@@ -247,5 +250,9 @@
   P.forEach(function (p) { p.ekipmanlar = ekipman(p); });
   /* eski bağlantılar: ad → slug (listede kart adı ile açılan program uyuşsun diye) */
   var AD = {}; P.forEach(function (p) { AD[p.ad.toLocaleLowerCase('tr')] = p.slug; });
-  window.FIT_PROGRAMLAR = { liste: P, bul: function (s) { return KAT[s] || null; }, adla: function (a) { return KAT[AD[String(a || '').toLocaleLowerCase('tr').replace(/&amp;|&/g, 've').replace(/\s+/g, ' ').trim()]] || null; }, EGZ: EGZ, EKIPMAN: EKIPMAN };
+  window.FIT_PROGRAMLAR = { liste: P,
+    /* antrenör şablonları aynı kataloğa eklenir (fit-antrenor-program.js); hazır programın yerine geçemez */
+    ekle: function (p) { if (P.some(function (x) { return x.slug === p.slug; })) return null; hazirla(p); if (!p.ekipmanlar) p.ekipmanlar = ekipman(p); return p; },
+    cikar: function (s) { if (!P.some(function (x) { return x.slug === s; })) delete KAT[s]; },
+    bul: function (s) { return KAT[s] || null; }, adla: function (a) { return KAT[AD[String(a || '').toLocaleLowerCase('tr').replace(/&amp;|&/g, 've').replace(/\s+/g, ' ').trim()]] || null; }, EGZ: EGZ, EKIPMAN: EKIPMAN };
 })();

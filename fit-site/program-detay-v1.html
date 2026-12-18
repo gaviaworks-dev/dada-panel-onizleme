@@ -573,6 +573,7 @@
 <link rel="stylesheet" href="../fit-ortak/kanon/alt-cubuk.css">
 <link rel="stylesheet" href="../fit-ortak/kanon/hero.css">
 <link rel="stylesheet" href="assets/css/fit-duzen.css" />
+<link rel="stylesheet" href="assets/css/fit-antrenor-program.css" />
 </head>
 <body data-brand="fit" data-fit-page="program-detay-v1">
 
@@ -1316,6 +1317,7 @@
 <!-- TAKVİM SÖZLEŞMESİ — seans tarihleri · .ics (R10; program-detay + fit-planim-programim ortak) -->
 <script src="assets/js/fit-takvim.js"></script>
 <script src="assets/js/fit-program-veri.js"></script>
+<script src="assets/js/fit-antrenor-program.js"></script>
 <script>
 /* ===== §13 — Revize 32 · program detayı programın KENDİ kaydından kurulur (assets/js/fit-program-veri.js).
    Önceden yalnız başlık slug'a göre değişiyor, gövde (haftalar, günler, notlar) bütün programlarda 4 haftalık
@@ -1324,28 +1326,35 @@
 (function(){
   var K = window.FIT_PROGRAMLAR; if(!K) return;
   var slug = new URLSearchParams(location.search).get('slug') || '4-hafta-ev-antrenmani';
+  /* yayından kalkan antrenör programının eski bağlantısı başka programı açmasın */
+  if(window.FIT_ANTRENOR_PROGRAM && FIT_ANTRENOR_PROGRAM.yayindaDegil(slug)){
+    document.title = 'Program yayında değil | DadaFit'; document.body.classList.add('pd-yok');
+    var ana = document.getElementById('pageMain'); Array.prototype.forEach.call(ana.children, function(x){ x.hidden = true; x.classList.add('pd-gizli'); });
+    ana.insertAdjacentHTML('afterbegin', '<div class="wrap pd-yok-kutu"><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></div><h1>Bu program artık yayında değil</h1><p>Antrenörü programı yayından kaldırmış ya da henüz yayınlamamış olabilir.</p><a class="btn btn-fit" href="program-liste-v1.html">Tüm Programlar</a></div></div>');
+    return;
+  }
   var P = K.bul(slug) || K.bul('4-hafta-ev-antrenmani');
   var $ = function(q, k){ return (k || document).querySelector(q); };
   var esc = function(t){ return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); };
-  ['ad','baslik','tur'].forEach(function(k){ document.querySelectorAll('[data-pr="'+k+'"]').forEach(function(el){ el.innerHTML = P[k]; }); });
+  ['ad','baslik','tur'].forEach(function(k){ document.querySelectorAll('[data-pr="'+k+'"]').forEach(function(el){ if(k === 'baslik') el.innerHTML = P[k]; else el.textContent = P[k]; }); });
   document.title = P.ad + ' — Program | DadaFit';
-  var med = $('.pd-hero-media'); if(med) med.style.backgroundImage = "url('" + P.fotoUrl + "')";
-  var ld = $('.pd-lead'); if(ld) ld.textContent = P.lead;
+  var med = $('.pd-hero-media'); if(med){ if(P.antrenor){ med.setAttribute('data-kapak', P.slug); med.setAttribute('data-kapak-tip', P.tip); window.FIT_ANTRENOR_PROGRAM.kapaklar(); } else med.style.backgroundImage = "url('" + P.fotoUrl + "')"; }
+  var ld = $('.pd-lead'); if(ld){ ld.textContent = P.lead; if(P.antrenor) ld.insertAdjacentHTML('afterend', '<p class="pd-antrenor"><i class="fa-solid fa-user-tie" aria-hidden="true"></i> Antrenör: ' + (P.antrenor.id ? '<a href="antrenor-detay-v1.html?slug=' + P.antrenor.id + '">' + esc(P.antrenor.ad) + '</a>' : esc(P.antrenor.ad)) + '</p>'); }
   var mt = $('.pd-meta'); if(mt) mt.innerHTML =
     '<span><i class="fa-regular fa-calendar"></i> <b id="pdCipHafta" style="font-weight:inherit">' + P.hafta + '</b> hafta</span>' +
     '<span><i class="fa-solid fa-calendar-week"></i> Haftada ' + P.gunHafta + ' gün · ' + P.antrenman + ' antrenman</span>' +
     '<span><i class="fa-solid fa-signal"></i> <b id="pdCipSeviye" style="font-weight:inherit">' + esc(P.seviye) + '</b></span>' +
-    '<span><i class="fa-regular fa-clock"></i> Seans ~' + P.seans + ' dk</span>' +
-    '<span><i class="fa-solid fa-house"></i> ' + esc(P.ortam) + ' · ' + esc(P.ekipman) + '</span>' +
-    '<span><i class="fa-solid fa-bullseye"></i> ' + esc(P.amac) + '</span>';
+    (P.seans ? '<span><i class="fa-regular fa-clock"></i> Seans ~' + P.seans + ' dk</span>' : '') +
+    '<span><i class="fa-solid fa-house"></i> ' + esc([P.ortam, P.ekipman].filter(Boolean).join(' · ')) + '</span>' +
+    (P.amac ? '<span><i class="fa-solid fa-bullseye"></i> ' + esc(P.amac) + '</span>' : '');
   var yaz = function(id, v){ var el = document.getElementById(id); if(el) el.textContent = v; };
   yaz('pdStatHafta', P.hafta); yaz('pdStatSeviye', P.seviye); yaz('pdStatErisim', P.erisim);
   document.querySelectorAll('[data-mentor-ac]').forEach(function(b){ b.setAttribute('data-mentor-ac', P.ad + ' hakkında'); });
   /* genel bakış ve kimler için */
   var om = $('.pd-over-main');
   if(om){ var h2 = $('h2', om); if(h2) h2.textContent = P.gb; om.querySelectorAll(':scope > p').forEach(function(x, ix){ x.textContent = P.genel[ix] || ''; x.hidden = !P.genel[ix]; });
-    var g = $('.pd-gains', om); if(g) g.innerHTML = P.kazanim.map(function(t){ return '<li><i class="fa-solid fa-check"></i> ' + esc(t) + '</li>'; }).join(''); }
-  var who = $('.pd-who'); if(who) who.innerHTML = P.kimler.map(function(t){ return '<li><i class="fa-solid fa-circle-check"></i> ' + esc(t) + '</li>'; }).join('');
+    var g = $('.pd-gains', om); if(g) g.hidden = !P.kazanim.length; if(g) g.innerHTML = P.kazanim.map(function(t){ return '<li><i class="fa-solid fa-check"></i> ' + esc(t) + '</li>'; }).join(''); }
+  var who = $('.pd-who'); if(who) who.closest('.pd-fit-card').hidden = !P.kimler.length; if(who) who.innerHTML = P.kimler.map(function(t){ return '<li><i class="fa-solid fa-circle-check"></i> ' + esc(t) + '</li>'; }).join('');
   var cl = $('.pd-coachline'); if(cl){ var bb = cl.querySelector(':scope > div > b'), ss = cl.querySelector(':scope > div > span'); if(bb) bb.textContent = P.hazirlayan[0]; if(ss) ss.textContent = 'Hazırlayan antrenör · ' + P.hazirlayan[1]; }
   /* gerçek ilerleme (yalnız bu programa başlandıysa) */
   var S = window.FIT_SHELL && window.FIT_SHELL.state, st = S ? S.read().program : null, mine = st && st.slug === P.slug;
@@ -1362,12 +1371,12 @@
         if(g.dinlenme) return '<div class="pd-day rest"><div class="pd-day-head"><span class="pd-daynum"><b>' + g.no + '</b>Gün</span><div class="pd-day-info"><h4>Dinlenme</h4><p>Hafif yürüyüş veya esneme — kendine alan tanı</p></div><span class="pd-day-badge rest"><i class="fa-solid fa-mug-hot"></i> Dinlenme</span></div></div>';
         sira++; var bitti = mine && sira <= biten, siradaki = mine && sira === biten + 1;
         var ex = g.hareketler.map(function(x){
-          var ic = '<span class="pd-ex-thumb" style="background-image:url(\'' + x.foto + '\')"></span><span class="pd-ex-tx"><b>' + esc(x.ad) + '</b><span><span class="mg">' + esc(x.kas) + '</span> · ' + esc(x.tur) + '</span></span><span class="pd-ex-sets"><i class="fa-solid fa-' + (x.sure ? 'clock' : 'repeat') + '"></i> ' + (x.set > 1 ? x.set + ' × ' : '') + esc(x.deger) + '</span>';
+          var ic = '<span class="pd-ex-thumb" style="background-image:url(\'' + x.foto + '\')"></span><span class="pd-ex-tx"><b>' + esc(x.ad) + '</b>' + (x.kas ? '<span><span class="mg">' + esc(x.kas) + '</span> · ' + esc(x.tur) + '</span>' : '') + '</span><span class="pd-ex-sets"><i class="fa-solid fa-' + (x.sure ? 'clock' : 'repeat') + '"></i> ' + (x.set > 1 ? x.set + ' × ' : '') + esc(x.deger) + '</span>';
           return x.baglantisiz ? '<div class="pd-ex is-blok">' + ic + '</div>' : '<a class="pd-ex" href="egzersiz-detay-v1.html?slug=' + x.slug + '">' + ic + '<span class="pd-ex-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span></a>';
         }).join('');
         return '<div class="pd-day' + (bitti ? ' done' : '') + (siradaki ? ' open' : '') + '"><button class="pd-day-head" type="button" aria-expanded="' + siradaki + '"><span class="pd-daynum"><b>' + g.no + '</b>Gün</span>' +
           '<div class="pd-day-info"><h4>' + esc(g.ad) + (siradaki ? ' <span style="color:var(--fit-deep);font-size:12px;font-weight:700">· Sırada</span>' : '') + '</h4><p>' + esc(g.alan) + ' · ' + g.hareketler.length + ' hareket</p></div>' +
-          '<div class="pd-day-stat"><span class="dst"><i class="fa-regular fa-clock"></i>~' + g.sure + ' dk</span><span class="dst"><i class="fa-solid fa-dumbbell"></i>' + g.hareketler.length + ' hareket</span></div>' +
+          '<div class="pd-day-stat">' + (g.sure ? '<span class="dst"><i class="fa-regular fa-clock"></i>~' + g.sure + ' dk</span>' : '') + '<span class="dst"><i class="fa-solid fa-dumbbell"></i>' + g.hareketler.length + ' hareket</span></div>' +
           (bitti ? '<span class="pd-day-badge done"><i class="fa-solid fa-check"></i> Tamamlandı</span>' : siradaki ? '<span class="pd-day-badge" style="color:var(--fit-deep);background:var(--fit-tint)"><i class="fa-regular fa-circle-dot"></i> Sırada</span>' : '') +
           '<span class="pd-caret"><i class="fa-solid fa-chevron-down"></i></span></button>' +
           '<div class="pd-day-body"><div><div class="pd-ex-list">' + ex + '</div><div class="pd-day-foot"><a class="btn btn-fit" href="antrenman-ekrani-v1.html?program=' + P.slug + '&amp;hafta=' + h.no + '&amp;gun=' + g.no + '"><i class="fa-solid fa-play"></i> Antrenmanı Başlat</a></div></div></div></div>';
@@ -1389,11 +1398,11 @@
     if(!/^Hafta \d+ notu$/.test(h.textContent.trim()) || PLAN.length < 2) return;
     var a = PLAN[0].gunler.filter(function(g){ return !g.dinlenme; })[0], b2 = PLAN[1].gunler.filter(function(g){ return !g.dinlenme; })[0], fark = [];
     a.hareketler.forEach(function(x, ix){ var y = b2.hareketler[ix]; if(y && y.slug === x.slug && (y.deger !== x.deger || y.set !== x.set)) fark.push(x.ad + ' ' + (x.set > 1 ? x.set + '×' : '') + x.deger + ' → ' + (y.set > 1 ? y.set + '×' : '') + y.deger); });
-    h.textContent = 'Hafta 2 notu'; var pp = h.closest('.kutu').querySelector('p'); if(pp) pp.innerHTML = '<b>Bu hafta ne değişti:</b> ' + (fark.length ? esc(fark.slice(0, 3).join(' · ')) + '.' : 'hareketler aynı kalır; aynı tekrarlarda formunu oturt.') + ' Evre: ' + esc(PLAN[1].faz) + '.';
+    h.textContent = 'Hafta 2 notu'; var pp = h.closest('.kutu').querySelector('p'); if(pp) pp.innerHTML = '<b>Bu hafta ne değişti:</b> ' + (fark.length ? esc(fark.slice(0, 3).join(' · ')) + '.' : 'hareketler aynı kalır; aynı tekrarlarda formunu oturt.') + (PLAN[1].faz ? ' Evre: ' + esc(PLAN[1].faz) + '.' : '');
   });
   document.querySelectorAll('.kutu[data-d="ucretsiz"] h3').forEach(function(h){ h.textContent = P.ad; var r = h.parentNode.querySelector('.fp-badge'); if(r) r.textContent = P.erisim; });
   var ilkGun = PLAN[0] && PLAN[0].gunler.filter(function(g){ return !g.dinlenme; })[0];
-  if(ilkGun) yaz('pdAnaBolum', Math.max(5, P.seans - 10) + ' dk · ' + ilkGun.hareketler.length + ' hareket');
+  if(ilkGun) yaz('pdAnaBolum', (P.seans ? Math.max(5, P.seans - 10) + ' dk · ' : '') + ilkGun.hareketler.length + ' hareket');
   yaz('pdKunye', P.hafta + ' hafta · ' + P.seviye + ' · ' + P.ekipman);
   window.PD_PROGRAM = { slug: P.slug, ad: P.ad, toplam: toplam, gunler: P.gunler.slice(0, 7) };
 })();

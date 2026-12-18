@@ -65,6 +65,7 @@
 <link rel="stylesheet" href="../fit-ortak/kanon/alt-cubuk.css">
 <link rel="stylesheet" href="../fit-ortak/kanon/hero.css">
 <link rel="stylesheet" href="assets/css/fit-duzen.css" />
+<link rel="stylesheet" href="assets/css/fit-antrenor-program.css" />
 </head>
 <body data-brand="fit" data-fit-page="programlar-merkezi-v1">
 
@@ -320,6 +321,8 @@
 <!-- DadaFit ortak kabuk JS (tek kaynak): markup + davranis -->
 <script src="assets/js/fit-shell.js"></script>
 <script src="assets/js/fit-ortak.js"></script>
+<script src="assets/js/fit-program-veri.js"></script>
+<script src="assets/js/fit-antrenor-program.js"></script>
 <script src="assets/js/fit-mesaj.js"></script>
 <script>
 /* ===== SAYFA JS — PROGRAMLAR MERKEZİ ===== */
@@ -343,7 +346,7 @@
     if(q && card.getAttribute('data-name').toLocaleLowerCase('tr').indexOf(q)<0) return false;
     return Object.keys(sel).every(function(g){
       if(!sel[g].size) return true;
-      return sel[g].has(card.getAttribute('data-'+g));
+      return (card.getAttribute('data-'+g)||'').split(' ').some(function(v){return sel[g].has(v);});
     });
   }
   function apply(){
@@ -406,6 +409,7 @@
     });
   })();
   apply();
+  document.addEventListener('fit-antrenor-program',function(){ cards=Array.prototype.slice.call(grid.querySelectorAll('.hub-card[data-name]')); apply(); });
 })();
 
 /* Ziyaretçi/üye ayrımı: giriş yapılmışsa "örnek görünüm" işaretleri kalkar. */

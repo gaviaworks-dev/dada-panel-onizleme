@@ -18682,6 +18682,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
 <!-- Ortak bileşenler + şablon ekleri (brif · Tur 1) -->
 <link rel="stylesheet" href="assets/css/fit-ortak.css">
 <link rel="stylesheet" href="assets/css/fit-duzen.css" />
+<link rel="stylesheet" href="assets/css/fit-antrenor-program.css" />
 </head>
 <body data-brand="fit" data-fit-page="programlarim-v1" data-fit-hero-kind="liste" class="is-auth" data-roles="kullanici">
 <a id="fitSkip" class="skip-link atlama-baglantisi" href="#pageMain">İçeriğe atla</a>
@@ -19734,6 +19735,9 @@ body{ background:var(--zemin); font-family:var(--yuz); }
       </div>
     </div>
 
+    <div data-atanan-programlar></div>
+    <div class="alt-not"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span>Antrenörünün kurduğu programı sen değiştirmezsin. Değişiklik istiyorsan <a href="mesajlarim-v1.html?auth=1&amp;ac=1">antrenörüne yaz</a>.</span></div>
+    <div hidden data-canlida-durur>
     <div id="prgAntrenorListe">
 
       <div class="kart" data-prg-atanan="elif-sahin-guc-8" data-antrenor="elif-sahin">
@@ -19804,6 +19808,8 @@ body{ background:var(--zemin); font-family:var(--yuz); }
     </div>
 
     <!-- ── İKİNCİ HÂL · §7 boş durum · DÖRT PARÇA ── -->
+    </div>
+
     <div class="kart bos-durum" id="prgAntrenorBos" hidden>
       <span class="bos-ikon"><i class="fa-solid fa-user-tie" aria-hidden="true"></i></span>
       <h4>Antrenörünün kurduğu program yok</h4>
@@ -23664,5 +23670,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
 
 </script>
 <script src="assets/js/fit-ortak.js"></script>
+<script src="assets/js/fit-program-veri.js"></script>
+<script src="assets/js/fit-antrenor-program.js"></script>
 </body>
 </html>

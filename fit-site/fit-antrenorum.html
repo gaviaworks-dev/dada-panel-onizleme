@@ -19925,6 +19925,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
 <link rel="stylesheet" href="assets/css/fit-ortak.css">
 <link rel="stylesheet" href="assets/css/fit-duzen.css" />
 <link rel="stylesheet" href="assets/css/fit-check-in.css" />
+<link rel="stylesheet" href="assets/css/fit-antrenor-program.css" />
 <link rel="stylesheet" href="assets/css/mesaj.css" />
 <link rel="stylesheet" href="assets/css/fit-sohbet.css" />
 </head>
@@ -20684,6 +20685,8 @@ body{ background:var(--zemin); font-family:var(--yuz); }
     </div>
   </div>
 
+  <div data-atanan-programlar></div>
+  <div hidden data-canlida-durur>
   <div class="kart dolgulu">
     <div class="ozet-bas">
       <h3><i class="fa-solid fa-seedling" aria-hidden="true"></i> Evde İlk Adım: Ekipmansız Güç</h3>
@@ -20725,6 +20728,8 @@ body{ background:var(--zemin); font-family:var(--yuz); }
   <!-- BOŞ DURUM · antrenör henüz program atamadığında açılır.
        DÖRT PARÇA: ikon karosu · başlık · açıklama · EYLEM.
        Eylem antrenörün kataloğuna götürüyor — boş ekran bir davettir. -->
+  </div>
+
   <div class="bos-durum kart-ici" id="antProgramBos" hidden>
     <span class="bos-ikon"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i></span>
     <h4>Antrenörün henüz program atamadı</h4>
@@ -20734,7 +20739,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
 
   <div class="bilgi-notu">
     <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-    <p><b>Bu ekran maket: program atama henüz bir arka uca bağlı değil.</b> Yukarıdaki iki program antrenörünün kendi kataloğundan; atama kaydı (<i>kim, ne zaman, hangi günler</i>) saklanmıyor, bu yüzden ilerleme yüzdesi de gösterilmiyor.</p>
+    <p><b>Örnek veri.</b> Bu iki program ve haftaları örnektir; gerçek atamalar hesabından gelecek.</p>
   </div>
 
 </div>
@@ -23985,6 +23990,8 @@ function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 </script>
 <script src="assets/js/fit-ortak.js"></script>
 <script src="assets/js/fit-check-in.js"></script>
+<script src="assets/js/fit-program-veri.js"></script>
+<script src="assets/js/fit-antrenor-program.js"></script>
 <script src="assets/js/fit-sohbet.js"></script>
 <script src="assets/js/mesaj.js"></script>
 <script>

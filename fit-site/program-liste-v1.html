@@ -295,6 +295,7 @@
 <link rel="stylesheet" href="../fit-ortak/kanon/alt-cubuk.css">
 <link rel="stylesheet" href="../fit-ortak/kanon/hero.css">
 <link rel="stylesheet" href="assets/css/fit-duzen.css" />
+<link rel="stylesheet" href="assets/css/fit-antrenor-program.css" />
 </head>
 <body data-brand="fit" data-fit-page="program-liste-v1">
 
@@ -709,6 +710,7 @@
 <script src="assets/js/fit-shell.js"></script>
 <script src="assets/js/fit-ortak.js"></script>
 <script src="assets/js/fit-program-veri.js"></script>
+<script src="assets/js/fit-antrenor-program.js"></script>
 <script src="assets/js/fit-mesaj.js"></script>
 <script src="assets/js/fit-kayit.js"></script>
 <script>
@@ -721,7 +723,7 @@
   /* Kartın süresi, seviyesi, ekipmanı ve haftalık günü program kaydından gelir (fit-program-veri.js).
      Kaydı olmayan örnek kartlar kendi değerini korur. */
   cards.forEach(function(c){
-    var kb=c.querySelector('[data-kaydet]'), p=kb&&window.FIT_PROGRAMLAR?FIT_PROGRAMLAR.bul(kb.getAttribute('data-slug')):null; if(!p)return;
+    var kb=c.querySelector('[data-kaydet]'), p=kb&&window.FIT_PROGRAMLAR&&!c.hasAttribute('data-antrenor-program')?FIT_PROGRAMLAR.bul(kb.getAttribute('data-slug')):null; if(!p)return;
     c.setAttribute('data-sure',p.hafta); c.setAttribute('data-seviye',{'Başlangıç':1,'Orta':2,'İleri':3}[p.seviye]); c.setAttribute('data-ekipman',p.ekipmanlar.kodlar.join(' '));
     var t=c.querySelectorAll('.pr-tag')[1], g=c.querySelector('.pr-plan');
     if(t){var i=t.querySelector('i'); t.textContent=' '+p.ekipmanlar.etiket; if(i){i.className='fa-solid fa-'+(p.ekipmanlar.kodlar[0]==='ekipmansiz'?'person':'dumbbell'); t.insertBefore(i,t.firstChild);}}
@@ -841,6 +843,11 @@
   });
 
   apply();
+  /* antrenör şablonu yayına girince ya da kalkınca liste yenilenmeden güncellenir */
+  document.addEventListener('fit-antrenor-program',function(){
+    cards=Array.prototype.slice.call(grid.querySelectorAll('.pr-card[data-name]')); ilkSira=ilkSira.filter(function(c){return c.isConnected;}).concat(cards.filter(function(c){return ilkSira.indexOf(c)<0;}));
+    if(window.FIT_KAYIT)FIT_KAYIT.tazele(grid); apply();
+  });
 })();
 </script>
 

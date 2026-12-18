@@ -1,0 +1,36 @@
+/* Antrenör şablonu kapağı ve danışana atanan program kartı (fit-antrenor-program.js) */
+.ap-kapak{background-color:var(--marka-yikama-2,#e6f4fb);background-size:cover;background-position:center}
+.ap-kapak.is-bos{display:grid;place-items:center}
+.ap-kapak.is-bos:not(.pd-hero-media)::after{display:none}
+/* detay başlığında yazı beyazdır: kapak yokken zemin markanın koyusu, ikon sağda */
+.pd-hero-media.ap-kapak.is-bos{background-color:var(--marka-koyu,#0072a3);justify-items:end;padding-right:24%}
+.pd-hero-media.is-bos .ap-ikon{font-size:150px;color:rgba(255,255,255,.28)}
+@media(max-width:900px){.pd-hero-media.is-bos .ap-ikon{display:none}}
+.ap-ikon{font-size:46px;line-height:1;color:var(--marka-koyu,#0072a3)}
+.ap-atanan{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:22px;align-items:start}
+.ap-atanan+.ap-atanan{margin-top:20px}
+.ap-ic{min-width:0}
+.ap-gorsel{display:block}
+.ap-gorsel>span{display:block;aspect-ratio:16/9;border-radius:10px}
+.ap-gorsel>.ap-kapak.is-bos{display:grid}
+.ap-atanan .ozet-bas h3{min-width:0;overflow-wrap:anywhere}
+.ap-atanan .ozet-bas .rozet{flex:none;white-space:nowrap}
+.ap-alt{margin:0;font-size:13.5px;color:var(--metin-ikincil,#5f5f5f)}
+.ap-alt a{display:inline-block;padding:4px 0;color:var(--aksan-koyu,#0072a3);font-weight:700}
+.ap-ilerleme{display:flex;align-items:center;gap:14px;margin-top:16px;font-size:13px;color:var(--metin-ikincil,#5f5f5f)}
+.ap-ilerleme>span{flex:none}
+.ap-ilerleme .olcer{flex:1;margin:0}
+@media(max-width:700px){.ap-atanan{grid-template-columns:minmax(0,1fr);gap:16px}}
+.pd-antrenor{margin:12px 0 0;color:#fff;font-size:14.5px;font-weight:600}
+.pd-antrenor a{display:inline-block;padding:6px 0;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.ap-kim a{position:relative;z-index:4;display:inline-block;padding:6px 0;color:var(--fit-deep,#0072a3);font-weight:700}
+.pr-foot .ap-kim{display:block;min-width:0}
+.pr-foot .ap-kim a{margin:-6px 0}
+.ap-hub{position:relative}
+.hub-body p.ap-kim{margin-top:10px;font-size:13px}
+.hub-body .ap-kim i{color:var(--fit-deep,#0072a3)}
+.pd-yok .page-main{padding:150px 0 70px;background:var(--marka-koyu,#0072a3)}
+.pd-yok .pd-gizli{display:none!important}
+.pd-yok .lib-empty h1{font-size:26px;margin:0 0 8px;color:#fff}
+.pd-yok .lib-empty p{color:#fff}
+.pd-yok .lib-empty .btn{background:#fff;color:var(--fit-deep,#0072a3)}
