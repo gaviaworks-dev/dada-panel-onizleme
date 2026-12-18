@@ -3,7 +3,7 @@
    d: data-d alanları · grafik: [ad, oran, metin] satırları (boş dizi = veri yok) · tablo: satır kimliği → sütun → değer */
 (function(){
   'use strict';
-  var kap = document.querySelector('.dp-donem[data-donem]'), kaynak = document.querySelector('script[data-donem-veri]');
+  var kap = document.querySelector('[data-donem]'), kaynak = document.querySelector('script[data-donem-veri]');
   if (!kap || !kaynak) return;
   var V = JSON.parse(kaynak.textContent);
   function $$(s, k){ return Array.prototype.slice.call((k || document).querySelectorAll(s)); }

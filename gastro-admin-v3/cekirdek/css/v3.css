@@ -493,3 +493,4 @@ body :is(.kb-segment,.kb-seg-serit,.kb-liste-sekme>.sa-form-tabs) .sa-form-tab::
 body .btn[data-liste-kolon]{padding:7px 14px;font-size:var(--fs-12-5);font-weight:var(--fw-orta);color:var(--slate-2);gap:6px;box-shadow:none}
 @media(max-width:1024px){body .pnl-main .btn[data-liste-kolon]{min-height:35px}}
 body .pnl-main .kb-gorsel-kucuk.fm-bos .kg-acts{justify-content:flex-start;align-items:flex-start;text-align:left}
+[data-liste][data-kart-etiketli][data-gorunum="izgara"] .ptable td.m-alt[data-etk] .kb-alt-not::before{content:none}

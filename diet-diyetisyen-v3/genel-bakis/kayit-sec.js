@@ -46,6 +46,7 @@
     return;
   }
   var V = document.querySelector('[data-kayitlar]'), K = V && JSON.parse(V.textContent)[Q.get('id')]; if (!K) return;
+  M.setAttribute('data-kayit-varsayilan', Q.get('id')); /* kaydı bu betik doldurdu; ortak kayit-doldur.js üstüne yazmasın */
   if (K.d) { degis(M, K.d); hepsi('body template').forEach(function(t){ if (M.contains(t)) return; degis(t, K.d); degis(t.content, K.d); }); }
   var h = M.querySelector('.pnl-page-head h1'), s = M.querySelector('.pnl-page-head .ph-sub');
   if (K.h && h) h.textContent = K.h;
