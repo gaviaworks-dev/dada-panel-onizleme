@@ -328,6 +328,12 @@
     var kayitli = null; try { kayitli = localStorage.getItem('dp_sube'); } catch (e) {}
     if (kayitli) uygula(kayitli, true);
   });
+  /* ---- kaydet çubuğu: kayıt karar ya da yanıt beklemiyorsa çubuk "Kaydedildi" ile açılır ([data-dp-bekler]; iki işletme panelinde aynı) ---- */
+  her('.kb-kaydet[data-dp-bekler]', function(C){ window.addEventListener('load', function(){
+    var K = document.getElementById(C.getAttribute('data-form-icin')), d = K && K.querySelector('[data-alan-id$="-durum"] .ks-deger'), bekler; if (!K || C.classList.contains('is-kirli')) return;
+    bekler = d ? /^(Bekliyor|Beklemede)$/.test(d.textContent.trim()) : Array.prototype.some.call(K.querySelectorAll('.pstat.wait'), function(x){ return !x.closest('[hidden]'); });
+    if (!bekler) { C.querySelector('.kk-durum i').className = 'fa-solid fa-circle-check'; C.querySelector('.kk-durum span').textContent = 'Kaydedildi'; }
+  }); });
   /* ---- havuz: olanaklarda havuz yoksa havuz saatleri gösterilmez ---- */
   her('[data-dp-havuz-kutu]', function(k){ k.addEventListener('change', function(){ try { localStorage.setItem('dp_havuz', k.checked ? '1' : '0'); } catch (e) {} bildir(k.checked ? 'Havuz eklendi; Çalışma Saatleri ekranında havuz saatleri açıldı' : 'Havuz kaldırıldı; havuz saatleri artık gösterilmeyecek'); }); try { if (localStorage.getItem('dp_havuz') === '0') k.checked = false; } catch (e) {} });
   her('[data-dp-havuz]', function(b){ try { if (localStorage.getItem('dp_havuz') === '0') b.hidden = true; } catch (e) {} });
