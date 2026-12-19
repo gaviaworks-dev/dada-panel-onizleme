@@ -28,7 +28,7 @@ function satir(s, k) {
 }
 function menu(M, k) {
   return `<nav class="sa-menu" id="saMenu" aria-label="Ana menü"><div class="sa-menu-head"><a class="kb-logo-bag" href="${k}genel-bakis/index.html" aria-label="${M.ad} ${ETIKET}"><span class="kb-logo"></span><span class="kb-logo-isaret"></span></a><span class="dp-marka-ek">${ETIKET}</span></div><div class="sa-mnav">`
-    + MENU.map(g => g.tek ? satir(g.tek, k) : `<div class="sa-mgrp" data-grup="${g.grup}"><button class="sa-msec" type="button" aria-expanded="true">${g.ad}${ik('fa-chevron-down')}</button><div class="sa-mgrp-list"><div>${g.satir.map(s => satir(s, k)).join('')}</div></div></div>`).join('')
+    + MENU.map(g => g.tek ? satir(g.tek, k) : g.satir.length === 1 ? satir(g.satir[0], k) : `<div class="sa-mgrp" data-grup="${g.grup}"><button class="sa-msec" type="button" aria-expanded="true">${g.ad}${ik('fa-chevron-down')}</button><div class="sa-mgrp-list"><div>${g.satir.map(s => satir(s, k)).join('')}</div></div></div>`).join('')
     + `</div><div class="sa-menu-foot"><a class="sa-mlink" href="${k}hesap/cikis.html" data-cikis data-tip="Çıkış">${ik('fa-right-from-bracket')}<span class="ml-ad">Çıkış</span></a><a class="sa-sig" href="https://gaviaworks.com" target="_blank" rel="noopener" aria-label="Gaviaworks" data-tip="Gaviaworks"><img src="${k}assets/gavia-isaret.png" alt=""></a></div></nav><button class="sa-divider" id="saDivider" type="button" aria-controls="saMenu" aria-label="Menüyü daralt"><span class="sa-grip" aria-hidden="true"></span></button>`;
 }
 function ust(M, k) {

@@ -100,7 +100,7 @@ for p in P:
         ic = ''
         for g, a, L in G:
             l = ''.join(satir(i, ad) for ad, i in L)
-            ic += l if a is None else f'<div class="sa-mgrp" data-grup="{g}"><button class="sa-msec" type="button" aria-expanded="true">{esc(a)}<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="sa-mgrp-list"><div>{l}</div></div></div>'
+            ic += l if a is None or len(L) == 1 else f'<div class="sa-mgrp" data-grup="{g}"><button class="sa-msec" type="button" aria-expanded="true">{esc(a)}<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="sa-mgrp-list"><div>{l}</div></div></div>'
         ic += '<div hidden data-arama-sekme>' + ''.join(satir(i, ad) for ad, i in T[1:]) + '</div>'   # menüde görünmez; arama kutusu sekmeleri buradan bulur
         s = NAV.sub(lambda x: x[1] + ic + x[2], s, count=1)
         b = re.search(r'<body\b[^>]*>', s); i = re.search(r'data-sayfa="([^"]+)"', b[0]); i = i and i[1]; y = re.sub(r'\sdata-menu-ust="[^"]*"', '', b[0])

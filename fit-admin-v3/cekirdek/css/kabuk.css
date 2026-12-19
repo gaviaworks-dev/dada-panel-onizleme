@@ -92,6 +92,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* grup başlığı = katla/aç düğmesi */
 .sa-mgrp{display:flex;flex-direction:column}
+.sa-mgrp+.sa-mlink{margin-top:14px}   /* başlıksız tek satır, üstündeki grubun parçası gibi durmaz */
 .sa-msec{
   display:flex;align-items:center;gap:8px;width:100%;
   background:none;border:none;cursor:pointer;text-align:left;

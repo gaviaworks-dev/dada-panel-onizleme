@@ -67,7 +67,7 @@ for p in P:
         return n
     if '--kur' in sys.argv:
         n = adla(NAV.search(open(kok + 'moduller/kontrol-paneli/index.html', encoding='utf-8').read())[0])
-        G = [(g[2], BAG.findall(g[3])) for g in GRUP.finditer(n)]; H = {adi(a): kim(a) for _, L in G for a in L}
+        A = {kim(a): a for a in BAG.findall(n)}; G = [(g, [A[i] for i in L if i in A]) for g, L in K['menu_sirasi'].items()]; H = {adi(a): kim(a) for _, L in G for a in L}
         H.update({q['baslik']: m['id'] + '.' + q['id'] for m in K['moduller'] for q in m['sayfalar'] if q.get('yeni111')}); [q.pop('yeni111', None) for m in K['moduller'] for q in m['sayfalar']]
         S = {}; gor = set(); son = ['reklam-satis', 'uye', 'istatistik', 'sosyal', 'site', 'sistem']; eski = dict(G)
         for g, ad, L in MARKA[p]: S[g] = [H[a] for a in L if a in H] if L else [kim(a) for a in eski[g]]
@@ -93,20 +93,19 @@ for p in P:
         s = open(f, encoding='utf-8', newline='').read(); v = NAV.search(s)
         if not v: continue
         nav = adla(v[0]); L = {}
-        for g in GRUP.finditer(nav):
-            if re.sub(BAG, '', g[3]).strip(): say(f, 'grup içinde tanınmayan parça', g[2])
-            for a in BAG.findall(g[3]):
-                if kim(a) in L: say(f, 'iki kez', kim(a))
-                L[kim(a)] = a
+        bas = re.search(r'<a class="sa-mlink[^>]*data-sayfa="kontrol-paneli\.ana".*?</a>', nav, re.S).end(); bit = [g.end() for g in GRUP.finditer(nav)][-1]; orta = nav[bas:bit]
+        for a in BAG.findall(orta):
+            if kim(a) in L: say(f, 'iki kez', kim(a))
+            L[kim(a)] = a
         for i in yer:   # kayıtta olup sayfada olmayan satır (yeni ekran) kayıttan yazılır
             if i not in L and i in SAY:
                 q, m = SAY[i]; h = os.path.relpath(kok + q['dosya'], os.path.dirname(f)); ad = q['baslik'].replace('&', '&amp;')
                 L[i] = f'<a class="sa-mlink" href="{h}" data-sayfa="{i}" data-roller="{" ".join(q.get("roller") or m["roller"])}" data-tip="{ad}"><i class="fa-solid {q["ikon"]}" aria-hidden="true"></i><span class="ml-ad">{ad}</span></a>'
         if set(L) != set(yer): say(f, 'menü kayıtla uyuşmuyor', set(L) ^ set(yer)); continue
-        gg = list(GRUP.finditer(nav)); arasi = ''.join(nav[a.end():b.start()] for a, b in zip(gg, gg[1:]))
-        if arasi.strip(): say(f, 'grupların arasında tanınmayan parça'); continue
-        yg = ''.join(f'<div class="sa-mgrp{" is-etkin" if any(" is-active" in L[i] for i in S[g]) else ""}" data-grup="{g}"><button class="sa-msec" type="button" aria-expanded="true">{gad[g]}<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="sa-mgrp-list"><div>' + ''.join(L[i] for i in S[g]) + '</div></div></div>' for g in S)
-        y = nav[:gg[0].start()] + yg + nav[gg[-1].end():]
+        if re.sub(r'<div class="sa-mgrp[^"]*" data-grup="[^"]+"><button class="sa-msec".*?</button><div class="sa-mgrp-list"><div>|</div></div></div>', '', BAG.sub('', orta), flags=re.S).strip(): say(f, 'menüde tanınmayan parça'); continue
+        # tek satırlık grubun başlığı olmaz: satır doğrudan menüde durur
+        yg = ''.join(L[S[g][0]] if len(S[g]) == 1 else f'<div class="sa-mgrp{" is-etkin" if any(" is-active" in L[i] for i in S[g]) else ""}" data-grup="{g}"><button class="sa-msec" type="button" aria-expanded="true">{gad[g]}<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="sa-mgrp-list"><div>' + ''.join(L[i] for i in S[g]) + '</div></div></div>' for g in S)
+        y = nav[:bas] + yg + nav[bit:]
         if y != v[0]:
             n += 1
             if not KONTROL: open(f, 'w', encoding='utf-8', newline='').write(s[:v.start()] + y + s[v.end():])
