@@ -16,7 +16,8 @@
   /* günlük döküm telefonda da tablo kalır; kendi içinde kayar, ilk sütun yerinde durur */
   .isi-paneller .rp-tw:has(.sik){overflow-x:auto}
   .rp-gtablo .rp-tw{overflow:visible}
-  .isi-paneller .pnl-card>.rp-tw .rp-tablo.sik{min-width:500px}
+  .isi-paneller .pnl-card>.rp-tw .rp-tablo.sik{min-width:100%;width:max-content}
+  .isi-paneller .pnl-card>.rp-tw .rp-tablo.sik .say{padding-left:8px!important;padding-right:8px!important}
   .isi-paneller .pnl-card>.rp-tw .rp-tablo.sik :is(thead th:first-child,tbody th){position:sticky;left:0;z-index:1;background:var(--paper);width:96px!important;min-width:96px}
 }
 /* kâğıt: bütün bölümler tek belgede */
