@@ -234,7 +234,7 @@ window.PANEL = {
    ]
   },
   "talep.deneme-talepleri": {
-   "baslik": "Deneme Dersi Talepleri",
+   "baslik": "Deneme Dersleri",
    "ikon": "fa-ticket",
    "modul_ad": "Talepler ve Yorumlar",
    "hazir": true,

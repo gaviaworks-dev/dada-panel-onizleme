@@ -39,7 +39,13 @@ for k in sys.argv[1:]:
         if k=='fit-site' and f.endswith('.html'):      # ikonlar internetsiz gelir, sunucu kökü bağlantısı diskte açılmaz
             e=re.sub(r'<link[^>]*cdnjs\.cloudflare\.com/ajax/libs/font-awesome/6\.5\.2/css/all\.min\.css[^>]*>','<link rel="stylesheet" href="'+'../'*der+'dis/fontawesome/css/all.min.css">',e)
             e=e.replace('href="/en"','href="#"')
+            # eski panel pakete girmez: panele giden bağlantı yayındaki güncel V3 paneli açar
+            e=e.replace('href="antrenor-panelim-v1.html"','href="'+W+'fit-antrenor-v3/genel-bakis/index.html"').replace('href="isletme-paneli/index.html"','href="'+W+'fit-isletme-v3/genel-bakis/index.html"')
+            def v3(m):
+                a=m[1]+'-v3/'+m[2]; return W+(a if os.path.isfile(Y+'/'+a) and m[2]!='index.html' else {'fit-admin':'fit-admin-v3/moduller/kontrol-paneli/index.html'}.get(m[1],m[1]+'-v3/genel-bakis/index.html'))
+            e=re.sub(re.escape(W)+r'(fit-admin|fit-antrenor|fit-isletme)/([^"\'?#\s<>]*)',v3,e)
         if e!=s: open(f,'w',encoding='utf-8',errors='surrogateescape',newline='').write(e)
+    if k=='fit-site' and os.path.isfile(R+'/antrenor-panelim-v1.html'): os.remove(R+'/antrenor-panelim-v1.html')
     for a in al:
         if a.endswith('/'): eksik.add('ÖNEK '+a);continue
         os.makedirs(os.path.dirname(R+'/dis/'+a),exist_ok=True);shutil.copy2(Y+'/'+a,R+'/dis/'+a)
