@@ -363,6 +363,16 @@ window.PANEL = {
     "super"
    ]
   },
+  "program.besin": {
+   "baslik": "Besin Düzenle",
+   "ikon": "fa-carrot",
+   "modul_ad": "Beslenme Planları",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super"
+   ]
+  },
   "program.canli-planlar": {
    "baslik": "Beslenme Planları · Canlı Kayıt",
    "ikon": "fa-clipboard-list",

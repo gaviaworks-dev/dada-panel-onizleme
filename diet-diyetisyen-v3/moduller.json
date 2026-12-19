@@ -535,6 +535,14 @@
      "menude": true
     },
     {
+      "id": "besin",
+      "baslik": "Besin Düzenle",
+      "ikon": "fa-carrot",
+      "dosya": "program/besin.html",
+      "hazir": true,
+      "menude": false
+    },
+    {
      "id": "canli-planlar",
      "baslik": "Beslenme Planları · Canlı Kayıt",
      "ikon": "fa-clipboard-list",
