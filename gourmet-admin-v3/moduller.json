@@ -398,7 +398,8 @@
           "ikon": "fa-tags",
           "dosya": "moduller/icerik/taksonomi.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "sistem"
         },
         {
           "id": "taksonomi-terim",
@@ -439,7 +440,8 @@
           "ikon": "fa-medal",
           "dosya": "moduller/topluluk/index.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "uye"
         },
         {
           "id": "rozet",
@@ -936,7 +938,8 @@
           ],
           "hazir": true,
           "menude": true,
-          "rozet": "reklam_teklif_yeni"
+          "rozet": "reklam_teklif_yeni",
+          "grup": "reklam-satis"
         },
         {
           "id": "reklam-teklifi",
@@ -1741,7 +1744,8 @@
           "ikon": "fa-table-cells-large",
           "dosya": "moduller/site/reklam-alanlari.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "reklam-satis"
         },
         {
           "id": "reklam",
@@ -1749,7 +1753,8 @@
           "ikon": "fa-rectangle-ad",
           "dosya": "moduller/site/reklam.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "reklam-satis"
         },
         {
           "id": "reklam-kampanya",
@@ -2809,7 +2814,7 @@
       "sayfalar": [
         {
           "id": "liste",
-          "baslik": "Raporlar",
+          "baslik": "Sistem Raporu",
           "ikon": "fa-chart-pie",
           "dosya": "cekirdek/raporlar/index.html",
           "hazir": true,
@@ -3385,5 +3390,102 @@
     "yasal-metinler.onaylar": "yasal-metinler.liste",
     "yasal-metinler.surumler": "yasal-metinler.liste",
     "uye.reklam-teklifi": "uye.reklam-teklifleri"
+  },
+  "menu_sirasi": {
+    "icerik": [
+      "icerik.lezzetler",
+      "icerik.rehberler",
+      "icerik.konumlar"
+    ],
+    "topluluk": [
+      "topluluk.mekan-onerileri",
+      "topluluk.etkinlik-onerileri",
+      "topluluk.bilgi-hatalari"
+    ],
+    "isletme": [
+      "isletme.isletmeler",
+      "isletme.basvurular",
+      "isletme.degisiklik-onaylari",
+      "isletme.rezervasyonlar",
+      "isletme.paketler",
+      "isletme.paket-alimlari",
+      "isletme.odemeler",
+      "isletme.iadeler",
+      "isletme.faturalar",
+      "isletme.kuponlar"
+    ],
+    "kesif": [
+      "kesif.mekanlar",
+      "kesif.subeler",
+      "kesif.mekan-bul",
+      "kesif.etkinlikler",
+      "kesif.dada-route"
+    ],
+    "reklam-satis": [
+      "site.reklam-alanlari",
+      "site.reklam",
+      "reklam.verenler",
+      "reklam.kreatifler",
+      "reklam.noktalar",
+      "reklam.konumlar",
+      "reklam.paketler",
+      "reklam.takvim",
+      "reklam.sektorler",
+      "reklam.arac-modelleri",
+      "reklam.komisyon",
+      "reklam.performans",
+      "reklam.raporlar",
+      "reklam.sponsorluk",
+      "reklam.sunum-ayarlari",
+      "reklam.onizleme",
+      "uye.reklam-teklifleri"
+    ],
+    "uye": [
+      "uye.uyeler",
+      "topluluk.rozetler",
+      "uye.destek",
+      "uye.moderasyon",
+      "uye.icerik-onaylari",
+      "uye.formlar",
+      "uye.bildirim-sablonlari",
+      "uye.duyurular",
+      "uye.iletisim-kayitlari",
+      "uye.degerlendirmeler",
+      "uye.mesaj-denetimi",
+      "uye.davetler",
+      "uye.veri-talepleri",
+      "etkilesim.push"
+    ],
+    "sosyal": [
+      "sosyal-medya.gonderi",
+      "sosyal-medya.kuyruk",
+      "sosyal-medya.hesaplar"
+    ],
+    "site": [
+      "site.medya",
+      "site.menu",
+      "site.capraz-kartlar",
+      "site.sss",
+      "site.arama",
+      "site.yonlendirmeler",
+      "site.dil-ceviri",
+      "site.aktarim",
+      "site.gorevler",
+      "site.ana-sayfa",
+      "site.kapsam"
+    ],
+    "sistem": [
+      "kullanicilar.liste",
+      "kimlik-yetki.roller",
+      "site-ayarlari.ayarlar",
+      "icerik.taksonomi",
+      "entegrasyonlar.liste",
+      "yasal-metinler.liste",
+      "sayfalar.liste",
+      "raporlar.liste",
+      "raporlar.site",
+      "denetim-izi.liste",
+      "sistem-sagligi.ana"
+    ]
   }
 }

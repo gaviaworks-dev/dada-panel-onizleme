@@ -353,20 +353,20 @@
      "menude": true
     },
     {
-      "id": "egzersiz-degisikligi",
-      "baslik": "Egzersiz Düzenlemesi",
-      "ikon": "fa-dumbbell",
-      "dosya": "moduller/hareket/egzersiz-degisikligi.html",
-      "hazir": true,
-      "menude": false
+     "id": "egzersiz-degisikligi",
+     "baslik": "Egzersiz Düzenlemesi",
+     "ikon": "fa-dumbbell",
+     "dosya": "moduller/hareket/egzersiz-degisikligi.html",
+     "hazir": true,
+     "menude": false
     },
     {
-      "id": "egzersiz-onaylari",
-      "baslik": "Egzersiz Düzenleme Onayları",
-      "ikon": "fa-dumbbell",
-      "dosya": "moduller/hareket/egzersiz-onaylari.html",
-      "hazir": true,
-      "menude": false
+     "id": "egzersiz-onaylari",
+     "baslik": "Egzersiz Düzenleme Onayları",
+     "ikon": "fa-dumbbell",
+     "dosya": "moduller/hareket/egzersiz-onaylari.html",
+     "hazir": true,
+     "menude": false
     },
     {
      "id": "egzersiz",
@@ -446,7 +446,8 @@
      "ikon": "fa-tags",
      "dosya": "moduller/hareket/taksonomi.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "sistem"
     },
     {
      "id": "taksonomi-terim",
@@ -634,20 +635,20 @@
      "menude": true
     },
     {
-      "id": "challenge-degisikligi",
-      "baslik": "Antrenör Challenge’ı",
-      "ikon": "fa-trophy",
-      "dosya": "moduller/program/challenge-degisikligi.html",
-      "hazir": true,
-      "menude": false
+     "id": "challenge-degisikligi",
+     "baslik": "Antrenör Challenge’ı",
+     "ikon": "fa-trophy",
+     "dosya": "moduller/program/challenge-degisikligi.html",
+     "hazir": true,
+     "menude": false
     },
     {
-      "id": "challenge-onaylari",
-      "baslik": "Challenge Onayları",
-      "ikon": "fa-trophy",
-      "dosya": "moduller/program/challenge-onaylari.html",
-      "hazir": true,
-      "menude": false
+     "id": "challenge-onaylari",
+     "baslik": "Challenge Onayları",
+     "ikon": "fa-trophy",
+     "dosya": "moduller/program/challenge-onaylari.html",
+     "hazir": true,
+     "menude": false
     },
     {
      "id": "challenge-duzenle",
@@ -663,7 +664,8 @@
      "ikon": "fa-medal",
      "dosya": "moduller/program/rozetler.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "uye"
     },
     {
      "id": "rozet",
@@ -2112,7 +2114,8 @@
      "ikon": "fa-rectangle-ad",
      "dosya": "moduller/site/reklam.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "reklam-satis"
     },
     {
      "id": "reklam-kampanya",
@@ -3640,5 +3643,114 @@
   "reklam.yerlesimler": "site.reklam",
   "site.reklam-alani": "site.reklam",
   "site.reklam-kampanya": "site.reklam"
+ },
+ "menu_sirasi": {
+  "hareket": [
+   "hareket.egzersizler",
+   "hareket.rehber",
+   "hareket.sozluk",
+   "hareket.anatomi"
+  ],
+  "program": [
+   "program.programlar",
+   "program.olusturucu",
+   "program.programini-bul",
+   "program.testler",
+   "program.challenge",
+   "program.donemler"
+  ],
+  "antrenor": [
+   "antrenor.antrenorler",
+   "antrenor.hizmetler",
+   "antrenor.paketler",
+   "antrenor.paket-alimlari",
+   "antrenor.odemeler",
+   "antrenor.faturalar",
+   "antrenor.kuponlar",
+   "antrenor.basvurular",
+   "antrenor.panel-hesaplari",
+   "antrenor.odeme-bilgileri",
+   "antrenor.profil-onaylari",
+   "antrenor.seanslar",
+   "antrenor.antrenor-bul"
+  ],
+  "kesif": [
+   "kesif.etkinlikler",
+   "kesif.rotalar",
+   "kesif.salonlar",
+   "kesif.salon-basvurulari",
+   "kesif.sahiplenme",
+   "kesif.salon-onaylari",
+   "kesif.deneme-dersleri",
+   "kesif.isletme-paketleri",
+   "kesif.salon-bul"
+  ],
+  "reklam-satis": [
+   "reklam.yerlesimler",
+   "site.reklam",
+   "reklam.verenler",
+   "reklam.kreatifler",
+   "reklam.noktalar",
+   "reklam.konumlar",
+   "reklam.paketler",
+   "reklam.takvim",
+   "reklam.sektorler",
+   "reklam.komisyon",
+   "reklam.performans",
+   "reklam.raporlar",
+   "reklam.sponsorluk",
+   "reklam.sunum-ayarlari",
+   "reklam.onizleme",
+   "reklam.teklifler"
+  ],
+  "uye": [
+   "uye.uyeler",
+   "program.rozetler",
+   "uye.destek",
+   "uye.moderasyon",
+   "uye.icerik-onaylari",
+   "uye.formlar",
+   "uye.bildirim-sablonlari",
+   "uye.duyurular",
+   "uye.iletisim-kayitlari",
+   "uye.degerlendirmeler",
+   "uye.mesaj-denetimi",
+   "uye.davetler",
+   "uye.veri-talepleri",
+   "etkilesim.push"
+  ],
+  "sosyal": [
+   "sosyal-medya.gonderi",
+   "sosyal-medya.kuyruk",
+   "sosyal-medya.hesaplar"
+  ],
+  "site": [
+   "site.medya",
+   "site.menu",
+   "site.capraz-kartlar",
+   "site.sss",
+   "site.arama",
+   "site.yonlendirmeler",
+   "site.dil-ceviri",
+   "site.aktarim",
+   "uye.sistem-bildirimleri",
+   "site.gorevler",
+   "site.ana-sayfa",
+   "site.partner-basvurulari",
+   "site.kapsam"
+  ],
+  "sistem": [
+   "kullanicilar.liste",
+   "kimlik-yetki.roller",
+   "site-ayarlari.ayarlar",
+   "hareket.taksonomi",
+   "entegrasyonlar.liste",
+   "yasal-metinler.liste",
+   "sayfalar.liste",
+   "raporlar.liste",
+   "raporlar.site",
+   "denetim-izi.liste",
+   "sistem-sagligi.ana"
+  ]
  }
 }

@@ -573,7 +573,8 @@
           "ikon": "fa-tags",
           "dosya": "moduller/tarif/taksonomi.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "sistem"
         },
         {
           "id": "taksonomi-terim",
@@ -808,7 +809,8 @@
           "ikon": "fa-medal",
           "dosya": "moduller/sef/rozetler.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "uye"
         },
         {
           "id": "rozet",
@@ -2442,7 +2444,8 @@
           "ikon": "fa-table-cells-large",
           "dosya": "moduller/site/reklam-alanlar.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "reklam-satis"
         },
         {
           "id": "reklam",
@@ -2450,7 +2453,8 @@
           "ikon": "fa-rectangle-ad",
           "dosya": "moduller/site/reklam.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "reklam-satis"
         },
         {
           "id": "reklam-kampanya",
@@ -3805,5 +3809,128 @@
         }
       ]
     }
-  ]
+  ],
+  "menu_sirasi": {
+    "tarif": [
+      "tarif.tarifler",
+      "tarif.puf-noktalari",
+      "tarif.video",
+      "tarif.ne-pisirsem",
+      "tarif.hazir-menuler"
+    ],
+    "mutfak": [
+      "mutfak.mutfaga-giris",
+      "mutfak.ansiklopedi",
+      "mutfak.sozluk",
+      "mutfak.sozluk-kategorileri",
+      "mutfak.olcu-birimleri",
+      "mutfak.sofra-duzeni"
+    ],
+    "sef": [
+      "sef.sefler",
+      "sef.sef-abonelikleri",
+      "sef.onur-listesi",
+      "sef.paketler",
+      "sef.paket-alimlari",
+      "sef.odemeler",
+      "sef.faturalar",
+      "sef.kuponlar"
+    ],
+    "mobil": [
+      "mobil.mobil-ayarlar",
+      "mobil.acilis-vitrini",
+      "mobil.ai-isleri",
+      "mobil.barkod-urunleri",
+      "mobil.saklama-sureleri",
+      "mobil.dolabim-istatistik"
+    ],
+    "kids": [
+      "kids.tarifler",
+      "kids.riskli",
+      "kids.malzeme-anahtarlari",
+      "kids.donemler",
+      "kids.besinler",
+      "kids.kesim",
+      "kids.mevsim",
+      "kids.rehber",
+      "kids.uzmanlar",
+      "kids.vitrin",
+      "kids.arac-verileri"
+    ],
+    "health": [
+      "health.modlar",
+      "health.yazilar",
+      "health.sss",
+      "health.ikame",
+      "health.kurumlar",
+      "health.istisnalar",
+      "health.malzemeler"
+    ],
+    "reklam-satis": [
+      "site.reklam-alanlar",
+      "site.reklam",
+      "reklam-satis.verenler",
+      "reklam-satis.kreatifler",
+      "reklam-satis.noktalar",
+      "reklam-satis.konumlar",
+      "reklam-satis.paketler",
+      "reklam-satis.takvim",
+      "reklam-satis.sektorler",
+      "reklam-satis.komisyon",
+      "reklam-satis.performans",
+      "reklam-satis.raporlar",
+      "reklam-satis.sponsorlar",
+      "reklam-satis.sunum-ayarlari",
+      "reklam-satis.onizleme",
+      "reklam-satis.teklifler"
+    ],
+    "uye": [
+      "uye.uyeler",
+      "sef.rozetler",
+      "uye.destek",
+      "uye.moderasyon",
+      "uye.icerik-onaylari",
+      "uye.formlar",
+      "uye.bildirim-sablonlari",
+      "uye.duyurular",
+      "uye.iletisim-kayitlari",
+      "uye.degerlendirmeler",
+      "uye.mesaj-denetimi",
+      "uye.davetler",
+      "uye.veri-talepleri",
+      "etkilesim.push"
+    ],
+    "sosyal": [
+      "sosyal-medya.gonderi",
+      "sosyal-medya.kuyruk",
+      "sosyal-medya.hesaplar"
+    ],
+    "site": [
+      "site.medya",
+      "site.menu",
+      "site.capraz-kartlar",
+      "site.sss",
+      "site.arama",
+      "site.yonlendirmeler",
+      "site.dil-ceviri",
+      "site.aktarim",
+      "site.gorevler",
+      "site.ana-sayfa",
+      "site.partner-basvurulari",
+      "site.kapsam"
+    ],
+    "sistem": [
+      "kullanicilar.liste",
+      "kimlik-yetki.roller",
+      "site-ayarlari.ayarlar",
+      "tarif.taksonomi",
+      "entegrasyonlar.liste",
+      "yasal-metinler.liste",
+      "sayfalar.liste",
+      "raporlar.liste",
+      "raporlar.site",
+      "denetim-izi.liste",
+      "sistem-sagligi.ana"
+    ]
+  }
 }

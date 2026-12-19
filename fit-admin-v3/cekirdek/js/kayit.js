@@ -511,7 +511,7 @@ window.PANEL = {
   "hareket.taksonomi": {
    "baslik": "Taksonomi",
    "ikon": "fa-tags",
-   "modul_ad": "Hareket Merkezi",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -719,7 +719,7 @@ window.PANEL = {
   "program.rozetler": {
    "baslik": "Rozetler ve Kademeler",
    "ikon": "fa-medal",
-   "modul_ad": "Programlar ve Testler",
+   "modul_ad": "Üyeler ve Etkileşim",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1526,7 +1526,7 @@ window.PANEL = {
   "uye.sistem-bildirimleri": {
    "baslik": "Sistem Bildirimleri",
    "ikon": "fa-bell-concierge",
-   "modul_ad": "Üyeler ve Etkileşim",
+   "modul_ad": "Site Yönetimi",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1753,7 +1753,7 @@ window.PANEL = {
   "site.reklam": {
    "baslik": "Reklam ve Sponsorluk",
    "ikon": "fa-rectangle-ad",
-   "modul_ad": "Site Yönetimi",
+   "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,
    "roller": [

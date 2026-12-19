@@ -1197,7 +1197,7 @@ window.PANEL = {
   "beslenme.taksonomi": {
    "baslik": "Taksonomi",
    "ikon": "fa-tags",
-   "modul_ad": "Beslenme",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1405,7 +1405,7 @@ window.PANEL = {
   "program.rozetler": {
    "baslik": "Rozetler ve Kademeler",
    "ikon": "fa-award",
-   "modul_ad": "Programlar",
+   "modul_ad": "Üyeler ve Etkileşim",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2361,7 +2361,7 @@ window.PANEL = {
   "site.reklam": {
    "baslik": "Reklam ve Sponsorluk",
    "ikon": "fa-rectangle-ad",
-   "modul_ad": "Site Yönetimi",
+   "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2372,7 +2372,7 @@ window.PANEL = {
   "site.reklam-teklifleri": {
    "baslik": "Reklam Teklifleri",
    "ikon": "fa-handshake",
-   "modul_ad": "Site Yönetimi",
+   "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2383,7 +2383,7 @@ window.PANEL = {
   "site.reklam-onizleme": {
    "baslik": "Önizleme",
    "ikon": "fa-handshake",
-   "modul_ad": "Site Yönetimi",
+   "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2515,7 +2515,7 @@ window.PANEL = {
   "site.reklam-konumlar": {
    "baslik": "Konumlar",
    "ikon": "fa-rectangle-ad",
-   "modul_ad": "Site Yönetimi",
+   "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2581,7 +2581,7 @@ window.PANEL = {
   "site.reklam-kreatifler": {
    "baslik": "Kreatifler",
    "ikon": "fa-rectangle-ad",
-   "modul_ad": "Site Yönetimi",
+   "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2603,7 +2603,7 @@ window.PANEL = {
   "site.reklam-noktalar": {
    "baslik": "Reklam Noktaları",
    "ikon": "fa-rectangle-ad",
-   "modul_ad": "Site Yönetimi",
+   "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2625,7 +2625,7 @@ window.PANEL = {
   "site.reklam-paketler": {
    "baslik": "Reklam Paketleri",
    "ikon": "fa-rectangle-ad",
-   "modul_ad": "Site Yönetimi",
+   "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2636,7 +2636,7 @@ window.PANEL = {
   "site.reklam-performans": {
    "baslik": "Performans ve Metrikler",
    "ikon": "fa-rectangle-ad",
-   "modul_ad": "Site Yönetimi",
+   "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2647,7 +2647,7 @@ window.PANEL = {
   "site.reklam-raporlari": {
    "baslik": "Reklam Raporları",
    "ikon": "fa-rectangle-ad",
-   "modul_ad": "Site Yönetimi",
+   "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2680,7 +2680,7 @@ window.PANEL = {
   "site.reklam-sektorler": {
    "baslik": "Sektörler",
    "ikon": "fa-rectangle-ad",
-   "modul_ad": "Site Yönetimi",
+   "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2691,7 +2691,7 @@ window.PANEL = {
   "site.reklam-sponsorlar": {
    "baslik": "Sponsorlar",
    "ikon": "fa-rectangle-ad",
-   "modul_ad": "Site Yönetimi",
+   "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2702,7 +2702,7 @@ window.PANEL = {
   "site.reklam-sunum-ayarlari": {
    "baslik": "Sunum Ayarları",
    "ikon": "fa-rectangle-ad",
-   "modul_ad": "Site Yönetimi",
+   "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2713,7 +2713,7 @@ window.PANEL = {
   "site.reklam-takvim": {
    "baslik": "Rezervasyon Takvimi",
    "ikon": "fa-rectangle-ad",
-   "modul_ad": "Site Yönetimi",
+   "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2746,7 +2746,7 @@ window.PANEL = {
   "site.reklam-verenler": {
    "baslik": "Reklam Verenler",
    "ikon": "fa-rectangle-ad",
-   "modul_ad": "Site Yönetimi",
+   "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -3823,7 +3823,7 @@ window.PANEL = {
   "site.reklam-alanlar": {
    "baslik": "Reklam Alanları",
    "ikon": "fa-table-cells-large",
-   "modul_ad": "Site Yönetimi",
+   "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,
    "roller": [
