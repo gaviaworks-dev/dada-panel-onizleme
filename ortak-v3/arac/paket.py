@@ -37,6 +37,16 @@ for k in sys.argv[1:]:
     if k=='fit-site':
         for q in ('css/all.min.css','webfonts'):
             z=Y+'/fit-isletme-v3/assets/vendor/fontawesome-6.5.2/'+q;h=R+'/dis/fontawesome/'+q;os.makedirs(os.path.dirname(h),exist_ok=True);(shutil.copytree if os.path.isdir(z) else shutil.copy2)(z,h)
+    # yazı tipleri stil dosyasının içine konur: bazı tarayıcılar diskteki yazı tipi dosyasını okumaz
+    import base64
+    for f in glob.glob(R+'/**/*.css',recursive=True)+glob.glob(R+'/**/*.html',recursive=True):
+        s=open(f,encoding='utf-8',errors='surrogateescape',newline='').read()
+        def yt(m):
+            q=os.path.normpath(os.path.join(os.path.dirname(f),m[2].split('?')[0].split('#')[0]))
+            if not os.path.isfile(q): return m[0]
+            return 'url("data:font/'+m[3]+';base64,'+base64.b64encode(open(q,'rb').read()).decode()+'")'
+        e=re.sub(r'url\((["\']?)((?!data:|https?:)[^)"\']+\.(woff2|woff|ttf|otf)(?:[?#][^)"\']*)?)\1\)',yt,s)
+        if e!=s: open(f,'w',encoding='utf-8',errors='surrogateescape',newline='').write(e)
     os.makedirs(H+'/'+gr,exist_ok=True);son=H+'/'+gr+'/'+ad
     subprocess.run(['ditto','-c','-k','--norsrc','--noextattr','--keepParent',R,T+'/'+ad+'.zip'],check=True)
     if os.path.isdir(son): shutil.rmtree(son)      # yalnız bu aracın kendi eski çıktısı
