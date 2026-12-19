@@ -29,7 +29,7 @@ Seçili reklam veren: `?marka=<veren kimliği>` > localStorage `dadaReklamVeren:
 
 Reklam veren kaydı (her reklam veren ayrı dosya: `veri/marka/<kimlik>.js`, `window.RV_VERI`):
 `{ id, adminId, ad, web, tur, sektor, renk, logo, durum, tanitim, adres, temsilciler:[{ad,gorev,eposta,tel}], kampanyalar:[{id,ad,kod,durum,bas,bit,yer,alanlar:[],limit,g,t,gorseller:[id]}], gorseller:[{id,ad,kampanya,yer,olcu,durum,gorsel,baslik,hedef}], raporlar:[rapor kimliği] }`
-Kaynak: admin panelindeki listeler (`veren`, `reklam`, `kreatifler`); sayılar admin'dekiyle aynı olur, uydurulmaz. Temsilci gibi admin'de boş olan yerde örnek kişi kullanılır (`…@ornek.…`, `+90 500 000 00 0x`).
+Kaynak: admin panelindeki listeler (`veren`, `reklam`, `kreatifler`); sayılar uydurulmaz: rapor verisi olan kampanyada panelin her ekranı rapor motorunun toplamını, öbürlerinde admin kampanya listesindeki sayıyı gösterir. Temsilci gibi admin'de boş olan yerde örnek kişi kullanılır (`…@ornek.…`, `+90 500 000 00 0x`).
 Reklam verene ASLA gösterilmez: komisyon oranı, gelir/fiyat pazarlığı, iç not, öbür markaların adı ve sayısı, "Demo marka" gibi iç anahtarlar.
 
 Kimlik: Gastro admin satırları `rv-1` biçimindedir; `adminId` `1` olur, `id` ad'dan üretilir (`a101`). Öbür markalarda `id` = `adminId`.

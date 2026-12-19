@@ -269,19 +269,24 @@
       "sira": 8
     },
     {
+      "id": "istatistik",
+      "ad": "İstatistikler",
+      "sira": 9
+    },
+    {
       "id": "sosyal",
       "ad": "Sosyal Medya",
-      "sira": 9
+      "sira": 10
     },
     {
       "id": "site",
       "ad": "Site Yönetimi",
-      "sira": 10
+      "sira": 11
     },
     {
       "id": "sistem",
       "ad": "Sistem",
-      "sira": 11
+      "sira": 12
     }
   ],
   "sosyal_baglantilar": {
@@ -2846,7 +2851,8 @@
             "super",
             "gyy",
             "analist"
-          ]
+          ],
+          "grup": "istatistik"
         },
         {
           "id": "disa-aktarim",
@@ -2871,6 +2877,34 @@
           "dosya": "cekirdek/raporlar/fit-istatistik.html",
           "hazir": true,
           "menude": false
+        },
+        {
+          "id": "ziyaretciler",
+          "baslik": "Ziyaretçiler",
+          "ikon": "fa-users-viewfinder",
+          "dosya": "cekirdek/raporlar/ziyaretciler.html",
+          "hazir": true,
+          "menude": true,
+          "roller": [
+            "super",
+            "gyy",
+            "analist"
+          ],
+          "grup": "istatistik"
+        },
+        {
+          "id": "etkilesimler",
+          "baslik": "Etkileşimler",
+          "ikon": "fa-hand-pointer",
+          "dosya": "cekirdek/raporlar/etkilesimler.html",
+          "hazir": true,
+          "menude": true,
+          "roller": [
+            "super",
+            "gyy",
+            "analist"
+          ],
+          "grup": "istatistik"
         }
       ]
     },
@@ -3490,6 +3524,11 @@
       "uye.veri-talepleri",
       "etkilesim.push"
     ],
+    "istatistik": [
+      "raporlar.site",
+      "raporlar.ziyaretciler",
+      "raporlar.etkilesimler"
+    ],
     "sosyal": [
       "sosyal-medya.gonderi",
       "sosyal-medya.kuyruk",
@@ -3517,7 +3556,6 @@
       "yasal-metinler.liste",
       "sayfalar.liste",
       "raporlar.liste",
-      "raporlar.site",
       "denetim-izi.liste",
       "sistem-sagligi.ana"
     ]

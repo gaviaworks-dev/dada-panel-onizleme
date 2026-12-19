@@ -11,8 +11,9 @@ KONTROL = '--kontrol' in sys.argv
 ORTAK = {
  'reklam-satis': ['Reklam Alanları', 'Reklam ve Sponsorluk', 'Reklam Verenler', 'Kreatifler', 'Reklam Noktaları', 'Konumlar', 'Reklam Paketleri', 'Rezervasyon Takvimi', 'Sektörler', 'Araç Modelleri', 'Komisyon', 'Performans ve Metrikler', 'Reklam Raporları', 'Sponsorlar', 'Sunum Ayarları', 'Önizleme', 'Reklam Teklifleri', 'Reklam Geri Bildirimleri'],
  'uye': ['Üyeler', 'Hoş Geldin Sihirbazı', 'Rozetler ve Kademeler', 'Destek Talepleri', 'Geri Bildirimler', 'Moderasyon', 'İçerik Onayları', 'Destek Grupları', 'Formlar ve Başvurular', 'Bildirim Şablonları', 'Duyurular', 'İletişim Kayıtları', 'Değerlendirmeler', 'Mesaj Denetimi', 'Davet ve Referans', 'Veri ve İzin Talepleri', 'Push Bildirimleri'],
+ 'istatistik': ['Site İstatistikleri', 'Ziyaretçiler', 'Etkileşimler'],
  'site': ['Medya Kütüphanesi', 'Menü ve Navigasyon', 'Çapraz Marka Kartları', 'Sıkça Sorulan Sorular', 'Arama Yönetimi', 'Yönlendirmeler', 'Dil ve Çeviri', 'Çeviri Eksikleri', 'İçe ve Dışa Aktarım', 'Sistem Bildirimleri', 'Görevler', 'Ana Sayfa Düzeni', 'Ana Sayfa Sırası', 'Partner Başvuruları', 'Arayüz Kapsamı'],
- 'sistem': ['Kullanıcılar', 'Roller ve Yetki', 'Site Ayarları', 'Taksonomi', 'Entegrasyonlar', 'Özellik Anahtarları', 'Yasal Metinler', 'Sayfalar', 'Sistem Raporu', 'Site İstatistikleri', 'Denetim İzi', 'Sistem Sağlığı'],
+ 'sistem': ['Kullanıcılar', 'Roller ve Yetki', 'Site Ayarları', 'Taksonomi', 'Entegrasyonlar', 'Özellik Anahtarları', 'Yasal Metinler', 'Sayfalar', 'Sistem Raporu', 'Denetim İzi', 'Sistem Sağlığı'],
 }
 # markaya özel gruplar: sitenin üst menüsündeki gruplar ve sıra; üst menüde olmayan ekran Satış'a ya da Diğer İçerikler'e gider
 SATIS = ('satis', 'Satış', ['Paketler ve Özellikler', 'Paket Alımları', 'Ödemeler', 'İade Talepleri', 'Faturalar', 'Kuponlar'])
@@ -59,13 +60,14 @@ for p in P:
     if '--kur' in sys.argv:
         n = adla(NAV.search(open(kok + 'moduller/kontrol-paneli/index.html', encoding='utf-8').read())[0])
         G = [(g[2], BAG.findall(g[3])) for g in GRUP.finditer(n)]; H = {adi(a): kim(a) for _, L in G for a in L}
-        S = {}; gor = set(); son = ['reklam-satis', 'uye', 'sosyal', 'site', 'sistem']; eski = dict(G)
+        H.update({q['baslik']: m['id'] + '.' + q['id'] for m in K['moduller'] for q in m['sayfalar'] if q.get('yeni111')}); [q.pop('yeni111', None) for m in K['moduller'] for q in m['sayfalar']]
+        S = {}; gor = set(); son = ['reklam-satis', 'uye', 'istatistik', 'sosyal', 'site', 'sistem']; eski = dict(G)
         for g, ad, L in MARKA[p]: S[g] = [H[a] for a in L if a in H] if L else [kim(a) for a in eski[g]]
         for g in son: S[g] = [H[a] for a in ORTAK[g] if a in H] if g in ORTAK else [kim(a) for a in eski[g]]
         for a, i in H.items():
             n = sum(i in L for L in S.values())
             if n != 1: say(p, 'düzende', n, 'kez:', a)
-        ad = {g['id']: g['ad'] for g in K['gruplar']}; ad.update({g: a for g, a, _ in MARKA[p]})
+        ad = {g['id']: g['ad'] for g in K['gruplar']}; ad.update({g: a for g, a, _ in MARKA[p]}); ad['istatistik'] = 'İstatistikler'
         K['gruplar'] = [K['gruplar'][0]] + [{'id': g, 'ad': ad[g], 'sira': n} for n, g in enumerate(S, 2)]
         K['menu_sirasi'] = S
     S = K['menu_sirasi']; yer = {i: g for g, L in S.items() for i in L}; gad = {g['id']: g['ad'] for g in K['gruplar']}; tasinan = set()
