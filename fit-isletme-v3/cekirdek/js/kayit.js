@@ -133,6 +133,26 @@ window.PANEL = {
     "super"
    ]
   },
+  "salon.degisiklik-talepleri": {
+   "baslik": "Değişiklik Talepleri",
+   "ikon": "fa-pen-ruler",
+   "modul_ad": "Salon Sayfası",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super"
+   ]
+  },
+  "salon.degisiklik-talebi": {
+   "baslik": "Değişiklik Talebi",
+   "ikon": "fa-pen-ruler",
+   "modul_ad": "Salon Sayfası",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super"
+   ]
+  },
   "salon.yayin": {
    "baslik": "Yayın Durumu",
    "ikon": "fa-tower-broadcast",
@@ -284,7 +304,7 @@ window.PANEL = {
    ]
   },
   "talep.yorum": {
-   "baslik": "Yorum",
+   "baslik": "Değerlendirme",
    "ikon": "fa-star",
    "modul_ad": "Talepler ve Yorumlar",
    "hazir": true,
@@ -347,6 +367,26 @@ window.PANEL = {
    "baslik": "Şube",
    "ikon": "fa-sitemap",
    "modul_ad": "Ekip",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super"
+   ]
+  },
+  "isletme.basvurular": {
+   "baslik": "Başvurular",
+   "ikon": "fa-file-signature",
+   "modul_ad": "İşletme",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super"
+   ]
+  },
+  "isletme.basvuru": {
+   "baslik": "Başvuru",
+   "ikon": "fa-file-signature",
+   "modul_ad": "İşletme",
    "hazir": true,
    "acik": true,
    "roller": [

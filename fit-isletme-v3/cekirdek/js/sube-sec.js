@@ -8,7 +8,7 @@
   'use strict';
   var ANA = 'kadikoy', ONEK = 'ornek-spor-merkezi', DEPO = 'dadaSube:fit', SAYFA = document.body.getAttribute('data-sayfa') || '', Q = new URLSearchParams(location.search);
   var SABIT = [['kadikoy', 'Kadıköy'], ['atasehir', 'Ataşehir'], ['maltepe', 'Maltepe'], ['bahcelievler', 'Bahçelievler'], ['bakirkoy', 'Bakırköy']];
-  var VERI = /^(salon\.|ekip\.sube$)/.test(SAYFA);
+  var VERI = /^(salon\.(?!degisiklik)|ekip\.sube$)/.test(SAYFA);
   function al(a){ try { return localStorage.getItem(a); } catch (e) { return null; } }
   function nesne(a){ try { var d = JSON.parse(al(a) || '{}'); return d && typeof d === 'object' && !Array.isArray(d) ? d : {}; } catch (e) { return {}; } }
   function koy(a, v){ try { if (v == null) localStorage.removeItem(a); else localStorage.setItem(a, v); return true; } catch (e) { return false; } }

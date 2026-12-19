@@ -239,7 +239,7 @@
     },
     {
      "id": "fotograflar",
-     "baslik": "Fotoğraflar",
+     "baslik": "Görseller",
      "ikon": "fa-images",
      "dosya": "mekan/fotograflar.html",
      "hazir": true,
@@ -314,7 +314,7 @@
     {
      "id": "yayin",
      "baslik": "Yayın Durumu",
-     "ikon": "fa-toggle-on",
+     "ikon": "fa-tower-broadcast",
      "dosya": "mekan/yayin.html",
      "hazir": true,
      "menude": false
@@ -825,7 +825,7 @@
    },
    {
     "sayfa": "mekan.fotograflar",
-    "ad": "Fotoğraflar"
+    "ad": "Görseller"
    },
    {
     "sayfa": "mekan.saatler",

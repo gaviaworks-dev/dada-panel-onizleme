@@ -454,7 +454,7 @@ window.PANEL = {
    ]
   },
   "vitrin.sertifikalar": {
-   "baslik": "Sertifika ve Belgeler",
+   "baslik": "Diploma ve Sertifikalar",
    "ikon": "fa-certificate",
    "modul_ad": "Profil ve Vitrin",
    "hazir": true,

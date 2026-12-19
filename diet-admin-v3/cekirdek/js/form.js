@@ -1060,7 +1060,7 @@
       document.querySelectorAll('[data-sosyal-ad]').forEach(function(el){ el.textContent = p.dataset.ad; });
       document.querySelectorAll('[data-sosyal-tutamac]').forEach(function(el){ el.textContent = p.dataset.tutamac; });
       hesapSec(p);
-      if(hesap){ var d = p.dataset.hesapDurum; hesap.className = 'pstat ' + (d === 'hata' || d === 'onay' ? 'warm' : 'ok'); hesap.textContent = d === 'hata' ? 'Bağlantı süresi doldu' : d === 'onay' ? 'Onay Bekliyor' : 'Bağlı'; }
+      if(hesap){ var d = p.dataset.hesapDurum; hesap.className = 'pstat ' + (d === 'hata' || d === 'onay' ? 'warm' : 'ok'); hesap.textContent = d === 'hata' ? 'Bağlantı süresi doldu' : d === 'onay' ? 'Onay bekliyor' : 'Bağlı'; }
       var uy = S.querySelector('[data-sosyal-uyari]'); if(uy) uy.hidden = p.dataset.hesapDurum !== 'hata';
       if(paylas) paylas.checked = p.dataset.paylasma !== '1';
       var oranlar = (p.dataset.oranlar || '').split(','), h = '';

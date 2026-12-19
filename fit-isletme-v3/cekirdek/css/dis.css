@@ -488,3 +488,7 @@ body:has(#pBanka:not([hidden])) .kb-kaydet{display:none}
 @media(max-width:640px){.dp-sube-ust{flex:0 1 auto;min-width:0}.dp-sube-ust .kb-secim-btn{max-width:132px;min-height:40px;padding:0 10px;gap:6px}.dp-sube-ust .ks-etk,.dp-sube-ust .ks-ikon{display:none}.dp-sec-not{padding:12px 16px 4px}.dp-bos-onay{padding:14px 16px}.dp-yetki-not .btn{width:100%;min-height:44px;justify-content:center}}
 .dp-bas-sag{margin-left:auto;display:inline-flex;gap:8px;flex-wrap:wrap}.dp-bas-sag .btn-acc i{color:inherit}.dp-kisa-liste{margin:0 -22px}.form-sec>.dp-bos-onay{padding:4px 0}
 @media(max-width:640px){.form-sec-tt:has(.dp-bas-sag){flex-wrap:wrap}.dp-bas-sag{width:100%;margin-left:0}.dp-bas-sag .btn{flex:1 1 130px;min-height:44px;justify-content:center}.dp-kisa-liste{margin:0 -16px}#subeListe:not([data-gorunum="izgara"]):not([data-gorunum="takvim"]) .ptable tr[data-satir]>td:is(.m-durum,.m-eylem){grid-column:2/-1}#subeListe:not([data-gorunum="izgara"]):not([data-gorunum="takvim"]) .ptable tr[data-satir]>td.m-eylem .row-acts{flex-wrap:wrap;justify-content:flex-start}#subeListe .dp-yonet{order:9;flex:1 0 100%;justify-content:center;min-height:44px}}
+.dp-kural{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.dp-kural li{display:flex;gap:12px;align-items:flex-start;font-size:var(--fs-13);line-height:1.5;color:var(--slate-2)}
+.dp-kural li>i{margin-top:3px;width:16px;text-align:center;color:var(--acc)}
+.dp-kural b{display:block;color:var(--slate)}

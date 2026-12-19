@@ -284,10 +284,12 @@
     el.value = b + (tam || '0').replace(/\B(?=(\d{3})+(?!\d))/g, bin) + (son ? on + ((kr || '') + '00').slice(0, 2) : (kr !== null ? on + kr : ''));
   }
   /* para birimi değişince aynı formdaki tutarların simgesi ve biçimi değişir (tutar aynı kalır) */
-  document.addEventListener('kb-secim', function(e){
-    var s = e.target; if (!s.getAttribute || s.getAttribute('data-alan-id') !== 'para-birimi') return; var d = s.getAttribute('data-deger') || '', b = /eur$/.test(d) ? '€' : /usd$/.test(d) ? '$' : /gbp$/.test(d) ? '£' : '₺', F = s.closest('[data-form]') || document;
+  function paraBirimi(s){
+    if (!s.getAttribute || s.getAttribute('data-alan-id') !== 'para-birimi') return; var d = s.getAttribute('data-deger') || '', b = /eur$/.test(d) ? '€' : /usd$/.test(d) ? '$' : /gbp$/.test(d) ? '£' : '₺', F = s.closest('[data-form]') || document;
     her('input[data-dp-para]', function(el){ var es = el.getAttribute('data-dp-para'), en = es === '$' || es === '£', n = el.value.replace(/[^\d.,]/g, '').split(en ? ',' : '.').join('').replace(',', '.'); el.setAttribute('data-dp-para', b); el.placeholder = b + (b === '$' || b === '£' ? '0.00' : '0,00'); if (n) { el.value = b === '$' || b === '£' ? n : n.replace('.', ','); paraYaz(el, true); } }, F);
-  });
+  }
+  document.addEventListener('kb-secim', function(e){ paraBirimi(e.target); });
+  window.addEventListener('load', function(){ her('.kb-secim[data-alan-id="para-birimi"]', paraBirimi); });
   her('input[data-dp-para]', function(el){ if (el.value) paraYaz(el, true); });
   document.addEventListener('input', function(e){ var el = e.target; if (!el.matches || !el.matches('input[data-dp-para]')) return; var sag = el.value.length - el.selectionEnd; paraYaz(el, false); var p = Math.max(0, el.value.length - sag); try { el.setSelectionRange(p, p); } catch (x) {} });
   document.addEventListener('focusout', function(e){ if (e.target.matches && e.target.matches('input[data-dp-para]')) paraYaz(e.target, true); });
@@ -554,6 +556,12 @@
     ra.firstChild.addEventListener('click', function(){ window.kbOnay({ baslik: 'Davet geri çekilsin mi?', metin: ad + ' davet bağlantısını artık kullanamaz.', evet: 'Daveti Geri Çek', tehlike: true, ikon: 'fa-xmark', evetIs: function(){ k.remove(); L.dispatchEvent(new CustomEvent('kb-liste-yenile', { bubbles: true })); bildir('Davet geri çekildi'); } }); }); var p = k.querySelector('.pstat'); p.className = 'pstat wait'; p.textContent = 'Onay bekliyor';
     var T = L.querySelector('tbody[data-satirlar]'); T.insertBefore(k, T.firstChild); L.dispatchEvent(new CustomEvent('kb-liste-yenile', { bubbles: true }));
   }, true);
+  /* süresi dolan davet: yeniden gönder ya da geri çek */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-dp-davet-yenile],[data-dp-davet-cek]'), k = b && b.closest('tr[data-satir]'), L = k && k.closest('[data-liste]'); if (!k) return; var ad = k.getAttribute('data-baslik');
+    if (b.hasAttribute('data-dp-davet-yenile')) { bildir('Davet yeniden gönderildi', satirDurum(k, 'onay-bekliyor', 'wait', 'Onay bekliyor')); return; }
+    window.kbOnay({ baslik: 'Davet geri çekilsin mi?', metin: ad + ' davet bağlantısını artık kullanamaz.', evet: 'Daveti Geri Çek', tehlike: true, ikon: 'fa-xmark', evetIs: function(){ k.remove(); L.dispatchEvent(new CustomEvent('kb-liste-yenile', { bubbles: true })); bildir('Davet geri çekildi'); } });
+  });
   window.addEventListener('load', function(){ if (new URLSearchParams(location.search).get('davet')) { var b = document.querySelector('[data-tanim="davetFormu"]'); if (b) setTimeout(function(){ b.click(); }, 60); } });
 
   /* ---- egzersiz penceresinden programa ekle ---- */
@@ -593,7 +601,7 @@
       var kt = r.querySelector('.kb-onay-kutu'); if (kt) { kt.checked = false; kt.setAttribute('aria-label', 'Seç: ' + d.ad); }
       r.querySelector('.dk-harf').textContent = d.tam.split(' ').map(function(x){ return x.charAt(0); }).join('');
       var n = r.querySelector('.rcp-name'); n.textContent = d.ad; n.title = d.ad; r.querySelector('.rcp-by').textContent = d.hedef + ' · ' + d.sehir;
-      var h = T.querySelectorAll('thead th'), m = { 'Sıradaki adım': [d.gorusme, d.ilk], 'Paket': [d.paket], 'İlerleme': ['%0'], 'Son check-in': ['—'] };
+      var h = T.querySelectorAll('thead th'), m = { 'Sıradaki adım': [d.gorusme, d.ilk], 'Hedef ve ilerleme': [d.hedef, 'Program bekliyor'], 'Paket': [d.paket], 'Son görüşme': ['—'], 'Son check-in': ['—'] };
       Array.prototype.forEach.call(r.cells, function(td, k){ var y = m[h[k] ? h[k].textContent.trim() : '']; if (!y) return; td.textContent = ''; td.appendChild(el('span', 'kb-kisa', y[0])); if (y[1]) { td.appendChild(document.createTextNode(' ')); td.appendChild(el('span', 'kb-alt-not', y[1])); } });
       var p = r.querySelector('.pstat'); p.className = 'pstat ok'; p.textContent = 'Aktif';
       her('a[href]', function(a){ var u = a.getAttribute('href'); if (/sohbet\.html/.test(u)) a.setAttribute('href', 'sohbet.html?danisan=' + i + '&ad=' + encodeURIComponent(d.tam)); else if (/danisan\.html/.test(u)) a.setAttribute('href', 'danisan.html?id=' + i); }, r);
@@ -744,7 +752,7 @@
   function rozet(){
     var n = say();
     Array.prototype.forEach.call(document.querySelectorAll('.sa-mlink[data-sayfa="danisan.sohbet"] .pl-cnt'), function(x){ x.textContent = n; x.hidden = !n; });
-    Array.prototype.forEach.call(document.querySelectorAll('main .kpi-card[href*="danisan/sohbet.html"] .kpi-num'), function(x){ x.textContent = n; });
+    Array.prototype.forEach.call(document.querySelectorAll('main .kpi-card[href*="danisan/sohbet.html"] .kpi-num'), function(x){ if (!/Ortalama yanıt süresi/.test(x.parentNode.textContent)) x.textContent = n; });
   }
   document.addEventListener('dada-mesaj', rozet);
   window.addEventListener('storage', function(e){ if (!e.key || e.key === AYAR.depo) rozet(); });

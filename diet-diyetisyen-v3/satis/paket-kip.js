@@ -36,6 +36,6 @@
   if (g && Y && !yeni) document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('.kb-kaydet [data-kaydet]:not([data-kaydet-tur])'); if (!b) return; var d = !!g.value.trim() && g.value.trim() !== ilk;
     b.setAttribute('data-bildir', d ? 'Güncellendi; yeni fiyat onaya gönderildi' : 'Hizmet paketi güncellendi');
-    Y.textContent = d ? g.value + ' ₺ · Onayda' : '—';
+    Y.textContent = d ? g.value + ' · Onayda' : '—';
   }, true);
 })();

@@ -652,7 +652,7 @@
         },
         {
           "id": "sertifikalar",
-          "baslik": "Sertifika ve Belgeler",
+          "baslik": "Diploma ve Sertifikalar",
           "ikon": "fa-certificate",
           "dosya": "vitrin/sertifikalar.html",
           "hazir": true,
