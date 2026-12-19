@@ -473,3 +473,9 @@ body:has(#pBanka:not([hidden])) .kb-kaydet{display:none}
 /* destek yanıtı */
 .dp-yanit{display:flex;flex-direction:column;gap:10px;align-items:flex-start}.dp-yanit[hidden]{display:none}.dp-yanit .frow{width:100%}
 .form-sec>.dp-yazisma{padding-left:0;padding-right:0}
+.dp-genis-sayi .dp-cubuk{grid-template-columns:minmax(110px,150px) minmax(0,1fr) 92px}
+.dp-genis-sayi .dp-cubuk b{white-space:nowrap}
+.act-info+.dp-say,.dp-iki .act-info+.pstat{margin-left:auto}
+.dp-say{font-size:var(--fs-13);color:var(--slate);min-width:48px;text-align:right}
+@media(max-width:640px){.dp-seyir span{min-height:calc(3em + 6px)}}
+.dp-iki .pc-not{flex:none;white-space:nowrap}
