@@ -2594,6 +2594,39 @@ window.PANEL = {
     "gyy"
    ]
   },
+  "reklam.marka-icerikleri": {
+   "baslik": "Marka İçerikleri",
+   "ikon": "fa-file-circle-check",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "reklam.marka-icerik-yeni": {
+   "baslik": "İçerik Oluştur",
+   "ikon": "fa-file-circle-check",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "reklam.marka-icerik": {
+   "baslik": "Marka İçeriği",
+   "ikon": "fa-file-circle-check",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
   "reklam.geri-bildirim": {
    "baslik": "Reklam Geri Bildirimi",
    "ikon": "fa-comment-dots",

@@ -9,7 +9,7 @@ P = ['gastro', 'gourmet', 'fit', 'diet']
 KONTROL = '--kontrol' in sys.argv
 # ortak gruplar: menü adına göre sıra; panelde olmayan ad atlanır
 ORTAK = {
- 'reklam-satis': ['Reklam Alanları', 'Reklam ve Sponsorluk', 'Reklam Verenler', 'Kreatifler', 'Reklam Noktaları', 'Konumlar', 'Reklam Paketleri', 'Rezervasyon Takvimi', 'Sektörler', 'Araç Modelleri', 'Komisyon', 'Performans ve Metrikler', 'Reklam Raporları', 'Sponsorlar', 'Sunum Ayarları', 'Önizleme', 'Reklam Teklifleri', 'Reklam Geri Bildirimleri'],
+ 'reklam-satis': ['Reklam Alanları', 'Reklam ve Sponsorluk', 'Reklam Verenler', 'Kreatifler', 'Reklam Noktaları', 'Konumlar', 'Reklam Paketleri', 'Rezervasyon Takvimi', 'Sektörler', 'Araç Modelleri', 'Komisyon', 'Performans ve Metrikler', 'Reklam Raporları', 'Sponsorlar', 'Sunum Ayarları', 'Önizleme', 'Reklam Teklifleri', 'Reklam Geri Bildirimleri', 'Marka İçerikleri'],
  'uye': ['Üyeler', 'Hoş Geldin Sihirbazı', 'Rozetler ve Kademeler', 'Destek Talepleri', 'Geri Bildirimler', 'Moderasyon', 'İçerik Onayları', 'Destek Grupları', 'Formlar ve Başvurular', 'Bildirim Şablonları', 'Duyurular', 'İletişim Kayıtları', 'Değerlendirmeler', 'Mesaj Denetimi', 'Davet ve Referans', 'Veri ve İzin Talepleri', 'Push Bildirimleri'],
  'istatistik': ['Site İstatistikleri', 'Ziyaretçiler', 'Etkileşimler'],
  'site': ['Medya Kütüphanesi', 'Menü ve Navigasyon', 'Çapraz Marka Kartları', 'Sıkça Sorulan Sorular', 'Arama Yönetimi', 'Yönlendirmeler', 'Dil ve Çeviri', 'Çeviri Eksikleri', 'İçe ve Dışa Aktarım', 'Sistem Bildirimleri', 'Görevler', 'Ana Sayfa Düzeni', 'Ana Sayfa Sırası', 'Partner Başvuruları', 'Arayüz Kapsamı'],

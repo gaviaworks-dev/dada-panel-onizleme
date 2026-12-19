@@ -11,13 +11,13 @@ const ETIKET = 'İş Birliği';
 /* [kimlik, ad, ikon, dosya, sayaç?] */
 const MENU = [
   { tek: ['genel-bakis.ana', 'Genel Bakış', 'fa-gauge-high', 'genel-bakis/index.html'] },
-  { grup: 'reklam', ad: 'Reklamlar', satir: [['reklam.kampanyalar', 'Reklamlarım', 'fa-bullhorn', 'reklam/index.html'], ['reklam.gorseller', 'Reklam Görsellerim', 'fa-images', 'reklam/gorseller.html']] },
+  { grup: 'reklam', ad: 'Reklamlar', satir: [['reklam.kampanyalar', 'Reklamlarım', 'fa-bullhorn', 'reklam/index.html'], ['reklam.gorseller', 'Reklam Görsellerim', 'fa-images', 'reklam/gorseller.html'], ['icerik.liste', 'İçerik Onayları', 'fa-file-circle-check', 'icerik/index.html', 'mi']] },
   { grup: 'rapor', ad: 'Raporlar', satir: [['rapor.performans', 'Performansım', 'fa-chart-line', 'rapor/performans.html'], ['rapor.liste', 'Raporlarım', 'fa-file-lines', 'rapor/index.html']] },
   { grup: 'geri-bildirim', ad: 'İletişim', satir: [['geri-bildirim.liste', 'Geri Bildirimlerim', 'fa-comment-dots', 'geri-bildirim/index.html', 'gb']] },
   { grup: 'hesap', ad: 'Hesap', satir: [['hesap.kunye', 'Marka Künyesi', 'fa-id-card', 'hesap/kunye.html'], ['hesap.temsilciler', 'Temsilciler', 'fa-address-book', 'hesap/temsilciler.html'], ['hesap.profil', 'Hesap Ayarları', 'fa-user-gear', 'hesap/profil.html']] }
 ];
 /* menüde kendi satırı olmayan sayfa → işaretlenecek satır */
-const UST = { 'reklam.kampanya': 'reklam.kampanyalar', 'reklam.gorsel': 'reklam.gorseller', 'rapor.rapor': 'rapor.liste', 'hesap.bildirimler': 'hesap.profil', 'geri-bildirim.yeni': 'geri-bildirim.liste', 'geri-bildirim.detay': 'geri-bildirim.liste', 'geri-bildirim.kayit': 'geri-bildirim.liste' };
+const UST = { 'icerik.detay': 'icerik.liste', 'reklam.kampanya': 'reklam.kampanyalar', 'reklam.gorsel': 'reklam.gorseller', 'rapor.rapor': 'rapor.liste', 'hesap.bildirimler': 'hesap.profil', 'geri-bildirim.yeni': 'geri-bildirim.liste', 'geri-bildirim.detay': 'geri-bildirim.liste', 'geri-bildirim.kayit': 'geri-bildirim.liste' };
 
 const ik = (a, ek = '') => `<i class="fa-solid ${a}${ek}" aria-hidden="true"></i>`;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -42,7 +42,7 @@ const girisYan = M => `<aside class="kb-giris-marka" aria-label="${M.ad} ${ETIKE
 /* ?v= uret.cjs'te eklenir: yollar {{k}} ile köke bağlanır */
 function cssListe(M) { return ['assets/vendor/fontawesome-6.5.2/css/all.min.css', `tema/${M.tema}.css`, 'cekirdek/css/kabuk.css', 'cekirdek/css/bilesen.css', 'cekirdek/css/fit-ek.css', ...M.temaEk, ...M.kaynakCss.map(x => `cekirdek/css/${x}.css`), 'cekirdek/css/tarih-sec.css', 'cekirdek/css/revize.css', 'cekirdek/css/v3.css', 'cekirdek/css/dis.css']; }
 const JS_ON = ['cekirdek/js/kayit.js', 'cekirdek/js/erken.js', 'cekirdek/js/dis.js'];
-const JS_VERI = ['cekirdek/js/reklam-gb.js'];
+const JS_VERI = ['cekirdek/js/reklam-gb.js', 'cekirdek/js/marka-icerik-ornek.js', 'cekirdek/js/marka-icerik.js'];
 const JS_SON = ['kabuk', 'bilesen', 'tarih-sec', 'form', 'alan', 'kirp', 'satir', 'medya', 'v3'].map(x => `cekirdek/js/${x}.js`);
 const liste = x => x == null ? [] : Array.isArray(x) ? x : [x];
 const dosyaMi = x => /^[\w./-]+\.(css|js)$/.test(x);

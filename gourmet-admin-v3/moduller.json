@@ -3354,6 +3354,30 @@
           "dosya": "moduller/reklam/geri-bildirim.html",
           "hazir": true,
           "menude": false
+        },
+        {
+          "id": "marka-icerikleri",
+          "baslik": "Marka İçerikleri",
+          "ikon": "fa-file-circle-check",
+          "dosya": "moduller/reklam/marka-icerikleri.html",
+          "hazir": true,
+          "menude": true
+        },
+        {
+          "id": "marka-icerik-yeni",
+          "baslik": "İçerik Oluştur",
+          "ikon": "fa-file-circle-check",
+          "dosya": "moduller/reklam/marka-icerik-yeni.html",
+          "hazir": true,
+          "menude": false
+        },
+        {
+          "id": "marka-icerik",
+          "baslik": "Marka İçeriği",
+          "ikon": "fa-file-circle-check",
+          "dosya": "moduller/reklam/marka-icerik.html",
+          "hazir": true,
+          "menude": false
         }
       ]
     }
@@ -3477,7 +3501,9 @@
     "yasal-metinler.fit-metinler": "yasal-metinler.liste",
     "yasal-metinler.onaylar": "yasal-metinler.liste",
     "yasal-metinler.surumler": "yasal-metinler.liste",
-    "uye.reklam-teklifi": "uye.reklam-teklifleri"
+    "uye.reklam-teklifi": "uye.reklam-teklifleri",
+    "reklam.marka-icerik": "reklam.marka-icerikleri",
+    "reklam.marka-icerik-yeni": "reklam.marka-icerikleri"
   },
   "menu_sirasi": {
     "kesif": [
@@ -3537,7 +3563,8 @@
       "reklam.sunum-ayarlari",
       "reklam.onizleme",
       "uye.reklam-teklifleri",
-      "reklam.geri-bildirimler"
+      "reklam.geri-bildirimler",
+      "reklam.marka-icerikleri"
     ],
     "uye": [
       "uye.uyeler",

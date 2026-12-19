@@ -87,6 +87,9 @@ window.RV_AYAR = {"marka":"gastro","ad":"DadaGastro","alan":"dadagastro.com","va
     function ekle(i, ikon, s, b, m, z, h, yeni){ var g = RV.gun(z), sa = /(\d{2})[.:](\d{2})$/.exec(z); L.push({ id: i, ikon: ikon, sinif: s, baslik: b, metin: m, zaman: z, sira: g + (sa ? (+sa[1] * 60 + +sa[2]) / 1440 : 0), git: h, yeni: yeni == null ? ok.indexOf(i) < 0 : yeni }); }
     if (G) G.liste(RV.marka, v.id).forEach(function(k){ var y = k.mesajlar.filter(function(m){ return m.kim === 'yonetim'; }).pop(); if (!y && k.okundu.veren) return;
       ekle('gb:' + k.id + ':' + (y ? y.zaman : k.durum), 'fa-comment-dots', 'info', y ? 'Geri bildiriminize yanıt geldi' : 'Geri bildiriminizin durumu değişti', k.konu, G.tarih(G.son(k)), 'geri-bildirim/detay.html?id=' + encodeURIComponent(k.id), !k.okundu.veren); });
+    var I = window.DadaMI; if (I) I.liste(RV.marka, v.id).forEach(function(k){ var s = k.surumler[k.surumler.length - 1], h = 'icerik/detay.html?id=' + encodeURIComponent(k.id);
+      if (k.durum === 'onay-bekliyor') ekle('mi:' + k.id + ':' + s.zaman, 'fa-file-circle-check', 'warm', s.no > 1 ? 'İçeriğin yeni sürümü onayınızı bekliyor' : 'Yeni içerik onayınızı bekliyor', s.ic.baslik, G.tarih(s.zaman), h, !k.okundu.veren);
+      if (k.yayin) ekle('mi:' + k.id + ':' + k.yayin.zaman, 'fa-circle-check', 'ok', 'İçeriğiniz yayında', s.ic.baslik, G.tarih(k.yayin.zaman), h, !k.okundu.veren); });
     v.raporOzet.forEach(function(r){ ekle('rapor:' + r.id, 'fa-file-lines', 'ok', 'Yeni raporunuz hazır', r.ad + ' · ' + r.bas + ' – ' + r.bit, r.tarih, 'rapor/rapor.html?rapor=' + encodeURIComponent(r.id)); });
     v.kampanyalar.forEach(function(k){ var n = RV.gunKaldi(k.bit), b = RV.gunKaldi(k.bas), h = 'reklam/kampanya.html?id=' + encodeURIComponent(k.id);
       if (k.ds === 'yayinda' && n != null && n >= 0 && n <= 14) ekle('bitis:' + k.id + ':' + k.bit, 'fa-hourglass-half', 'warm', 'Reklamınız bitiyor', k.ad + ' · son gün ' + k.bit, trGun(RV.gun(k.bit) - 14), h);
@@ -96,18 +99,19 @@ window.RV_AYAR = {"marka":"gastro","ad":"DadaGastro","alan":"dadagastro.com","va
   };
   function trGun(n){ return new Date(n * 864e5).toISOString().slice(0, 10).split('-').reverse().join('.'); }
   RV.trGun = trGun;
-  RV.bildirimOku = function(ids){ var ok = RV.oku('Bildirim'); if (!Array.isArray(ok)) ok = []; ids.forEach(function(i){ if (ok.indexOf(i) < 0) ok.push(i); var g = /^gb:([^:]+):/.exec(i); if (g && window.DadaGB) window.DadaGB.okundu(RV.marka, g[1], 'veren', RV.ben.id); }); RV.sakla('Bildirim', ok); tazele(); };
+  RV.bildirimOku = function(ids){ var ok = RV.oku('Bildirim'); if (!Array.isArray(ok)) ok = []; ids.forEach(function(i){ if (ok.indexOf(i) < 0) ok.push(i); var g = /^gb:([^:]+):/.exec(i); if (g && window.DadaGB) window.DadaGB.okundu(RV.marka, g[1], 'veren', RV.ben.id); g = /^mi:([^:]+):/.exec(i); if (g && window.DadaMI) window.DadaMI.okundu(RV.marka, g[1], 'veren', RV.ben.id); }); RV.sakla('Bildirim', ok); tazele(); };
 
   function tazele(){
     if (!RV.ben) return; var G = window.DadaGB, L = RV.bildirimler(), Z = document.querySelector('[data-rv-zil]'), n = L.filter(function(x){ return x.yeni; }).length;
     if (Z) Z.innerHTML = L.length ? L.slice(0, 6).map(function(x){ return '<a class="kb-bld' + (x.yeni ? ' is-yeni' : '') + '" data-rv-bld="' + RV.e(x.id) + '" ' + RV.tiklar(x.git) + '><span class="kb-bld-ico ' + x.sinif + '">' + RV.ik(x.ikon) + '</span><span class="kb-bld-yazi"><b>' + RV.e(x.baslik) + '</b><span>' + RV.e(x.metin) + '</span></span><span class="kb-bld-saat">' + RV.e(x.zaman.slice(0, 5)) + '</span></a>'; }).join('') : '<p class="rv-zil-bos">Yeni bildirim yok.</p>';
     var s = document.querySelector('.kb-bld-say'), d = document.querySelector('.pnl-bell .pb-dot'), o = document.querySelector('[data-bld-oku]'); if (s) s.textContent = n ? n + ' okunmamış' : 'Hepsi okundu'; if (d) d.hidden = !n; if (o) o.hidden = !n;
     var b = G ? G.sayi(RV.marka, 'veren', RV.ben.id) : 0; Array.prototype.forEach.call(document.querySelectorAll('[data-rv-say="gb"]'), function(e){ e.textContent = b || ''; e.hidden = !b; });
+    var ib = window.DadaMI ? window.DadaMI.bekleyen(RV.marka, RV.ben.id).length : 0; Array.prototype.forEach.call(document.querySelectorAll('[data-rv-say="mi"]'), function(e){ e.textContent = ib || ''; e.hidden = !ib; });
     document.dispatchEvent(new CustomEvent('rv-tazele'));
   }
   RV.tazele = tazele;
   document.addEventListener('DOMContentLoaded', function(){
-    if (!RV.ben) return; tazele(); if (window.DadaGB) window.DadaGB.dinle(function(){ tazele(); });
+    if (!RV.ben) return; tazele(); if (window.DadaGB) window.DadaGB.dinle(function(){ tazele(); }); if (window.DadaMI) window.DadaMI.dinle(function(){ tazele(); });
     window.addEventListener('storage', function(e){ if (e.key === RV.saklaAd('Bildirim')) tazele(); });
     var o = document.querySelector('[data-bld-oku]'); if (o) o.addEventListener('click', function(){ try { sessionStorage.removeItem('dh_bld_okundu'); } catch (e) {} RV.bildirimOku(RV.bildirimler().map(function(x){ return x.id; })); });
     document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('[data-rv-bld]'); if (a) RV.bildirimOku([a.getAttribute('data-rv-bld')]); }, true);
@@ -117,6 +121,7 @@ window.RV_AYAR = {"marka":"gastro","ad":"DadaGastro","alan":"dadagastro.com","va
       var v = ara.value.trim().toLocaleLowerCase('tr'); if (!v || !son) return; var H = [];
       function grup(ad, L, ikon, h){ L = L.filter(function(x){ return (x.ad + ' ' + (x.kod || '') + ' ' + (x.yer || '')).toLocaleLowerCase('tr').indexOf(v) > -1; }).slice(0, 5); if (L.length) H.push('<div class="kb-ara-grup">' + ad + '</div>' + L.map(function(x){ return '<a ' + RV.tiklar(h + encodeURIComponent(x.id)) + ' role="option">' + RV.ik(ikon) + RV.e(x.ad) + '</a>'; }).join('')); }
       grup('Reklamlar', RV.ben.kampanyalar, 'fa-bullhorn', 'reklam/kampanya.html?id='); grup('Reklam görselleri', RV.ben.gorseller, 'fa-image', 'reklam/gorsel.html?id='); grup('Raporlar', RV.ben.raporOzet, 'fa-file-lines', 'rapor/rapor.html?rapor=');
+      if (window.DadaMI) grup('İçerikler', window.DadaMI.liste(RV.marka, RV.ben.id).map(function(k){ return { id: k.id, ad: k.surumler[k.surumler.length - 1].ic.baslik, kod: k.urun }; }), 'fa-file-circle-check', 'icerik/detay.html?id=');
       if (!H.length) return; var bosY = son.querySelector('.kb-ara-bos'); if (bosY) son.innerHTML = ''; son.insertAdjacentHTML('beforeend', H.join(''));
     }
     if (ara) ['focus', 'input'].forEach(function(t){ ara.addEventListener(t, ekAra); });

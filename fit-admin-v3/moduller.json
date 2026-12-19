@@ -2448,6 +2448,30 @@
      "dosya": "moduller/reklam/geri-bildirim.html",
      "hazir": true,
      "menude": false
+    },
+    {
+     "id": "marka-icerikleri",
+     "baslik": "Marka İçerikleri",
+     "ikon": "fa-file-circle-check",
+     "dosya": "moduller/reklam/marka-icerikleri.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "marka-icerik-yeni",
+     "baslik": "İçerik Oluştur",
+     "ikon": "fa-file-circle-check",
+     "dosya": "moduller/reklam/marka-icerik-yeni.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "marka-icerik",
+     "baslik": "Marka İçeriği",
+     "ikon": "fa-file-circle-check",
+     "dosya": "moduller/reklam/marka-icerik.html",
+     "hazir": true,
+     "menude": false
     }
    ]
   },
@@ -3722,7 +3746,9 @@
   "reklam.verenler": "site.reklam",
   "reklam.yerlesimler": "site.reklam",
   "site.reklam-alani": "site.reklam",
-  "site.reklam-kampanya": "site.reklam"
+  "site.reklam-kampanya": "site.reklam",
+  "reklam.marka-icerik": "reklam.marka-icerikleri",
+  "reklam.marka-icerik-yeni": "reklam.marka-icerikleri"
  },
  "menu_sirasi": {
   "hareket": [
@@ -3790,7 +3816,8 @@
    "reklam.sunum-ayarlari",
    "reklam.onizleme",
    "reklam.teklifler",
-   "reklam.geri-bildirimler"
+   "reklam.geri-bildirimler",
+   "reklam.marka-icerikleri"
   ],
   "uye": [
    "uye.uyeler",

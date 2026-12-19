@@ -6,6 +6,7 @@ const gbYeni = ek => dg('../geri-bildirim/yeni.html', 'fa-comment-dots', 'Geri B
 module.exports = M => [
   { dosya: 'genel-bakis/index.html', kimlik: 'genel-bakis.ana', baslik: 'Genel Bakış', js: JS, govde: bas('Genel Bakış', '<span data-rv="tarih"></span> · <span data-rv="ad"></span>', dg('../rapor/performans.html', 'fa-chart-line', 'Performansım') + gbYeni())
     + '<div class="kpi-grid" data-rv="kutular"></div>'
+    + '<div data-rv="onay-kap" hidden>' + kart('fa-file-circle-check', 'Onayınızı Bekleyen İçerikler', '<div class="act-list" data-rv="onay"></div>', tumu('../icerik/index.html')) + '</div>'
     + '<div class="dash-2">' + kart('fa-bullhorn', 'Yayındaki Reklamlar', '<div class="act-list" data-rv="yayinda"></div>', tumu('../reklam/index.html')) + kart('fa-hourglass-half', 'Bitişi Yaklaşanlar', '<div class="act-list" data-rv="biten"></div>') + '</div>'
     + '<div class="dash-2">' + kart('fa-comment-dots', 'Son Geri Bildirimler', '<div class="act-list" data-rv="gb"></div>', tumu('../geri-bildirim/index.html')) + kart('fa-file-lines', 'Son Raporlar', '<div class="act-list" data-rv="rapor"></div>', tumu('../rapor/index.html')) + '</div>' },
   { dosya: 'reklam/index.html', kimlik: 'reklam.kampanyalar', baslik: 'Reklamlarım', js: JS, govde: bas('Reklamlarım', '', gbYeni())
