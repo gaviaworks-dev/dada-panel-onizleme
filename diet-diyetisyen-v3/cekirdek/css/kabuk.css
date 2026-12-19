@@ -102,8 +102,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .sa-msec:hover{color:var(--on-menu)}
 .sa-msec i{margin-left:auto;font-size:var(--fs-10);transition:transform .22s var(--ease)}
 .sa-mgrp.is-kapali .sa-msec i{transform:rotate(-90deg)}
-.sa-mgrp.is-etkin .sa-msec{cursor:default}
-.sa-mgrp.is-etkin .sa-msec i{opacity:0}
 .sa-mgrp-list{display:grid;grid-template-rows:1fr;transition:grid-template-rows .24s var(--ease)}
 .sa-mgrp-list>div{overflow:hidden;display:flex;flex-direction:column;gap:3px}
 .sa-mgrp.is-kapali .sa-mgrp-list{grid-template-rows:0fr}
