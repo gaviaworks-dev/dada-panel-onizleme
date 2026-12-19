@@ -1,0 +1,7 @@
+/* DADAFIT · Programlarım: program günleri ve sonradan eklenen hareketler (V3 · 110) */
+.pg-haftalar,#programGunleri .pp-not{margin-bottom:14px}
+.pg-alt{display:flex;justify-content:flex-end;padding:14px 22px;border-top:1px solid var(--line)}
+.pp-recete .pg-ek{display:inline-flex;align-items:center;gap:6px;background:var(--fit-tint);border-color:var(--fit-line);color:var(--fit-deep)}
+.pg-cikar{flex:none}
+#programGunleri,#bugun,#ppPlan,.pp-gun,#kayit{scroll-margin-top:110px}
+@media (max-width:720px){.pg-alt .dugme{width:100%;justify-content:center}.pg-alt{padding:14px 18px}}
