@@ -33,7 +33,8 @@ MARKA = {
   ('kesif', 'Spor Salonları', ['Spor Salonları', 'Salon Bul Sihirbazı', 'Salon Başvuruları', 'Sahiplenme Talepleri', 'Salon Değişiklik Onayları', 'Deneme Dersi Talepleri', 'Listeleme Paketleri']),
   ('diger', 'Diğer İçerikler', ['Dönem Programları', 'Rotalar']), SATIS],
  'gourmet': [
-  ('kesif', 'Mekânlar', ['Mekânlar', 'Mekân Bul Sihirbazı']),
+  ('kesif', 'Mekânlar', ['Mekânlar']),
+  ('mekan-bul', 'Mekân Bul', ['Mekân Bul Sihirbazı']),
   ('lezzet', 'Gurme Lezzetler', ['Gurme Lezzetler']),
   ('route', 'Dada Route', ['Dada Route']),
   ('etkinlik', 'Etkinlikler', ['Etkinlikler']),
@@ -41,7 +42,9 @@ MARKA = {
   ('topluluk', 'Topluluk', ['Mekân Önerileri', 'Etkinlik Önerileri', 'Mekân Bilgi Hataları']),
   ('diger', 'Diğer İçerikler', ['Şehir Rehberleri', 'Konum Sözlüğü']), SATIS],
  'gastro': [
-  ('tarif', 'Tarifler', ['Tarifler', 'Ne Pişirsem?']),
+  ('tarif', 'Tarifler', ['Tarifler']),
+  ('pisir', 'Ne Pişirsem?', ['Ne Pişirsem?']),
+  ('dolap', 'Dolapta Ne Var?', ['Dolapta Ne Var?']),
   ('puf', 'Püf Noktaları', ['Püf Noktaları']),
   ('mutfak', 'Mutfak Sırları', ['Mutfağa Giriş', 'Mutfak Ansiklopedisi', 'Mutfak Sözlüğü', 'Ölçü Birimleri', 'Sofra Düzeni']),
   ('health', 'Dada Health', None), ('kids', 'Dada Kids', None),

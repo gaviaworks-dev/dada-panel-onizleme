@@ -260,74 +260,84 @@
       "sira": 2
     },
     {
+      "id": "pisir",
+      "ad": "Ne Pişirsem?",
+      "sira": 3
+    },
+    {
+      "id": "dolap",
+      "ad": "Dolapta Ne Var?",
+      "sira": 4
+    },
+    {
       "id": "puf",
       "ad": "Püf Noktaları",
-      "sira": 3
+      "sira": 5
     },
     {
       "id": "mutfak",
       "ad": "Mutfak Sırları",
-      "sira": 4
+      "sira": 6
     },
     {
       "id": "health",
       "ad": "Dada Health",
-      "sira": 5
+      "sira": 7
     },
     {
       "id": "kids",
       "ad": "Dada Kids",
-      "sira": 6
+      "sira": 8
     },
     {
       "id": "sef",
       "ad": "Şefler",
-      "sira": 7
+      "sira": 9
     },
     {
       "id": "mobil",
       "ad": "Mobil Uygulama",
-      "sira": 8
+      "sira": 10
     },
     {
       "id": "diger",
       "ad": "Diğer İçerikler",
-      "sira": 9
+      "sira": 11
     },
     {
       "id": "satis",
       "ad": "Satış",
-      "sira": 10
+      "sira": 12
     },
     {
       "id": "reklam-satis",
       "ad": "Reklam Satışı",
-      "sira": 11
+      "sira": 13
     },
     {
       "id": "uye",
       "ad": "Üyeler ve Etkileşim",
-      "sira": 12
+      "sira": 14
     },
     {
       "id": "istatistik",
       "ad": "İstatistikler",
-      "sira": 13
+      "sira": 15
     },
     {
       "id": "sosyal",
       "ad": "Sosyal Medya",
-      "sira": 14
+      "sira": 16
     },
     {
       "id": "site",
       "ad": "Site Yönetimi",
-      "sira": 15
+      "sira": 17
     },
     {
       "id": "sistem",
       "ad": "Sistem",
-      "sira": 16
+      "sira": 18
     }
   ],
   "sosyal_baglantilar": {
@@ -553,7 +563,17 @@
           "ikon": "fa-wand-magic-sparkles",
           "dosya": "moduller/tarif/ne-pisirsem.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "pisir"
+        },
+        {
+          "id": "dolapta-ne-var",
+          "baslik": "Dolapta Ne Var?",
+          "ikon": "fa-basket-shopping",
+          "dosya": "moduller/tarif/dolapta-ne-var.html",
+          "hazir": true,
+          "menude": true,
+          "grup": "dolap"
         },
         {
           "id": "yemek-modu",
@@ -3886,8 +3906,13 @@
   ],
   "menu_sirasi": {
     "tarif": [
-      "tarif.tarifler",
+      "tarif.tarifler"
+    ],
+    "pisir": [
       "tarif.ne-pisirsem"
+    ],
+    "dolap": [
+      "tarif.dolapta-ne-var"
     ],
     "puf": [
       "tarif.puf-noktalari"

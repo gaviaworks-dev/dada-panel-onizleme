@@ -297,7 +297,20 @@ window.PANEL = {
   "tarif.ne-pisirsem": {
    "baslik": "Ne Pişirsem?",
    "ikon": "fa-wand-magic-sparkles",
-   "modul_ad": "Tarifler",
+   "modul_ad": "Ne Pişirsem?",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
+  "tarif.dolapta-ne-var": {
+   "baslik": "Dolapta Ne Var?",
+   "ikon": "fa-basket-shopping",
+   "modul_ad": "Dolapta Ne Var?",
    "hazir": true,
    "acik": true,
    "roller": [

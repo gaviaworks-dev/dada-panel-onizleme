@@ -700,7 +700,7 @@ window.PANEL = {
   "kesif.mekan-bul": {
    "baslik": "Mekân Bul Sihirbazı",
    "ikon": "fa-wand-magic-sparkles",
-   "modul_ad": "Mekânlar",
+   "modul_ad": "Mekân Bul",
    "hazir": true,
    "acik": true,
    "roller": [

@@ -239,69 +239,74 @@
       "sira": 2
     },
     {
+      "id": "mekan-bul",
+      "ad": "Mekân Bul",
+      "sira": 3
+    },
+    {
       "id": "lezzet",
       "ad": "Gurme Lezzetler",
-      "sira": 3
+      "sira": 4
     },
     {
       "id": "route",
       "ad": "Dada Route",
-      "sira": 4
+      "sira": 5
     },
     {
       "id": "etkinlik",
       "ad": "Etkinlikler",
-      "sira": 5
+      "sira": 6
     },
     {
       "id": "isletme",
       "ad": "İşletmeler",
-      "sira": 6
+      "sira": 7
     },
     {
       "id": "topluluk",
       "ad": "Topluluk",
-      "sira": 7
+      "sira": 8
     },
     {
       "id": "diger",
       "ad": "Diğer İçerikler",
-      "sira": 8
+      "sira": 9
     },
     {
       "id": "satis",
       "ad": "Satış",
-      "sira": 9
+      "sira": 10
     },
     {
       "id": "reklam-satis",
       "ad": "Reklam Satışı",
-      "sira": 10
+      "sira": 11
     },
     {
       "id": "uye",
       "ad": "Üyeler ve Etkileşim",
-      "sira": 11
+      "sira": 12
     },
     {
       "id": "istatistik",
       "ad": "İstatistikler",
-      "sira": 12
+      "sira": 13
     },
     {
       "id": "sosyal",
       "ad": "Sosyal Medya",
-      "sira": 13
+      "sira": 14
     },
     {
       "id": "site",
       "ad": "Site Yönetimi",
-      "sira": 14
+      "sira": 15
     },
     {
       "id": "sistem",
       "ad": "Sistem",
-      "sira": 15
+      "sira": 16
     }
   ],
   "sosyal_baglantilar": {
@@ -789,7 +794,8 @@
           "ikon": "fa-wand-magic-sparkles",
           "dosya": "moduller/kesif/mekan-bul.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "mekan-bul"
         },
         {
           "id": "mekan-bul-adim",
@@ -3475,7 +3481,9 @@
   },
   "menu_sirasi": {
     "kesif": [
-      "kesif.mekanlar",
+      "kesif.mekanlar"
+    ],
+    "mekan-bul": [
       "kesif.mekan-bul"
     ],
     "lezzet": [
