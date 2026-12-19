@@ -471,15 +471,3 @@ document.addEventListener('click', function(e){
     window.kbBildir('Bu cihaz dışındaki oturumlar kapatıldı', function(){ hepsi.forEach(function(r){ ana.appendChild(r); }); yenile(); }); } });
 });
 
-/* destek talebi: yanıt yaz, kapat, yeniden aç. [data-dp-destek="yanit|kapat|ac"]; kapalı talebe yanıt yazılmaz */
-document.addEventListener('click', function(e){
-  var b = e.target.closest && e.target.closest('[data-dp-destek]'); if (!b) return;
-  var is = b.getAttribute('data-dp-destek'), Y = document.getElementById('dsYazisma'), a = document.getElementById('dsYanit'), kisi = Y.getAttribute('data-kisi'), P = document.querySelector('[data-dp-destek-durum] .pstat');
-  function iki(s){ return ('0' + s).slice(-2); }
-  function ekle(ad, metin){ var n = window.kbSimdi ? window.kbSimdi() : null, d = document.createElement('div'), p = document.createElement('p'), z = document.createElement('time'); d.className = 'dp-balon';
-    if (ad) { var c = document.createElement('b'); c.textContent = ad; d.appendChild(c); } p.textContent = metin; z.textContent = n ? iki(n.g) + '.' + iki(n.a + 1) + '.' + n.y + ' ' + iki(n.h) + '.' + iki(n.m) : 'Şimdi'; d.appendChild(p); d.appendChild(z); Y.appendChild(d); }
-  function hal(sinif, yazi, kapali){ P.className = 'pstat ' + sinif; P.textContent = yazi; document.querySelector('.dp-yanit').hidden = kapali; Array.prototype.forEach.call(document.querySelectorAll('[data-dp-destek="kapat"]'), function(x){ x.hidden = kapali; }); Array.prototype.forEach.call(document.querySelectorAll('[data-dp-destek="ac"]'), function(x){ x.hidden = !kapali; }); }
-  if (is === 'yanit') { var v = a.value.trim(); if (!v) { window.kbBildir('Önce yanıtını yaz'); a.focus(); return; } ekle(kisi, v); a.value = ''; a.dispatchEvent(new Event('input', { bubbles: true })); hal('info', b.getAttribute('data-sonra'), false); window.kbBildir('Yanıtın gönderildi'); return; }
-  if (is === 'ac') { ekle('', kisi + ' talebi yeniden açtı'); hal('info', 'Yeniden açıldı', false); window.kbBildir('Talep yeniden açıldı'); return; }
-  window.kbOnay({ baslik: 'Talep kapatılsın mı?', metin: b.getAttribute('data-metin'), evet: 'Talebi Kapat', evetIs: function(){ ekle('', kisi + ' talebi kapattı'); hal('off', 'Kapatıldı', true); window.kbBildir('Talep kapatıldı'); } });
-});

@@ -1,0 +1,29 @@
+/* Destek talebi · üye ve yönetim panellerinde aynı dosya (cekirdek/js/destek.js ile) */
+.ds-yonet{display:flex;flex-direction:column;gap:16px;min-width:0}
+.ds-metin{margin:0;font-size:var(--fs-14);line-height:1.6;color:var(--slate);white-space:pre-line;overflow-wrap:anywhere}
+.ds-ust{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-bottom:8px;font-size:var(--fs-13)}
+.ds-ust time,.ds-kayit time{color:var(--muted);font-size:var(--fs-12);font-variant-numeric:tabular-nums}
+.ds-ekler{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ds-ek{display:flex;align-items:center;gap:8px;max-width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:var(--fs-13)}
+.ds-ek i{color:var(--acc)}
+.ds-ek b{min-width:0;font-weight:var(--fw-yari);overflow-wrap:anywhere}
+.ds-ek small{flex:none;color:var(--muted);font-size:var(--fs-12)}
+.kb-degerler.ds-bilgi{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ds-hal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.ds-hal small{color:var(--muted);font-size:var(--fs-12-5)}
+.ds-bilgi-not{display:flex;gap:10px;margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:var(--fs-13);line-height:1.5;color:var(--slate)}
+.ds-bilgi-not i{margin-top:3px;color:var(--acc)}
+.ds-alici{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin:0;font-size:var(--fs-14);font-weight:var(--fw-yari);color:var(--slate)}
+.ds-alici small{font-size:var(--fs-12-5);font-weight:400;color:var(--muted);overflow-wrap:anywhere}
+.ds-son{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px}
+.ds-liste{display:grid;gap:10px}
+.ds-liste:empty{display:none}
+.ds-liste+.frow{margin-top:14px}
+.ds-kayit{min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px}
+.ds-kayit.ds-ic{border-style:dashed}
+.ds-kayit header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;font-size:var(--fs-13)}
+.ds-kayit header b{min-width:0;overflow-wrap:anywhere}
+.ds-kayit>small{display:block;margin-top:2px;color:var(--muted);font-size:var(--fs-12)}
+.ds-kayit p{margin:8px 0 0;font-size:var(--fs-13-5);line-height:1.6;color:var(--slate);white-space:pre-line;overflow-wrap:anywhere}
+.ds-yok{margin:0;color:var(--muted);font-size:var(--fs-13)}
+@media(max-width:700px){.kb-degerler.ds-bilgi{grid-template-columns:minmax(0,1fr)}}

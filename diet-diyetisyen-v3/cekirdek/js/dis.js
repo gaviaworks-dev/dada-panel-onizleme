@@ -254,24 +254,9 @@
     if (!ilk) return; e.preventDefault(); e.stopImmediatePropagation(); ilk.focus();
   }, true);
 
-  /* ---- destek talebi: yanıt yaz, kapat. Canlı (DestekServisi.php:174-218): mesaj 10–5000 karakter; kapalı talebe yanıt yazılınca talep yeniden açılır ---- */
-  document.addEventListener('click', function(e){
-    var b = e.target.closest && e.target.closest('[data-dp-destek]'); if (!b) return;
-    var Y = document.getElementById('dsYazisma'), a = document.getElementById('dsYanit'), kisi = Y.getAttribute('data-kisi'), P = document.querySelector('[data-dp-destek-durum] .pstat'), son = document.querySelector('[data-dp-destek-son]'), kapali = Y.hasAttribute('data-kapali');
-    function iki(s){ return ('0' + s).slice(-2); }
-    function ekle(ad, metin){ var n = window.kbSimdi ? window.kbSimdi() : null, d = document.createElement('article'), h = document.createElement('header'), p = document.createElement('p'), z = document.createElement('time'), t = n ? iki(n.g) + '.' + iki(n.a + 1) + '.' + n.y + ' ' + iki(n.h) + '.' + iki(n.m) : 'Şimdi'; d.className = 'kb-mesaj';
-      if (ad) { var c = document.createElement('b'); c.textContent = ad; h.appendChild(c); } p.textContent = metin; z.textContent = t; h.appendChild(z); d.appendChild(h); d.appendChild(p); Y.appendChild(d); if (son) son.textContent = t; }
-    function hal(sinif, yazi, k){ P.className = 'pstat ' + sinif; P.textContent = yazi; Y.toggleAttribute('data-kapali', k); her('[data-dp-destek="kapat"]', function(x){ x.hidden = k; }); her('[data-dp-destek="yanit"] span', function(x){ x.textContent = k ? 'Yanıtla ve Yeniden Aç' : 'Yanıtı Gönder'; }); }
-    if (b.getAttribute('data-dp-destek') === 'yanit') {
-      var v = a.value.trim(), h = !v ? 'Yanıtını yaz.' : v.length < 10 ? 'En az 10 karakter yaz.' : ''; alanHata(a, h); if (h) { a.focus(); return; }
-      ekle(kisi, v); a.value = ''; a.dispatchEvent(new Event('input', { bubbles: true })); hal('wait', kapali ? 'Yeniden açıldı' : 'Yanıt bekliyor', false); bildir(kapali ? 'Yanıtın gönderildi; talep yeniden açıldı' : 'Yanıtın gönderildi'); return;
-    }
-    window.kbOnay({ baslik: 'Talep kapatılsın mı?', metin: 'Sorun sürerse yanıt yazman yeterli; talep yeniden açılır.', evet: 'Talebi Kapat', ikon: 'fa-lock', evetIs: function(){ ekle('', kisi + ' talebi kapattı'); hal('off', 'Kapatıldı', true); bildir('Talep kapatıldı'); } });
-  });
-
   /* destek/talep.html?yeni=1&konu=iade: satış detayından gelen iade talebinde konu dolu açılır */
   if (/[?&]yeni=1/.test(location.search) && /[?&]konu=iade/.test(location.search)) window.addEventListener('load', function(){
-    var k = document.querySelector('#destektalepForm [data-yeni-goster] input.finput'); if (k && !k.value) { k.value = 'Paket iadesi'; k.dispatchEvent(new Event('input', { bubbles: true })); }
+    var k = document.querySelector('#destektalepForm input.finput'); if (k && !k.value) { k.value = 'Paket iadesi'; k.dispatchEvent(new Event('input', { bubbles: true })); }
   });
 })();/* ---- madde 70 ortak · talepler (kaynak: antrenör paneli): detay, profil, kabul, saat önerisi, soru, ret, yönlendirme, not ----
    Karar oturum boyunca saklanır; Danışanlarım, Genel Bakış, menü rozeti ve danışan kaydı aynı kararı gösterir. Gerçek sistemde sunucudan gelir. */

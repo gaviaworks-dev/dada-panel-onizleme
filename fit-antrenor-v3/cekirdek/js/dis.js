@@ -479,17 +479,9 @@
     window.kbOnay({ baslik: 'Challenge bitirilsin mi?', metin: 'Katılımcılara sonuç bildirilir; kayıt Bitti sekmesinde kalır.', evet: 'Bitir', ikon: 'fa-flag-checkered', evetIs: function(){ durum(r, 'bitti', 'off', 'Bitti'); yenile(); bildir('Challenge bitirildi', function(){ durum(r, 'suruyor', 'info', 'Sürüyor'); yenile(); }); } });
   });
 
-  /* ---- destek yazışması, toplu okundu, oturum kapatma ---- */
+  /* ---- toplu okundu, oturum kapatma ---- */
   document.addEventListener('click', function(e){
-    var t = e.target.closest && e.target.closest('[data-dp-destek],[data-dp-tumu],[data-dp-oturum-kapat]'); if (!t) return; var x;
-    if (t.hasAttribute('data-dp-destek')) {
-      var is = t.getAttribute('data-dp-destek'), Y = document.getElementById('dsYazisma'), a = document.getElementById('dsYanit'), kisi = Y.getAttribute('data-kisi'), P = document.querySelector('[data-dp-destek-durum] .pstat');
-      var ekle = function(ad, metin){ var n = window.kbSimdi ? window.kbSimdi() : null, d = document.createElement('article'), h = document.createElement('header'), p = document.createElement('p'), z = document.createElement('time'); d.className = 'kb-mesaj'; if (ad) { var c = document.createElement('b'); c.textContent = ad; h.appendChild(c); } p.textContent = metin; z.textContent = n ? iki(n.g) + '.' + iki(n.a + 1) + '.' + n.y + ' ' + iki(n.h) + '.' + iki(n.m) : 'Şimdi'; h.appendChild(z); d.appendChild(h); d.appendChild(p); Y.appendChild(d); };
-      var hal = function(sinif, yazi, kapali){ P.className = 'pstat ' + sinif; P.textContent = yazi; document.querySelector('.dp-yanit').hidden = kapali; her('[data-dp-destek="kapat"]', function(b){ b.hidden = kapali; }); her('[data-dp-destek="ac"]', function(b){ b.hidden = !kapali; }); };
-      if (is === 'yanit') { var v = a.value.trim(); if (!v) { bildir('Önce yanıtını yaz'); a.focus(); return; } ekle(kisi, v); a.value = ''; a.dispatchEvent(new Event('input', { bubbles: true })); hal('info', 'Açık', false); bildir('Yanıtın DadaFit ekibine gönderildi'); return; }
-      if (is === 'ac') { ekle('', kisi + ' talebi yeniden açtı'); hal('info', 'Açık', false); bildir('Talep yeniden açıldı'); return; }
-      window.kbOnay({ baslik: 'Talep kapatılsın mı?', metin: 'Sorun sürerse talebi yeniden açabilirsin.', evet: 'Talebi Kapat', ikon: 'fa-lock', evetIs: function(){ ekle('', kisi + ' talebi kapattı'); hal('off', 'Kapatıldı', true); bildir('Talep kapatıldı'); } }); return;
-    }
+    var t = e.target.closest && e.target.closest('[data-dp-tumu],[data-dp-oturum-kapat]'); if (!t) return; var x;
     if (t.hasAttribute('data-dp-tumu')) {
       x = t.getAttribute('data-dp-tumu').split('|'); var geri = []; her(x[0] + ' tr[data-satir][data-durum="' + x[1] + '"]', function(r){ geri.push(satirDurum(r, x[2], x[3], x[4])); });
       bildir(geri.length ? x[5] : 'Okunmamış bildirim yok', geri.length ? function(){ geri.forEach(function(f){ f(); }); } : undefined); return;

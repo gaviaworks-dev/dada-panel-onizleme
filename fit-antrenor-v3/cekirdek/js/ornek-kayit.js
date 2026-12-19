@@ -30,5 +30,4 @@
   Object.keys(R.satir || {}).forEach(function(k){ var t = M.querySelector('#' + k + ' [data-satirlar]'); if (t) t.innerHTML = R.satir[k]; });
   (R.gizle || []).forEach(function(s){ her(s, function(e){ e.hidden = true; }); });
   (R.goster || []).forEach(function(s){ her(s, function(e){ e.hidden = false; }); });
-  if (R.destek === 'cozuldu' || R.destek === 'kapatildi') { her('[data-dp-destek="kapat"], .dp-yanit', function(e){ e.hidden = true; }); her('[data-dp-destek="ac"]', function(e){ e.hidden = false; }); }
 })();

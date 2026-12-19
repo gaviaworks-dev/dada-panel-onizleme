@@ -29,9 +29,11 @@
   function yaz(el, v){ el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); if (el.matches('[data-para], [data-tam]')) el.dispatchEvent(new Event('blur')); dolu.push(el); }
   function sec(sc, b){ sc.setAttribute('data-deger', b ? b.getAttribute('data-deger') : ''); sc.classList.toggle('is-dolu', !!b); $$('.is-sec', sc).forEach(function(x){ x.classList.remove('is-sec'); }); if (b) b.classList.add('is-sec');
     var l = sc.querySelector('.ks-deger'); if (l) l.textContent = b ? b.getAttribute('data-ad') || tz(b.textContent) : sc.getAttribute('data-bos') || 'Seçin'; dolu.push(sc); sc.dispatchEvent(new CustomEvent('kb-secim', { bubbles: true, detail: { deger: sc.getAttribute('data-deger') } })); }
+  /* paket alımı ve fatura: listede ilk sütun üyedir; numara ve paket başlığın altında, üye künyede yazar */
+  var SATIS = R.k['Fatura no'] || R.k.Paket && (R.k['Ücret'] || R.k['İşlem no']);
   /* 1 · ad ve başlık */
   var adEl = M.querySelector('[data-kayit-adi]'); if (adEl) yaz(adEl, R.a);
-  $$('.ph-sub').slice(0, 1).forEach(function(x){ x.textContent = [R.a, R.b].filter(Boolean).join(' · '); });
+  $$('.ph-sub').slice(0, 1).forEach(function(x){ x.textContent = [R.a, R.b].concat(SATIS ? [R.k['Fatura no'], R.k['İşlem no'], R.k.Paket] : []).filter(Boolean).join(' · '); });
   $$('[data-kayit-alt]', M).forEach(function(x){ if (R.b) yaz(x, R.b); });
   if (R.o) { /* ölçü: listedeki ölçü yazısından; oran ya da piksel yazmıyorsa sayı alanları boş kalır */
     var al = function(x){ return M.querySelector('[data-alan-id="' + x + '"]'); }, px = /(\d{2,4})×(\d{2,4})(?!\s*\/)/.exec(R.o), or_ = /(\d{1,2}):(\d{1,2})/.exec(R.o), BOY = { '4:5': [960, 1200], '16:9': [1600, 900], '4:3': [1200, 900] }, kom = /^Komşu kart/.test(R.o), b2 = px ? [px[1], px[2]] : or_ ? BOY[or_[0]] : kom ? BOY['4:3'] : null;
@@ -74,6 +76,7 @@
   if (eA.length > 2) $$('.kb-blok input.finput, .kb-blok textarea.ftext', M).forEach(function(el){ if (el.closest('template') || !el.value) return; var n = el.value.toLocaleLowerCase('tr').indexOf(eA); if (n > -1) yaz(el, el.value.slice(0, n) + R.a + el.value.slice(n + eA.length)); });
   $$('.ke-alan', M).forEach(function(el){ if (gizli(el)) return; var t = tz(el.textContent); if (!t) return; var y = cevir(t); if (y !== t && window.kbEditorYaz) window.kbEditorYaz(el, y ? '<p>' + esc(y) + '</p>' : '<p></p>'); });
   /* 6 · salt okunur özetlerde başka kaydın satırları görünmez; ada bağlı bağlantılar yeni kayda gider */
+  if (SATIS) $$('.kb-degerler > div', M).forEach(function(x){ var t = x.querySelector('dt'), d = x.querySelector('dd'); if (t && d && k(t.textContent) === 'üye') d.textContent = [R.a].concat(String(R.b || '').split(' · ').filter(function(y){ return y.indexOf('@') > 0; })).join(' · '); });
   $$('.kb-degerler > div, .act-list:not([data-alan-kreatifler]) > .act-row', M).forEach(function(x){ if (iz(x.textContent) && !iz(R.a)) x.hidden = true; });
   if (D.b) $$('main a[href*="id=' + D.b + '"], .ph-actions a[href*="=' + D.b + '"]').forEach(function(a){ a.setAttribute('href', a.getAttribute('href').replace('=' + D.b, '=' + encodeURIComponent(id))); });
   /* 7 · görsel: listede küçük görsel varsa o, yoksa örnek görsel yalnız başka kaydın adını taşıyorsa kalkar */

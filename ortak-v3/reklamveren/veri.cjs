@@ -73,7 +73,7 @@ function oku(M, bugun) {
     let ds = k.durum ? durumAnahtar(k.durum[0]) : k.ad ? '' : 'taslak';
     if (!ds) { const iso = d => d.split('.').reverse().join('-'); ds = !bas || iso(bas) > bugun ? 'planlandi' : bit && iso(bit) < bugun ? 'tamamlandi' : 'yayinda'; }
     const yerler = (k.alan || []).map(a => ({ ad: yerDuz(a.ad), olcu: olcuDuz(a.olcu), konum: /^global$/i.test(a.konum || '') ? 'Bütün ülkeler' : tire(a.konum), donem: tire(a.donem), durum: a.durum && !/^dolu$/i.test(a.durum[0]) ? a.durum[0] : '', sinif: a.durum ? a.durum[1] : '' }));
-    const yer = yerDuz(tire(r ? duz(hucre(r, bK, 'Yerleşim') || hucre(r, bK, 'Reklam alanı')) : '') || kun('Yerleşim'));
+    const yer = yerDuz(tire(r ? duz(hucre(r, bK, 'Yerleşim') || hucre(r, bK, 'Reklam alanı')) : '') || kun('Reklam alanı'));
     const L = (rk && rk.limit) || (formKamp['kampanya-adi'] === k.ad || formKamp.ad === k.ad ? +(formKamp['gosterim-limiti'] || formKamp.gosterim_hedefi || 0) : 0) || null;
     const c = { id: k.id, ad: adDuzelt(k.ad || ADSIZ[k.id] || k.firma), kod: /DEMO|GTV/.test(k.kod || '') ? '' : k.kod || '', durum: DURUM[ds][0], ds, dc: DURUM[ds][1], bas, bit, yer: /^\d+ alan$/.test(yer) ? (yerler.length ? yerler[0].ad + (yerler.length > 1 ? ' +' + (yerler.length - 1) + ' yer' : '') : '') : kucuk(yer) === kucuk(k.ad) ? '' : yer, alanlar: yerler, yerSayi: k.alanSayi || yerler.length, cihaz: (kun('Cihaz') || '').replace('mobil', 'telefon'), limit: L, g, t: tik, gorseller: [] };
     kampKod[k.id] = k.kod; v.kampanyalar.push(c); kampVeren[k.id] = { v, c, k };

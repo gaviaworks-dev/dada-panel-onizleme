@@ -13,6 +13,7 @@ PANEL = {'gastro-admin-v3': GASTRO, 'diet-admin-v3': DIET, 'diet-diyetisyen-v3':
 ICERIK = ('gastro-admin-v3',)   # Marka İçerikleri (madde 126) yalnız burada
 JS = ['kabuk', 'bilesen', 'tarih-sec', 'form', 'alan', 'kirp', 'satir', 'medya', 'editor', 'v3', 'il-ilce', 'kayit-doldur']
 YONETIM_JS = ['reklam-marka', 'sektor', 'uye-onay', 'uye-kayit', 'uye-liste','talep-detay', 'reklam-gb', 'reklam-gb-admin']; YONETIM_CSS = ['reklam-marka', 'talep-detay', 'reklam-gb']   # yalnız dört yönetim paneli
+DESTEK = ('gastro-admin-v3', 'gourmet-admin-v3', 'fit-admin-v3', 'diet-admin-v3', 'fit-antrenor-v3', 'fit-isletme-v3', 'gourmet-isletme-v3', 'diet-diyetisyen-v3')   # destek talebi: yanıt e-postayla
 ISTATISTIK = ('gourmet-isletme-v3', 'fit-isletme-v3')   # İstatistikler sayfası: rapor çekirdeği + isletme-istatistik
 MESAJ = ('fit-antrenor-v3', 'diet-diyetisyen-v3', 'fit-isletme-v3')   # ortak sohbet bileşeni
 CSS = ['bilesen', 'tarih-sec', 'v3']          # fit-ek, revize, kabuk ve tema markaya özeldir
@@ -35,6 +36,7 @@ def dagit(k):
     for d in ('js', 'css'): os.makedirs(K + 'cekirdek/' + d, exist_ok=True)
     js, css = (JS + YONETIM_JS, CSS + YONETIM_CSS) if '-admin-' in k else (JS, CSS)
     if k in ICERIK: js, css = js + ['marka-icerik', 'marka-icerik-admin'], css + ['marka-icerik']
+    if k in DESTEK: js, css = js + ['destek'], css + ['destek']
     if k in MESAJ: js, css = js + ['mesaj'], css + ['mesaj']
     for f in js: n += yaz(K + 'cekirdek/js/' + f + '.js', markala(f, oku(B + 'ortak-v3/js/' + f + '.js'), m))
     for f in css: n += yaz(K + 'cekirdek/css/' + f + '.css', oku(B + 'ortak-v3/css/' + f + '.css'))
