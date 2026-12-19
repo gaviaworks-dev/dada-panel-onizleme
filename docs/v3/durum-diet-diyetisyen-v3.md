@@ -370,3 +370,10 @@ Açık:
 
 ### Müsaitlik tek yerden (madde 89, 18.12.2026)
 Tasarım aynı kaldı, kullanım sadeleşti. Çalışma saatleri ızgaradan hesaplanan tek satır özet; "Saatleri Düzenle" gün listesini açar. Taralı saate dokununca o saat açılır. Süre, boşluk ve "Hazır Düzen" menüsü (dört düzen, Hızlı Kural, Günü Kopyala) tek sırada. Çoklu Seç düğmesi kalktı (masaüstünde sürükleme, telefonda uzun basma). Geri Al yalnız değişiklik varken görünür. Aralık daraltılınca görünmeyen saatler kayıtta `gizli` olarak durur; öbür sayfaların okuduğu `aralik` ve `acik` biçimi aynı. Dosyalar: takvim/musaitlik.html, .js, .css, canli-musaitlik.html. Yayına alınmadı; kullanıcı onayı bekleniyor.
+
+## Madde 90-92 ve alan denetimi (19.12.2026)
+- Besin düzenleme ayrı sayfada (`program/besin.html`): kırpmalı görsel, kategori ve porsiyon açılır liste.
+- Profil kapağı 21:5; uzmanlık listesi admin ve siteyle aynı 12 seçenek.
+- Uzmanın değişikliği admin onayından sonra siteye çıkar; onaya kadar eski hâl durur. Sözleşme: `docs/v3/icerik-onay-sozlesme.md`.
+- Test: `test-icerik-onay-90-92.cjs` 246/246, `test-alan-denetimi-92.cjs` 369/369 (Chromium 1440 ve 390, WebKit iPhone 15 profili). Gerçek iPhone'da denenmedi.
+- Yayında değil; push ve Pages kullanıcı onayı bekliyor.

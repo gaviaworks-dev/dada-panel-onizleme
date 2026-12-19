@@ -162,3 +162,9 @@ Fit'te sayfa değişmedi. İstatistikteki "Henüz Ölçülmeyenler" kartı Fit't
 - Sohbet ekranı ortak bileşen: `ortak-v3/js/mesaj.js`, `ortak-v3/css/mesaj.css`; panelde `cekirdek/` altında birebir kopya. Kaynak değişince panel ve site kopyaları da yenilenir.
 - Test: `docs/v3/test-mesaj-75-77.cjs [1440|390|iphone]`.
 - Menüdeki Mesajlar rozeti sohbetteki Okunmamış sayısıyla aynı kaynaktan gelir (`cekirdek/js/dis.js`, sondaki blok). Örnek yazışma değişirse bloktaki `AYAR.ilk` de değişir. Test: `docs/v3/test-mesaj-rozet.cjs`.
+
+## Madde 104 · Sayfa İstatistikleri (19.12.2026)
+- `isletme/index.html` Gourmet'teki düzene geçti: görüntülenme, ziyaretçi, düğme tıklaması, deneme ve üyelik talebi, haftalık seyir grafiği, kaynak, bölümler, günler, dersler, üyelik paketleri.
+- Dönem (7 / 30 gün) ve şube (Tüm şubeler dahil) seçimi bütün kartları birlikte değiştirir: `isletme/istatistik.js`. Sayılar örnektir; gerçek sayfada görüntülenme, tıklama ve kaynak ölçümü kurulmalı.
+- Onay bekleyen Bakırköy şubesinde sayı yerine boş durum görünür.
+- Test: `docs/v3/test-salon-istatistik-104.cjs` 144/144 (Chromium 1440 ve 390, WebKit iPhone 15 profili). Yayında değil.

@@ -1,6 +1,6 @@
 # Durum · V3 panelleri (4 brand)
 
-Son güncelleme: 18.12.2026 · Dal: `panel-v3` (yerel; yayın ayrı worktree'den: dal `v3-yayin` → `origin/main`)
+Son güncelleme: 19.12.2026 · Dal: `panel-v3` (yerel; yayın ayrı worktree'den: dal `v3-yayin` → `origin/main`)
 
 ## Nerede kaldık
 
@@ -366,3 +366,7 @@ Her alanda, alanda bulunan işlemler denendi: yükle, havuzdan seç, odak sürü
 - 86nın yayın onayı bekleyen altı Fit sitesi dosyası: docs/v3/bekleyen/86-fit-site/ (onay gelince fit-site/ içine kopyalanır). Kaynak 18.12.2026 akşamı panel-v3 dalına yerel olarak commitlendi; GitHuba gönderilmedi.
 - 19.12.2026: 86, 87, 88, 89 YAYINDA (327c827). 86 admin onay adımı YAYINDA (c085022): Fit Salon Değişiklik Onayları, Gourmet Mekân Değişiklik Onayları. Fit satılmış paket çöp engeli zaten yayındaydı (750cc57), yeniden denendi. Test: docs/v3/test-isletme-gorsel-onay-86.cjs, üç ekranda 72/72. panel-v3 GitHub'a gönderildi (58393c5); bu satırdan sonraki kaynak değişiklikleri henüz commitlenmedi.
 - talepler/akis.cjs 78deki sekmelerden önce yazılmış; kapalı sekmeyi açan sürümü docs/v3/test-talep-akis.cjs (202/203, kalan satır kıyas ölçüsünü kapalı sekmede okuyor; sekme açılınca doğru).
+- 86 onay adımı kaynağı, testleri ve notları panel-v3 dalına yerel olarak commitlendi; GitHub'a gönderilmedi.
+- 90, 91, 92 ve alan denetimi BİTTİ, KULLANICI ONAYI BEKLİYOR (push ve Pages). Fit antrenör + Diet diyetisyen + iki admin. Sözleşme docs/v3/icerik-onay-sozlesme.md; bekleyen Fit sitesi dosyaları docs/v3/bekleyen/92-fit-site/ (onay gelince fit-site/ içine kopyalanır). Testler: onay zinciri 246/246, alan denetimi 369/369.
+- Açık kalan: profil ve hizmet formlarına eklenen alanlar panelde duruyor, siteye bağlanmadı (önizlemede yalnız egzersiz, challenge ve program fiyatı siteye kadar gider). Diyetisyen profilindeki örnek menü açıklamasının kaynağı doğrulanmadı.
+- 104 (salon Sayfa İstatistikleri) BİTTİ, yayın onayı bekliyor. 93-103 öbür oturumdan not olarak geldi, bu oturumda başlanmadı; kullanıcıya soruldu.

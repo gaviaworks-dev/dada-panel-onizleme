@@ -277,3 +277,10 @@ Test (dört panel birlikte): 187 sayfa ve kayıt taraması sorunsuz, 202 tıklam
 - Reklam raporu: "Reklam Verenin Gördüğü" sekmesi, PDF ile aynı belge sayfada.
 - Dosyalar: cekirdek/js/reklam-rapor-ek.js, cekirdek/css/reklam-rapor-ek.css (dört panelde aynı), assets/ornek-raporlar/reklam-rapor-veri.js (panel listelerinin kopyası; liste değişirse yenilenmeli). rapor.js ve veri.js değişmedi.
 - Performans sayfası `?kreatif=`, `?veren=`, `?sponsor=` değerini okuyup süzgeci seçili açar; kayıt yoksa uyarı verir. Kreatifler listesindeki 20 bağlantının hepsi denendi (Chromium 1440, WebKit iPhone 15). Günlük ölçümde karşılığı olmayan kreatif, listedeki toplam sayımıyla gösterilir.
+
+## Madde 90-92 ve alan denetimi (19.12.2026)
+- Diyetisyen Onayları: besin değişiklikleri için liste ve karşılaştırma.
+- Eklenen alanlar: diyetisyende profil başlığı, klinik, eğitim ve sertifika; öğün kaleminde Not; hizmet paketi sayfası düzenlenebilir.
+- Uzmanın değişikliği admin onayından sonra siteye çıkar; onaya kadar eski hâl durur. Sözleşme: `docs/v3/icerik-onay-sozlesme.md`.
+- Test: `test-icerik-onay-90-92.cjs` 246/246, `test-alan-denetimi-92.cjs` 369/369 (Chromium 1440 ve 390, WebKit iPhone 15 profili). Gerçek iPhone'da denenmedi.
+- Yayında değil; push ve Pages kullanıcı onayı bekliyor.
