@@ -1,13 +1,14 @@
 /* DadaFit · işletmenin panelde kaydettiği kapak ve logo (salon kartı, salon sayfası başlığı).
    ÖNİZLEME: kayıt yalnız bu tarayıcıda durur, sunucuya hiçbir şey gitmez.
    Okuduğu kayıt (spor merkezi paneli, Salon Bilgileri yazar):
-     localStorage "dadaIsletme:fit" → { "<işletme>": { kapak: { veri, aciklama }, logo: { veri, aciklama } } }
+     localStorage "dadaIsletme:fit" → { "<işletme>": { kapak: { veri, aciklama, durum, onayli }, logo: { … } } }
    İşaretler:
      data-isletme-kapak="<işletme>"  arka planı kapak olan kutu (data-isletme-ad: açıklama boşsa okunacak ad; data-isletme-sus: süs, ad okunmaz)
      data-isletme-foto="<işletme>"   salon sayfasındaki ilk küçük fotoğraf (data-foto adresi de değişir)
      data-isletme-logo="<işletme>"   logonun ekleneceği kutu
    Görsel yoksa sayfanın kendi görünümü aynen kalır. Kapak ve logo bütün şubelerde aynıdır.
-   Yazılım aşamasında kayıt sunucudan gelir ve yalnız onaylanmış görsel gösterilir (önizlemede onay adımı yok). */
+   Yalnız yönetimin onayladığı görsel gösterilir: durum "onaylandi" ise kayıttaki, değilse (bekliyor, reddedildi) önceki onaylı hâli (onayli).
+   Yazılım aşamasında kayıt sunucudan gelir. */
 (function (kok) {
   'use strict';
   var d = document, ANAHTAR = 'dadaIsletme:fit', URUN = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/;
@@ -16,6 +17,7 @@
   function depo() { try { return nesne(JSON.parse(kok.localStorage.getItem(ANAHTAR) || '{}')); } catch (e) { return null; } }
   function gorsel(kayit, id, tur) {
     var g = nesne(al(nesne(al(kayit, id)), tur));
+    if (g && g.durum !== 'onaylandi') g = nesne(al(g, 'onayli'));
     if (!g || typeof g.veri !== 'string' || !URUN.test(g.veri)) return null;
     return { url: g.veri, ad: typeof g.aciklama === 'string' ? g.aciklama.replace(/\s+/g, ' ').trim().slice(0, 200) : '' };
   }
