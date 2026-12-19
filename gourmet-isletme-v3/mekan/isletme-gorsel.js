@@ -1,6 +1,7 @@
 /* İşletme kapağı ve logosu (madde 86) · iki işletme panelinde birebir aynı dosya; birinde değişen öbürüne de kopyalanır.
    <script src="isletme-gorsel.js" data-marka="fit|gourmet" data-isletme="<işletme kimliği>"></script> · medya.js'ten ÖNCE yüklenir.
    Yükleme ve kırpma ortak bileşenin (medya.js, kirp.js); burada yalnız kayıt ve gösterim var. Biçim: isletme-gorsel-sozlesme.md
+   Onay: kaydedilen görsel admin onayına gider; site yalnız onaylanmışı gösterir. Yenisi beklerken önceki onaylı görsel kayıtta onayli olarak durur.
    Kayıt: localStorage dadaIsletme:<marka> = { "<işletme>": { kapak:{veri,aciklama,zaman,…}, logo:{…} } } · yalnız bu tarayıcıda durur.
    Form: [data-ft-gorsel][data-alan-id="kapak|logo"] ve [data-alan-id="kapak-aciklamasi|logo-aciklamasi"]; sayfanın kendi Güncelle'siyle yazılır.
    Galeri: [data-ig-galeri] listesinde "kapak" işareti değişirse sayfa kaydedilince aynı kapak kaydına yazılır.
@@ -32,7 +33,7 @@
   function yaz(Y){
     try {
       var ham = localStorage.getItem(ANAHTAR), d = hepsi(), k = d[ID] && typeof d[ID] === 'object' ? d[ID] : {};
-      Object.keys(Y).forEach(function(t){ if (!Y[t]) { delete k[t]; return; } var n = Object.assign({}, k[t], Y[t]); if (!Y[t].galeri) delete n.galeri; k[t] = n; });
+      Object.keys(Y).forEach(function(t){ if (!Y[t]) { delete k[t]; return; } var e = k[t] || {}, n = Object.assign({}, e, Y[t]); if (!Y[t].galeri) delete n.galeri; delete n.karar; if (e.durum === 'onaylandi' && GECERLI.test(e.veri || '')) n.onayli = { veri: e.veri, aciklama: e.aciklama || '', zaman: e.zaman, ad: e.ad || '' }; if (n.onayli && n.onayli.veri === n.veri && (n.onayli.aciklama || '') === n.aciklama) { n.durum = 'onaylandi'; n.zaman = n.onayli.zaman; delete n.onayli; } k[t] = n; });
       if (Object.keys(k).length) d[ID] = k; else delete d[ID];
       if (Object.keys(d).length) localStorage.setItem(ANAHTAR, JSON.stringify(d)); else localStorage.removeItem(ANAHTAR);
       return { ham: ham };
@@ -63,12 +64,26 @@
   /* ---------- gösterim ---------- */
   function boya(el, k, bos){ el.classList.toggle('is-bos', !k); el.style.backgroundImage = k ? 'url("' + k.veri + '")' : ''; if (k) { el.setAttribute('role', 'img'); el.setAttribute('aria-label', k.aciklama || bos); el.removeAttribute('aria-hidden'); } else { el.removeAttribute('role'); el.removeAttribute('aria-label'); el.setAttribute('aria-hidden', 'true'); } }
   function tarih(z){ try { return new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(z)); } catch (e) { return ''; } }
+  /* işletmenin gördüğü durum: [kısa durum, sınıf, açıklama] */
+  function hal(k){
+    var r = k.karar && typeof k.karar === 'object' ? k.karar : {}, g = (typeof r.gerekce === 'string' ? r.gerekce.trim() : '').replace(/([^.!?…])$/, '$1.'), eski = k.onayli ? ' Sitede önceki görsel duruyor.' : '';
+    if (k.durum === 'onaylandi') return ['Yayında', 'ok', 'Onaylandı, sitede görünüyor.'];
+    if (k.durum === 'reddedildi') return ['Reddedildi', 'warm', (g || 'Gerekçe yazılmamış.') + eski];
+    if (r.sonuc === 'duzeltme') return ['Düzeltme istendi', 'warm', (g || 'Yeni görsel yükle.') + eski];
+    return [r.sonuc === 'inceleme' ? 'İncelemede' : 'Onay bekliyor', 'wait', 'Onaylanınca sitede görünür.' + eski];
+  }
   var AD = { kapak: MARKA === 'gourmet' ? 'Kapak fotoğrafı' : 'Kapak görseli', logo: 'Logo' };
   function goster(){
     var K = oku('kapak'), L = oku('logo'), M = L || K, n = (K ? 1 : 0) + (L ? 1 : 0), SL = oku('logo', SAYFA), SM = SL || oku('kapak', SAYFA), on = ID !== SAYFA ? mekanAdi(ID) + ' · ' : '';
     $$('[data-ig-mekan]').forEach(function(e){ e.textContent = mekanAdi(ID); });
     $$('[data-ig]').forEach(function(e){ var t = e.getAttribute('data-ig'); boya(e, t === 'logo' ? L : K, AD[t]); });
-    $$('[data-ig-durum]').forEach(function(e){ var t = e.getAttribute('data-ig-durum'), k = t === 'logo' ? L : K, g = t === 'kapak' && !k && ID === SAYFA && $('[data-ig-galeri] tr[data-deger-kapak="1"]'); e.textContent = k ? (k.durum === 'onay-bekliyor' ? 'Onay bekliyor · ' : '') + tarih(k.zaman) : g ? 'Galeriden: ' + g.getAttribute('data-baslik') : 'Yüklenmedi'; });
+    $$('[data-ig-durum]').forEach(function(e){ var t = e.getAttribute('data-ig-durum'), k = t === 'logo' ? L : K, g = t === 'kapak' && !k && ID === SAYFA && $('[data-ig-galeri] tr[data-deger-kapak="1"]'); var dr = k && hal(k); e.textContent = k ? dr[0] + ' · ' + tarih(k.zaman) + (dr[1] === 'warm' ? ' · ' + dr[2] : '') : g ? 'Galeriden: ' + g.getAttribute('data-baslik') : 'Yüklenmedi'; });
+    /* formda görselin altında: onay durumu ve varsa gerekçe */
+    Object.keys(FORM).forEach(function(t){
+      var f = FORM[t], k = t === 'logo' ? L : K, n = f.not; if (!k) { if (n) n.hidden = true; return; }
+      if (!n) { n = f.not = document.createElement('div'); n.className = 'ig-hal'; n.setAttribute('role', 'status'); n.appendChild(document.createElement('span')); n.appendChild(document.createElement('span')); f.K.parentNode.insertBefore(n, f.K.nextSibling); }
+      var dr = hal(k); n.hidden = false; n.firstChild.className = 'pstat ' + dr[1]; n.firstChild.textContent = dr[0]; n.lastChild.textContent = dr[2];
+    });
     /* sayfa başlığında işletme adının yanında; ad sabit olduğundan logo da o mekânın */
     $$('.pnl-page-head .ph-sub').forEach(function(p){ var i = $('.ig-mini', p); if (!SM) { if (i) i.remove(); return; } if (!i) { i = document.createElement('span'); i.className = 'ig-mini'; p.insertBefore(i, p.firstChild); } i.classList.toggle('is-kapak', !SL); boya(i, SM, ''); i.removeAttribute('role'); i.removeAttribute('aria-label'); i.setAttribute('aria-hidden', 'true'); });
     /* üst çubukta kişinin altındaki işletme adı: seçili mekân */
@@ -79,7 +94,7 @@
     $$('.kb-secim[data-mekan-sec] .kb-secim-btn').forEach(function(b){ var k = oku('logo', b.parentNode.getAttribute('data-deger')) || oku('kapak', b.parentNode.getAttribute('data-deger')), i = $('.ig-mini', b); b.classList.toggle('ig-var', !!k); if (!k) { if (i) i.remove(); return; } if (!i) { i = document.createElement('span'); i.className = 'ig-mini'; b.insertBefore(i, b.firstChild); } i.style.backgroundImage = 'url("' + k.veri + '")'; i.setAttribute('aria-hidden', 'true'); });
     /* yayın durumu: doluluk satırı ve onay bekleyenler */
     $$('[data-ig-satir]').forEach(function(r){ $('[data-ig-satir-alt]', r).textContent = on + (n === 2 ? 'İkisi de yüklendi' : K ? 'Logo yüklenmedi' : L ? AD.kapak + ' yüklenmedi' : 'Yüklenmedi'); var p = $('.pstat', r); p.className = 'pstat ' + (n === 2 ? 'ok' : 'wait'); p.textContent = n === 2 ? 'Tamam' : 'Eksik'; });
-    $$('[data-ig-bekleyen]').forEach(function(l){ $$('.ig-bekleyen', l).forEach(function(x){ x.remove(); }); var ilk = l.firstChild; [['kapak', K], ['logo', L]].forEach(function(x){ if (!x[1] || x[1].durum !== 'onay-bekliyor') return; var a = document.createElement('a'); a.className = 'act-row ig-bekleyen'; a.href = 'index.html#bol-gorsel'; a.innerHTML = '<span class="act-ico"><i class="fa-solid fa-image" aria-hidden="true"></i></span><span class="act-info"><b></b><span></span></span><span class="pstat wait"></span>'; $('b', a).textContent = AD[x[0]]; $('.act-info span', a).textContent = on + 'Yeni görsel · ' + tarih(x[1].zaman); $('.pstat', a).textContent = l.getAttribute('data-ig-bekleyen'); l.insertBefore(a, ilk); }); });
+    $$('[data-ig-bekleyen]').forEach(function(l){ $$('.ig-bekleyen', l).forEach(function(x){ x.remove(); }); var ilk = l.firstChild; [['kapak', K], ['logo', L]].forEach(function(x){ if (!x[1] || x[1].durum === 'onaylandi') return; var dr = hal(x[1]); var a = document.createElement('a'); a.className = 'act-row ig-bekleyen'; a.href = 'index.html#bol-gorsel'; a.innerHTML = '<span class="act-ico"><i class="fa-solid fa-image" aria-hidden="true"></i></span><span class="act-info"><b></b><span></span></span><span class="pstat wait"></span>'; $('b', a).textContent = AD[x[0]]; $('.act-info span', a).textContent = on + (dr[1] === 'warm' ? dr[2] : 'Yeni görsel · ' + tarih(x[1].zaman)); $('.pstat', a).className = 'pstat ' + dr[1]; $('.pstat', a).textContent = dr[1] === 'warm' || dr[0] === 'İncelemede' ? dr[0] : l.getAttribute('data-ig-bekleyen'); l.insertBefore(a, ilk); }); });
     $$('[data-ig-say="bekleyen"]').forEach(function(e){ e.textContent = $$('[data-ig-bekleyen] .pstat.wait').length; });
     $$('[data-ig-say="doluluk"]').forEach(function(e){ var r = $$('[data-ig-doluluk] .act-row'); e.textContent = r.filter(function(x){ return $('.pstat.ok', x); }).length + ' / ' + r.length + ' bölüm'; });
     onizle();
@@ -122,11 +137,14 @@
   function galeriEsitle(){
     if (!GAL) return; var k = oku('kapak');
     if (k) { var var_ = $$('tr[data-satir]', GAL).filter(function(r){ return k.galeri && r.getAttribute('data-satir') === k.galeri; })[0];
-      kapakSatir().concat(var_ || []).forEach(function(r){ var on = r === var_; r.setAttribute('data-deger-kapak', on ? '1' : ''); $$('[data-hucre="kapak"]', r).forEach(function(h){ h.textContent = on ? 'Kapak' : '—'; }); var p = $('.pstat', r); if (!on && p && p.textContent === 'Kapak onayda') p.textContent = 'Onay bekliyor'; }); }
+      kapakSatir().concat(var_ || []).forEach(function(r){ var on = r === var_; r.setAttribute('data-deger-kapak', on ? '1' : ''); $$('[data-hucre="kapak"]', r).forEach(function(h){ h.textContent = on ? 'Kapak' : '—'; }); var p = $('.pstat', r); if (!on && p && p.textContent === 'Kapak onayda') p.textContent = 'Onay bekliyor';
+        if (on && p) { var dr = hal(k), ss = dr[1] === 'ok' ? 'yayinda' : k.durum === 'reddedildi' ? 'reddedildi' : 'bekliyor'; p.textContent = dr[1] === 'wait' ? 'Kapak onayda' : dr[0]; p.className = 'pstat ' + dr[1]; if (!r._igHal) r._igHal = { d: r.getAttribute('data-durum') }; r.setAttribute('data-durum', ss); } }); }
     gal.ilk = imza();
   }
-  function isaretAl(){ if (GAL) ISARET = $$('tr[data-satir]', GAL).map(function(r){ var h = $('[data-hucre="kapak"]', r), p = $('.pstat', r); return { r: r, v: r.getAttribute('data-deger-kapak'), h: h, ht: h && h.textContent, p: p, pt: p && p.textContent }; }); }
-  function isaretDon(){ kapakSatir().forEach(function(r){ if (ISARET.some(function(x){ return x.r === r; })) return; r.setAttribute('data-deger-kapak', ''); $$('[data-hucre="kapak"]', r).forEach(function(h){ h.textContent = '—'; }); }); ISARET.forEach(function(x){ if (x.v == null) x.r.removeAttribute('data-deger-kapak'); else x.r.setAttribute('data-deger-kapak', x.v); if (x.h) x.h.textContent = x.ht; if (x.p && x.pt === 'Kapak onayda') x.p.textContent = x.pt; }); }
+  function isaretAl(){ if (GAL) ISARET = $$('tr[data-satir]', GAL).map(function(r){ var h = $('[data-hucre="kapak"]', r), p = $('.pstat', r); return { r: r, v: r.getAttribute('data-deger-kapak'), h: h, ht: h && h.textContent, p: p, pt: p && p.textContent, pc: p && p.className }; }); }
+  /* onay durumu yazılan satır, mekân değişince sayfadaki ilk hâline döner */
+  function halDon(){ $$('tr[data-satir]', GAL).forEach(function(r){ if (!r._igHal) return; var p = $('.pstat', r), i = ISARET.filter(function(x){ return x.r === r; })[0]; r.setAttribute('data-durum', r._igHal.d); if (p) { p.className = i && i.pc || 'pstat wait'; p.textContent = i && i.pt || 'Onay bekliyor'; } r._igHal = null; }); }
+  function isaretDon(){ halDon(); kapakSatir().forEach(function(r){ if (ISARET.some(function(x){ return x.r === r; })) return; r.setAttribute('data-deger-kapak', ''); $$('[data-hucre="kapak"]', r).forEach(function(h){ h.textContent = '—'; }); }); ISARET.forEach(function(x){ if (x.v == null) x.r.removeAttribute('data-deger-kapak'); else x.r.setAttribute('data-deger-kapak', x.v); if (x.h) x.h.textContent = x.ht; if (x.p && x.pt === 'Kapak onayda') x.p.textContent = x.pt; }); }
   function galeriCiz(){
     var r = kapakSatir()[0], a = imza(); if (!r) { gal.hazir = null; gal.anahtar = a; return true; } if (gal.anahtar === a) return true;
     gal.bekler = true; ciz('kapak', satirAdres(r), r._igKirp || null, function(v){ gal.bekler = false; gal.hazir = v; gal.anahtar = a; sonraki(); }); return false;
