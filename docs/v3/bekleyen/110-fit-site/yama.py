@@ -57,3 +57,12 @@ for ad in ('antrenman-ekrani-v1.html', 'antrenman-ozeti-v1.html'): ekle(ad, [(js
 ekle('fit-programlarim.html', [(js('fit-antrenor-program') + '</body>', js('fit-antrenor-program', 'fit-gunum', 'fit-antrenman', 'fit-programlarim-kayit') + '</body>'),
     ('<link rel="stylesheet" href="assets/css/fit-antrenor-program.css" />', '<link rel="stylesheet" href="assets/css/fit-antrenor-program.css" />\n<link rel="stylesheet" href="assets/css/fit-gunum.css" />')])
 ekle('fit-ilerlemem.html', [(js('fit-ortak'), js('fit-ortak', 'fit-program-veri', 'fit-antrenor-program', 'fit-antrenman', 'fit-ilerlemem-kayit'))])
+# kaçan gün: takvimde "Atlandı" görünür, düğmeler ne olduğunu (yeni tarih, sıradaki gün) yazar
+ekle('fit-programlarim.html', [("x.durum==='otelendi'?'otelendi':'gelecek'));", "x.durum==='otelendi'?'otelendi':x.durum==='atlandi'?'atlandi':'gelecek'));"),
+    ("x.durum==='bugun'?'fa-play':'fa-dumbbell';", "x.durum==='bugun'?'fa-play':x.durum==='atlandi'?'fa-forward':'fa-dumbbell';"),
+    ("x.durum==='otelendi'?'ötelendi':'planlı')+", "x.durum==='otelendi'?'ötelendi':x.durum==='atlandi'?'atlandı':'planlı')+"),
+    ("duy('Antrenman ötelendi. Şimdiye kadar ötelenen: '+(prog().kacan||0)+'.');", "duy(window.FIT_GUNUM && FIT_GUNUM.mesaj || 'Antrenman ötelendi.');"),
+    ("duy('Gün atlandı, program devam ediyor.');", "duy(window.FIT_GUNUM && FIT_GUNUM.mesaj || 'Gün atlandı, program devam ediyor.');")])
+ekle('program-detay-v1.html', [(js('fit-takvim', 'fit-program-veri', 'fit-antrenor-program'), js('fit-takvim', 'fit-program-veri', 'fit-antrenor-program', 'fit-gunum')),
+    ("live('Kaçan antrenman ötelendi. Toplam ötelenen: ' + (S.read().program.kacan||0) + '.');", "live(window.FIT_GUNUM && FIT_GUNUM.mesaj || 'Kaçan antrenman ötelendi.');"),
+    ("live('Gün atlandı, program devam ediyor.');", "live(window.FIT_GUNUM && FIT_GUNUM.mesaj || 'Gün atlandı, program devam ediyor.');")])

@@ -5,3 +5,6 @@
 .pg-cikar{flex:none}
 #programGunleri,#bugun,#ppPlan,.pp-gun,#kayit{scroll-margin-top:110px}
 @media (max-width:720px){.pg-alt .dugme{width:100%;justify-content:center}.pg-alt{padding:14px 18px}}
+/* atlanan program günü: takvimde ve gün listesinde */
+.ptk-h.is-atlandi{background:#f4f4f3;border-color:var(--line)}.ptk-h.is-atlandi .d{color:#5b6168}.ptk-h.is-atlandi .p{background:var(--paper);border:1px solid var(--line);color:#5b6168}
+.pp-simdi.is-atlandi{background:#f4f4f3;color:#5b6168;border-color:var(--line)}

@@ -1617,6 +1617,8 @@
 
   /* ---------------- antrenmanı bitir → özet ---------------- */
   var sumo=document.getElementById('edSumo'), sumoOv=document.getElementById('edSumOv');
+  /* pencere sayfa bölümünün katmanında kalınca çerez bildirimi ve alt reklam düğmelerin üstüne biniyordu; gövdeye alınır */
+  document.body.appendChild(sumoOv); document.body.appendChild(sumo);
   function closeSumo(){
     sumo.hidden = true; sumoOv.hidden = true;
     if(window.FIT_SHELL && FIT_SHELL.unlockScroll) FIT_SHELL.unlockScroll();

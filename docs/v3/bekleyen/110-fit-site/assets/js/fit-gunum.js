@@ -4,6 +4,7 @@
    Kayıt yalnız bu tarayıcıda; yazılım aşamasında sunucudaki program günü kaydından gelir.
      dm_fit.program.yapilan  → ["1-1","1-3"…]  biten günler (hafta-gün)
      dm_fit.program.kismi    → {gun:"1-5", hareketler:[slug…]}  gün bitmeden tek tek biten hareketler
+     dm_fit.program.atlanan  → [{g:"1-5", no:3}…]  "Atla" denen günler ve takvimdeki seans numarası; sıra sonraki güne geçer, yüzde artmaz, hepsi bitince sona kalan bunlardır
      dm_fit_ek_v1            → {gunler:{"YYYY-AA-GG":[hareket]}, program:{"<slug>":{"1-5":[hareket]}}}
      hareket = {slug, ad, kas, set, deger, dinlenme, bitti}
    Yükleme sırası: fit-shell → fit-program-veri → fit-antrenor-program → bu dosya → fit-antrenman. */
@@ -33,11 +34,13 @@
   function yapilanlar(p, l) {   /* eski kayıtta liste yoksa ilk "biten" gün bitmiş sayılır */
     return Array.isArray(p.yapilan) && p.yapilan.length === (p.biten || 0) ? p.yapilan.slice() : l.slice(0, p.biten || 0).map(function (g) { return g.anahtar; });
   }
+  function atlananlar(p) { return Array.isArray(p.atlanan) ? p.atlanan : []; }
   function durum() {   /* süren (ya da duraklatılmış) programın bugünkü hâli; program yoksa null */
     var p = S() && S().read().program; if (!p) return null;
-    var l = gunler(p.slug), y = yapilanlar(p, l), sira = p.durum === 'tamamlandi' ? null : l.filter(function (g) { return y.indexOf(g.anahtar) < 0; })[0] || null;
+    var l = gunler(p.slug), y = yapilanlar(p, l), at = atlananlar(p).map(function (x) { return x.g; }).filter(function (g) { return y.indexOf(g) < 0; });
+    var sira = p.durum === 'tamamlandi' ? null : l.filter(function (g) { return y.indexOf(g.anahtar) < 0 && at.indexOf(g.anahtar) < 0; })[0] || l.filter(function (g) { return g.anahtar === at[0]; })[0] || null;
     var k = p.kismi && sira && p.kismi.gun === sira.anahtar && p.kismi.biten === (p.biten || 0) ? p.kismi.hareketler : [];
-    return { program: p, katalog: kok.FIT_PROGRAMLAR ? kok.FIT_PROGRAMLAR.bul(p.slug) : null, gunler: l, yapilan: y, sira: sira, kismi: k, yuzde: p.toplam ? Math.min(100, Math.round((p.biten || 0) / p.toplam * 100)) : 0 };
+    return { program: p, katalog: kok.FIT_PROGRAMLAR ? kok.FIT_PROGRAMLAR.bul(p.slug) : null, gunler: l, yapilan: y, atlanan: at, sira: sira, kismi: k, yuzde: p.toplam ? Math.min(100, Math.round((p.biten || 0) / p.toplam * 100)) : 0 };
   }
   /* elle: Programlarım'da işaretlenen, henüz antrenman kaydı olmayan hareketler */
   function kismiYaz(gun, hareketler, elle) { var s = S().read(); if (!s.program) return; s.program.kismi = { gun: gun, biten: s.program.biten || 0, hareketler: hareketler, elle: elle || [] }; S().write(s); }
@@ -78,13 +81,53 @@
   /* antrenmanTamamla'dan sonra: hangi gün bitti, yüzde kaç oldu */
   function muhurle(r) {
     var s = S().read(), p = s.program; if (!p) return null;
-    if (r.tamam) { p.yapilan = r.yapilan.concat(r.anahtar); delete p.kismi; S().write(s); }
+    if (r.tamam) { p.yapilan = r.yapilan.concat(r.anahtar); p.atlanan = atlananlar(p).filter(function (x) { return x.g !== r.anahtar; }); delete p.kismi; S().write(s); }
     return { slug: r.slug, ad: r.ad, hafta: r.hafta, gun: r.gun, gunAd: r.gunAd, tamam: r.tamam, hareket: r.hareket, hareketTop: r.hareketTop, biten: p.biten, toplam: p.toplam, yuzde: p.toplam ? Math.min(100, Math.round(p.biten / p.toplam * 100)) : 0, bitti: p.durum === 'tamamlandi' };
   }
   function isaretle(slug) {   /* Programlarım'daki "Yaptım": gün bitmeden tek hareketi işaretler, geri alır */
     var o = durum(); if (!o || !o.sira) return; var l = o.kismi.slice(), e = elleler(o).slice(), i = l.indexOf(slug); if (i < 0) { l.push(slug); e.push(slug); } else { l.splice(i, 1); e = e.filter(function (x) { return x !== slug; }); } kismiYaz(o.sira.anahtar, l, e);
   }
   function bugunIsaretle(i) { var d = oku(), l = d.gunler[bugunAd()] || []; if (l[i]) { l[i].bitti = !l[i].bitti; l[i].elle = l[i].bitti; yaz(d); } }
+
+  /* Kaçan gün: "Haftanın sonuna al" o antrenmana yeni tarih verir, "Atla" sırayı sonraki güne geçirir.
+     Kabuktaki iki işlev yalnız sayaç artırıyordu; kabuk birçok sayfaya gömülü olduğu için burada sarılır. */
+  var T = kok.FIT_TAKVIM, st = S();
+  function seansNo(p, g) { var a = atlananlar(p).filter(function (x) { return x.g === g; })[0]; return a ? a.no : (p.biten || 0) + atlananlar(p).length + 1; }
+  function bosGun(p, no) {   /* bu haftanın sonundan bugüne doğru ilk boş gün; yoksa sonraki günlerden ilk boş olan */
+    var dolu = (p.dinlenmeler || []).slice(), simdi = null; T.seanslar(p).forEach(function (x) { if (x.no === no) simdi = x.ymd; else if (x.durum !== 'yapildi' && x.durum !== 'atlandi') dolu.push(x.ymd); });
+    var b = T.bugun(), kalan = 7 - T.gunNo(b), i, y; function gun(n) { return T.ymd(new Date(b.getFullYear(), b.getMonth(), b.getDate() + n)); }
+    for (i = kalan; i >= 0; i--) { y = gun(i); if (dolu.indexOf(y) < 0 && (!simdi || y > simdi)) return y; }
+    for (i = kalan + 1; i < kalan + 60; i++) { y = gun(i); if (dolu.indexOf(y) < 0 && (!simdi || y > simdi)) return y; }
+    return null;
+  }
+  if (st && st.gunKaydir && !st.gunKaydir.gunum) {
+    st.gunKaydir = function () {
+      var o = durum(), s, t; if (!o || !o.sira) return st.read(); s = st.read(); s.program.kacan = (s.program.kacan || 0) + 1;
+      if (T && s.program.baslangic && (s.program.gunler || []).length) { var no = seansNo(s.program, o.sira.anahtar); t = bosGun(s.program, no); if (t) { s.program.tasimalar = s.program.tasimalar || {}; s.program.tasimalar[String(no)] = t; } }
+      kok.FIT_GUNUM.mesaj = t ? o.sira.ad + ' antrenmanı ' + T.gunTarih(T.ayrist(t)) + ' gününe alındı.' : 'Antrenman ötelendi. Takvimin kurulu olmadığı için tarih verilmedi.'; return st.write(s);
+    };
+    st.gunKaydir.gunum = true;
+    st.gunAtla = function () {
+      var o = durum(), s = st.read(), p = s.program, a; if (!o || !o.sira) return s; a = atlananlar(p).slice();
+      var no = seansNo(p, o.sira.anahtar); a = a.filter(function (x) { return x.g !== o.sira.anahtar; }); a.push({ g: o.sira.anahtar, no: no }); p.atlanan = a; delete p.kismi; if (p.tasimalar) delete p.tasimalar[String(no)];
+      p.gun++; if (p.gun > 7) { p.gun = 1; p.hafta++; } st.write(s); var y = durum().sira;
+      kok.FIT_GUNUM.mesaj = o.sira.ad + ' atlandı.' + (y ? ' Sırada ' + y.ad + ' var.' : ''); return s;
+    };
+    var bas = st.programYenidenBasla, son = st.bitisTahmini;
+    if (bas) st.programYenidenBasla = function () { var s = st.read(); if (s.program) { delete s.program.atlanan; delete s.program.yapilan; delete s.program.kismi; s.program.tasimalar = {}; st.write(s); } return bas.apply(st, arguments); };
+    /* tahmini bitiş, takvimdeki son antrenmanın günüdür; taşınan gün onu da değiştirir */
+    if (son && T) st.bitisTahmini = function () { var p = st.read().program, l = p ? T.seanslar(p).filter(function (x) { return x.durum === 'bugun' || x.durum === 'gelecek'; }).map(function (x) { return x.ymd; }).sort() : [], d = l.length && T.ayrist(l[l.length - 1]); if (!d) return son.apply(st, arguments); d = new Date(d); d.setHours(12, 0, 0, 0); return d.toISOString(); };
+  }
+  if (T && T.seanslar && !T.seanslar.gunum) {   /* takvim biten seansları sayarak buluyor: atlananlar da geçmiş sayılır, kendi adıyla görünür */
+    var hepsi = T.seanslar;
+    T.seanslar = function (p, sinir) {
+      var a = p ? atlananlar(p) : [], q = {}, k, b; if (!a.length) return hepsi(p, sinir);
+      for (k in p) q[k] = p[k]; q.biten = (p.biten || 0) + a.length; b = T.ymd(T.bugun());
+      return hepsi(q, sinir).map(function (x) { if (a.some(function (y) { return y.no === x.no; })) x.durum = x.tasindi && x.ymd >= b ? (x.ymd === b ? 'bugun' : 'gelecek') : 'atlandi'; return x; });
+    };
+    T.seanslar.gunum = true;
+    T.sonraki = function (p) { var s = T.seanslar(p), r = null; ['bugun', 'gelecek', 'otelendi'].some(function (d) { r = s.filter(function (x) { return x.durum === d; }).sort(function (x, y) { return x.ymd < y.ymd ? -1 : x.ymd > y.ymd ? 1 : x.no - y.no; })[0] || null; return r; }); return r; };
+  }
 
   kok.FIT_GUNUM = { gunler: gunler, durum: durum, bugun: bugun, bugunEkle: bugunEkle, bugunCikar: bugunCikar, bugunIsaretle: bugunIsaretle, programaEkle: programaEkle, programdanCikar: programdanCikar, isle: isle, muhurle: muhurle, isaretle: isaretle, bugunAd: bugunAd,
     ekranAdresi: function (slug, g) { return 'antrenman-ekrani-v1.html?program=' + encodeURIComponent(slug) + '&hafta=' + g.hafta + '&gun=' + g.gun; } };
