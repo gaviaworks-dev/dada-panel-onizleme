@@ -1007,7 +1007,12 @@
     var t; function sonra() { clearTimeout(t); t = setTimeout(olc, 120); }
     olc(); setTimeout(olc, 700); setTimeout(olc, 1800); kok.addEventListener('resize', sonra); kok.addEventListener('load', sonra); d.addEventListener('click', function () { setTimeout(olc, 200); });
   }
-  function kur() { kosulKur(); hesapDemoKur(); zebraKur(); izgaraKur(); boslukKur(); hizaKur(); molaKur(); takvimKur(); ufakKur(); mentorKur(); sohbetKur(); yuzenKur(); seritKur(); panelKur(); }
+  /* V3 · 116 · hesap menüsünde (üst sağ ve telefon çekmecesi) bulunulan üye sayfası seçili görünür; antrenman özeti Antrenmanlarım'ın, ödemeler Paketlerim'in altındadır */
+  function menuSecili() {
+    var f = kok.location.pathname.split('/').pop().replace(/\.html$/, ''); f = { 'antrenman-ozeti-v1': 'fit-antrenmanlarim', 'fit-odemelerim': 'fit-paketlerim', 'fit-check-in': 'fit-antrenorum' }[f] || f;
+    hepsi('.acct-menu > a[href], .d-acct-sub > a[href]').forEach(function (a) { if (a.getAttribute('href').split(/[?#]/)[0].replace(/\.html$/, '') === f) a.setAttribute('aria-current', 'page'); });
+  }
+  function kur() { menuSecili(); kosulKur(); hesapDemoKur(); zebraKur(); izgaraKur(); boslukKur(); hizaKur(); molaKur(); takvimKur(); ufakKur(); mentorKur(); sohbetKur(); yuzenKur(); seritKur(); panelKur(); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', kur); else kur();
 })(window);
 /* ==== REVİZE 2 SON ==== */

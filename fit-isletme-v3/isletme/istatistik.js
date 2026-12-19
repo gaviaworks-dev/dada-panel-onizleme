@@ -1,57 +1,72 @@
-/* Sayfa İstatistikleri: şube ve dönem seçimine göre kartlar, grafik ve tablolar. Sayılar örnektir.
-   Hafta sırası yeniden eskiye: 07–13 Aralık, 30 Kasım–06 Aralık, 23–29 Kasım, 16–22 Kasım. */
-(function(){
-  var S = {
-    kadikoy: { gor: [612, 578, 541, 529], ziy: [448, 421, 398, 389], tik: [74, 69, 61, 58], den: [8, 7, 6, 6], uye: [5, 1, 0, 0], alan: [2, 1, 0, 0], once: 2017 },
-    atasehir: { gor: [438, 402, 391, 377], ziy: [321, 296, 284, 271], tik: [52, 47, 45, 41], den: [5, 4, 4, 3], uye: [2, 1, 1, 0], alan: [1, 0, 1, 0], once: 1490 },
-    maltepe: { gor: [287, 301, 264, 259], ziy: [206, 214, 190, 187], tik: [33, 35, 29, 27], den: [3, 4, 2, 2], uye: [1, 1, 0, 0], alan: [0, 1, 0, 0], once: 1098 },
-    bahcelievler: { gor: [244, 229, 231, 208], ziy: [178, 167, 166, 151], tik: [27, 24, 26, 21], den: [3, 2, 2, 1], uye: [1, 0, 0, 1], alan: [0, 0, 0, 1], once: 861 }
+/* İstatistikler verisi · DadaFit spor merkezi paneli (örnek sayılar). Hesap ve çizim: cekirdek/js/isletme-istatistik.js
+   Öbür ekranlarla aynı kalması gerekenler (Kadıköy): 4 bekleyen deneme talebi (Deneme Dersi Talepleri), 6 üyelik başvurusu (Üyelik Başvuruları), 57 değerlendirme · 4,6 puan · %95 yanıt · puan dağılımı (Değerlendirmeler),
+   haftalık 11 ders ve 5 eğitmen (Ders Programı), şubelerin puanı (Şubeler). Ölçü dizileri: [son 30 gün, son 7 gün, önceki 30 gün]; son gün 11.12.2026. */
+window.kbSimdi = function(){ return { y:2026, a:11, g:12, h:9, m:30 }; }; /* panelin örnek günü (veri/panel.json) */
+window.ISTATISTIK = (function(){
+  var yol = { den:'../talep/index.html', uye:'../talep/uyelik-talepleri.html', yorum:'../talep/yorumlar.html', ders:'../uyelik/ders.html?id=', paket:'../uyelik/paket.html?id=', eg:'../ekip/antrenor.html?id=' };
+  var O = {
+    gor:{ ad:'Görüntülenme', kisa:'Görüntülenme', ikon:'fa-eye', ton:'info', topla:['kic', 'kdis'] }, kic:{ ad:'Site içinden', ikon:'fa-dumbbell', ton:'' }, kdis:{ ad:'Site dışından', ikon:'fa-arrow-up-right-from-square', ton:'warm' },
+    ziy:{ ad:'Ziyaretçi', ikon:'fa-users', ton:'ok', sakin:1 }, kisi:{ ad:'Kişi başı görüntülenme', ikon:'fa-repeat', oran:['gor', 'ziy'], carpan:1, tip:'ondalik' },
+    tik:{ ad:'Düğme tıklaması', kisa:'Tıklama', ikon:'fa-hand-pointer', ton:'warm', topla:['tel', 'wa', 'yon', 'web'] }, tel:{ ad:'Ara', ikon:'fa-phone' }, wa:{ ad:'WhatsApp', ikon:'fa-comment' }, yon:{ ad:'Yol tarifi', ikon:'fa-diamond-turn-right' }, web:{ ad:'Web sitesi', ikon:'fa-globe' },
+    tikoran:{ ad:'Tıklama oranı', ikon:'fa-percent', oran:['tik', 'ziy'], tip:'yuzde' }, denoran:{ ad:'Talep oranı', ikon:'fa-percent', oran:['den', 'ziy'], tip:'yuzde2' },
+    fav:{ ad:'Favoriye ekleme', kisa:'Favori', ikon:'fa-heart', ton:'ok' }, pay:{ ad:'Paylaşma', ikon:'fa-share-nodes' }, grs:{ ad:'Görsel açma', ikon:'fa-image' }, fiy:{ ad:'Fiyat görüntüleme', kisa:'Görüntülenme', alt:'Üyelik paketini açma', ikon:'fa-tags', ton:'info' }, drg:{ ad:'Ders görüntüleme', kisa:'Görüntülenme', alt:'Ders programında dersi açma', ikon:'fa-calendar-week' },
+    den:{ ad:'Deneme dersi talebi', kisa:'Deneme', ikon:'fa-ticket', git:yol.den, topla:['kat', 'gelmeyen', 'red', 'bek'] }, onay:{ ad:'Onaylanan deneme', kisa:'Onaylanan', ikon:'fa-circle-check', ton:'ok', git:yol.den, topla:['kat', 'gelmeyen'] },
+    kat:{ ad:'Katıldı', ikon:'fa-person-running', ton:'ok' }, gelmeyen:{ ad:'Gelmedi', ikon:'fa-user-xmark', ters:1 }, red:{ ad:'Reddedildi' }, bek:{ ad:'Bekliyor', alt:'Henüz yanıtlanmadı' },
+    uye:{ ad:'Üyelik talebi', kisa:'Üyelik', ikon:'fa-id-card', git:yol.uye }, alan:{ ad:'Üye olan', ikon:'fa-circle-check', ton:'ok' },
+    yor:{ ad:'Dönemde gelen', ikon:'fa-comment', hepsi:'yorumSay' }
   };
-  var ALAN = ['gor', 'ziy', 'tik', 'den', 'uye', 'alan'], SERI = ['gor', 'ziy', 'tik', 'den', 'uye'], gun = 30;
-  var M = document.getElementById('icerik'), B = document.querySelector('[data-dp-sube]'); if (!M || !B) return; /* üst çubuktaki şube seçici */
-  function her(q, f, k){ [].forEach.call((k || M).querySelectorAll(q), f); }
-  function say(n){ return n.toLocaleString('tr-TR'); }
-  function topla(l){ return l.reduce(function(t, x){ return t + x; }, 0); }
-  function yuzde(a, b){ var y = b ? a / b * 100 : 0; return '%' + (y && y < 10 ? (Math.round(y * 10) / 10).toLocaleString('tr-TR') : Math.round(y)); }
-  /* toplamı ağırlıklara böler; parçaların toplamı her zaman toplama eşittir */
-  function bol(T, w){
-    var W = topla(w) || 1, h = w.map(function(x){ return T * x / W; }), r = h.map(Math.floor), k = T - topla(r);
-    h.map(function(x, i){ return [x - r[i], i]; }).sort(function(a, b){ return b[0] - a[0] || a[1] - b[1]; }).slice(0, k).forEach(function(x){ r[x[1]]++; }); return r;
-  }
-  function veri(k){
-    if (S[k]) return S[k]; if (k !== 'tumu') return null;
-    var t = { once: 0 }; ALAN.forEach(function(a){ t[a] = [0, 0, 0, 0]; });
-    Object.keys(S).forEach(function(s){ t.once += S[s].once; ALAN.forEach(function(a){ S[s][a].forEach(function(x, i){ t[a][i] += x; }); }); }); return t;
-  }
-  function yaz(ad, v){ her('[data-i="' + ad + '"]', function(e){ e.textContent = v; }); }
-  function cubuk(id, l, sirala){
-    var K = document.getElementById(id); if (sirala) l = l.slice().sort(function(a, b){ return b[1] - a[1]; });
-    var enb = Math.max.apply(null, l.map(function(x){ return x[1]; })) || 1; K.textContent = '';
-    l.forEach(function(x){ var d = document.createElement('div'), s = document.createElement('span'), i = document.createElement('i'), b = document.createElement('b'); d.className = 'dp-cubuk'; s.textContent = x[0]; i.style.setProperty('--oran', Math.round(x[1] / enb * 100) + '%'); b.textContent = x[2] || say(x[1]); d.appendChild(s); d.appendChild(i); d.appendChild(b); K.appendChild(d); });
-  }
-  function satirlar(id, ad){ return [].slice.call(document.querySelectorAll('#' + id + ' tr[data-satir]')).map(function(r){ return { r: r, h: r.querySelector('[data-h="' + ad + '"]') }; }); }
-  function sutun(id, ad, T){ var l = satirlar(id, ad), n = bol(T, l.map(function(x){ return +(x.h.getAttribute('data-v') || 0); })); l.forEach(function(x, i){ if (x.h.hasAttribute('data-v')) x.h.textContent = say(n[i]); }); return l.map(function(x, i){ return [x.r, n[i]]; }); }
-  function ciz(){
-    var kod = B.getAttribute('data-deger'), v = veri(kod), yok = !v; if (yok) v = { gor: [0, 0, 0, 0], ziy: [0, 0, 0, 0], tik: [0, 0, 0, 0], den: [0, 0, 0, 0], uye: [0, 0, 0, 0], alan: [0, 0, 0, 0], once: 0 };
-    var yedi = gun === 7, D = {}; ALAN.forEach(function(a){ D[a] = yedi ? v[a][0] : topla(v[a]); });
-    var donem = yedi ? 'Son 7 gün' : 'Son 30 gün', once = yedi ? v.gor[1] : v.once, f = once ? Math.round((D.gor - once) / once * 100) : 0;
-    document.getElementById('istBos').hidden = !yok; document.getElementById('istIc').hidden = yok;
-    ALAN.forEach(function(a){ yaz(a, say(D[a])); }); yaz('donem', donem); yaz('fark', once ? (f < 0 ? '−' : '+') + '%' + Math.abs(f) + ' önceki döneme göre' : donem);
-    yaz('tekrar', 'Kişi başı ' + (D.ziy ? (Math.round(D.gor / D.ziy * 10) / 10).toLocaleString('tr-TR') : 0) + ' görüntüleme'); yaz('tik-oran', 'Ziyaretçilere oranı ' + yuzde(D.tik, D.ziy)); yaz('den-oran', 'Ziyaretçilere oranı ' + yuzde(D.den, D.ziy)); yaz('uye-oran', say(D.alan) + ' kişi üye oldu'); yaz('alan-oran', 'Üyelik talebine oranı ' + yuzde(D.alan, D.uye));
-    her('#haftaListe tr[data-satir]', function(r, i){ r.setAttribute('data-seyir', SERI.map(function(a){ return say(v[a][i]); }).join('|')); SERI.forEach(function(a){ var h = r.querySelector('[data-h="' + a + '"]'); if (h) h.textContent = say(v[a][i]); }); });
-    var sr = M.querySelector('[data-seri].is-on'); if (sr) sr.click();
-    var t = bol(D.tik, [88, 71, 64, 39]); cubuk('istTik', [['Ara', t[0]], ['WhatsApp', t[1]], ['Yol tarifi', t[2]], ['Web sitesi', t[3]]]);
-    var kw = [38, 24, 17, 13, 8], kn = bol(D.gor, kw); cubuk('istKaynak', ['Spor salonları listesi', 'Salon Bul', 'Harita', 'Arama', 'Kampanya'].map(function(a, i){ return [a, kn[i], say(kn[i]) + ' · %' + kw[i]]; }));
-    cubuk('istBolum', [['Üyelik paketleri', 46], ['Görseller', 41], ['Ders programı', 37], ['Çalışma saatleri', 29], ['Yorumlar', 24]].map(function(x){ var n = Math.round(D.ziy * x[1] / 100); return [x[0], n, say(n) + ' · %' + x[1]]; }));
-    /* dersler → eğitmenler ve günler aynı sayılardan toplanır */
-    sutun('dersListe', 'gor', Math.round(774 * D.gor / 2260)); var G = {}, E = {}, N = {};
-    sutun('dersListe', 'den', D.den).forEach(function(x){ var g = x[0].getAttribute('data-gun'), e = x[0].getAttribute('data-egitmen'); G[g] = (G[g] || 0) + x[1]; E[e] = (E[e] || 0) + x[1]; var n = x[0].getAttribute('data-baslik'); N[n] = (N[n] || 0) + x[1]; });
-    cubuk('istDers', Object.keys(N).map(function(n){ return [n, N[n]]; }).sort(function(a, b){ return b[1] - a[1]; }).slice(0, 7));
-    satirlar('ekipListe', 'den').forEach(function(x){ x.h.textContent = say(E[x.r.getAttribute('data-satir')] || 0); });
-    cubuk('istGun', [['Pazartesi', 'pazartesi'], ['Salı', 'sali'], ['Çarşamba', 'carsamba'], ['Perşembe', 'persembe'], ['Cuma', 'cuma'], ['Cumartesi', 'cumartesi'], ['Pazar', 'pazar']].map(function(x){ return [x[0], G[x[1]] || 0]; }), true);
-    sutun('paketListe', 'gor', Math.round(1271 * D.gor / 2260)); sutun('paketListe', 'uye', D.uye); sutun('paketListe', 'alan', D.alan);
-  }
-  her('[data-ist-donem]', function(K){ K.addEventListener('click', function(e){ var b = e.target.closest('[data-gun]'); if (!b) return; gun = +b.getAttribute('data-gun'); her('[data-gun]', function(x){ x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }, K); ciz(); }); });
-  new MutationObserver(ciz).observe(B, { attributes: true, attributeFilter: ['data-deger'] });
-  ciz();
+  /* ders: ad, gün, saat, eğitmen, sayfa, görüntülenme ağırlığı, deneme ağırlığı. Eğitmen ve gün sayıları bu satırlardan toplanır. */
+  var EG = { 'derya-ak':['Derya Ak', 'Yoga ve Pilates'], 'emre-tan':['Emre Tan', 'Kuvvet ve HIIT'], 'onur-kilic':['Onur Kılıç', 'Spinning'], 'melis-ar':['Melis Ar', 'Zumba ve dans'], 'can-er':['Can Er', 'Yüzme'], '':['Salon ekibi', 'Salon turu ve deneme antrenmanı'] };
+  var DERS = [['Sabah Yoga', 'Pazartesi', '08.00', 'derya-ak', 'sabah-yoga', 96, 3], ['HIIT', 'Pazartesi', '19.00', 'emre-tan', 'hiit', 118, 4], ['Reformer Pilates', 'Salı', '10.00', 'derya-ak', 'reformer-pilates', 104, 4], ['Spinning', 'Salı', '19.00', 'onur-kilic', 'spinning', 87, 3], ['Sabah Yoga', 'Çarşamba', '08.00', 'derya-ak', 'sabah-yoga-carsamba', 61, 2], ['Kuvvet Kulübü', 'Çarşamba', '19.00', 'emre-tan', 'kuvvet-kulubu', 49, 1], ['Reformer Pilates', 'Perşembe', '10.00', 'derya-ak', 'reformer-pilates-persembe', 43, 1], ['Spinning', 'Perşembe', '19.00', 'onur-kilic', 'spinning-persembe', 55, 2], ['Zumba', 'Cuma', '18.00', 'melis-ar', 'zumba', 72, 2], ['Mobilite ve Esneme', 'Cumartesi', '11.00', 'derya-ak', 'mobilite-ve-esneme', 31, 0], ['Aile Yüzme Saati', 'Pazar', '11.00', 'can-er', 'aile-yuzme-saati', 58, 2], ['Salon turu + deneme antrenmanı', 'Salı', '', '', '', 0, 2], ['Salon turu + deneme antrenmanı', 'Perşembe', '', '', '', 0, 1]];
+  var PAKET = [['Aylık Üyelik', '2.400 ₺', 'aylik-uyelik', 412, 2, 2], ['3 Aylık Üyelik', '6.300 ₺', '3-aylik-uyelik', 286, 1, 1], ['Yıllık Üyelik', '19.200 ₺', 'yillik-uyelik', 241, 1, 0], ['Öğrenci Üyeliği', '1.500 ₺', 'ogrenci-uyeligi', 198, 1, 0], ['10 Giriş Kartı', '2.000 ₺', '10-giris-karti', 134, 1, 0]];
+  function semt(l){ return l.map(function(x){ return { ad:x[0], alt:x[2] === undefined ? 'İstanbul' : x[2], w:x[1] }; }); }
+  return {
+    marka:'fit', bugun:'2026-12-12', ana:'spor-merkezi', olcu:O, hafta:[1.16, 1.08, 1.05, 1.02, .93, .84, .95], icPay:.84, tikPay:[88, 71, 64, 39],
+    saat:[4, 2, 1, 1, 2, 8, 26, 52, 58, 46, 40, 42, 50, 46, 38, 40, 52, 76, 98, 104, 88, 58, 30, 12],
+    talepAd:'deneme dersi talebi', talepGit:yol.den, talepOlcu:'den', talepFiil:'deneme dersi istedi', yorumAd:'değerlendirme', yorumCok:'değerlendirmeler', yorumGit:yol.yorum,
+    ozetKpi:['gor', 'ziy', 'tik', 'fav', 'den', 'uye', 'alan'], egilimOlcu:['gor', 'tik', 'fav', 'den'], bakOlcu:['gor', 'ziy', 'tik', 'fav', 'fiy', 'den'], kiyasOlcu:['gor', 'ziy', 'tik', 'fav', 'pay', 'fiy', 'den', 'uye', 'alan'],
+    subeOlcu:['gor', 'ziy', 'tik', 'den', 'uye'], haftalikOlcu:['gor', 'tik', 'den', 'uye'], etkilesimKpi:['fav', 'pay', 'grs', 'fiy'], eylem:['fav', 'pay', 'grs', 'fiy', 'drg'], gunlukOlcu:['gor', 'ziy', 'tik', 'fav', 'den', 'uye'],
+    isletme:{ 'spor-merkezi':{ ad:'Örnek Spor Merkezi', sube:{
+      kadikoy:{ ad:'Kadıköy', ilk:'2025-05-05', bekleyen:4, yanit:3.2, yorumSay:57, yorum:{ dag:[42, 9, 4, 1, 1], sure:[31, 18, 5], bekleyen:2, inceleme:1 }, gun:{ yor:{ '2026-12-11':1, '2026-12-09':1, '2026-12-02':1, '2026-11-28':1, '2026-11-20':1 }, uye:{ '2026-12-11':1, '2026-12-10':2, '2026-12-09':1, '2026-12-08':1, '2026-12-05':1 }, alan:{ '2026-12-09':2, '2026-12-01':1 } },
+        a:{ gor:[2260, 612, 2017], ziy:[1656, 448, 1478], tik:[262, 74, 233], fav:[143, 38, 126], pay:[29, 8, 25], grs:[512, 138, 455], fiy:[1271, 344, 1134], drg:[774, 210, 691], kat:[22, 5, 19], gelmeyen:[1, 0, 2], red:[1, 0, 1], bek:[3, 3, 0], uye:[6, 6, 4], alan:[3, 2, 2], yor:[5, 2, 4] } },
+      atasehir:{ ad:'Ataşehir', ilk:'2025-05-05', bekleyen:2, yanit:4.1, yorumSay:31, yorum:{ dag:[18, 9, 3, 1, 0], sure:[15, 11, 4], bekleyen:1, inceleme:0 },
+        a:{ gor:[1608, 438, 1490], ziy:[1172, 321, 1086], tik:[185, 52, 170], fav:[97, 25, 90], pay:[19, 5, 17], grs:[361, 97, 332], fiy:[904, 246, 838], drg:[551, 150, 510], kat:[12, 3, 12], gelmeyen:[1, 0, 1], red:[1, 0, 1], bek:[2, 2, 0], uye:[4, 2, 3], alan:[2, 1, 1], yor:[3, 1, 2] } },
+      maltepe:{ ad:'Maltepe', ilk:'2025-05-05', bekleyen:1, yanit:2.8, yorumSay:22, yorum:{ dag:[14, 6, 1, 1, 0], sure:[14, 7, 1], bekleyen:0, inceleme:0 },
+        a:{ gor:[1111, 287, 1098], ziy:[797, 206, 788], tik:[124, 33, 121], fav:[64, 16, 63], pay:[12, 3, 12], grs:[240, 61, 236], fiy:[625, 161, 617], drg:[380, 98, 376], kat:[9, 2, 10], gelmeyen:[1, 0, 0], red:[0, 0, 1], bek:[1, 1, 0], uye:[2, 1, 2], alan:[1, 0, 1], yor:[2, 0, 2] } },
+      bahcelievler:{ ad:'Bahçelievler', ilk:'2026-09-15', bekleyen:1, yanit:5.4, yorumSay:12, yorum:{ dag:[6, 4, 2, 0, 0], sure:[5, 4, 2], bekleyen:1, inceleme:0 },
+        a:{ gor:[912, 244, 861], ziy:[662, 178, 624], tik:[98, 27, 91], fav:[51, 13, 48], pay:[10, 3, 9], grs:[198, 52, 186], fiy:[513, 137, 484], drg:[312, 83, 295], kat:[6, 2, 6], gelmeyen:[0, 0, 1], red:[1, 0, 0], bek:[1, 1, 0], uye:[2, 1, 1], alan:[1, 0, 1], yor:[4, 1, 5] } }
+    } } },
+    kaynakIc:{ ad:'Site içinden', sutun:'Geldiği yer', olcu:['kic'], payOlcu:'gor', pay:1, baslik:['Görüntülenme'], satir:[{ ad:'Spor salonları listesi', w:30, b:.01 }, { ad:'Salon Bul sihirbazı', w:19, b:.06 }, { ad:'Harita', w:14, b:.03 }, { ad:'Arama', w:10 }, { ad:'Kampanyalar', w:6, b:-.04 }, { ad:'Etkinlikler', w:3, b:.08 }, { ad:'Antrenör sayfaları', w:2, b:.02 }] },
+    kaynakDis:{ ad:'Site dışından', sutun:'Geldiği yer', olcu:['kdis'], payOlcu:'gor', pay:1, baslik:['Görüntülenme'], satir:[{ ad:'Arama motorları', w:7 }, { ad:'Sosyal medya', w:5, b:.07 }, { ad:'Doğrudan bağlantı', w:3 }, { ad:'Diğer siteler', w:1, b:-.04 }] },
+    arama:{ ad:'Aramada yazılanlar', sutun:'Kelime', genis:1, olcu:['kic'], gizle:1, baslik:['Görüntülenme'], bul:['kaynakIc', 'Arama'], pay:1, not:'Aramadan gelen görüntülenmeler. 5’ten az aranan kelimeler “Diğer”de toplanır.', satir:[{ ad:'spor salonu', w:3.2 }, { ad:'reformer pilates', w:2.4 }, { ad:'havuzlu spor salonu', w:1.6 }, { ad:'yoga', w:1.2 }, { ad:'öğrenci üyeliği', w:.8 }, { ad:'Diğer', w:1.5 }] },
+    yeniGeri:{ ad:'Yeni ve geri gelen', sutun:'Ziyaretçi', olcu:['ziy'], pay:1, sirala:false, baslik:['Kişi'], satir:[{ ad:'Yeni gelen', w:61 }, { ad:'Geri gelen', alt:'Sayfanızı daha önce açmış', w:39, b:.03 }] },
+    bolum:{ ad:'En çok bakılan bölümler', sutun:'Bölüm', olcu:['ziy'], acik:1, pay:1, baslik:['Kişi'], not:'Bir kişi birden çok bölüme bakabilir.', satir:[{ ad:'Üyelik paketleri', w:46 }, { ad:'Görseller', w:41 }, { ad:'Ders programı', w:37 }, { ad:'Çalışma saatleri', w:29 }, { ad:'Değerlendirmeler', w:24 }] },
+    sehir:{ ad:'Şehir ve semt', sutun:'Yer', olcu:['ziy'], pay:1, gizle:1, baslik:['Kişi'], not:'5’ten az ziyaretçisi olan yerler “Diğer”de toplanır.', satir:semt([['Kadıköy', 41], ['Üsküdar', 16], ['Ataşehir', 12], ['Maltepe', 8], ['Ümraniye', 7], ['Beşiktaş', 4], ['Kocaeli', 2, ''], ['Diğer', 10, '']]),
+      sube:{ atasehir:semt([['Ataşehir', 43], ['Ümraniye', 17], ['Kadıköy', 12], ['Üsküdar', 8], ['Maltepe', 7], ['Sancaktepe', 4], ['Kocaeli', 2, ''], ['Diğer', 7, '']]), maltepe:semt([['Maltepe', 45], ['Kartal', 18], ['Ataşehir', 11], ['Kadıköy', 9], ['Pendik', 6], ['Kocaeli', 3, ''], ['Diğer', 8, '']]), bahcelievler:semt([['Bahçelievler', 44], ['Bakırköy', 19], ['Bağcılar', 11], ['Küçükçekmece', 8], ['Güngören', 7], ['Tekirdağ', 2, ''], ['Diğer', 9, '']]) } },
+    cihaz:{ ad:'Cihaz', sutun:'Cihaz', olcu:['ziy'], pay:1, baslik:['Kişi'], satir:[{ ad:'Telefon', w:81, b:.01 }, { ad:'Bilgisayar', w:16 }, { ad:'Tablet', w:3 }] },
+    kanal:{ ad:'Web ve uygulama', sutun:'Kanal', olcu:['ziy'], pay:1, baslik:['Kişi'], satir:[{ ad:'Web', w:58 }, { ad:'iPhone uygulaması', w:23, b:.05 }, { ad:'Android uygulaması', w:19, b:.05 }] },
+    dil:{ ad:'Dil', sutun:'Dil', olcu:['ziy'], pay:1, gizle:1, baslik:['Kişi'], satir:[{ ad:'Türkçe', w:93 }, { ad:'İngilizce', w:5 }, { ad:'Rusça', w:1.2 }, { ad:'Diğer', w:.8 }] },
+    uyelik:{ ad:'Üye ve misafir', sutun:'Ziyaretçi', olcu:['ziy'], pay:1, baslik:['Kişi'], satir:[{ ad:'Misafir', w:66 }, { ad:'DadaFit üyesi', w:34, b:.04 }] },
+    etkilesim:[
+      { ad:'Üyelik paketleri', sutun:'Paket', olcu:['fiy'], pay:1, bag:['../uyelik/index.html', 'Paketleri Aç'], satir:PAKET.map(function(p){ return { ad:p[0], alt:p[1], git:yol.paket + p[2], w:p[3] }; }) },
+      { ad:'En çok bakılan dersler', sutun:'Ders', olcu:['drg'], ilk:5, bag:['../uyelik/dersler.html', 'Programı Aç'], satir:DERS.filter(function(d){ return d[5]; }).map(function(d){ return { ad:d[0], alt:d[1] + ' ' + d[2], git:yol.ders + d[4], w:d[5] }; }) }
+    ],
+    huni:{ ad:'Ziyaretten üyeliğe', satir:[{ id:'ziy', ad:'Ziyaretçi', alt:'Salon sayfasını açan kişi' }, { yuzde:46, ad:'Üyelik paketlerine bakan', alt:'Paketler bölümünü gören kişi' }, { id:'den', ad:'Deneme dersi isteyen', alt:'Gün seçip talep gönderen' }, { id:'uye', ad:'Üyelik talebi', alt:'Paket seçip başvuran kişi' }, { id:'alan', ad:'Üye olan', alt:'Deneme ya da başvuru sonrası' }] },
+    talep:function(X, y){
+      var den = y.top(X.L, 'den', X.a, X.b), on = y.top(X.L, 'onay', X.a, X.b), sure = X.L.reduce(function(t, s){ return t + s.yanit; }, 0) / X.L.length;
+      var DT = { ad:'Derslere göre', sutun:'Ders', genis:1, ara:1, sifirli:1, olcu:['den', 'drg'], baslik:['Deneme talebi', 'Görüntülenme'], bag:['../uyelik/dersler.html', 'Programı Aç'], satir:DERS.map(function(d){ return { ad:d[0], alt: d[2] ? d[1] + ' ' + d[2] : 'Randevuyla', gun:d[1], eg:d[3], git: d[4] ? yol.ders + d[4] : '', w:[d[6], d[5]] }; }) };
+      /* aynı dağıtımın satırları: gün ve eğitmen toplamı ders tablosuyla birebir */
+      var bu = y.kirTablo(Object.assign({}, DT, { satir:DT.satir.map(function(r, i){ return Object.assign({}, r, { alt:r.alt + i }); }) }), X).ham, grup = function(L, al){ var m = {}; (L || []).forEach(function(r){ var k = al(r.r); m[k] = (m[k] || 0) + (r.v[0] || 0); }); return m; };
+      var gn = grup(bu, function(r){ return r.gun; }), eg = grup(bu, function(r){ return r.eg; }), ds = grup(bu, function(r){ return r.ad; }), say = grup(DT.satir.filter(function(r){ return r.git; }).map(function(r){ return { r:r, v:[1] }; }), function(r){ return r.eg; });
+      var pk = y.kirTablo({ ad:'Üyelik paketlerine göre', sutun:'Paket', genis:1, sifirli:1, sirala:false, olcu:['uye', 'alan', 'fiy'], baslik:['Üyelik talebi', 'Üye olan', 'Görüntülenme'], bag:['../uyelik/index.html', 'Paketleri Aç'], satir:PAKET.map(function(p){ return { ad:p[0], alt:p[1], git:yol.paket + p[2], w:[p[4], p[5], p[3]] }; }) }, X);
+      var dersT = y.kirTablo(DT, X); dersT.satir.forEach(function(r){ if(!r.git) r.h[1] = ''; }); /* salon turunun ders sayfası yok */
+      return [{ t:'kpi', L:[y.kpi(X, 'den'), y.kpi(X, 'uye'), y.kpi(X, 'alan'), y.sabit('Şu an bekleyen', 'fa-hourglass-half', 'warm', y.bekleyen(X), null, 'Bugün gelenler dahil', yol.den), y.sabit('Onay oranı', 'fa-percent', '', y.pay(on, den), 'yuzde0', y.sayi(on) + ' / ' + y.sayi(den) + ' talep'), y.kpi(X, 'kat', { ad:'Denemeye katılan' }), y.sabit('Ortalama yanıt süresi', 'fa-reply', 'info', sure, 'saat', 'Talepten yanıta'), y.sabit('Haftalık ders', 'fa-calendar-week', '', 11, null, '5 eğitmen', '../uyelik/dersler.html')] },
+        y.egilim(X, ['den', 'uye', 'alan'], 1), y.huni(X), y.kirTablo(y.parcali('Deneme taleplerinin sonucu', 'Sonuç', 'den', false), X),
+        { t:'grafik', tur:'sutun', ad:'Günlere göre talep', etiket:['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'], uzun:y.GUN, ilkSutun:'Gün', birim:'Deneme dersi talebi', degerli:1, sec:[{ ad:'Deneme dersi talebi', v:y.GUN.map(function(g){ return gn[g] || 0; }) }], yuk:210 },
+        { t:'tablo', ad:'Öne çıkan dersler', sutun:['Ders', 'Deneme talebi', 'Pay'], satir:Object.keys(ds).map(function(k){ return { ad:k, h:[{ n:ds[k] }, { n:y.pay(ds[k], den), tip:'yuzde' }] }; }).sort(function(p, q){ return q.h[0].n - p.h[0].n; }).slice(0, 6) },
+        dersT,
+        { t:'tablo', ad:'Eğitmenlere göre', genis:1, sutun:['Eğitmen', 'Haftalık ders', 'Deneme talebi', 'Pay'], bag:['../ekip/index.html', 'Ekibi Aç'], satir:Object.keys(EG).map(function(k){ return { ad:EG[k][0], alt:EG[k][1], git: k ? yol.eg + k : '', h:[{ n: k ? say[k] : null }, { n:eg[k] || 0 }, { n:y.pay(eg[k] || 0, den), tip:'yuzde' }] }; }).sort(function(p, q){ return q.h[1].n - p.h[1].n; }), toplam:[{ n:11 }, { n:den }, { n: den ? 100 : null, tip:'yuzde' }] }, pk];
+    },
+    benzer:{ ad:'Benzer salonlarla kıyas', not:'Aynı tür ve bölgedeki en az 10 salonun ortalamasıdır; salon adı gösterilmez.', satir:[{ id:'gor', gunluk:1, ad:'Günlük görüntülenme', tip:'ondalik', v:58.6 }, { id:'tikoran', ad:'Tıklama oranı', tip:'yuzde', v:14.3 }, { id:'denoran', ad:'Talep oranı', tip:'yuzde2', v:1.28 }, { id:'puan', ad:'Ortalama puan', tip:'ondalik', v:4.3 }] }
+  };
 })();

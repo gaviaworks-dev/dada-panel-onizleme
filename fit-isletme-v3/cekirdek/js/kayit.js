@@ -56,7 +56,7 @@ window.PANEL = {
   "salon.konum": {
    "baslik": "Adres ve İletişim",
    "ikon": "fa-location-dot",
-   "modul_ad": "Salon Sayfası",
+   "modul_ad": "Salon Bilgileri",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -66,7 +66,7 @@ window.PANEL = {
   "salon.gorseller": {
    "baslik": "Görseller",
    "ikon": "fa-images",
-   "modul_ad": "Salon Sayfası",
+   "modul_ad": "Salon Bilgileri",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -76,7 +76,7 @@ window.PANEL = {
   "salon.saatler": {
    "baslik": "Çalışma Saatleri",
    "ikon": "fa-clock",
-   "modul_ad": "Salon Sayfası",
+   "modul_ad": "Salon Bilgileri",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -84,9 +84,9 @@ window.PANEL = {
    ]
   },
   "salon.ozel-gunler": {
-   "baslik": "Tatil ve Özel Günler",
+   "baslik": "Özel Günler",
    "ikon": "fa-calendar-xmark",
-   "modul_ad": "Salon Sayfası",
+   "modul_ad": "Salon Bilgileri",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -96,7 +96,7 @@ window.PANEL = {
   "salon.ozel-gun": {
    "baslik": "Özel Gün",
    "ikon": "fa-calendar-xmark",
-   "modul_ad": "Salon Sayfası",
+   "modul_ad": "Salon Bilgileri",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -106,7 +106,7 @@ window.PANEL = {
   "salon.olanaklar": {
    "baslik": "Ekipman ve Olanaklar",
    "ikon": "fa-dumbbell",
-   "modul_ad": "Salon Sayfası",
+   "modul_ad": "Salon Bilgileri",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -116,7 +116,7 @@ window.PANEL = {
   "salon.alanlar": {
    "baslik": "Salon Alanları",
    "ikon": "fa-vector-square",
-   "modul_ad": "Salon Sayfası",
+   "modul_ad": "Salon Bilgileri",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -126,7 +126,7 @@ window.PANEL = {
   "salon.alan": {
    "baslik": "Salon Alanı",
    "ikon": "fa-vector-square",
-   "modul_ad": "Salon Sayfası",
+   "modul_ad": "Salon Bilgileri",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -136,7 +136,7 @@ window.PANEL = {
   "salon.yayin": {
    "baslik": "Yayın Durumu",
    "ikon": "fa-tower-broadcast",
-   "modul_ad": "Salon Sayfası",
+   "modul_ad": "Salon Bilgileri",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -354,7 +354,7 @@ window.PANEL = {
    ]
   },
   "isletme.istatistik": {
-   "baslik": "Sayfa İstatistikleri",
+   "baslik": "İstatistikler",
    "ikon": "fa-chart-line",
    "modul_ad": "İşletme",
    "hazir": true,
@@ -426,7 +426,7 @@ window.PANEL = {
   "destek.liste": {
    "baslik": "Destek Talepleri",
    "ikon": "fa-life-ring",
-   "modul_ad": "Destek",
+   "modul_ad": "Hesap ve Destek",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -436,7 +436,7 @@ window.PANEL = {
   "destek.talep": {
    "baslik": "Destek Talebi",
    "ikon": "fa-life-ring",
-   "modul_ad": "Destek",
+   "modul_ad": "Hesap ve Destek",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -446,7 +446,7 @@ window.PANEL = {
   "destek.sss": {
    "baslik": "Sıkça Sorulan Sorular",
    "ikon": "fa-circle-question",
-   "modul_ad": "Destek",
+   "modul_ad": "Hesap ve Destek",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -456,7 +456,7 @@ window.PANEL = {
   "kimlik-yetki.profil": {
    "baslik": "Hesap Ayarları",
    "ikon": "fa-user-gear",
-   "modul_ad": "Hesap",
+   "modul_ad": "Hesap ve Destek",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -466,7 +466,7 @@ window.PANEL = {
   "kimlik-yetki.bildirim-tercihleri": {
    "baslik": "Bildirim Tercihleri",
    "ikon": "fa-bell",
-   "modul_ad": "Hesap",
+   "modul_ad": "Hesap ve Destek",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -476,7 +476,7 @@ window.PANEL = {
   "kimlik-yetki.bildirimler": {
    "baslik": "Bildirimler",
    "ikon": "fa-bell",
-   "modul_ad": "Hesap",
+   "modul_ad": "Hesap ve Destek",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -486,7 +486,7 @@ window.PANEL = {
   "kimlik-yetki.oturumlar": {
    "baslik": "Aktif Oturumlar",
    "ikon": "fa-laptop",
-   "modul_ad": "Hesap",
+   "modul_ad": "Hesap ve Destek",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -496,7 +496,7 @@ window.PANEL = {
   "kimlik-yetki.hareketler": {
    "baslik": "Hesap Hareketleri",
    "ikon": "fa-clock-rotate-left",
-   "modul_ad": "Hesap",
+   "modul_ad": "Hesap ve Destek",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -506,7 +506,7 @@ window.PANEL = {
   "kimlik-yetki.giris": {
    "baslik": "Giriş",
    "ikon": "fa-right-to-bracket",
-   "modul_ad": "Hesap",
+   "modul_ad": "Hesap ve Destek",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -516,7 +516,7 @@ window.PANEL = {
   "kimlik-yetki.sifremi-unuttum": {
    "baslik": "Şifremi Unuttum",
    "ikon": "fa-key",
-   "modul_ad": "Hesap",
+   "modul_ad": "Hesap ve Destek",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -526,7 +526,7 @@ window.PANEL = {
   "kimlik-yetki.yeni-sifre": {
    "baslik": "Yeni Şifre",
    "ikon": "fa-key",
-   "modul_ad": "Hesap",
+   "modul_ad": "Hesap ve Destek",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -536,7 +536,7 @@ window.PANEL = {
   "kimlik-yetki.dogrulama": {
    "baslik": "E-posta Doğrulama",
    "ikon": "fa-shield",
-   "modul_ad": "Hesap",
+   "modul_ad": "Hesap ve Destek",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -546,7 +546,7 @@ window.PANEL = {
   "kimlik-yetki.basvuru-durumu": {
    "baslik": "Başvuru Durumu",
    "ikon": "fa-clipboard-check",
-   "modul_ad": "Hesap",
+   "modul_ad": "Hesap ve Destek",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -556,7 +556,7 @@ window.PANEL = {
   "kimlik-yetki.cikis": {
    "baslik": "Oturum Sonlandırıldı",
    "ikon": "fa-right-from-bracket",
-   "modul_ad": "Hesap",
+   "modul_ad": "Hesap ve Destek",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -566,7 +566,7 @@ window.PANEL = {
   "kimlik-yetki.baglanti-gecersiz": {
    "baslik": "Bağlantı Geçersiz",
    "ikon": "fa-link-slash",
-   "modul_ad": "Hesap",
+   "modul_ad": "Hesap ve Destek",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -576,7 +576,7 @@ window.PANEL = {
   "kimlik-yetki.yetki-yok": {
    "baslik": "Yetkisiz Erişim",
    "ikon": "fa-lock",
-   "modul_ad": "Hesap",
+   "modul_ad": "Hesap ve Destek",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -586,7 +586,7 @@ window.PANEL = {
   "kimlik-yetki.bulunamadi": {
    "baslik": "Sayfa Bulunamadı",
    "ikon": "fa-circle-question",
-   "modul_ad": "Hesap",
+   "modul_ad": "Hesap ve Destek",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -596,7 +596,7 @@ window.PANEL = {
   "kimlik-yetki.500": {
    "baslik": "Sunucu Hatası",
    "ikon": "fa-triangle-exclamation",
-   "modul_ad": "Hesap",
+   "modul_ad": "Hesap ve Destek",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -606,7 +606,7 @@ window.PANEL = {
   "kimlik-yetki.bakim": {
    "baslik": "Bakım Modu",
    "ikon": "fa-screwdriver-wrench",
-   "modul_ad": "Hesap",
+   "modul_ad": "Hesap ve Destek",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -616,7 +616,7 @@ window.PANEL = {
   "kimlik-yetki.cevrimdisi": {
    "baslik": "Bağlantı Yok",
    "ikon": "fa-wifi",
-   "modul_ad": "Hesap",
+   "modul_ad": "Hesap ve Destek",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -626,7 +626,7 @@ window.PANEL = {
   "kimlik-yetki.basarili": {
    "baslik": "İşlem Tamamlandı",
    "ikon": "fa-circle-check",
-   "modul_ad": "Hesap",
+   "modul_ad": "Hesap ve Destek",
    "hazir": true,
    "acik": true,
    "roller": [

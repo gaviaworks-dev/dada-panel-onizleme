@@ -2033,7 +2033,7 @@ window.PANEL = {
   "raporlar.site": {
    "baslik": "Site İstatistikleri",
    "ikon": "fa-chart-line",
-   "modul_ad": "Sistem",
+   "modul_ad": "İstatistikler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2603,6 +2603,30 @@ window.PANEL = {
    "roller": [
     "super",
     "gyy"
+   ]
+  },
+  "raporlar.ziyaretciler": {
+   "baslik": "Ziyaretçiler",
+   "ikon": "fa-users-viewfinder",
+   "modul_ad": "İstatistikler",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "analist"
+   ]
+  },
+  "raporlar.etkilesimler": {
+   "baslik": "Etkileşimler",
+   "ikon": "fa-hand-pointer",
+   "modul_ad": "İstatistikler",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "analist"
    ]
   }
  },

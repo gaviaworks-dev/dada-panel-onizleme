@@ -1,5 +1,5 @@
 {
- "_aciklama": "Modül kaydı (tek kaynak). Yan menü ve üst bar buradan üretilir: python3 -I araclar/menu_yaz.py",
+ "_aciklama": "Modül kaydı (tek kaynak). Yan menü ve sekme şeridi: python3 -I ortak-v3/arac/menu-isletme.py",
  "surum": 1,
  "proje": "dadagourmet-isletme",
  "proje_adi": "DadaGourmet",
@@ -152,24 +152,19 @@
    "sira": 2
   },
   {
-   "id": "menu",
-   "ad": "Menü ve Etkinlikler",
-   "sira": 3
-  },
-  {
    "id": "talep",
    "ad": "Rezervasyon ve Yorumlar",
-   "sira": 4
+   "sira": 3
   },
   {
    "id": "isletme",
    "ad": "İşletme",
-   "sira": 6
+   "sira": 4
   },
   {
    "id": "hesap",
    "ad": "Hesap ve Destek",
-   "sira": 7
+   "sira": 5
   }
  ],
  "sosyal_baglantilar": {
@@ -240,7 +235,7 @@
      "ikon": "fa-location-dot",
      "dosya": "mekan/konum.html",
      "hazir": true,
-     "menude": true
+     "menude": false
     },
     {
      "id": "fotograflar",
@@ -248,7 +243,7 @@
      "ikon": "fa-images",
      "dosya": "mekan/fotograflar.html",
      "hazir": true,
-     "menude": true
+     "menude": false
     },
     {
      "id": "saatler",
@@ -256,15 +251,15 @@
      "ikon": "fa-clock",
      "dosya": "mekan/saatler.html",
      "hazir": true,
-     "menude": true
+     "menude": false
     },
     {
      "id": "ozel-gunler",
-     "baslik": "Tatil ve Özel Günler",
+     "baslik": "Özel Günler",
      "ikon": "fa-calendar-xmark",
      "dosya": "mekan/ozel-gunler.html",
      "hazir": true,
-     "menude": true
+     "menude": false
     },
     {
      "id": "ozel-gun",
@@ -276,11 +271,11 @@
     },
     {
      "id": "ozellikler",
-     "baslik": "Mekân Özellikleri",
+     "baslik": "Özellikler",
      "ikon": "fa-list-check",
      "dosya": "mekan/ozellikler.html",
      "hazir": true,
-     "menude": true
+     "menude": false
     },
     {
      "id": "subeler",
@@ -318,20 +313,20 @@
     },
     {
      "id": "yayin",
-     "baslik": "Yayın ve Açıklık Durumu",
+     "baslik": "Yayın Durumu",
      "ikon": "fa-toggle-on",
      "dosya": "mekan/yayin.html",
      "hazir": true,
-     "menude": true
+     "menude": false
     }
    ]
   },
   {
    "id": "menu",
-   "ad": "Menü ve Etkinlikler",
+   "ad": "Menü",
    "cekirdek": false,
    "acik": true,
-   "grup": "menu",
+   "grup": "mekan",
    "sira": 3,
    "klasor": "menu/",
    "roller": [
@@ -352,7 +347,7 @@
      "ikon": "fa-utensils",
      "dosya": "menu/index.html",
      "hazir": true,
-     "menude": true
+     "menude": false
     },
     {
      "id": "menu-kalemi",
@@ -368,7 +363,7 @@
      "ikon": "fa-sliders",
      "dosya": "menu/rezervasyon-ayarlari.html",
      "hazir": true,
-     "menude": true
+     "menude": false
     },
     {
      "id": "etkinlikler",
@@ -482,7 +477,7 @@
     },
     {
      "id": "istatistik",
-     "baslik": "Sayfa İstatistikleri",
+     "baslik": "İstatistikler",
      "ikon": "fa-chart-line",
      "dosya": "isletme/index.html",
      "hazir": true,
@@ -755,6 +750,7 @@
  "menu_ust": {
   "destek.talep": "destek.liste",
   "isletme.banka-hesabi": "isletme.sirket",
+  "isletme.basvuru": "isletme.basvurular",
   "isletme.belge": "isletme.belgeler",
   "kimlik-yetki.500": null,
   "kimlik-yetki.baglanti-gecersiz": null,
@@ -772,12 +768,89 @@
   "kimlik-yetki.yeni-sifre": null,
   "kimlik-yetki.yetki-yok": null,
   "mekan.degisiklik-talebi": "mekan.degisiklik-talepleri",
-  "mekan.ozel-gun": "mekan.ozel-gunler",
+  "mekan.fotograflar": "mekan.bilgiler",
+  "mekan.konum": "mekan.bilgiler",
+  "mekan.ozel-gun": "mekan.bilgiler",
+  "mekan.ozel-gunler": "mekan.bilgiler",
+  "mekan.ozellikler": "mekan.bilgiler",
+  "mekan.saatler": "mekan.bilgiler",
   "mekan.sube": "mekan.subeler",
+  "mekan.yayin": "mekan.bilgiler",
   "menu.etkinlik": "menu.etkinlikler",
-  "menu.menu-kalemi": "menu.menu",
+  "menu.menu": "mekan.bilgiler",
+  "menu.menu-kalemi": "mekan.bilgiler",
+  "menu.rezervasyon-ayarlari": "mekan.bilgiler",
   "talep.rezervasyon": "talep.rezervasyonlar",
-  "talep.yorum": "talep.yorumlar",
-  "isletme.basvuru": "isletme.basvurular"
+  "talep.yorum": "talep.yorumlar"
+ },
+ "menu_sirasi": {
+  "panel": [
+   "kontrol-paneli.ana"
+  ],
+  "mekan": [
+   "mekan.bilgiler",
+   "mekan.subeler",
+   "menu.etkinlikler",
+   "mekan.degisiklik-talepleri"
+  ],
+  "talep": [
+   "talep.rezervasyonlar",
+   "talep.yorumlar"
+  ],
+  "isletme": [
+   "isletme.basvurular",
+   "isletme.istatistik",
+   "isletme.belgeler",
+   "isletme.sirket",
+   "isletme.abonelik",
+   "isletme.faturalar"
+  ],
+  "hesap": [
+   "destek.liste",
+   "destek.sss",
+   "kimlik-yetki.profil",
+   "kimlik-yetki.bildirim-tercihleri",
+   "kimlik-yetki.hareketler"
+  ]
+ },
+ "sekmeler": {
+  "mekan.bilgiler": [
+   {
+    "sayfa": "mekan.bilgiler",
+    "ad": "Bilgiler"
+   },
+   {
+    "sayfa": "mekan.konum",
+    "ad": "Adres ve İletişim"
+   },
+   {
+    "sayfa": "mekan.fotograflar",
+    "ad": "Fotoğraflar"
+   },
+   {
+    "sayfa": "mekan.saatler",
+    "ad": "Çalışma Saatleri"
+   },
+   {
+    "sayfa": "mekan.ozel-gunler",
+    "ad": "Özel Günler"
+   },
+   {
+    "sayfa": "mekan.ozellikler",
+    "ad": "Özellikler"
+   },
+   {
+    "sayfa": "menu.menu",
+    "ad": "Menü"
+   },
+   {
+    "sayfa": "menu.rezervasyon-ayarlari",
+    "ad": "Rezervasyon Ayarları"
+   },
+   {
+    "sayfa": "mekan.yayin",
+    "ad": "Yayın Durumu"
+   }
+  ]
  }
 }

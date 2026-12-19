@@ -2,7 +2,9 @@
    Veri: assets/ornek-raporlar/veri.js (window.RAPOR). Ekran, PDF ve CSV aynı hesap işlevlerinden geçer.
    RP.hesap.*    tarih, toplam, dağıtım (en büyük kalan: satırlar toplamı tutar), reklam raporu
    RP.cizgi/sutun  bağımlılıksız SVG grafik: eksen, birim, üzerine gelme/dokunma/ok tuşlarıyla değer, tablo karşılığı
-   [data-rp="…"]  sayfa türü: sistem · site · katalog · envanter · disa · performans · rapor · raporlar */
+   [data-rp="…"]  sayfa türü: sistem · site · katalog · envanter · disa · performans · rapor · raporlar
+   Reklam veren kipi (RAPOR.verenKipi, yalnız reklam veren paneli): veride tek markanın kayıtları vardır; adresteki rapor listede yoksa
+   hiçbir rapor açılmaz, "Kreatif" yerine "Reklam görseli" yazar. Yönetim panelinde kip kapalıdır, davranış değişmez. */
 (function(){
   'use strict';
   var RP = window.RP = {}, R = function(){ return window.RAPOR || {}; };
@@ -10,6 +12,8 @@
   var GUN = ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'], GUNU = ['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
   var esc = RP.esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); };
   var $ = function(s, k){ return (k || document).querySelector(s); }, $$ = function(s, k){ return Array.prototype.slice.call((k || document).querySelectorAll(s)); };
+
+  var KIP = RP.verenKipi = function(){ return !!R().verenKipi; }, GOR = RP.gorselAdi = function(){ return KIP() ? 'Reklam görseli' : 'Kreatif'; };
 
   /* ---------- tarih (gün numarası, UTC) ---------- */
   var gun = RP.gun = function(s){ var p = String(s).slice(0, 10).split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5); };
@@ -84,6 +88,7 @@
     T.olcu.slice(1).forEach(function(id, k){
       var o = tum[id], m = H.toplam(tum, o, a, b, kat), c = T.satir.map(function(s){ return (s[4] || [])[k]; }).map(function(x){ return x == null ? 1 : x; });
       if(o.fark){ var f0 = kolon[T.olcu.indexOf(o.fark[0])], f1 = kolon[T.olcu.indexOf(o.fark[1])]; kolon.push(f0.map(function(x, i){ return x == null || f1[i] == null ? null : x - f1[i]; })); return; }
+      if(o.oran && o.satirOrani && T.olcu.indexOf(o.oran[0]) > -1){ var pd = H.toplam(tum, tum[o.oran[1]], a, b, kat); kolon.push(kolon[T.olcu.indexOf(o.oran[0])].map(function(x){ return x == null || !pd ? null : x / pd * (o.carpan || 100); })); return; }
       if(m == null){ kolon.push(c.map(function(){ return null; })); return; }
       if(o.ort || o.oran){ var sw = 0, sc = 0; w.forEach(function(x, i){ sw += x; sc += x * c[i]; }); var or = T.kapali ? sc / sw : 1; kolon.push(c.map(function(x){ return m * x / or; })); }
       else kolon.push(T.kapali ? dagit(m, w.map(function(x, i){ return x * c[i]; })) : w.map(function(x, i){ return Math.round(m * x * c[i]); }));
@@ -112,7 +117,7 @@
     if(o.g){
       if(o.limit) m.push(o.g >= o.limit ? ['Gösterim limiti doldu.', sayi(o.limit) + ' gösterimin tamamı kullanıldı.'] : ['Gösterim limiti sürüyor.', sayi(o.limit) + ' gösterimin ' + yuzde(o.limitOran, 0) + ' kadarı kullanıldı; ' + sayi(o.limit - o.g) + ' gösterim kaldı.']);
       m.push(['Günlük ortalama:', sayi(o.ort) + ' gösterim. Kampanya ' + o.gunler + (o.bit > b ? ' gündür yayında.' : ' gün yayında kaldı.')]);
-      var of = H.ctr(hp), f = of ? o.ctr / of * 100 - 100 : 0; m.push(['CTR ' + yuzde(o.ctr, 2) + '.', Math.abs(f) < 3 ? R().ad + '’teki bütün kampanyaların ortalamasına yakın (' + yuzde(of, 2) + ').' : R().ad + '’teki bütün kampanyaların ortalaması ' + yuzde(of, 2) + '; bu kampanya ' + yuzde(Math.abs(f), 0) + ' daha ' + (f > 0 ? 'yüksek.' : 'düşük.')]);
+      var of = RKL.siteCtr && RKL.siteCtr[bit] != null ? RKL.siteCtr[bit] : H.ctr(hp), f = of ? o.ctr / of * 100 - 100 : 0; m.push(['CTR ' + yuzde(o.ctr, 2) + '.', Math.abs(f) < 3 ? R().ad + '’teki bütün kampanyaların ortalamasına yakın (' + yuzde(of, 2) + ').' : R().ad + '’teki bütün kampanyaların ortalaması ' + yuzde(of, 2) + '; bu kampanya ' + yuzde(Math.abs(f), 0) + ' daha ' + (f > 0 ? 'yüksek.' : 'düşük.')]);
       if(L.length > 1) m.push([K.veren + ' toplamı:', L.length + ' kampanyada ' + sayi(tp.g) + ' gösterim ve ' + sayi(tp.t) + ' tıklama.']);
     }
     return { toplam:1, kampanya:K, veren:K.veren, ad:K.ad, kod:K.kod, bas:gun(K.bas), bit:b, ozet:o, liste:L, listeTop:tp, maddeler:m };
@@ -188,7 +193,7 @@
   /* o: {tur:'cizgi'|'sutun', etiket:[…], uzun:[…], seri:[{ad, v:[…], kesik}], tip, birim, ad, yuk, hedef:bool}  →  SVG metni (w piksel) */
   var svg = RP.svg = function(o, w){
     var hp = [], i; o.seri.forEach(function(s){ s.v.forEach(function(v){ if(v != null) hp.push(v); }); });
-    var tam = !/yuzde|puan|ondalik|sure|saat|tl/.test(o.tip || ''), E = olcek(Math.max.apply(null, hp.concat([0]))); if(tam && E[1] < 1) E = [0, 1]; var mx = E[E.length - 1];
+    var tam = !/yuzde|puan|ondalik|sure|saat|tl/.test(o.tip || ''), E = olcek(Math.max.apply(null, hp.concat([0]))); if(tam && E[1] % 1){ var ta = Math.ceil(E[1]), em = Math.max.apply(null, hp.concat([1])); E = []; for(i = 0; i < em + ta; i += ta) E.push(i); } /* adet ekseni tam sayıyla ilerler, çizgi kartı aşmaz */ var mx = E[E.length - 1];
     var h = o.yuk || 230, sol = Math.max.apply(null, E.map(function(e){ return eksenBicim(e, o.tip).length; })) * 6.6 + 12, ust = 22, alt = 26, sag = o.ucAd ? 78 : 14, n = o.etiket.length, pw = w - sol - sag, ph = h - ust - alt;
     var sut = o.tur === 'sutun', x = function(i){ return sut ? sol + (i + .5) * pw / n : sol + (n === 1 ? pw / 2 : i * pw / (n - 1)); }, y = function(v){ return ust + ph - v / mx * ph; }, s = '';
     s += '<text class="rpg-birim" x="' + sol + '" y="11">' + esc(o.birim || '') + '</text>';
@@ -248,7 +253,7 @@
   /* ---------- dönem seçimi ---------- */
   var ayBasi = function(d, fark){ return Math.round(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + fark, 1) / 864e5); };
   /* hazır dönem → [ilk gün, son gün]; bugün dışındakiler dünde biter (gece toplanan sayım) */
-  var hazirDonem = RP.hazirDonem = function(k, bg){ var b = tar(bg), a; if(k === 'bugun') return [bg, bg]; if(k === 'gecen') return [ayBasi(b, -1), ayBasi(b, 0) - 1]; if(k === 'ay' || k === 'ceyrek'){ a = ayBasi(b, k === 'ay' ? 0 : -(b.getUTCMonth() % 3)); return [a, Math.max(a, bg - 1)]; } return [bg - (+k), bg - 1]; };
+  var hazirDonem = RP.hazirDonem = function(k, bg){ var b = tar(bg), a; if(k === 'bugun') return [bg, bg]; if(k === 'tum'){ var ks = RK().kampanyalar.map(function(K){ return gun(K.ilk); }); return [Math.min.apply(null, ks.concat([bg - 1])), bg - 1]; } if(k === 'gecen') return [ayBasi(b, -1), ayBasi(b, 0) - 1]; if(k === 'ay' || k === 'ceyrek'){ a = ayBasi(b, k === 'ay' ? 0 : -(b.getUTCMonth() % 3)); return [a, Math.max(a, bg - 1)]; } return [bg - (+k), bg - 1]; };
   RP.gecenDilim = function(a, b, kip){ return kip === 'yil' ? 'geçen yıla göre' : b > a ? 'önceki ' + (b - a + 1) + ' güne göre' : a === bugun() ? 'düne göre' : 'önceki güne göre'; };
   RP.tekGun = function(kart, g){ kart.innerHTML = '<div class="pc-head"><h2 class="pc-title">Günlük eğilim</h2></div>' + bos('Tek gün seçili', 'Eğilim için en az iki günlük dönem seçin.' + (g === bugun() ? ' Bugünün sayımı gün bitince tamamlanır.' : '')); };
   RP.donem = function(kok, degisti){
@@ -381,17 +386,19 @@
 
   /* ---------- sayfa: reklam performansı ---------- */
   function performans(kok){
-    if(RK().toplam){ performansToplam(kok); return; }
-    var RKL = RK(), D = RP.donem(kok, ciz), tb = $('[data-rp-liste]', kok), ara = $('.fb-search input', kok), sr = null, SZ = { tur:[], sayfa:[] };
+    if(RK().toplam){ if(!KIP()) performansToplam(kok); return; }
+    var RKL = RK(), D = RP.donem(kok, ciz), tb = $('[data-rp-liste]', kok), ara = $('.fb-search input', kok), sr = null, SZ = { tur:[], sayfa:[], kampanya:[] };
     var uygun = function(k){ return (!SZ.tur.length || SZ.tur.indexOf(k.tur) > -1) && (!SZ.sayfa.length || SZ.sayfa.indexOf(RKL.alanlar[k.alan][1]) > -1); };
     var konPay = function(K, kon){ if(!kon.length) return null; var dag = (K.dagilim || RKL.dagilim).konum, t = dag.reduce(function(s, x){ return s + x[2]; }, 0); return dag.filter(function(x){ return kon.indexOf(x[0]) > -1; }).reduce(function(s, x){ return s + x[2]; }, 0) / t; };
     function kaynak(){ var c = $('[data-rp-kaynak].is-on', kok); return c ? c.dataset.rpKaynak : 'demo'; }
     /* tıklama dışı eylemler: Güzergâha Ekle, eklenen durak, etkileşim (olan markada) */
     var eylem = function(K, k, o){ var q = K.rota && K.rota[k.alan]; if(q){ o.re = o.g * q[0]; o.rd = o.g * q[1]; o.et = o.g * q[2]; } (K.etkilesim || []).forEach(function(e){ if(e[2].indexOf(k.kod) > -1) o.et = (o.et || 0) + o.g * e[3]; }); return o; };
+    /* [data-suz="kampanya"] yalnız reklam veren panelinde vardır */
+    function kampanyalar(){ return RKL.kampanyalar.filter(function(K){ return !SZ.kampanya.length || SZ.kampanya.indexOf(K.id) > -1; }); }
     function satirlar(a, b, kir, kon){
       var M = {}, top = top4();
-      RKL.kampanyalar.forEach(function(K){ var pay = konPay(K, kon);
-        var i0 = gun(K.ilk), L = []; K.kreatif.filter(uygun).forEach(function(k){ if(kir === 'gun'){ for(var g = Math.max(a, i0); g <= b && g - i0 < k.g.length; g++){ var i = g - i0; L.push([iso(g), trT(g), GUNU[hg(g)], eylem(K, k, { s:k.s[i], g:k.g[i], t:k.t[i], d:k.d[i] }), g]); } return; } var o = eylem(K, k, H.kreatifTop(k, K, a, b)); if(!o.g && !o.s) return; var A = RKL.alanlar[k.alan]; L.push(kir === 'alan' ? [k.alan, A[0], k.alan, o] : kir === 'sayfa' ? [A[1], A[1], '', o] : kir === 'tur' ? [k.tur, k.tur, 'Reklam türü', o] : kir === 'kampanya' ? [K.id, K.ad, K.veren + ' · ' + K.kod, o] : kir === 'marka' ? [K.veren, K.veren, 'Reklam veren', o] : [K.id + k.kod, k.ad, A[0] + ' · ' + k.kod, o]); });
+      kampanyalar().forEach(function(K){ var pay = konPay(K, kon);
+        var i0 = gun(K.ilk), L = []; K.kreatif.filter(uygun).forEach(function(k){ if(kir === 'gun'){ for(var g = Math.max(a, i0); g <= b && g - i0 < k.g.length; g++){ var i = g - i0; L.push([iso(g), trT(g), GUNU[hg(g)], eylem(K, k, { s:k.s[i], g:k.g[i], t:k.t[i], d:k.d[i] }), g]); } return; } var o = eylem(K, k, H.kreatifTop(k, K, a, b)); if(!o.g && !o.s) return; var A = RKL.alanlar[k.alan]; L.push(kir === 'alan' ? [k.alan, A[0], KIP() ? A[1] : k.alan, o] : kir === 'sayfa' ? [A[1], A[1], '', o] : kir === 'tur' ? [k.tur, k.tur, 'Reklam türü', o] : kir === 'kampanya' ? [K.id, K.ad, (KIP() ? '' : K.veren + ' · ') + K.kod, o] : kir === 'marka' ? [K.veren, K.veren, 'Reklam veren', o] : [K.id + k.kod, k.ad, A[0] + ' · ' + k.kod, o]); });
         L.forEach(function(x){ ['re', 'rd', 'et'].forEach(function(z){ x[3][z] = x[3][z] || 0; }); });
         if(pay != null){ ['s', 'g', 't', 'd', 're', 'rd', 'et'].forEach(function(z){ var tt = L.reduce(function(s, x){ return s + x[3][z]; }, 0), d = z.length > 1 ? L.map(function(x){ return x[3][z] * pay; }) : dagit(Math.round(tt * pay), L.map(function(x){ return x[3][z]; })); L.forEach(function(x, i){ x[3][z] = d[i]; }); }); }
         L.forEach(function(x){ var m = M[x[0]] = M[x[0]] || { ad:x[1], alt:x[2], s:0, g:0, t:0, d:0, re:0, rd:0, et:0, sira:x[4] }; ekle(m, x[3]); m.re += x[3].re; m.rd += x[3].rd; m.et += x[3].et; ekle(top, x[3]); }); });
@@ -400,7 +407,7 @@
     function seri(a, b, al, kon){ var R1 = satirlar(a, b, 'gun', kon), m = {}; R1.L.forEach(function(x){ m[x.sira] = x; }); var v = []; for(var g = a; g <= b; g++) v.push(m[g] ? (al === 'ctr' ? H.ctr(m[g]) : m[g][al]) : null); return v; }
     var alan = 'g';
     function ciz(){
-      var kir = secDeger(kok, 'kirilim', 'alan'), kip = secDeger(kok, 'karsi', 'onceki'), kon = secDeger(kok, 'konum').split('|').filter(Boolean), kar = H.karsi(D.a, D.b, kip), gov = $('[data-rp-ozet]', kok), kirAd = { alan:'Alan', sayfa:'Sayfa', tur:'Tür', kampanya:'Kampanya', marka:'Marka', kreatif:'Kreatif', gun:'Gün' }[kir], ekk = $('[data-rp-ek]', kok); if(ekk) ekk.innerHTML = ''; SZ.tur = secDeger(kok, 'tur').split('|').filter(Boolean); SZ.sayfa = secDeger(kok, 'sayfa').split('|').filter(Boolean);
+      var kir = secDeger(kok, 'kirilim', 'alan'), kip = D.kip === 'tum' ? 'yok' : secDeger(kok, 'karsi', 'onceki'), kon = secDeger(kok, 'konum').split('|').filter(Boolean), kar = H.karsi(D.a, D.b, kip), gov = $('[data-rp-ozet]', kok), kirAd = { alan:'Alan', sayfa:'Sayfa', tur:'Tür', kampanya:'Kampanya', marka:'Marka', kreatif:GOR(), gun:'Gün' }[kir], ekk = $('[data-rp-ek]', kok); if(ekk) ekk.innerHTML = ''; if(KIP()) $$('.kb-secim[data-rp-sec="karsi"]', kok).forEach(function(x){ x.style.display = D.kip === 'tum' ? 'none' : ''; }); SZ.tur = secDeger(kok, 'tur').split('|').filter(Boolean); SZ.sayfa = secDeger(kok, 'sayfa').split('|').filter(Boolean); SZ.kampanya = secDeger(kok, 'kampanya').split('|').filter(Boolean);
       if(kaynak() !== 'demo'){ var gr = kaynak() === 'gercek'; gov.innerHTML = ''; tb.innerHTML = bos(gr ? 'Gerçek ölçüm henüz yok' : 'Önizleme sayımı yok', gr ? 'Genel yayın açılınca gerçek gösterim ve tıklamalar burada toplanır.' : 'Yönetici önizlemeleri bu dönemde sayım üretmedi.', '<button type="button" class="btn btn-ghost btn-sm" data-rp-demo>Örnek sayımı göster</button>'); sr = null; return; }
       var X = satirlar(D.a, D.b, kir, kon), Y = kar ? satirlar(kar[0], kar[1], kir, kon) : null, o = X.top, e = Y && Y.top.g ? Y.top : null, dil = RP.gecenDilim(D.a, D.b, kip);
       var kt = function(ad, ikon, ton, v, ev, tip, git){ var d = kar ? H.degisim(v, ev, tip) : null; return { ad:ad, ikon:ikon, ton:ton, deger:bicim(v, tip), alt: d ? (d.d ? d.m + ' ' + dil : d.m) : '', yon: d && d.d ? (d.d > 0 ? 'up' : 'down') : 'flat', ok: d && d.d ? (d.d > 0 ? 'up' : 'down') : '', git:git }; };
@@ -412,6 +419,16 @@
       tb.innerHTML = tabloH({ ad:'Ölçümler', sutun:[kirAd, 'Görünür', 'Tıklama', 'Tıklama oranı', 'Görünürlük', 'Döngü'].concat(kir === 'gun' ? [] : ['Değişim']), satir:L.map(function(x){ var ay = kir === 'gun' ? null : H.degisim(x.g, Y ? (em[x.id] ? em[x.id].g : null) : null), git = kir === 'kampanya' && RKL.kampanyaGit ? RKL.kampanyaGit : ''; return [anaH(x.ad, x.alt, git), sayi(x.g), sayi(x.t), yuzde(H.ctr(x), 2), x.s ? yuzde(x.g / x.s * 100) : '—', sayi(x.d)].concat(kir === 'gun' ? [] : [ay ? dgH(ay) : '—']); }).concat(q ? [] : [(function(){ var r = ['Toplam', sayi(o.g), sayi(o.t), yuzde(H.ctr(o), 2), o.s ? yuzde(o.g / o.s * 100) : '—', sayi(o.d)].concat(kir === 'gun' ? [] : [e ? dgH(H.degisim(o.g, e.g)) : '—']); r.sinif = 'toplam'; return r; })()]) });
       kisalt(L.length);
       if(ekk) ekk.innerHTML = ekler(D.a, D.b, kon);
+      kimGordu(D.a, D.b);
+    }
+    /* [data-rp-kim="cihaz|kanal|konum|uyelik"] olan sayfada: rapordaki dağılımın aynısı, kampanya kampanya toplanır */
+    function kimGordu(a, b){
+      $$('[data-rp-kim]', kok).forEach(function(kart){
+        var M = {}, tp = top4();
+        kampanyalar().forEach(function(K){ var t = top4(); K.kreatif.forEach(function(k){ ekle(t, H.kreatifTop(k, K, a, b)); }); if(!t.g) return; ekle(tp, t); H.kirilim(t, (K.dagilim || RKL.dagilim)[kart.dataset.rpKim]).forEach(function(x){ ekle(M[x.ad] = M[x.ad] || { ad:x.ad, alt:x.alt, s:0, g:0, t:0, d:0 }, x); }); });
+        var L = Object.keys(M).map(function(k){ return M[k]; }).sort(function(p, q){ return (p.ad === 'Diğer') - (q.ad === 'Diğer') || q.g - p.g; });
+        kart.innerHTML = '<div class="pc-head"><h2 class="pc-title">' + esc(kart.dataset.ad) + '</h2></div>' + (L.length ? tabloH({ ad:kart.dataset.ad, sutun:krSutun(kart.dataset.sutun, 1), satir:krSatir(L, tp, 1) }) : '<p class="fhint rp-ic">Bu dönemde kayıt yok.</p>');
+      });
     }
     /* uzun kırılımda önce ilk 12 satır; kalanı tek düğmeyle (gün kırılımı tam kalır) */
     var acik = false;
@@ -428,17 +445,20 @@
       RKL.kampanyalar.forEach(function(K){ var p = konPay(K, kon), kr = K.kreatif.filter(uygun).map(function(k){ var o = H.kreatifTop(k, K, a, b); return { k:k, g:o.g * (p == null ? 1 : p), t:o.t * (p == null ? 1 : p) }; });
         kr.forEach(function(x){ var q = K.rota && K.rota[x.k.alan]; if(!q || !x.g) return; var y = rt[x.k.alan] = rt[x.k.alan] || { g:0, t:0, e:0, d:0, s:0 }; y.g += x.g; y.t += x.t; y.e += x.g * q[0]; y.d += x.g * q[1]; y.s += x.g * q[2]; });
         (K.etkilesim || []).forEach(function(e){ var g = kr.filter(function(x){ return e[2].indexOf(x.k.kod) > -1; }).reduce(function(s, x){ return s + x.g; }, 0); if(g) et.push({ ad:e[0], alt:K.ad + (e[1] ? ' · ' + e[1] : ''), g:g, n:g * e[3] }); }); });
-      var tr0 = [0, 0, 0, 0, 0], R0 = Object.keys(rt).map(function(k){ var y = rt[k], v = [y.g, y.t, y.e, y.d, y.s].map(Math.round); v.forEach(function(n, i){ tr0[i] += n; }); return [anaH(RKL.alanlar[k][0], k)].concat(v.map(function(n){ return sayi(n); })); }); if(R0.length > 1) R0.push(topS(['Toplam'].concat(tr0.map(function(n){ return sayi(n); }))));
+      var tr0 = [0, 0, 0, 0, 0], R0 = Object.keys(rt).map(function(k){ var y = rt[k], v = [y.g, y.t, y.e, y.d, y.s].map(Math.round); v.forEach(function(n, i){ tr0[i] += n; }); return [anaH(RKL.alanlar[k][0], KIP() ? '' : k)].concat(v.map(function(n){ return sayi(n); })); }); if(R0.length > 1) R0.push(topS(['Toplam'].concat(tr0.map(function(n){ return sayi(n); }))));
       return (R0.length ? kart('Dada Route', ['Yerleşim', 'Görünür', 'Tıklama', 'Güzergâha Ekle', 'Eklenen durak', 'Etkileşim'], R0) : '') + (et.length ? kart('Etkileşim', ['Etkileşim', 'Sayı', 'Oran'], et.sort(function(x, y){ return y.n - x.n; }).map(function(x){ return [anaH(x.ad, x.alt), sayi(x.n), yuzde(x.n / x.g * 100, 2)]; }), 'Etkileşim, tıklama sayısına girmez. Oran görünür gösterime göredir.') : '');
     }
     kok.addEventListener('kb-secim', function(){ setTimeout(ciz, 0); }); if(ara) ara.addEventListener('input', ciz);
     document.addEventListener('click', function(e){ var k = e.target.closest('[data-rp-kaynak]'); if(e.target.closest('[data-rp-demo]')) k = $('[data-rp-kaynak="demo"]', kok); if(k){ $$('[data-rp-kaynak]', kok).forEach(function(x){ x.classList.toggle('is-on', x === k); x.setAttribute('aria-pressed', x === k); }); ciz(); }
-      if(e.target.closest('[data-rp-csv]')){ if(!sr){ bildir('Bu görünümde aktarılacak satır yok', 'uyari'); return; } indir(R().marka + '-reklam-performans-' + iso(D.a) + '_' + iso(D.b) + '.csv', csv([['Dönem', RP.aralik(D.a, D.b)], ['Sayım kaynağı', 'Örnek'], ['Konum', sr.kon.length ? sr.kon.join(', ') : 'Bütün konumlar'], ['ÖRNEK VERİ', 'Gerçek ölçüm değildir.'], [], [sr.kir, 'Ayrıntı', 'Sunulan', 'Görünür gösterim', 'Döngü gösterimi', 'Tıklama', 'Tıklama oranı %'].concat(sr.rota ? ['Güzergâha Ekle tıklaması', 'Güzergâha eklenen durak', 'Etkileşim'] : [])].concat(sr.L.map(function(x){ return [x.ad, x.alt, x.s, x.g, x.d, x.t, oranC(H.ctr(x))].concat(sr.rota ? [Math.round(x.re), Math.round(x.rd), Math.round(x.et)] : []); })))); } });
+      if(e.target.closest('[data-rp-csv]')){ if(!sr){ bildir('Bu görünümde aktarılacak satır yok', 'uyari'); return; } indir(R().marka + '-reklam-performans-' + iso(D.a) + '_' + iso(D.b) + '.csv', csv([['Dönem', RP.aralik(D.a, D.b)], ['Sayım kaynağı', 'Örnek']].concat(KIP() ? [['Reklam veren', R().veren], ['Kampanya', SZ.kampanya.length ? kampanyalar().map(function(K){ return K.ad; }).join(', ') : 'Bütün kampanyalar']] : [], [['Konum', sr.kon.length ? sr.kon.join(', ') : 'Bütün konumlar'], ['ÖRNEK VERİ', 'Gerçek ölçüm değildir.'], [], [sr.kir, 'Ayrıntı', 'Sunulan', 'Görünür gösterim', 'Döngü gösterimi', 'Tıklama', 'Tıklama oranı %'].concat(sr.rota ? ['Güzergâha Ekle tıklaması', 'Güzergâha eklenen durak', 'Etkileşim'] : [])], sr.L.map(function(x){ return [x.ad, x.alt, x.s, x.g, x.d, x.t, oranC(H.ctr(x))].concat(sr.rota ? [Math.round(x.re), Math.round(x.rd), Math.round(x.et)] : []); })))); } });
     ciz(); setTimeout(ciz, 60);
   }
 
   /* ---------- sayfa: rapor detayı ---------- */
   RP.raporBul = function(){ var q = new URLSearchParams(location.search), L = RK().raporlar, r; if(q.get('kampanya') && q.get('bas') && q.get('bit')){ r = L.filter(function(x){ return x.kampanya === q.get('kampanya') && x.bas === q.get('bas') && x.bit === q.get('bit'); })[0]; return r || { id:null, kampanya:q.get('kampanya'), bas:q.get('bas'), bit:q.get('bit'), durum:'Taslak', olusturuldu:'Şimdi' }; } return L.filter(function(x){ return x.id === q.get('rapor'); })[0] || L[0]; };
+  /* reklam veren yalnız kendi dosyasındaki raporu açar; adreste başka kimlik varsa hiçbir sayı çizilmez */
+  var asilBul = RP.raporBul; RP.raporBul = function(){ if(!KIP()) return asilBul(); var id = new URLSearchParams(location.search).get('rapor'); return RK().raporlar.filter(function(x){ return x.id === id; })[0] || null; };
+  RP.yabanci = function(kok){ if(window.RV && window.RV.yok){ $$('.rp-ornek').forEach(function(x){ x.remove(); }); window.RV.yok('rapor/index.html', 'Raporlarıma Dön'); return; } $$('[data-rp-veren]').forEach(function(x){ x.textContent = 'Rapor'; }); $$('.rp-ornek, [data-rp-pdf], [data-rp-ac], [data-rp-csv]').forEach(function(x){ x.hidden = true; }); kok.innerHTML = '<section class="pnl-card">' + bos('Bu kayıt hesabınıza ait değil', 'Size gönderilen raporlar Raporlarım sayfasında.', '<a class="btn btn-ghost btn-sm" href="index.html">Raporlarıma Dön</a>') + '</section>'; };
   var krSutun = function(b, pay){ return [b, 'Görünür gösterim'].concat(pay ? ['Pay'] : [], ['Tıklama', 'CTR']); };
   var krSatir = function(L, top, pay){ return L.map(function(r){ return [anaH(r.ad, r.alt), sayi(r.g)].concat(pay ? [yuzde(r.g / top.g * 100)] : [], [sayi(r.t), yuzde(H.ctr(r), 2)]); }); };
   var topS = function(d){ d.sinif = 'toplam'; return d; };
@@ -451,11 +471,11 @@
   RP.teslimat = function(V){ var t = 0, v = V.gunluk.map(function(g){ return t += g.g; }), n = v.length, h = V.ozet.hedef; return [{ ad:'Teslim', v:v }].concat(h ? [{ ad:'Hedef', kesik:1, v:v.map(function(_, i){ return Math.round(h * (i + 1) / n); }) }] : []); };
   RP.toplamKunye = function(V){ var k = V.kampanya, o = V.ozet; return [['Yayın', RP.aralik(gun(k.bas), gun(k.bit))], ['Yayın günü', o.gunler + ' gün'], ['Yerleşim', k.yer], ['Cihaz', k.cihaz], ['Hedef kitle', k.kitle], ['Gösterim limiti', o.limit ? sayi(o.limit) : 'Yok'], ['Günlük ortalama', sayi(o.ort) + ' gösterim'], ['Durum', k.durum]]; };
   function raporSayfa(kok){
-    var r = RP.raporBul(), V = H.rapor(r.kampanya, r.bas, r.bit), o = V.ozet, e = V.onceki, yol = RK().yol; V.gunluk = V.gunluk || []; var ga = V.gunluk.map(function(g){ return kT(g.gun); }), gu = V.gunluk.map(function(g){ return kT(g.gun) + ' ' + GUN[hg(g.gun)]; }), ou = V.gunluk.map(function(_, i){ return kT(V.obas + i); }), kart = {};
+    var r = RP.raporBul(); if(!r){ RP.yabanci(kok); return; } var V = H.rapor(r.kampanya, r.bas, r.bit), o = V.ozet, e = V.onceki, yol = RK().yol; V.gunluk = V.gunluk || []; var ga = V.gunluk.map(function(g){ return kT(g.gun); }), gu = V.gunluk.map(function(g){ return kT(g.gun) + ' ' + GUN[hg(g.gun)]; }), ou = V.gunluk.map(function(_, i){ return kT(V.obas + i); }), kart = {};
     $$('[data-rp-veren]').forEach(function(x){ x.textContent = V.veren; }); $$('[data-rp-alt]').forEach(function(x){ x.textContent = V.ad + ' · ' + RP.aralik(V.bas, V.bit); }); document.title = V.veren + ' · ' + document.title.replace(/^[^·]*· /, '');
     var ton = { 'Taslak':'wait', 'Gönderildi':'ok', 'Gönderilemedi':'warm', 'Gönderim sırasında':'info' }[r.durum] || 'off'; $$('[data-rp-durum]').forEach(function(x){ x.className = 'pstat ' + ton; x.textContent = r.durum; });
     $$('[data-rp-gonderim]').forEach(function(x){ x.hidden = x.dataset.rpGonderim !== r.durum; });
-    $$('[data-rp-pdf]').forEach(function(x){ if(r.id){ x.href = yol + r.id + '.pdf'; x.setAttribute('download', r.id + '.pdf'); } else { x.removeAttribute('download'); x.href = '#'; x.addEventListener('click', function(ev){ ev.preventDefault(); RP.sponsorYazdir && RP.sponsorYazdir(V); }); } });
+    $$('[data-rp-pdf]').forEach(function(x){ if(r.id){ x.href = yol + r.id + '.pdf'; if(!KIP()) x.setAttribute('download', r.id + '.pdf'); } else { x.removeAttribute('download'); x.href = '#'; x.addEventListener('click', function(ev){ ev.preventDefault(); RP.sponsorYazdir && RP.sponsorYazdir(V); }); } });
     $$('[data-rp-ac]').forEach(function(x){ x.addEventListener('click', function(){ if(r.id) window.open(yol + r.id + '.pdf', '_blank', 'noopener'); else RP.sponsorYazdir && RP.sponsorYazdir(V); }); });
     $$('[data-rp-csv]').forEach(function(x){ x.addEventListener('click', function(){ indir((r.id || RP.slug(V.veren + '-' + r.bas + '-' + r.bit)) + '.csv', RP.raporCsv(V)); }); });
     var P = { ozet:$('#rp-ozet'), nerede:$('#rp-nerede'), kim:$('#rp-kim'), icerik:$('#rp-icerik'), kreatif:$('#rp-kreatif'), gunluk:$('#rp-gunluk') }, K = function(b, g, sn){ return '<section class="pnl-card' + (sn ? ' ' + sn : '') + '"><div class="pc-head"><h2 class="pc-title">' + esc(b) + '</h2></div>' + g + '</section>'; };
@@ -468,12 +488,12 @@
     if(!o.g){ P.ozet.innerHTML = RP.kpiler(RP.raporKartlari(V)) + '<section class="pnl-card">' + bos('Bu dönemde gösterim kaydedilmedi', 'Kampanya bu tarihlerde yayında değildi.') + '</section>'; return; }
     P.ozet.innerHTML = RP.kpiler(RP.raporKartlari(V)) + '<div class="rp-izgara"><section class="pnl-card"><div class="pc-head"><h2 class="pc-title">Bu dönemin özeti</h2></div><ul class="rp-madde">' + V.maddeler.map(function(m){ return '<li><b>' + esc(m[0]) + '</b> ' + esc(m[1]) + '</li>'; }).join('') + '</ul></section>'
       + K('Önceki dönemle karşılaştırma', tabloH({ ad:'Önceki dönemle karşılaştırma', sutun:['Metrik', 'Önceki dönem', 'Bu dönem', 'Değişim'], satir:[['Görünür gösterim', 'g'], ['Tıklama', 't'], ['Döngü gösterimi', 'd']].map(function(m){ return [anaH(m[0], m[1] === 'd' ? 'Ayrı sayılır' : ''), e ? sayi(e[m[1]]) : '—', sayi(o[m[1]]), dgH(H.degisim(o[m[1]], e ? e[m[1]] : null))]; }) })) + '<section class="pnl-card genis" data-g="teslim"></section><section class="pnl-card genis" data-g="g"></section><section class="pnl-card" data-g="t"></section><section class="pnl-card" data-g="ctr"></section><section class="pnl-card genis" data-g="hafta"></section></div>';
-    P.nerede.innerHTML = '<div class="rp-izgara">' + K('Yerleşime göre', tabloH({ ad:'Yerleşime göre', sutun:['Yerleşim', 'Sunulan', 'Görünür', 'Görünürlük', 'Döngü', 'Tıklama', 'CTR'], satir:V.yerlesim.map(function(y){ return [anaH(y.ad, y.alt), sayi(y.s), sayi(y.g), yuzde(y.g / y.s * 100), sayi(y.d), sayi(y.t), yuzde(H.ctr(y), 2)]; }).concat([topS(['Toplam', sayi(o.s), sayi(o.g), yuzde(o.gorunurluk), sayi(o.d), sayi(o.t), yuzde(o.ctr, 2)])]) }), 'genis') + kir('Sayfa türüne göre', 'Sayfa türü', V.sayfa, 1, '', 'genis', 1) + '</div>';
+    P.nerede.innerHTML = '<div class="rp-izgara">' + K('Yerleşime göre', tabloH({ ad:'Yerleşime göre', sutun:['Yerleşim', 'Sunulan', 'Görünür', 'Görünürlük', 'Döngü', 'Tıklama', 'CTR'], satir:V.yerlesim.map(function(y){ return [anaH(y.ad, KIP() ? '' : y.alt), sayi(y.s), sayi(y.g), yuzde(y.g / y.s * 100), sayi(y.d), sayi(y.t), yuzde(H.ctr(y), 2)]; }).concat([topS(['Toplam', sayi(o.s), sayi(o.g), yuzde(o.gorunurluk), sayi(o.d), sayi(o.t), yuzde(o.ctr, 2)])]) }), 'genis') + kir('Sayfa türüne göre', 'Sayfa türü', V.sayfa, 1, '', 'genis', 1) + '</div>';
     P.kim.innerHTML = '<div class="rp-izgara">' + kir('Cihaz', 'Cihaz', V.cihaz, 1) + kir('Web ve uygulama', 'Kanal', V.kanal, 1) + kir('Dil', 'Dil', V.dil, 1) + kir('Üyelik', 'Kitle', V.uyelik, 1, R().uyelikNotu) + kir('Konum', 'Konum', V.konum, 1, 'Konum gösterim anında belirlenir; çok küçük konumlar “Diğer”e katılır.', 'genis', 1) + '</div>';
     P.icerik.innerHTML = '<div class="rp-izgara">' + V.icerik.map(function(i){ return kir(i.baslik, i.sutun, i.satir, 0, i.satir.length ? '' : 'Bu dönemde ' + i.yer + ' gösterim yok.', V.icerik.length === 1 ? 'genis' : ''); }).join('')
-      + (V.rota && V.rota.length ? K('Dada Route', tabloH({ ad:'Dada Route', sutun:['Yerleşim', 'Görünür', 'Tıklama', 'Güzergâha Ekle', 'Eklenen durak', 'Etkileşim'], satir:V.rota.map(function(x){ return [anaH(x.ad, x.alt), sayi(x.g), sayi(x.t), sayi(x.ekle), sayi(x.durak), sayi(x.etki)]; }).concat([topS(['Toplam', sayi(V.rotaTop.g), sayi(V.rotaTop.t), sayi(V.rotaTop.ekle), sayi(V.rotaTop.durak), sayi(V.rotaTop.etki)])]) }), 'genis') + K('Hedef türüne göre', tabloH({ ad:'Hedef türüne göre', sutun:['Hedef', 'Görünür', 'Tıklama', 'Güzergâha Ekle', 'Eklenen durak'], satir:V.rotaHedef.map(function(x){ return [anaH(x.ad, x.alt), sayi(x.g), sayi(x.t), sayi(x.ekle), sayi(x.durak)]; }) })) + K('En çok seçilen seçenekler', tabloH({ ad:'En çok seçilen seçenekler ve tıklanan noktalar', sutun:['Seçenek ya da nokta', 'Sayı', 'Pay'], satir:V.oge.map(function(x){ return [anaH(x.ad, x.alt), sayi(x.sayi), yuzde(x.pay)]; }) })) : '')
+      + (V.rota && V.rota.length ? K('Dada Route', tabloH({ ad:'Dada Route', sutun:['Yerleşim', 'Görünür', 'Tıklama', 'Güzergâha Ekle', 'Eklenen durak', 'Etkileşim'], satir:V.rota.map(function(x){ return [anaH(x.ad, KIP() ? '' : x.alt), sayi(x.g), sayi(x.t), sayi(x.ekle), sayi(x.durak), sayi(x.etki)]; }).concat([topS(['Toplam', sayi(V.rotaTop.g), sayi(V.rotaTop.t), sayi(V.rotaTop.ekle), sayi(V.rotaTop.durak), sayi(V.rotaTop.etki)])]) }), 'genis') + K('Hedef türüne göre', tabloH({ ad:'Hedef türüne göre', sutun:['Hedef', 'Görünür', 'Tıklama', 'Güzergâha Ekle', 'Eklenen durak'], satir:V.rotaHedef.map(function(x){ return [anaH(x.ad, x.alt), sayi(x.g), sayi(x.t), sayi(x.ekle), sayi(x.durak)]; }) })) + K('En çok seçilen seçenekler', tabloH({ ad:'En çok seçilen seçenekler ve tıklanan noktalar', sutun:['Seçenek ya da nokta', 'Sayı', 'Pay'], satir:V.oge.map(function(x){ return [anaH(x.ad, x.alt), sayi(x.sayi), yuzde(x.pay)]; }) })) : '')
       + (V.etkilesim && V.etkilesim.length ? K('Etkileşim', tabloH({ ad:'Etkileşim', sutun:['Etkileşim', 'Sayı'], satir:V.etkilesim.map(function(x){ return [anaH(x.ad, x.alt), sayi(x.sayi)]; }) }) + '<p class="fhint rp-ic">Tıklama ve CTR sayısına girmez.</p>', 'genis') : '') + '</div>';
-    P.kreatif.innerHTML = K('Kreatif karşılaştırması', tabloH({ ad:'Kreatif karşılaştırması', sutun:['Kreatif', 'Yayın günleri', 'Görünür gösterim', 'Tıklama', 'CTR'], satir:V.kreatif.map(function(k){ return [anaH(k.ad, V_alan(k) + ' · ' + k.kod), RP.kreatifTarih(k), sayi(k.g), sayi(k.t), yuzde(H.ctr(k), 2)]; }).concat([topS(['Toplam', '', sayi(o.g), sayi(o.t), yuzde(o.ctr, 2)])]) }));
+    P.kreatif.innerHTML = K(GOR() + ' karşılaştırması', tabloH({ ad:GOR() + ' karşılaştırması', sutun:[GOR(), 'Yayın günleri', 'Görünür gösterim', 'Tıklama', 'CTR'], satir:V.kreatif.map(function(k){ return [anaH(k.ad, V_alan(k) + ' · ' + k.kod), RP.kreatifTarih(k), sayi(k.g), sayi(k.t), yuzde(H.ctr(k), 2)]; }).concat([topS(['Toplam', '', sayi(o.g), sayi(o.t), yuzde(o.ctr, 2)])]) }));
     P.gunluk.innerHTML = K('Günlük veriler', tabloH({ ad:'Günlük veriler', sik:1, sutun:['Gün', 'Sunulan', 'Görünür', 'Döngü', 'Tıklama', 'CTR', 'Tekil'], satir:V.gunluk.map(function(g){ var s = [esc(kT(g.gun) + ' ' + GUN[hg(g.gun)]), sayi(g.s), sayi(g.g), sayi(g.d), sayi(g.t), yuzde(H.ctr(g), 2), sayi(g.tekil)]; if(hg(g.gun) > 4) s.sinif = 'hs'; return s; }).concat([topS(['Toplam', sayi(o.s), sayi(o.g), sayi(o.d), sayi(o.t), yuzde(o.ctr, 2), '—'])]) }) + '<p class="fhint rp-ic">Hafta sonu satırları açık zeminlidir. Tekil ziyaretçi günler arasında toplanmaz.</p>');
     var ot = $('#rp-olcum [data-rp-elenen]'); if(ot) ot.textContent = 'Bu dönem elenen bot olayı: ' + sayi(o.bot) + '. Gösterimsiz tıklama: ' + sayi(o.gosterimsiz) + '.';
     var ap = function(k, x){ kart[k] = x; }, G = function(k){ return $('[data-g="' + k + '"]', P.ozet); };

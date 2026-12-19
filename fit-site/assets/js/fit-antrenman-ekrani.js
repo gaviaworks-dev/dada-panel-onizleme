@@ -4,6 +4,7 @@
      ?slug=<hareket>                     → tek hareketlik antrenman
      ?program=<slug>&hafta=<n>&gun=<n>   → programın o günü
      ?plan=<id>&gun=<n>                  → kullanıcının kendi planının günü
+     ?tekrar=<kayıt kimliği>             → biten bir antrenmanın aynı hareket, set ve ağırlıkları (Antrenmanlarım, özet)
      (boş)                               → yarım kalan antrenman; yoksa süren programın sıradaki günü, yoksa planın günü, yoksa bugüne eklenen hareketler
    Bugüne ve program gününe sonradan eklenen hareketler (fit-gunum.js) günün sonuna gelir.
    Kayıt fit-antrenman.js'te: süren antrenman her dokunuşta saklanır, sayfa
@@ -47,6 +48,14 @@
     var d = GUN && GUN.durum(); if (d && d.sira && d.program.durum === 'devam') return programGunu(d.program.slug, d.sira.hafta, d.sira.gun);
     var p = PLAN && PLAN.aktif(); if (p) { var o = PLAN.ozet(p.id); if (o && !o.bitti) { var x = planGunu(p.id, o.aktifGun); if (x) return x; } }
     return bugunEkleri();
+  }
+  function tekrar(id) {   /* V3 · 116 · program günü zaten bittiyse ikinci kez sayılmaz (fit-gunum.js) */
+    var k = A.getir(id), K = k && k.kaynak || {}; if (!k) return null;
+    if (!K.tur || (K.tur === 'plan' && !(PLAN && PLAN.getir(K.plan)))) K = { tur: 'bugun', etiket: K.etiket || '' };
+    return A.yeni(k.ad, K, k.hareketler.map(function (h) {
+      var E = KAT.EGZ[h.slug] || [], n = h.setler.length, v = h.setler[0] && h.setler[0].v || 10;
+      return { slug: h.slug, ad: h.ad, kas: h.kas || E[1] || '', olcum: h.olcum, sayfa: !!E[0] && !E[4], hedef: h.hedef || (n > 1 ? n + ' × ' : '') + v + (h.olcum === 'sure' ? ' sn' : ''), bolum: h.bolum || '', not: h.not || '', dinlenme: h.dinlenme === 0 ? 0 : h.dinlenme || null, planNo: h.planNo == null ? null : h.planNo, setler: h.setler.map(function (s) { return { v: s.v, kg: s.kg || '', z: null, bitti: false }; }) };
+    }));
   }
   function anahtar(k) { return [k.tur, k.slug || k.program || k.plan, k.hafta || '', k.gun || ''].join('|'); }
 
@@ -186,8 +195,8 @@
   window.addEventListener('pagehide', function () { if (s && A.acik()) { alanlar(); sakla(); } });
 
   /* ---------- açılış ---------- */
-  function kur() { return q.get('slug') ? tekHareket(q.get('slug')) : q.get('program') ? programGunu(q.get('program'), q.get('hafta') || 1, q.get('gun') || 1) : q.get('plan') ? planGunu(q.get('plan'), q.get('gun') || 1) : bugunku(); }
-  var acik = A.acik(), bilincli = q.get('slug') || q.get('program') || q.get('plan'), nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+  function kur() { return q.get('tekrar') ? tekrar(q.get('tekrar')) || bugunku() : q.get('slug') ? tekHareket(q.get('slug')) : q.get('program') ? programGunu(q.get('program'), q.get('hafta') || 1, q.get('gun') || 1) : q.get('plan') ? planGunu(q.get('plan'), q.get('gun') || 1) : bugunku(); }
+  var acik = A.acik(), bilincli = q.get('tekrar') || q.get('slug') || q.get('program') || q.get('plan'), nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
   aday = kur();
   if (acik && (!bilincli || !aday || anahtar(acik.kaynak) === anahtar(aday.kaynak))) { s = acik; ciz(); }
   else if (!acik && bilincli && aday && nav.type === 'navigate') basla(aday);   /* "Başla"ya basıp geldi: süre hemen başlar */

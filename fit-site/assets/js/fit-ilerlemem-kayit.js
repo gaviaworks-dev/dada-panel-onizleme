@@ -45,6 +45,7 @@
     kutu('Antrenman geçmişi').forEach(function (x) {
       if (x.getAttribute('data-d') === 'sinir') return; etiket(x, ornek);
       x.querySelector('.satirlar').innerHTML = g.slice(0, 8).map(function (h) { var q = k.filter(function (z) { return z.bitis === h.tarihISO; })[0], alt = gunAd(h.tarihISO) + (h.dk ? ' · ' + h.dk + ' dk' : '') + (h.metrik && h.metrik.set ? ' · ' + h.metrik.set + ' set' : '') + (q && q.program ? ' · ' + q.program.ad : ''); return '<li class="satir">' + ik('dumbbell') + '<div><b>' + esc(h.ad) + '</b><span>' + esc(alt) + '</span></div>' + (q ? '<span class="son"><a class="btn btn-ghost" href="antrenman-ozeti-v1.html?kayit=' + q.id + '">Özet</a></span>' : '') + '</li>'; }).join('') || bosSatir('Henüz antrenman kaydın yok', 'Bitirdiğin ilk antrenman burada görünür.');
+      if (!x.querySelector('.ilr-tumu')) x.insertAdjacentHTML('beforeend', '<div class="sira ust ilr-tumu"><a class="btn btn-ghost" href="fit-antrenmanlarim.html">' + ik('calendar-check') + ' Bütün antrenmanlarım</a></div>');   /* V3 · 116 */
     });
   }
   document.addEventListener('fit:state', ciz); window.addEventListener('storage', function (e) { if (!e.key || e.key.indexOf('dm_fit') === 0) ciz(); });

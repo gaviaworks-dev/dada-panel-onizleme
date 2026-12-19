@@ -1143,3 +1143,6 @@ html.reveal-ready .reveal{opacity:1!important;transform:none!important}
 .iki-kolon:not(.esit):not(.eylem-once)>.yigin:last-child:not(:first-child)>*{margin-top:0}
 .yigin>.r2:has(>.kutu[hidden]):not(:has(>.kutu:not([hidden]))){display:none}
 .iki-kolon>*>.kutu[hidden]:first-child+.kutu{margin-top:0}
+/* V3 · 116 · hesap menüsünde bulunulan sayfa */
+.acct-menu>a[aria-current="page"],.d-acct-sub>a[aria-current="page"]{background:var(--fit-tint);color:var(--fit-deep);font-weight:700}
+.acct-menu>a[aria-current="page"] i,.d-acct-sub>a[aria-current="page"] i{color:var(--fit-deep)}

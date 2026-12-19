@@ -285,8 +285,8 @@
 .ed-sumo-grid .k b small{font-size:12px;font-weight:600;color:var(--muted);margin-left:2px}
 .ed-sumo-grid .k span{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
 .ed-sumo-note{text-align:left;font-size:12.5px;font-weight:500;color:var(--slate-2);background:var(--fit-tint);border:1px solid var(--fit-line);border-radius:var(--radius-md);padding:11px 13px;margin-bottom:16px}
-.ed-sumo-acts{display:flex;gap:10px}
-.ed-sumo-acts .btn{flex:1}
+.ed-sumo-acts{display:flex;flex-wrap:wrap;gap:10px}
+.ed-sumo-acts .btn{flex:1 1 auto}
 /* set ekle */
 .ed-set-add{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:10px;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--fit-deep);background:var(--fit-tint);border:1px dashed var(--fit-line);border-radius:var(--radius-md);padding:13px;cursor:pointer;transition:.18s var(--ease)}
 .ed-set-add:hover{background:#fff;border-color:var(--fit);border-style:solid}
@@ -615,7 +615,7 @@
 
           <button class="btn btn-line" type="button" id="edResetSets"><i class="fa-solid fa-rotate-left"></i> Setleri sıfırla</button>
         </div>
-        <div class="ed-track-note"><i class="fa-solid fa-circle-info"></i><span>Hacim, bitti işaretlediğin setlerin tekrar × ağırlık toplamıdır. Kayıtların yalnız bu tarayıcıda durur; sonraki antrenmanda kıyas için kullanılır.</span></div>
+        <div class="ed-track-note"><i class="fa-solid fa-circle-info"></i><span>Hacim, bitti işaretlediğin setlerin tekrar × ağırlık toplamıdır. Bitirdiğin antrenman <a href="fit-antrenmanlarim.html">Antrenmanlarım</a> sayfasında durur. Kayıtların yalnız bu tarayıcıdadır; sonraki antrenmanda kıyas için kullanılır.</span></div>
       </aside>
 
       <!-- ANTRENMAN ÖZETİ (bitir → özet) -->
@@ -630,6 +630,7 @@
           <p class="ed-sumo-note" id="edSumoNote" hidden></p>
           <div class="ed-sumo-acts">
             <a class="btn btn-fit" id="edSumoOzet" href="antrenman-ozeti-v1.html"><i class="fa-solid fa-chart-simple"></i> Özeti gör</a>
+            <a class="btn btn-ghost" id="edSumoListe" href="fit-antrenmanlarim.html"><i class="fa-solid fa-calendar-check"></i> Antrenmanlarım'a Git</a>
             <button class="btn btn-ghost" type="button" id="edSumoAgain">Tekrar çalış</button>
           </div>
         </div>
@@ -1657,8 +1658,10 @@
     if(note){ noteEl.hidden=false; noteEl.innerHTML = '<b>Notun:</b> '+esc(note); }
     else { noteEl.hidden = true; }
     var PG = k.program;   /* V3 · 110: süren programın gününe işlendiyse söyle */
-    document.getElementById('edSumoLead').textContent = PG ? (PG.tamam ? PG.ad + ': ' + PG.gunAd + ' günü tamamlandı. Programın %' + PG.yuzde + ' oldu.' : PG.ad + ': bugünkü günün ' + PG.hareket + '/' + PG.hareketTop + ' hareketi bitti.') : 'Kaydın İlerlemem sayfasına işlendi.';
+    document.getElementById('edSumoLead').textContent = (PG ? (PG.tamam ? PG.ad + ': ' + PG.gunAd + ' günü tamamlandı. Programın %' + PG.yuzde + ' oldu.' : PG.ad + ': bugünkü günün ' + PG.hareket + '/' + PG.hareketTop + ' hareketi bitti.') : 'İyi iş.') + ' Antrenmanın kaydedildi, Antrenmanlarım sayfasında görebilirsin.';
     document.getElementById('edSumoOzet').href = 'antrenman-ozeti-v1.html?kayit=' + k.id;
+    /* pencere kapanınca da sağ kutuda kaydın yeri yazsın (V3 · 116) */
+    durum('<b>Antrenmanın kaydedildi.</b> ' + t.done + ' set · ' + SAAT.metin(sn) + '. <a href="fit-antrenmanlarim.html">Antrenmanlarım\'a git</a> ya da <a href="antrenman-ozeti-v1.html?kayit=' + k.id + '">özetini aç</a>.');
 
     /* takip yeni antrenmana hazır: aynı kayıt ikinci kez yazılmaz */
     prev = oncekiBul(); sifirla();

@@ -163,7 +163,7 @@ var BOTTOM = [
      ("Programlar ve Uzman Desteği"). Eksik olan yalnız fit testleri ve
      antrenör sayfalarıydı; ikisi de o kolonun kalemi. */
   {label:'Programını Bul', href:'programini-bul-v1.html', icon:'fa-solid fa-wand-magic-sparkles', center:true, match:['programini-bul-v1','programlar-merkezi-v1','program-liste-v1','program-detay-v1','fit-testleri-v1','fit-testi-detay-v1','fit-testi-sonuc-v1','challenge-merkezi-v1','challenge-v1','antrenorler-v1','antrenor-detay-v1','antrenor-ol-v1']},
-  {label:'Programlarım',   href:'fit-programlarim.html', icon:'fa-solid fa-list-check', match:['programlarim-v1','fit-programlarim','fit-egzersizlerim','fit-challengelarim','fit-rozetlerim','bagli-uygulamalar-v1','fit-planim-veri-izin-v1']},
+  {label:'Programlarım',   href:'fit-programlarim.html', icon:'fa-solid fa-list-check', match:['programlarim-v1','fit-programlarim','fit-antrenmanlarim','fit-egzersizlerim','fit-challengelarim','fit-rozetlerim','bagli-uygulamalar-v1','fit-planim-veri-izin-v1']},
   /* 🔴 poz 5'in `match`i YOKTU — kalem HİÇBİR sayfada yanmıyordu
      (ölçüldü 2026-09-04: 65 sayfada Profil aktif 0). Alan ACCOUNT
      menüsünün kendi GRUPLARINDAN okundu: "Hesabım" grubu (Paketlerim ·
@@ -378,6 +378,7 @@ var PLAN_TABS = [
      Kalem uydurulmadı: dördü de menüdeki dört modülün ta kendisi. */
   {key:'m-egzersizlerim', label:'Egzersizlerim',   href:'fit-egzersizlerim.html',  icon:'fa-solid fa-person-running', desc:'Hareketlerin, antrenörün, enerji defterin'},
   {key:'m-programlarim',  label:'Programlarım',    href:'fit-programlarim.html',   icon:'fa-solid fa-dumbbell',       desc:'Programın, planın, testlerin, ilerlemen'},
+  {key:'m-antrenmanlarim', label:'Antrenmanlarım', href:'fit-antrenmanlarim.html', icon:'fa-solid fa-calendar-check', desc:'Bitirdiğin antrenmanlar, gün gün'},
   {key:'m-challenge',     label:"Challenge'larım", href:'fit-challengelarim.html', icon:'fa-solid fa-trophy',         desc:'Katıldığın challenge ve serin'},
     /* GEÇİCİ HEDEF KALKTI — `rozetlerim-v1.html` doğdu (R15/6) ve
      `fit-planim-rozetler-v1.html` silindi. Kalem gerçek sayfasına bağlandı,
@@ -536,6 +537,7 @@ var PLAN_NAV = PLAN_PAGES;
 var ACCOUNT = [
   {grup:'Modüllerim'},
   {label:'Programlarım',    href:'fit-programlarim.html',   icon:'fa-solid fa-dumbbell',       desc:'Programın, planın, testlerin, sağlık profilin'},
+  {label:'Antrenmanlarım',  href:'fit-antrenmanlarim.html', icon:'fa-solid fa-calendar-check', desc:'Bitirdiğin antrenmanlar, gün gün'},   /* V3 · 116 */
   {label:'Challengelarım',  href:'fit-challengelarim.html', icon:'fa-solid fa-trophy',         desc:'Katıldığın challenge, serin ve görevlerin'},
   {label:'İlerlemem',       href:'fit-ilerlemem.html',      icon:'fa-solid fa-chart-line',     desc:'Ölçümlerin, grafiklerin, hedeflerin ve testlerin'},
   {label:'Enerji Defterim', href:'fit-enerji-defterim.html',icon:'fa-solid fa-fire-flame-simple', desc:'Aldığın, harcadığın, su takibin ve haftalık özet'},

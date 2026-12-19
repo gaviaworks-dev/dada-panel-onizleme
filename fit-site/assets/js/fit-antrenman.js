@@ -1,9 +1,10 @@
 /* =====================================================================
    DADAFIT · ANTRENMAN KAYDI  (Revizyon 36)
-   Üç sayfa aynı kaydı okur ve yazar:
+   Dört sayfa aynı kaydı okur ve yazar:
      egzersiz-detay-v1      → hareket sayfasındaki set takibi
      antrenman-ekrani-v1    → "Başla" ile açılan antrenman ekranı
      antrenman-ozeti-v1     → biten antrenmanın özeti (?kayit=<kimlik>)
+     fit-antrenmanlarim     → biten antrenmanların listesi; silme ve geri alma buradan (V3 · 116)
 
    SUNUCU YOK. Kayıt yalnız bu tarayıcıdadır (localStorage 'dm_fit_seans_v1').
    Canlıdaki karşılığı: PUT/DELETE /plan/seans/{…}/taslak · POST …/tamamla.
@@ -14,11 +15,13 @@
      · Hacim = Σ (tekrar × kg), YALNIZ bitti işaretli setlerden. Ağırlıksız ve
        süreli hareket hacme girmez; tekrar / saniye olarak ayrı sayılır.
      · Kalori hesaplanmaz (kaynağı olan bir formül yok): null = bilinmiyor.
+     · En çok 500 kayıt saklanır. Yer dolunca en eskisi çıkar, kaç kaydın çıktığı 'dusen' alanında
+       tutulur ve Antrenmanlarım sayfasında yazar. Tarayıcının yeri dolarsa yeni kayıt yazılmaz, sayfa bunu söyler.
      · Dinlenme sırası: planın kendi süresi → kullanıcının son seçimi → 60 sn.
    ===================================================================== */
 (function (kok) {
   'use strict';
-  var ANAHTAR = 'dm_fit_seans_v1', EN_COK = 60, VARSAYILAN_DINLENME = 60;
+  var ANAHTAR = 'dm_fit_seans_v1', EN_COK = 500, VARSAYILAN_DINLENME = 60;
   var KGLI = { 'goblet-squat': 1, 'dambil-kurek': 1, 'dambil-gogus-press': 1, 'dambil-omuz-press': 1, 'dambil-romanya': 1, 'dambil-biceps': 1, 'kettlebell-swing': 1 };
   var SURELI = { 'plank': 1, 'yan-plank': 1 };
   /* katalogdaki "çalıştırdığı bölge" yazısı → kas haritasındaki bölgeler */
@@ -32,7 +35,7 @@
 
   function oku() {
     var d; try { d = JSON.parse(kok.localStorage.getItem(ANAHTAR) || '{}') || {}; } catch (e) { d = {}; }
-    return { acik: d.acik || null, taslak: d.taslak || {}, kayit: Array.isArray(d.kayit) ? d.kayit : [], dinlenme: d.dinlenme || null };
+    return { acik: d.acik || null, taslak: d.taslak || {}, kayit: Array.isArray(d.kayit) ? d.kayit : [], dinlenme: d.dinlenme || null, dusen: +d.dusen || 0 };
   }
   function yaz(d) { try { kok.localStorage.setItem(ANAHTAR, JSON.stringify(d)); return true; } catch (e) { return false; } }
   function kimlik() { return 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
@@ -73,9 +76,20 @@
   }
   function setMetni(h, s) { return h.olcum === 'sure' ? tam(s.v) + ' sn' : (tam(s.kg) ? tam(s.kg).toLocaleString('tr-TR') + ' kg × ' : '') + tam(s.v) + (tam(s.kg) ? '' : ' tekrar'); }
 
+  /* V3 · 116 · kabuğun geçmişinde (dm_fit.gecmis) bu kaydın satırı: tarihi birebir aynıdır; kendi planının günü kapanırken birkaç milisaniye sonra yazılır */
+  function gecmisYeri(k, g) {
+    var i, t = Date.parse(k.bitis); for (i = 0; i < g.length; i++) if (g[i].tarihISO === k.bitis) return i;
+    if ((k.kaynak || {}).tur === 'plan') { var o = ozet(k); for (i = 0; i < g.length; i++) if (g[i].metrik && g[i].metrik.set === o.set && Math.abs(Date.parse(g[i].tarihISO) - t) < 5000) return i; }
+    return -1;
+  }
+  function bugunEkle(s, x, yon) {   /* bugünün toplamı da silinen ya da geri gelen kayıtla birlikte değişir */
+    if (!x || !s.bugun || new Date(x.tarihISO).toDateString() !== new Date().toDateString()) return;
+    s.bugun.dk = Math.max(0, (s.bugun.dk || 0) + yon * (+x.dk || 0)); s.bugun.kcal = Math.max(0, (s.bugun.kcal || 0) + yon * (+x.kcal || 0));
+  }
+
   var planOlcum = null;
   var API = {
-    SAAT: SAAT, oku: oku, olcum: olcum, hedefSayi: hedefSayi, ozet: ozet, enIyi: enIyi, setMetni: setMetni, kasAd: KAS_AD, sayi: tam,
+    SAAT: SAAT, EN_COK: EN_COK, oku: oku, olcum: olcum, hedefSayi: hedefSayi, ozet: ozet, enIyi: enIyi, setMetni: setMetni, kasAd: KAS_AD, sayi: tam,
 
     dinlenme: function (slug) {
       var d = oku(), p = kok.FIT_PLAN && kok.FIT_PLAN.aktif && kok.FIT_PLAN.aktif(), r = null;
@@ -120,12 +134,33 @@
       return Object.keys(t).map(function (a) { return { kas: a, ad: KAS_AD[a] || a, set: t[a], y: t[a] >= 6 ? 3 : t[a] >= 3 ? 2 : 1 }; }).sort(function (a, b) { return b.set - a.set; });
     },
 
+    /* Set kaydı olmayan ama üyenin "yaptım" dediği program ve plan günleri (program sayfası, Programlarım'daki plan günü) */
+    isaretli: function () {
+      var S = kok.FIT_SHELL && kok.FIT_SHELL.state, g = S ? S.read().gecmis || [] : [], dolu = {};
+      oku().kayit.forEach(function (k) { var i = gecmisYeri(k, g); if (i > -1) dolu[i] = 1; });
+      return g.filter(function (x, i) { return !dolu[i] && !x.ornek && x.kaynak === 'beyan' && !x.slug && !x.metrik && x.tarihISO; });
+    },
+    /* Siler: {id} set kaydı, {tarihISO, ad} yalnız işaretli gün. Program günü tamamlanmış kalır. Dönen paket geriAl'a verilir. */
+    sil: function (x) {
+      var d = oku(), p = { kayit: null, gecmis: null, son: 0, gson: 0 }, S = kok.FIT_SHELL && kok.FIT_SHELL.state, s = S && S.read(), g = s && s.gecmis || [], y = -1;
+      if (x.id) { d.kayit = d.kayit.filter(function (k, i, l) { if (k.id !== x.id) return true; p.kayit = k; p.son = l.length - 1 - i; return false; }); if (!p.kayit) return null; y = gecmisYeri(p.kayit, g); if (!yaz(d)) return null; }
+      else g.some(function (z, i) { if (z.tarihISO === x.tarihISO && z.ad === x.ad) { y = i; return true; } });
+      if (y > -1) { p.gson = g.length - 1 - y; p.gecmis = g.splice(y, 1)[0]; bugunEkle(s, p.gecmis, -1); S.write(s); }
+      return p.kayit || p.gecmis ? p : null;
+    },
+    geriAl: function (p) {   /* eski yerine koyar; yer sondan sayılır, araya giren yeni kayıtlar başa eklenmiştir */
+      var d = oku(), S = kok.FIT_SHELL && kok.FIT_SHELL.state, s;
+      if (p.kayit && !d.kayit.some(function (k) { return k.id === p.kayit.id; })) { d.kayit.splice(Math.max(0, d.kayit.length - p.son), 0, p.kayit); if (!yaz(d)) return false; }
+      if (p.gecmis && S) { s = S.read(); s.gecmis.splice(Math.max(0, s.gecmis.length - p.gson), 0, p.gecmis); bugunEkle(s, p.gecmis, 1); S.write(s); }
+      return true;
+    },
+
     /* BİTİR: tek kayıt yazar, sonra kabuğun geçmişine aynı sayıları işler. Biten set yoksa kayıt açılmaz (null). */
     bitir: function (s) {
       var k = { id: s.id || kimlik(), ad: s.ad, kaynak: s.kaynak || {}, bas: s.bas, bitis: new Date().toISOString(), sn: s.sn != null ? s.sn : SAAT.sn(s.saat), hareketler: s.hareketler, not: s.not || '' };
       var o = ozet(k); if (!o.set) return null;
       var d = oku(); if (d.kayit.some(function (x) { return x.id === k.id; })) return k;
-      d.kayit.unshift(k); d.kayit = d.kayit.slice(0, EN_COK); if (d.acik && d.acik.id === k.id) d.acik = null;
+      d.kayit.unshift(k); if (d.kayit.length > EN_COK) { d.dusen += d.kayit.length - EN_COK; d.kayit = d.kayit.slice(0, EN_COK); } if (d.acik && d.acik.id === k.id) d.acik = null;
       if (!yaz(d)) return null;
       var S = kok.FIT_SHELL && kok.FIT_SHELL.state, P = kok.FIT_PLAN, K = k.kaynak, islendi = false;
       var dk = Math.round(k.sn / 60) || null, metrik = { tekrar: o.tekrar, set: o.set, kg: o.hacim }; if (dk) metrik.dk = dk;
