@@ -22,7 +22,8 @@
 .pe-hafta-evre .flabel{margin:0;font-size:var(--fs-13);font-weight:var(--fw-kalin);color:var(--slate)}
 .pe-evre.frow{flex:1 1 auto;min-width:0;margin:0}
 .pe-evre .kb-secim,.pe-evre .kb-secim-btn{width:100%}
-@media(max-width:640px){.pe-sekmeler{gap:6px}.pe-sekme{padding:8px 6px 8px 8px}.pe-hafta-evre{flex:1 1 100%}.pe-hafta-bas>.btn{flex:1 1 100%;justify-content:center}}
+.pe-hafta-is{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;flex:1 1 100%}
+@media(max-width:640px){.pe-sekmeler{gap:6px}.pe-sekme{padding:8px 6px 8px 8px}.pe-hafta-evre{flex:1 1 100%}.pe-hafta-is>.btn{flex:1 1 100%;justify-content:center}}
 /* egzersiz satırı (madde 83): kapalı satırda ad ve özet, açılınca alanlar */
 .pe-ipucu{margin:-4px 0 10px}
 #blGun .kbl-govde{grid-template-columns:minmax(0,1fr)}

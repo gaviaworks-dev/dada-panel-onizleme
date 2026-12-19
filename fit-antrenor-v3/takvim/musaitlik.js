@@ -1,7 +1,7 @@
 /* Müsaitlik sayfası (Fit antrenör ve Diet diyetisyen panelinde birebir aynı; kaynak: fit-antrenor-v3).
    takvim-ortak.js'ten sonra, çekirdek betiklerinden ÖNCE bağlanır: kayıtlı değerler bileşenler kurulmadan yazılır.
    Yönetim yeri ızgaradır; çalışma saatleri tek satır özet olarak durur (ızgaradan hesaplanır), [data-ms-duzenle] gün listesini açar.
-   Sayfa: [data-ms] (ızgarayı bu dosya çizer) · [data-ms-ozet] özet · [data-ms-gunler] gün listesi · .kb-secim[data-ms-sure], .kb-secim[data-ms-bosluk], [data-ms-elle] · [data-ms-hazir] hazır düzen · [data-ms-pencere] Hızlı Kural ve Günü Kopyala pencereleri · [data-ms-yer] yüz yüze yeri
+   Sayfa: [data-ms] (ızgarayı bu dosya çizer) · [data-ms-ozet] özet · [data-ms-gunler] gün listesi · .kb-secim[data-ms-sure], .kb-secim[data-ms-bosluk], [data-ms-elle] · [data-ms-hazir] hazır düzen · [data-ms-pencere] Hızlı Kural penceresi · [data-ms-kopya-ac] gün listesini kopya simgeleriyle açar (gun-kopya.js) · [data-ms-yer] yüz yüze yeri
    data-ms-turler="online,yuz,ikisi"  hücreye dokundukça sırayla gelen görüşme şekilleri; sonu hep Kapalı.
    Saatler dakika olarak tutulur. Hücreler (saat kutuları) her çizimde çalışma aralığı + seans süresi + boşluktan üretilir; taralı alana dokununca o saat aralığa eklenip açılır. */
 (function(){
@@ -202,9 +202,9 @@
     var K = $('[data-ms-gunler]'), D = $('[data-ms-duzenle]'); if (!K) return; K.hidden = !liste; D.setAttribute('aria-expanded', liste); $('span', D).textContent = liste ? 'Listeyi Kapat' : 'Saatleri Düzenle'; $$('.kb-tarih-menu[id^="msAr"]').forEach(function(m){ m.remove(); }); sayac++; if (!liste) { K.innerHTML = ''; return; }
     K.innerHTML = H.gunler.map(function(G, g){
       var a = g === acikGun, A = calisan(g);
-      return '<div class="ms-gun' + (a ? ' is-acik' : '') + (A.length ? '' : ' is-kapali') + '" data-ms-gunu="' + g + '"><button type="button" class="ms-gun-bas" aria-expanded="' + a + '" data-ms-ac="' + g + '"><b>' + GUN[g] + '</b><span>' + (A.length ? A.map(function(x){ return '<span>' + aralik(x[0], x[1]) + '</span>'; }).join('') : 'Kapalı') + '</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>' +
+      return '<div class="ms-gun' + (a ? ' is-acik' : '') + (A.length ? '' : ' is-kapali') + '" data-ms-gunu="' + g + '"><button type="button" class="ms-gun-bas" aria-expanded="' + a + '" data-ms-ac="' + g + '"><b>' + GUN[g] + '</b><span>' + (A.length ? A.map(function(x){ return '<span>' + aralik(x[0], x[1]) + '</span>'; }).join('') : 'Kapalı') + '</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><button type="button" class="gk-dugme" data-ms-kopya="' + g + '" aria-haspopup="dialog" aria-expanded="false" aria-label="Kopyala: ' + GUN[g] + ' saatleri" title="Bu günün saatlerini kopyala"><i class="fa-solid fa-copy" aria-hidden="true"></i></button>' +
         (a ? '<div class="ms-gun-ic">' + A.map(function(x, i){ return '<div class="ms-ar">' + saatAlan('b' + i, x[0], GUN[g] + ' ' + (i + 1) + '. aralık başlangıcı') + '<span aria-hidden="true">–</span>' + saatAlan('t' + i, x[1], GUN[g] + ' ' + (i + 1) + '. aralık bitişi') + '<button type="button" class="ia-btn danger" data-ms-ar-sil="' + i + '" aria-label="' + aralik(x[0], x[1]) + ' aralığını kaldır" title="Aralığı kaldır"><i class="fa-solid fa-trash" aria-hidden="true"></i></button></div>'; }).join('') + (A.some(function(x){ return x[1] - x[0] < H.sure; }) ? '<p class="fhint">' + H.sure + ' dakikadan kısa aralıkta saat açılmaz.</p>' : '') +
-        '<div class="ms-gun-alt"><button type="button" class="btn btn-ghost btn-sm" data-ms-ar-ekle><i class="fa-solid fa-plus" aria-hidden="true"></i>Aralık Ekle</button><button type="button" class="btn btn-ghost btn-sm" data-ms-kopya="' + g + '"><i class="fa-solid fa-copy" aria-hidden="true"></i>Bu Günü Diğer Günlere Uygula</button></div></div>' : '') + '</div>';
+        '<div class="ms-gun-alt"><button type="button" class="btn btn-ghost btn-sm" data-ms-ar-ekle><i class="fa-solid fa-plus" aria-hidden="true"></i>Aralık Ekle</button></div></div>' : '') + '</div>';
     }).join(''); if (window.kbKur) window.kbKur(K); var f = anahtar && $(anahtar, K); if (f) f.focus({ preventScroll: true });
   }
   function listeyeGit(){ var r = $('[data-ms-gunler]').getBoundingClientRect(), kb = $('.kb-kaydet').getBoundingClientRect(), f = Math.min(r.bottom + 12 - Math.min(innerHeight, kb.top), r.top - 150); if (f > 0) window.scrollBy({ top: f, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' }); }
@@ -237,10 +237,17 @@
 
   /* ---------- düğmeler ---------- */
   function menuKapat(){ var m = $('.ms-hazir [data-acilir]'); if (m && m.getAttribute('aria-expanded') === 'true') m.click(); }
+  /* kaynak gün satırın kendisi; hedef küçük menüde seçilir ve anında uygulanır. Planlı seanslar yerinde kalır */
+  function kopyala(g){
+    function yenile(){ birak(); sabit('[data-ms-gunler]', function(){ ciz(); gunler(); }); kirlet(); }
+    window.kbGunKopya.ac({ dugme: function(){ return $('[data-ms-kopya="' + g + '"]'); }, gun: g, al: function(){ return JSON.stringify(H.gunler); },
+      uygula: function(L){ iz(); L.forEach(function(x){ H.gunler[x] = JSON.parse(JSON.stringify(H.gunler[g])); }); yenile(); },
+      koy: function(hal, L){ var E = JSON.parse(hal); iz(); L.forEach(function(x){ H.gunler[x] = E[x]; }); yenile(); } });
+  }
   function pencereGun(P){ return $$('[data-hk-gunler] input:checked', P).map(function(x){ return +x.value; }); }
   function kapat(P){ var k = $('[data-kapat]', P); if (window.kbKapat) window.kbKapat(); else if (k) k.click(); }
   document.addEventListener('click', function(e){
-    var b = e.target.closest && e.target.closest('[data-ms-ac],[data-ms-ar-ekle],[data-ms-ar-sil],[data-ms-kopya],[data-ms-geri],[data-ms-duzenle],[data-ms-pencere],[data-ms-yap],[data-ms-vazgec],[data-ms-yer-ac],[data-ms-sec],[data-ms-yapistir],[data-ms-uygula],[data-ms-kayitli],[data-ms-hazir]'); if (!b) return;
+    var b = e.target.closest && e.target.closest('[data-ms-ac],[data-ms-ar-ekle],[data-ms-ar-sil],[data-ms-kopya],[data-ms-kopya-ac],[data-ms-geri],[data-ms-duzenle],[data-ms-pencere],[data-ms-yap],[data-ms-vazgec],[data-ms-yer-ac],[data-ms-sec],[data-ms-uygula],[data-ms-kayitli],[data-ms-hazir]'); if (!b) return;
     function v(a){ return b.hasAttribute('data-ms-' + a); }
     var P = b.closest('.kb-cekmece, .kb-pencere'), g, A;
     if (v('ac')) { g = +b.getAttribute('data-ms-ac'); acikGun = acikGun === g ? -1 : g; gunler('[data-ms-ac="' + g + '"]'); }
@@ -248,16 +255,13 @@
     else if (v('pencere')) { menuKapat(); window.kbAc(b.getAttribute('data-ms-pencere'), 'pencere'); }
     else if (v('ar-ekle')) { g = acikGun; A = calisan(g); var bos = cikar([[480, 1320]], A).filter(function(x){ return x[1] - x[0] >= H.sure; }), s = A.length ? A[A.length - 1][1] : 0, y = !A.length ? [540, 1020] : null; if (!y) { var sn = bos.filter(function(x){ return x[0] >= s; })[0]; y = sn ? (sn[1] - sn[0] >= 60 + H.sure ? [sn[0] + 60, Math.min(sn[1], sn[0] + 240)] : sn) : bos[0]; } if (!y) { bildir('Bu günde boş saat kalmadı', null, 'uyari'); return; } A.push(y); aralikKoy(g, A, null, '[data-ms-ar-ekle]'); }
     else if (v('ar-sil')) { g = acikGun; A = calisan(g); A.splice(+b.getAttribute('data-ms-ar-sil'), 1); aralikKoy(g, A, null, '[data-ms-ar-ekle]'); }
-    else if (v('kopya')) { var kg = b.getAttribute('data-ms-kopya'), sb = $('template#gunKopya, template#ceGun'); window.kbAc(sb.id, 'pencere', function(k){ secimYaz($('[data-hk="kaynak"]', k), kg); }); }
+    else if (v('kopya')) kopyala(+b.getAttribute('data-ms-kopya'));
+    else if (v('kopya-ac')) { menuKapat(); liste = true; acikGun = -1; gunler('[data-ms-kopya="0"]'); listeyeGit(); bildir('Kopyalamak istediğin günün yanındaki simgeye dokun'); }
     else if (v('geri')) geriAl();
     else if (v('yap')) { var L = secili(); birak(); capa = null; turYaz(L, b.getAttribute('data-ms-yap')); }
     else if (v('vazgec')) { birak(); capa = null; }
     else if (v('yer-ac')) { birak(); var p = iY.closest('.sa-form-panel'), t = p && $('[data-panel="' + p.id + '"]'); if (t) t.click(); iY.focus(); }
     else if (v('sec')) { var l = b.getAttribute('data-ms-sec').split(','); $$('[data-hk-gunler] input', P).forEach(function(x){ x.checked = l.indexOf(x.value) >= 0; }); }
-    else if (v('yapistir')) {
-      var ky = +$('[data-hk="kaynak"]', P).getAttribute('data-deger'), hg = pencereGun(P).filter(function(x){ return x !== ky; }); if (!hg.length) { bildir('En az bir başka gün seç', null, 'uyari'); return; }
-      iz(); hg.forEach(function(x){ H.gunler[x] = JSON.parse(JSON.stringify(H.gunler[ky])); }); kapat(P); birak(); ciz(); gunler(); kirlet(); bildir(GUN[ky] + ' saatleri ' + hg.length + ' güne uygulandı', geriAl);
-    }
     else if (v('uygula')) {
       var d = function(a){ var x = $('[data-hk="' + a + '"]', P); return x ? x.getAttribute('data-deger') || '' : ''; }, gn = pencereGun(P), bs = T.dk(d('bas')), bt = T.dk(d('bit')), ar = T.dk(d('ara')), kl = ($('[data-hk-kalan]', P) || {}).checked, tr = d('tur') || ilkTur();
       if (!gn.length || bs == null || bt == null || bt <= bs) { bildir(gn.length ? 'Bitiş, başlangıçtan sonra olmalı' : 'En az bir gün seç', null, 'uyari'); return; }

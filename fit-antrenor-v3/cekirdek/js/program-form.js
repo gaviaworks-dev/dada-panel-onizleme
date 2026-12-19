@@ -9,6 +9,8 @@
   'use strict';
   /* süre hesabının tek varsayımı burada: bir tekrar kaç saniye */
   var TEKRAR_SN = 3;
+  /* programın en uzun süresi; sitede de aynı sınır var */
+  var EN_HAFTA = 52;
   var D = document, YENI = new URLSearchParams(location.search).get('yeni') === '1', SAY = 0;
   function $$(s, k) { return Array.prototype.slice.call((k || D).querySelectorAll(s)); }
   function tz(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
@@ -141,6 +143,8 @@
     GUN.forEach(function (k) { var x = al(G, k), v = r[k]; if (x.matches('.kb-secim')) secimYaz(x, k === 'gun-tipi' ? v || 'antrenman' : v, k === 'hafta' && v ? v + '. hafta' : ''); else yaz(x, v); });
     var K = egKutu(G); bosalt(K); (r.egzersizler || []).forEach(function (e) { var B = yeniBlok(K); B.classList.add('is-kapali'); egYaz(B, e); });
   }
+  /* hafta kopyalama (program-ek.js): günleri listenin sonuna kapalı ekler, bileşenleri hepsi için bir kez kurar */
+  function gunEkle(L) { var G = D.getElementById('blGun'), Y = L.map(function (r) { var B = yeniBlok(G); B.classList.add('is-kapali'); gunYaz(B, r); return B; }); if (window.kbSecimKur) window.kbSecimKur(G); if (window.kbKur) window.kbKur(G); return Y; }
   function gunler() { return $$('#blGun > .kbl-liste > .kb-blok'); }
   function vars() { var x = D.querySelector('[data-alan-id="varsayilan-dinlenme-sn"]'); return x ? sayi(x.value) || 0 : 0; }
   function gunHesap(G) { var v = vars(), E = gunOku(G).egzersizler; return { egz: E, set: E.reduce(function (a, e) { return a + (e.set || 0); }, 0), dk: Math.ceil(E.reduce(function (a, e) { return a + sureSn(e, v); }, 0) / 60) }; }
@@ -153,11 +157,12 @@
       if (o) o.value = dinlen ? 'Dinlenme' : h.egz.length ? h.egz.length + ' egzersiz · ' + h.set + ' set · ~' + h.dk + ' dk' : 'Egzersiz yok'; if (s) s.placeholder = h.dk && !dinlen ? '~' + h.dk : '';
     });
   }
-  function ozetYenile() { tazele(); $$('#blGun [data-eg-ozet],#blGun [data-eg-gun-ozet]').forEach(function (o) { o.dispatchEvent(new CustomEvent('change', { bubbles: true })); }); }
+  var YAYIN = false; /* özet olayları yayılırken her biri için bütün plan yeniden hesaplanmaz */
+  function ozetYenile() { tazele(); YAYIN = true; try { $$('#blGun [data-eg-ozet],#blGun [data-eg-gun-ozet]').forEach(function (o) { o.dispatchEvent(new CustomEvent('change', { bubbles: true })); }); } finally { YAYIN = false; } }
 
   function oku(F) {
     var r = { alan: {}, gunler: gunler().map(gunOku) }; $$('[data-alan-id]', F).forEach(function (x) { if (!atla(x)) r.alan[x.getAttribute('data-alan-id')] = okuAlan(x); });
-    var n = r.alan['sure-hafta'], E = {}; $$('.pe-evre', F).forEach(function (e) { E[e.getAttribute('data-hafta')] = e.querySelector('.kb-secim').getAttribute('data-deger') || ''; });
+    if (r.alan['sure-hafta'] > EN_HAFTA) r.alan['sure-hafta'] = EN_HAFTA; var n = r.alan['sure-hafta'], E = {}; $$('.pe-evre', F).forEach(function (e) { E[e.getAttribute('data-hafta')] = e.querySelector('.kb-secim').getAttribute('data-deger') || ''; });
     if (F.querySelector('[data-pe-hafta]')) { r.alan['haftalik-evreler'] = []; for (var i = 1; i <= (n || 0); i++) r.alan['haftalik-evreler'].push(E[i] || ''); } return r;
   }
   function doldur(F, kayit) {
@@ -171,7 +176,7 @@
   /* ---------- satırın davranışı ---------- */
   function boy(t) { if (!t.offsetWidth) return; t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
   function haber(x) { x.dispatchEvent(new CustomEvent('kb-degisti', { bubbles: true })); }
-  ['input', 'change', 'kb-secim', 'kb-blok', 'kb-sira', 'kb-degisti'].forEach(function (o) { D.addEventListener(o, function (e) { var t = e.target; if (!t.closest) return; if (t.closest('#blGun')) tazele(); else if (t.matches('[data-alan-id="varsayilan-dinlenme-sn"]') && o === 'input') ozetYenile(); if (o === 'input' && t.matches('.eg-not')) boy(t); }, true); });
+  ['input', 'change', 'kb-secim', 'kb-blok', 'kb-sira', 'kb-degisti'].forEach(function (o) { D.addEventListener(o, function (e) { var t = e.target; if (YAYIN || !t.closest) return; if (t.closest('#blGun')) tazele(); else if (t.matches('[data-alan-id="varsayilan-dinlenme-sn"]') && o === 'input') ozetYenile(); if (o === 'input' && t.matches('.eg-not')) boy(t); }, true); });
   D.addEventListener('change', function (e) { /* aralık ters yazıldıysa yer değiştirir */
     if (!e.target.matches || !e.target.matches('[data-alan-id="tekrar-enaz"],[data-alan-id="tekrar-encok"]')) return; var B = e.target.closest('.eg'), a = al(B, 'tekrar-enaz'), c = al(B, 'tekrar-encok'), x = sayi(a.value), y = sayi(c.value); if (x != null && y != null && y < x) { a.value = y; c.value = x; ozetYenile(); }
   });
@@ -194,5 +199,5 @@
     secimYaz(s, o.getAttribute('data-deger')); haber(s); return o.getAttribute('data-ad');
   }
   if (!YENI) tazele(); else D.addEventListener('DOMContentLoaded', function () { setTimeout(ozetYenile, 0); });
-  window.programForm = { TEKRAR_SN: TEKRAR_SN, ayristir: ayristir, ozet: ozet, sureSn: sureSn, oku: oku, doldur: doldur, gunleriYaz: gunleriYaz, gunler: gunler, gunHesap: gunHesap, gunOku: gunOku, egzersizEkle: egzersizEkle, hataAc: hataAc, tazele: ozetYenile };
+  window.programForm = { TEKRAR_SN: TEKRAR_SN, EN_HAFTA: EN_HAFTA, gunEkle: gunEkle, ayristir: ayristir, ozet: ozet, sureSn: sureSn, oku: oku, doldur: doldur, gunleriYaz: gunleriYaz, gunler: gunler, gunHesap: gunHesap, gunOku: gunOku, egzersizEkle: egzersizEkle, hataAc: hataAc, tazele: ozetYenile };
 })();
