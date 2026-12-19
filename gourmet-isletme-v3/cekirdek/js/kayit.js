@@ -64,7 +64,7 @@ window.PANEL = {
    ]
   },
   "mekan.fotograflar": {
-   "baslik": "Fotoğraflar",
+   "baslik": "Görseller",
    "ikon": "fa-images",
    "modul_ad": "Mekân Bilgileri",
    "hazir": true,
@@ -155,7 +155,7 @@ window.PANEL = {
   },
   "mekan.yayin": {
    "baslik": "Yayın Durumu",
-   "ikon": "fa-toggle-on",
+   "ikon": "fa-tower-broadcast",
    "modul_ad": "Mekân Bilgileri",
    "hazir": true,
    "acik": true,

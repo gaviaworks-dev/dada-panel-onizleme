@@ -310,6 +310,22 @@
      "dosya": "salon/yayin.html",
      "hazir": true,
      "menude": false
+    },
+    {
+     "id": "degisiklik-talepleri",
+     "baslik": "Değişiklik Talepleri",
+     "ikon": "fa-pen-ruler",
+     "dosya": "salon/degisiklik-talepleri.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "degisiklik-talebi",
+     "baslik": "Değişiklik Talebi",
+     "ikon": "fa-pen-ruler",
+     "dosya": "salon/degisiklik-talebi.html",
+     "hazir": true,
+     "menude": false
     }
    ]
   },
@@ -473,7 +489,7 @@
     },
     {
      "id": "yorum",
-     "baslik": "Yorum",
+     "baslik": "Değerlendirme",
      "ikon": "fa-star",
      "dosya": "talep/yorum.html",
      "hazir": true,
@@ -627,6 +643,22 @@
      "dosya": "isletme/faturalar.html",
      "hazir": true,
      "menude": true
+    },
+    {
+     "id": "basvurular",
+     "baslik": "Başvurular",
+     "ikon": "fa-file-signature",
+     "dosya": "isletme/basvurular.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "basvuru",
+     "baslik": "Başvuru",
+     "ikon": "fa-file-signature",
+     "dosya": "isletme/basvuru.html",
+     "hazir": true,
+     "menude": false
     }
    ]
   },
@@ -850,7 +882,8 @@
   "salon": [
    "salon.bilgiler",
    "ekip.subeler",
-   "uyelik.etkinlikler"
+   "uyelik.etkinlikler",
+   "salon.degisiklik-talepleri"
   ],
   "talep": [
    "talep.deneme-talepleri",
@@ -873,7 +906,8 @@
    "isletme.belgeler",
    "isletme.sirket",
    "isletme.abonelik",
-   "isletme.faturalar"
+   "isletme.faturalar",
+   "isletme.basvurular"
   ],
   "hesap": [
    "destek.liste",
@@ -925,11 +959,13 @@
   "ekip.kullanici": "ekip.kullanicilar",
   "ekip.sube": "ekip.subeler",
   "isletme.banka-hesabi": "isletme.sirket",
+  "isletme.basvuru": "isletme.basvurular",
   "isletme.belge": "isletme.belgeler",
   "kimlik-yetki.bildirimler": "kimlik-yetki.bildirim-tercihleri",
   "kimlik-yetki.oturumlar": "kimlik-yetki.profil",
   "salon.alan": "salon.bilgiler",
   "salon.alanlar": "salon.bilgiler",
+  "salon.degisiklik-talebi": "salon.degisiklik-talepleri",
   "salon.gorseller": "salon.bilgiler",
   "salon.konum": "salon.bilgiler",
   "salon.olanaklar": "salon.bilgiler",

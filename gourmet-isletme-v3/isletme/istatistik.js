@@ -12,7 +12,7 @@ window.ISTATISTIK = (function(){
     fav:{ ad:'Favoriye ekleme', kisa:'Favori', ikon:'fa-heart', ton:'ok' }, rota:{ ad:'Rota durağı', kisa:'Rota', ikon:'fa-route', ton:'warm', alt:'Dada Route’ta güzergâha eklenme' }, pay:{ ad:'Paylaşma', ikon:'fa-share-nodes' }, grs:{ ad:'Görsel açma', ikon:'fa-image' }, men:{ ad:'Menü görüntüleme', ikon:'fa-utensils', ton:'info' },
     tfav:{ ad:'Favori' }, urun:{ ad:'Rotaya ekleme' },
     rez:{ ad:'Rezervasyon talebi', kisa:'Rezervasyon', ikon:'fa-calendar-check', git:yol.rez, topla:['gelen', 'ileri', 'gelmeyen', 'iptal', 'red', 'bek'] }, onay:{ ad:'Onaylanan rezervasyon', kisa:'Onaylanan', ikon:'fa-circle-check', ton:'ok', git:yol.rez, topla:['gelen', 'ileri', 'gelmeyen', 'iptal'] },
-    gelen:{ ad:'Gerçekleşti', ikon:'fa-utensils', ton:'ok' }, ileri:{ ad:'Onaylandı', alt:'Günü henüz gelmedi' }, gelmeyen:{ ad:'Gelinmedi', ikon:'fa-user-xmark', ters:1 }, iptal:{ ad:'İptal edildi' }, red:{ ad:'Reddedildi' }, bek:{ ad:'Beklemede', alt:'Henüz yanıtlanmadı' },
+    gelen:{ ad:'Gerçekleşti', ikon:'fa-utensils', ton:'ok' }, ileri:{ ad:'Onaylandı', alt:'Günü henüz gelmedi' }, gelmeyen:{ ad:'Gelinmedi', ikon:'fa-user-xmark', ters:1 }, iptal:{ ad:'İptal edildi' }, red:{ ad:'Reddedildi' }, bek:{ ad:'Bekliyor', alt:'Henüz yanıtlanmadı' },
     yor:{ ad:'Dönemde gelen', ikon:'fa-comment', hepsi:'yorumSay' }
   };
   /* tabak ve saat satırlarının şubeye göre ağırlıkları */

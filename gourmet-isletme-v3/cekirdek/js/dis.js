@@ -39,7 +39,7 @@
     if (z) x.setAttribute('data-zorunlu', ''); else { x.removeAttribute('data-zorunlu'); if (r) r.classList.remove('has-error'); } if (y) y.hidden = !z; }); }
   document.addEventListener('kb-secim', function(){ setTimeout(zorunluYaz, 0); }); zorunluYaz();
   /* rezervasyon kararı (liste): Onayla · Reddet (neden + not penceresi) · Gerçekleşti · Gelinmedi */
-  var REZ = { onaylandi: ['ok', 'Onaylandı'], tamamlandi: ['info', 'Gerçekleşti'], gelmedi: ['off', 'Gelinmedi'], reddedildi: ['warm', 'Reddedildi'], bekleyen: ['wait', 'Beklemede'] }, RET = null;
+  var REZ = { onaylandi: ['ok', 'Onaylandı'], tamamlandi: ['info', 'Gerçekleşti'], gelmedi: ['off', 'Gelinmedi'], reddedildi: ['warm', 'Reddedildi'], bekleyen: ['wait', 'Bekliyor'] }, RET = null;
   function rezYaz(r, d, ek){
     var p = r.querySelector('.pstat'), es = r.getAttribute('data-durum'); r.setAttribute('data-durum', d);
     if (p) { p.className = 'pstat ' + REZ[d][0]; p.textContent = REZ[d][1] + (ek ? ' · ' + ek : ''); }
@@ -331,7 +331,7 @@
   /* ---- kaydet çubuğu: kayıt karar ya da yanıt beklemiyorsa çubuk "Kaydedildi" ile açılır ([data-dp-bekler]; iki işletme panelinde aynı) ---- */
   her('.kb-kaydet[data-dp-bekler]', function(C){ window.addEventListener('load', function(){
     var K = document.getElementById(C.getAttribute('data-form-icin')), d = K && K.querySelector('[data-alan-id$="-durum"] .ks-deger'), bekler; if (!K || C.classList.contains('is-kirli')) return;
-    bekler = d ? /^(Bekliyor|Beklemede)$/.test(d.textContent.trim()) : Array.prototype.some.call(K.querySelectorAll('.pstat.wait'), function(x){ return !x.closest('[hidden]'); });
+    bekler = d ? d.textContent.trim() === 'Bekliyor' : Array.prototype.some.call(K.querySelectorAll('.pstat.wait'), function(x){ return !x.closest('[hidden]'); });
     if (!bekler) { C.querySelector('.kk-durum i').className = 'fa-solid fa-circle-check'; C.querySelector('.kk-durum span').textContent = 'Kaydedildi'; }
   }); });
   /* ---- havuz: olanaklarda havuz yoksa havuz saatleri gösterilmez ---- */

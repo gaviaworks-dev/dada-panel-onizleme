@@ -320,10 +320,14 @@
     var kayitli = null; try { kayitli = localStorage.getItem('dp_sube'); } catch (e) {}
     if (kayitli) uygula(kayitli, true);
   });
+  /* koşullu uyarı: [data-dp-kosul="ad"] gizli gelir, sunucu koşul varsa basar; önizlemede ?kosul=ad ile görülür. bekleyen-talep göndermeyi de kapatır */
+  var KOSUL = (/[?&]kosul=([\w-]+)/.exec(location.search) || [])[1];
+  if (KOSUL) her('[data-dp-kosul="' + KOSUL + '"]', function(x){ x.hidden = false; });
+  if (KOSUL === 'bekleyen-talep') setTimeout(function(){ her('.kb-kaydet [data-kaydet]', function(b){ b.disabled = true; }); }, 0);
   /* ---- kaydet çubuğu: kayıt karar ya da yanıt beklemiyorsa çubuk "Kaydedildi" ile açılır ([data-dp-bekler]; iki işletme panelinde aynı) ---- */
   her('.kb-kaydet[data-dp-bekler]', function(C){ window.addEventListener('load', function(){
     var K = document.getElementById(C.getAttribute('data-form-icin')), d = K && K.querySelector('[data-alan-id$="-durum"] .ks-deger'), bekler; if (!K || C.classList.contains('is-kirli')) return;
-    bekler = d ? /^(Bekliyor|Beklemede)$/.test(d.textContent.trim()) : Array.prototype.some.call(K.querySelectorAll('.pstat.wait'), function(x){ return !x.closest('[hidden]'); });
+    bekler = d ? d.textContent.trim() === 'Bekliyor' : Array.prototype.some.call(K.querySelectorAll('.pstat.wait'), function(x){ return !x.closest('[hidden]'); });
     if (!bekler) { C.querySelector('.kk-durum i').className = 'fa-solid fa-circle-check'; C.querySelector('.kk-durum span').textContent = 'Kaydedildi'; }
   }); });
   /* ---- havuz: olanaklarda havuz yoksa havuz saatleri gösterilmez ---- */

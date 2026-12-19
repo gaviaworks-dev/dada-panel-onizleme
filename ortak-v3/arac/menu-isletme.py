@@ -18,15 +18,15 @@ DUZEN = {   # iki panelin iskeleti aynı: Genel Bakış · Mekân / Salon Sayfas
   ('isletme', 'İşletme', ['isletme.istatistik', 'isletme.belgeler', 'isletme.sirket', 'isletme.abonelik', 'isletme.faturalar', 'isletme.basvurular']), DESTEK],
  'fit': [
   ('panel', None, ['kontrol-paneli.ana']),
-  ('salon', 'Salon Sayfası', ['salon.bilgiler', 'ekip.subeler', 'uyelik.etkinlikler']),
+  ('salon', 'Salon Sayfası', ['salon.bilgiler', 'ekip.subeler', 'uyelik.etkinlikler', 'salon.degisiklik-talepleri']),
   ('talep', 'Talepler ve Yorumlar', ['talep.deneme-talepleri', 'talep.yorumlar', 'talep.uyelik-talepleri', 'talep.mesajlar']),
   ('uyelik', 'Üyelik ve Dersler', ['uyelik.paketler', 'uyelik.dersler', 'uyelik.deneme', 'uyelik.kampanyalar']),
   ('ekip', 'Ekip', ['ekip.antrenorler', 'ekip.kullanicilar']),
-  ('isletme', 'İşletme', ['isletme.istatistik', 'isletme.belgeler', 'isletme.sirket', 'isletme.abonelik', 'isletme.faturalar']), DESTEK],
+  ('isletme', 'İşletme', ['isletme.istatistik', 'isletme.belgeler', 'isletme.sirket', 'isletme.abonelik', 'isletme.faturalar', 'isletme.basvurular']), DESTEK],
 }
 # ilk sekmenin sayfası menüdeki satırdır; öbür sekmelerde de o satır seçili görünür
 SEKME = {
- 'gourmet': [('Bilgiler', 'mekan.bilgiler'), ('Adres ve İletişim', 'mekan.konum'), ('Fotoğraflar', 'mekan.fotograflar'), ('Çalışma Saatleri', 'mekan.saatler'), ('Özel Günler', 'mekan.ozel-gunler'), ('Özellikler', 'mekan.ozellikler'),
+ 'gourmet': [('Bilgiler', 'mekan.bilgiler'), ('Adres ve İletişim', 'mekan.konum'), ('Görseller', 'mekan.fotograflar'), ('Çalışma Saatleri', 'mekan.saatler'), ('Özel Günler', 'mekan.ozel-gunler'), ('Özellikler', 'mekan.ozellikler'),
   ('Menü', 'menu.menu'), ('Rezervasyon Ayarları', 'menu.rezervasyon-ayarlari'), ('Yayın Durumu', 'mekan.yayin')],
  'fit': [('Bilgiler', 'salon.bilgiler'), ('Adres ve İletişim', 'salon.konum'), ('Görseller', 'salon.gorseller'), ('Çalışma Saatleri', 'salon.saatler'), ('Özel Günler', 'salon.ozel-gunler'), ('Ekipman ve Olanaklar', 'salon.olanaklar'),
   ('Salon Alanları', 'salon.alanlar'), ('Yayın Durumu', 'salon.yayin')],
@@ -34,7 +34,7 @@ SEKME = {
 # menüde satırı olmayan alt sayfa → bağlı olduğu sayfa (sekmeyse seçili satır yine Mekân / Salon Bilgileri olur)
 UST = {
  'gourmet': {'mekan.ozel-gun': 'mekan.ozel-gunler', 'menu.menu-kalemi': 'menu.menu', 'menu.etkinlik': 'menu.etkinlikler'},
- 'fit': {'salon.ozel-gun': 'salon.ozel-gunler', 'salon.alan': 'salon.alanlar', 'uyelik.paket': 'uyelik.paketler', 'uyelik.ders': 'uyelik.dersler', 'uyelik.kampanya': 'uyelik.kampanyalar', 'uyelik.etkinlik': 'uyelik.etkinlikler',
+ 'fit': {'salon.ozel-gun': 'salon.ozel-gunler', 'salon.alan': 'salon.alanlar', 'salon.degisiklik-talebi': 'salon.degisiklik-talepleri', 'isletme.basvuru': 'isletme.basvurular', 'uyelik.paket': 'uyelik.paketler', 'uyelik.ders': 'uyelik.dersler', 'uyelik.kampanya': 'uyelik.kampanyalar', 'uyelik.etkinlik': 'uyelik.etkinlikler',
   'talep.talep': 'talep.deneme-talepleri', 'talep.yorum': 'talep.yorumlar', 'kimlik-yetki.bildirimler': 'kimlik-yetki.bildirim-tercihleri', 'kimlik-yetki.oturumlar': 'kimlik-yetki.profil', 'ekip.antrenor': 'ekip.antrenorler', 'ekip.kullanici': 'ekip.kullanicilar', 'ekip.sube': 'ekip.subeler', 'isletme.belge': 'isletme.belgeler', 'isletme.banka-hesabi': 'isletme.sirket', 'destek.talep': 'destek.liste'},
 }
 SON_AD = {'gourmet': 'DadaGourmet İşletme Paneli', 'fit': 'DadaFit Spor Merkezi'}

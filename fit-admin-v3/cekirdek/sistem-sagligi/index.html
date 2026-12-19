@@ -78,7 +78,7 @@
 <div class="kb-liste-ust"><div class="chips" role="tablist" aria-label="Duruma göre"><button type="button" class="chip is-on" role="tab" aria-selected="true" data-sekme="hepsi">Tümü<span class="ch-cnt">0</span></button><button type="button" class="chip" role="tab" aria-selected="false" data-sekme="yogun">Yoğun<span class="ch-cnt">0</span></button><button type="button" class="chip" role="tab" aria-selected="false" data-sekme="normal">Normal<span class="ch-cnt">0</span></button></div></div>
 <div class="filter-bar"><div class="fb-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><label class="sr-only" for="q11-lsistemsagligifitdurum1Ara">Listede ara</label><input id="q11-lsistemsagligifitdurum1Ara" type="search" data-liste-ara placeholder="Ad, kod ya da açıklama ara" autocomplete="off"></div><button type="button" class="kb-suz-temizle" data-suz-temizle hidden>Süzgeçleri temizle</button></div>
 <div class="kb-toplu" hidden><b data-secili-say>0 kayıt seçildi</b><span class="kb-toplu-ayir"></span><button type="button" class="btn btn-ghost btn-sm" data-toplu="aktar" data-bildir="Seçilen kayıtlar dışa aktarım kuyruğuna alındı"><i class="fa-solid fa-file-export" aria-hidden="true"></i><span>Dışa aktar</span></button><button type="button" class="kb-suz-temizle" data-secim-temizle>Seçimi temizle</button></div>
-<div class="ptable-wrap"><table class="ptable"><thead><tr><th class="kb-sec-hucre"><input type="checkbox" class="kb-onay-kutu" data-hepsini-sec aria-label="Görünen bütün kayıtları seç"></th><th class="kb-ana">Kuyruk</th><th>Saatlik işlenen</th><th class="">Başarısız, 24 saat</th><th class="">Durum</th><th>En eski iş</th><th><span class="sr-only">İşlemler</span></th></tr></thead>
+<div class="ptable-wrap"><table class="ptable"><thead><tr><th class="kb-sec-hucre"><input type="checkbox" class="kb-onay-kutu" data-hepsini-sec aria-label="Görünen bütün kayıtları seç"></th><th class="kb-ana">Kuyruk</th><th>Saatlik işlenen</th><th class="">Başarısız · 24 saat</th><th class="">Durum</th><th>En eski iş</th><th><span class="sr-only">İşlemler</span></th></tr></thead>
 <tbody data-satirlar>
 
 
@@ -170,14 +170,14 @@
   <div class="kb-kap-alt-cubuk"><a class="btn btn-ghost btn-sm" data-hedef="denetim-izi.loglar" href="../denetim-izi/loglar.html"><i class="fa-solid fa-list" aria-hidden="true"></i>Bütün loglar</a></div>
 </template>
 <template id="ssLog-arsiv" data-baslik="Log arşivleme" data-alt="Her pazar 04.00 · log:arsivle">
-  <div class="kb-fs"><div class="kb-fs-tt">Durum</div><div class="sa-durum"><div><span>Durum</span><b><span class="pstat off">Duraklatıldı</span></b></div><div><span>Son çalışma</span><b>22.11 04.00</b></div><div><span>Süre</span><b>2 dk 04 sn</b></div><div><span>Sonraki</span><b>—</b></div><div><span>Grup</span><b>Bakım</b></div></div></div>
-  <div class="kb-fs"><div class="kb-fs-tt">Son çalışmalar</div><pre class="kb-log"><span class="kl-satir uyari"><span class="kl-zaman">20.11 11.20</span><span class="kl-seviye">uyarı</span><span class="kl-kaynak">arsiv</span><span>Görev duraklatıldı · Örnek Yönetici 1 · not: depolama taşıması bitene kadar</span></span><span class="kl-satir bilgi"><span class="kl-zaman">15.11 04.02</span><span class="kl-seviye">bilgi</span><span class="kl-kaynak">arsiv</span><span>Arşiv tamam: 3,8 GB log soğuk depoya taşındı</span></span></pre><p class="fhint kb-ust-bosluk">Sistem logları silinemez ve değiştirilemez; 90 günden eskisi arşive taşınır.</p></div>
+  <div class="kb-fs"><div class="kb-fs-tt">Durum</div><div class="sa-durum"><div><span>Durum</span><b><span class="pstat off">Durduruldu</span></b></div><div><span>Son çalışma</span><b>22.11 04.00</b></div><div><span>Süre</span><b>2 dk 04 sn</b></div><div><span>Sonraki</span><b>—</b></div><div><span>Grup</span><b>Bakım</b></div></div></div>
+  <div class="kb-fs"><div class="kb-fs-tt">Son çalışmalar</div><pre class="kb-log"><span class="kl-satir uyari"><span class="kl-zaman">20.11 11.20</span><span class="kl-seviye">uyarı</span><span class="kl-kaynak">arsiv</span><span>Görev durduruldu · Örnek Yönetici 1 · not: depolama taşıması bitene kadar</span></span><span class="kl-satir bilgi"><span class="kl-zaman">15.11 04.02</span><span class="kl-seviye">bilgi</span><span class="kl-kaynak">arsiv</span><span>Arşiv tamam: 3,8 GB log soğuk depoya taşındı</span></span></pre><p class="fhint kb-ust-bosluk">Sistem logları silinemez ve değiştirilemez; 90 günden eskisi arşive taşınır.</p></div>
   <div class="kb-kap-alt-cubuk"><a class="btn btn-ghost btn-sm" data-hedef="denetim-izi.loglar" href="../denetim-izi/loglar.html"><i class="fa-solid fa-list" aria-hidden="true"></i>Bütün loglar</a></div>
 </template>
 <script src="../../cekirdek/js/kabuk.js?v=82169183"></script>
 <script src="../../cekirdek/js/bilesen.js?v=a3f8b2d0"></script>
 <script src="../../cekirdek/js/tarih-sec.js?v=a3df607a"></script>
-<script src="../../cekirdek/js/form.js?v=d77ee811"></script>
+<script src="../../cekirdek/js/form.js?v=1323dbdb"></script>
 <script src="../../cekirdek/js/alan.js?v=f2218e1f"></script>
 <script src="../../cekirdek/js/kirp.js?v=3e0621c8"></script>
 <script src="../../cekirdek/js/medya.js?v=274e9de4"></script>
