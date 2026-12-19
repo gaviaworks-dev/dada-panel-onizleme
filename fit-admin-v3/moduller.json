@@ -235,48 +235,63 @@
   },
   {
    "id": "hareket",
-   "ad": "Hareket Merkezi",
+   "ad": "Hareket",
    "sira": 2
   },
   {
    "id": "program",
-   "ad": "Programlar ve Testler",
+   "ad": "Programlar",
    "sira": 3
   },
   {
-   "id": "antrenor",
-   "ad": "Antrenör ve Satış",
+   "id": "challenge",
+   "ad": "Challenge ve Etkinlikler",
    "sira": 4
   },
   {
-   "id": "kesif",
-   "ad": "Keşif",
+   "id": "antrenor",
+   "ad": "Antrenörler",
    "sira": 5
+  },
+  {
+   "id": "kesif",
+   "ad": "Spor Salonları",
+   "sira": 6
+  },
+  {
+   "id": "diger",
+   "ad": "Diğer İçerikler",
+   "sira": 7
+  },
+  {
+   "id": "satis",
+   "ad": "Satış",
+   "sira": 8
   },
   {
    "id": "reklam-satis",
    "ad": "Reklam Satışı",
-   "sira": 6
+   "sira": 9
   },
   {
    "id": "uye",
    "ad": "Üyeler ve Etkileşim",
-   "sira": 7
+   "sira": 10
   },
   {
    "id": "sosyal",
    "ad": "Sosyal Medya",
-   "sira": 8
+   "sira": 11
   },
   {
    "id": "site",
    "ad": "Site Yönetimi",
-   "sira": 9
+   "sira": 12
   },
   {
    "id": "sistem",
    "ad": "Sistem",
-   "sira": 10
+   "sira": 13
   }
  ],
  "sosyal_baglantilar": {
@@ -584,7 +599,8 @@
      "ikon": "fa-wand-magic-sparkles",
      "dosya": "moduller/program/olusturucu.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "hareket"
     },
     {
      "id": "olusturucu-adim",
@@ -632,7 +648,8 @@
      "ikon": "fa-trophy",
      "dosya": "moduller/program/challenge.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "challenge"
     },
     {
      "id": "challenge-degisikligi",
@@ -681,7 +698,8 @@
      "ikon": "fa-calendar",
      "dosya": "moduller/program/donemler.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "diger"
     },
     {
      "id": "donem",
@@ -802,7 +820,8 @@
      "ikon": "fa-box-open",
      "dosya": "moduller/antrenor/paketler.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "satis"
     },
     {
      "id": "paket",
@@ -818,7 +837,8 @@
      "ikon": "fa-cart-shopping",
      "dosya": "moduller/antrenor/paket-alimlari.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "satis"
     },
     {
      "id": "paket-alim",
@@ -834,7 +854,8 @@
      "ikon": "fa-credit-card",
      "dosya": "moduller/antrenor/odemeler.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "satis"
     },
     {
      "id": "faturalar",
@@ -842,7 +863,8 @@
      "ikon": "fa-file-invoice",
      "dosya": "moduller/antrenor/faturalar.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "satis"
     },
     {
      "id": "fatura",
@@ -858,7 +880,8 @@
      "ikon": "fa-ticket",
      "dosya": "moduller/antrenor/kuponlar.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "satis"
     },
     {
      "id": "kupon",
@@ -1012,7 +1035,8 @@
      "ikon": "fa-calendar-days",
      "dosya": "moduller/kesif/index.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "challenge"
     },
     {
      "id": "etkinlik",
@@ -1028,7 +1052,8 @@
      "ikon": "fa-route",
      "dosya": "moduller/kesif/rotalar.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "diger"
     },
     {
      "id": "rota",
@@ -2397,6 +2422,22 @@
      "dosya": "moduller/reklam/sunum-ayarlari.html",
      "hazir": true,
      "menude": true
+    },
+    {
+     "id": "geri-bildirimler",
+     "baslik": "Reklam Geri Bildirimleri",
+     "ikon": "fa-comment-dots",
+     "dosya": "moduller/reklam/geri-bildirimler.html",
+     "hazir": true,
+     "menude": true
+    },
+    {
+     "id": "geri-bildirim",
+     "baslik": "Reklam Geri Bildirimi",
+     "ikon": "fa-comment-dots",
+     "dosya": "moduller/reklam/geri-bildirim.html",
+     "hazir": true,
+     "menude": false
     }
    ]
   },
@@ -3649,41 +3690,47 @@
    "hareket.egzersizler",
    "hareket.rehber",
    "hareket.sozluk",
-   "hareket.anatomi"
+   "hareket.anatomi",
+   "program.olusturucu"
   ],
   "program": [
    "program.programlar",
-   "program.olusturucu",
    "program.programini-bul",
-   "program.testler",
+   "program.testler"
+  ],
+  "challenge": [
    "program.challenge",
-   "program.donemler"
+   "kesif.etkinlikler"
   ],
   "antrenor": [
    "antrenor.antrenorler",
-   "antrenor.hizmetler",
-   "antrenor.paketler",
-   "antrenor.paket-alimlari",
-   "antrenor.odemeler",
-   "antrenor.faturalar",
-   "antrenor.kuponlar",
+   "antrenor.antrenor-bul",
    "antrenor.basvurular",
-   "antrenor.panel-hesaplari",
-   "antrenor.odeme-bilgileri",
    "antrenor.profil-onaylari",
+   "antrenor.hizmetler",
    "antrenor.seanslar",
-   "antrenor.antrenor-bul"
+   "antrenor.odeme-bilgileri",
+   "antrenor.panel-hesaplari"
   ],
   "kesif": [
-   "kesif.etkinlikler",
-   "kesif.rotalar",
    "kesif.salonlar",
+   "kesif.salon-bul",
    "kesif.salon-basvurulari",
    "kesif.sahiplenme",
    "kesif.salon-onaylari",
    "kesif.deneme-dersleri",
-   "kesif.isletme-paketleri",
-   "kesif.salon-bul"
+   "kesif.isletme-paketleri"
+  ],
+  "diger": [
+   "program.donemler",
+   "kesif.rotalar"
+  ],
+  "satis": [
+   "antrenor.paketler",
+   "antrenor.paket-alimlari",
+   "antrenor.odemeler",
+   "antrenor.faturalar",
+   "antrenor.kuponlar"
   ],
   "reklam-satis": [
    "reklam.yerlesimler",
@@ -3701,7 +3748,8 @@
    "reklam.sponsorluk",
    "reklam.sunum-ayarlari",
    "reklam.onizleme",
-   "reklam.teklifler"
+   "reklam.teklifler",
+   "reklam.geri-bildirimler"
   ],
   "uye": [
    "uye.uyeler",

@@ -22,5 +22,10 @@ await Promise.all(Object.keys(TX).map(async m=>{const c=await b.newContext(wk?pw
  T(m+' js',!er.length,er[0]);await c.close()}));
 // dört markada ortak satırların sırası aynı
 for(const G of['Reklam Satışı','Üyeler ve Etkileşim','Site Yönetimi','Sistem','Sosyal Medya']){const L=Object.values(ORT).map(x=>x[G]),or=L[0].filter(a=>L.every(l=>l.includes(a)));T('sıra '+G,L.every(l=>l.filter(a=>or.includes(a)).join()===or.join()),L.map(l=>l.filter(a=>or.includes(a))))}
+// markaya özel gruplar sitenin üst menüsüyle aynı sırada
+const UST={diet:{'Sağlık Araçları':'Hesaplayıcılar,Sağlık Testleri,Akıllı Tabak ve Değişim,Aralıklı Oruç',Beslenme:'Besin Kütüphanesi,Besin Karşılaştır,Kaç Kalori,Beslenme Rehberi,Beslenme İpuçları,Püf Noktaları,Dışarıda Ne Yesem',Programlar:'Programını Bul,Beslenme Programları,Meydan Okumalar',Diyetisyenler:'Diyetisyenler'},
+fit:{Hareket:'DadaFit Egzersizleri,Hareket Rehberi,Spor Sözlüğü,Anatomi Haritası,Antrenman Oluşturucu',Programlar:'Programlar,Programını Bul,Fit Testleri','Challenge ve Etkinlikler':"Challenge'lar,Etkinlikler",'Antrenörler':'Antrenörler','Spor Salonları':'Spor Salonları'},
+gourmet:{'Keşif':'Mekânlar,Mekân Bul Sihirbazı,Gurme Lezzetler,Dada Route,Etkinlikler'},gastro:{Tarifler:'Tarifler,Ne Pişirsem?,Püf Noktaları','Mutfak Sırları':'Mutfağa Giriş,Mutfak Ansiklopedisi,Mutfak Sözlüğü,Ölçü Birimleri,Sofra Düzeni'}};
+for(const m in UST){const A=Object.keys(UST[m]);T(m+' grup sırası',Object.keys(ORT[m]).slice(0,A.length).join()===A.join(),Object.keys(ORT[m]));for(const g in UST[m])T(m+' '+g,(ORT[m][g]||[]).join().startsWith(UST[m][g]),ORT[m][g]);T(m+' Satış',(ORT[m]['Satış']||[]).join().startsWith('Paketler ve Özellikler,Paket Alımları,Ödemeler'),ORT[m]['Satış'])}
 T('son gruplar aynı',new Set(Object.values(ORT).map(x=>Object.keys(x).slice(-5).join())).size===1);
 console.log(o,'geçti',g,'kaldı',kal.length);kal.forEach(x=>console.log('  KALDI',x));await b.close();process.exit(kal.length?1:0)})();

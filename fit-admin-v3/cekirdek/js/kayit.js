@@ -342,7 +342,7 @@ window.PANEL = {
   "hareket.egzersizler": {
    "baslik": "DadaFit Egzersizleri",
    "ikon": "fa-dumbbell",
-   "modul_ad": "Hareket Merkezi",
+   "modul_ad": "Hareket",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -355,7 +355,7 @@ window.PANEL = {
   "hareket.egzersiz-degisikligi": {
    "baslik": "Egzersiz Düzenlemesi",
    "ikon": "fa-dumbbell",
-   "modul_ad": "Hareket Merkezi",
+   "modul_ad": "Hareket",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -368,7 +368,7 @@ window.PANEL = {
   "hareket.egzersiz-onaylari": {
    "baslik": "Egzersiz Düzenleme Onayları",
    "ikon": "fa-dumbbell",
-   "modul_ad": "Hareket Merkezi",
+   "modul_ad": "Hareket",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -381,7 +381,7 @@ window.PANEL = {
   "hareket.egzersiz": {
    "baslik": "Egzersiz Düzenle",
    "ikon": "fa-dumbbell",
-   "modul_ad": "Hareket Merkezi",
+   "modul_ad": "Hareket",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -394,7 +394,7 @@ window.PANEL = {
   "hareket.rehber": {
    "baslik": "Hareket Rehberi",
    "ikon": "fa-book-open",
-   "modul_ad": "Hareket Merkezi",
+   "modul_ad": "Hareket",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -407,7 +407,7 @@ window.PANEL = {
   "hareket.rehber-sayfa": {
    "baslik": "Rehber Sayfası",
    "ikon": "fa-book-open",
-   "modul_ad": "Hareket Merkezi",
+   "modul_ad": "Hareket",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -433,7 +433,7 @@ window.PANEL = {
   "hareket.sozluk": {
    "baslik": "Spor Sözlüğü",
    "ikon": "fa-spell-check",
-   "modul_ad": "Hareket Merkezi",
+   "modul_ad": "Hareket",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -446,7 +446,7 @@ window.PANEL = {
   "hareket.terim": {
    "baslik": "Sözlük Terimi",
    "ikon": "fa-spell-check",
-   "modul_ad": "Hareket Merkezi",
+   "modul_ad": "Hareket",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -459,7 +459,7 @@ window.PANEL = {
   "hareket.sozluk-kategorileri": {
    "baslik": "Sözlük Kategorileri",
    "ikon": "fa-layer-group",
-   "modul_ad": "Hareket Merkezi",
+   "modul_ad": "Hareket",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -472,7 +472,7 @@ window.PANEL = {
   "hareket.sozluk-kategori": {
    "baslik": "Sözlük Kategorisi",
    "ikon": "fa-layer-group",
-   "modul_ad": "Hareket Merkezi",
+   "modul_ad": "Hareket",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -485,7 +485,7 @@ window.PANEL = {
   "hareket.anatomi": {
    "baslik": "Anatomi Haritası",
    "ikon": "fa-person",
-   "modul_ad": "Hareket Merkezi",
+   "modul_ad": "Hareket",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -498,7 +498,7 @@ window.PANEL = {
   "hareket.kas": {
    "baslik": "Kas Kaydı",
    "ikon": "fa-person",
-   "modul_ad": "Hareket Merkezi",
+   "modul_ad": "Hareket",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -524,7 +524,7 @@ window.PANEL = {
   "hareket.taksonomi-terim": {
    "baslik": "Taksonomi Terimi",
    "ikon": "fa-tags",
-   "modul_ad": "Hareket Merkezi",
+   "modul_ad": "Hareket",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -537,7 +537,7 @@ window.PANEL = {
   "hareket.form-kocu": {
    "baslik": "Form Koçu",
    "ikon": "fa-person-rays",
-   "modul_ad": "Hareket Merkezi",
+   "modul_ad": "Hareket",
    "hazir": true,
    "acik": false,
    "roller": [
@@ -550,7 +550,7 @@ window.PANEL = {
   "program.programlar": {
    "baslik": "Programlar",
    "ikon": "fa-calendar-check",
-   "modul_ad": "Programlar ve Testler",
+   "modul_ad": "Programlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -563,7 +563,7 @@ window.PANEL = {
   "program.program": {
    "baslik": "Program Düzenle",
    "ikon": "fa-calendar-check",
-   "modul_ad": "Programlar ve Testler",
+   "modul_ad": "Programlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -576,7 +576,7 @@ window.PANEL = {
   "program.program-kurgu": {
    "baslik": "Program Kurgusu",
    "ikon": "fa-diagram-project",
-   "modul_ad": "Programlar ve Testler",
+   "modul_ad": "Programlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -589,7 +589,7 @@ window.PANEL = {
   "program.olusturucu": {
    "baslik": "Antrenman Oluşturucu",
    "ikon": "fa-wand-magic-sparkles",
-   "modul_ad": "Programlar ve Testler",
+   "modul_ad": "Hareket",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -602,7 +602,7 @@ window.PANEL = {
   "program.olusturucu-adim": {
    "baslik": "Oluşturucu Adımı",
    "ikon": "fa-wand-magic-sparkles",
-   "modul_ad": "Programlar ve Testler",
+   "modul_ad": "Programlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -615,7 +615,7 @@ window.PANEL = {
   "program.programini-bul": {
    "baslik": "Programını Bul",
    "ikon": "fa-compass",
-   "modul_ad": "Programlar ve Testler",
+   "modul_ad": "Programlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -628,7 +628,7 @@ window.PANEL = {
   "program.programini-bul-adim": {
    "baslik": "Programını Bul Adımı",
    "ikon": "fa-compass",
-   "modul_ad": "Programlar ve Testler",
+   "modul_ad": "Programlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -641,7 +641,7 @@ window.PANEL = {
   "program.testler": {
    "baslik": "Fit Testleri",
    "ikon": "fa-stopwatch",
-   "modul_ad": "Programlar ve Testler",
+   "modul_ad": "Programlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -654,7 +654,7 @@ window.PANEL = {
   "program.test": {
    "baslik": "Fit Testi",
    "ikon": "fa-stopwatch",
-   "modul_ad": "Programlar ve Testler",
+   "modul_ad": "Programlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -667,7 +667,7 @@ window.PANEL = {
   "program.challenge": {
    "baslik": "Challenge'lar",
    "ikon": "fa-trophy",
-   "modul_ad": "Programlar ve Testler",
+   "modul_ad": "Challenge ve Etkinlikler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -680,7 +680,7 @@ window.PANEL = {
   "program.challenge-degisikligi": {
    "baslik": "Antrenör Challenge’ı",
    "ikon": "fa-trophy",
-   "modul_ad": "Programlar ve Testler",
+   "modul_ad": "Programlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -693,7 +693,7 @@ window.PANEL = {
   "program.challenge-onaylari": {
    "baslik": "Challenge Onayları",
    "ikon": "fa-trophy",
-   "modul_ad": "Programlar ve Testler",
+   "modul_ad": "Programlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -706,7 +706,7 @@ window.PANEL = {
   "program.challenge-duzenle": {
    "baslik": "Challenge Düzenle",
    "ikon": "fa-trophy",
-   "modul_ad": "Programlar ve Testler",
+   "modul_ad": "Programlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -732,7 +732,7 @@ window.PANEL = {
   "program.rozet": {
    "baslik": "Rozet",
    "ikon": "fa-medal",
-   "modul_ad": "Programlar ve Testler",
+   "modul_ad": "Programlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -745,7 +745,7 @@ window.PANEL = {
   "program.donemler": {
    "baslik": "Dönem Programları",
    "ikon": "fa-calendar",
-   "modul_ad": "Programlar ve Testler",
+   "modul_ad": "Diğer İçerikler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -758,7 +758,7 @@ window.PANEL = {
   "program.donem": {
    "baslik": "Dönem",
    "ikon": "fa-calendar",
-   "modul_ad": "Programlar ve Testler",
+   "modul_ad": "Programlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -771,7 +771,7 @@ window.PANEL = {
   "antrenor.antrenorler": {
    "baslik": "Antrenörler",
    "ikon": "fa-user-tie",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Antrenörler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -783,7 +783,7 @@ window.PANEL = {
   "antrenor.antrenor": {
    "baslik": "Antrenör Profili",
    "ikon": "fa-user-tie",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Antrenörler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -795,7 +795,7 @@ window.PANEL = {
   "antrenor.basvuru": {
    "baslik": "Antrenör Başvurusu",
    "ikon": "fa-user-check",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Antrenörler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -807,7 +807,7 @@ window.PANEL = {
   "antrenor.hizmetler": {
    "baslik": "Hizmetler ve Satışlar",
    "ikon": "fa-handshake",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Antrenörler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -819,7 +819,7 @@ window.PANEL = {
   "antrenor.iade-talebi": {
    "baslik": "İade Talebi",
    "ikon": "fa-handshake",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Antrenörler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -831,7 +831,7 @@ window.PANEL = {
   "antrenor.hizmet": {
    "baslik": "Hizmet Paketi",
    "ikon": "fa-handshake",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Antrenörler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -843,7 +843,7 @@ window.PANEL = {
   "antrenor.paketler": {
    "baslik": "Paketler ve Özellikler",
    "ikon": "fa-box-open",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Satış",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -855,7 +855,7 @@ window.PANEL = {
   "antrenor.paket": {
    "baslik": "Paket Düzenle",
    "ikon": "fa-box-open",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Antrenörler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -867,7 +867,7 @@ window.PANEL = {
   "antrenor.paket-alimlari": {
    "baslik": "Paket Alımları",
    "ikon": "fa-cart-shopping",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Satış",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -879,7 +879,7 @@ window.PANEL = {
   "antrenor.paket-alim": {
    "baslik": "Paket Alımı",
    "ikon": "fa-cart-shopping",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Antrenörler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -891,7 +891,7 @@ window.PANEL = {
   "antrenor.odemeler": {
    "baslik": "Ödemeler",
    "ikon": "fa-credit-card",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Satış",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -903,7 +903,7 @@ window.PANEL = {
   "antrenor.faturalar": {
    "baslik": "Faturalar",
    "ikon": "fa-file-invoice",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Satış",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -915,7 +915,7 @@ window.PANEL = {
   "antrenor.fatura": {
    "baslik": "Fatura",
    "ikon": "fa-file-invoice",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Antrenörler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -927,7 +927,7 @@ window.PANEL = {
   "antrenor.kuponlar": {
    "baslik": "Kuponlar",
    "ikon": "fa-ticket",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Satış",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -939,7 +939,7 @@ window.PANEL = {
   "antrenor.kupon": {
    "baslik": "Kupon",
    "ikon": "fa-ticket",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Antrenörler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -951,7 +951,7 @@ window.PANEL = {
   "antrenor.basvurular": {
    "baslik": "Antrenör Başvuruları",
    "ikon": "fa-user-check",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Antrenörler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -963,7 +963,7 @@ window.PANEL = {
   "antrenor.panel-hesaplari": {
    "baslik": "Panel Hesapları",
    "ikon": "fa-id-card-clip",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Antrenörler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -975,7 +975,7 @@ window.PANEL = {
   "antrenor.panel-hesabi": {
    "baslik": "Panel Hesabı",
    "ikon": "fa-id-card-clip",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Antrenörler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -987,7 +987,7 @@ window.PANEL = {
   "antrenor.odeme-bilgileri": {
    "baslik": "Kimlik, Vergi ve Banka",
    "ikon": "fa-building-columns",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Antrenörler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -999,7 +999,7 @@ window.PANEL = {
   "antrenor.odeme-bilgisi": {
    "baslik": "Kimlik, Vergi ve Banka Kaydı",
    "ikon": "fa-building-columns",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Antrenörler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1011,7 +1011,7 @@ window.PANEL = {
   "antrenor.profil-onaylari": {
    "baslik": "Profil Değişiklik Onayları",
    "ikon": "fa-user-pen",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Antrenörler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1023,7 +1023,7 @@ window.PANEL = {
   "antrenor.profil-degisikligi": {
    "baslik": "Profil Değişikliği",
    "ikon": "fa-user-pen",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Antrenörler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1035,7 +1035,7 @@ window.PANEL = {
   "antrenor.seanslar": {
    "baslik": "Seans ve Randevular",
    "ikon": "fa-calendar-check",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Antrenörler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1047,7 +1047,7 @@ window.PANEL = {
   "antrenor.antrenor-bul": {
    "baslik": "Antrenör Bul Sihirbazı",
    "ikon": "fa-wand-magic-sparkles",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Antrenörler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1059,7 +1059,7 @@ window.PANEL = {
   "antrenor.antrenor-bul-adim": {
    "baslik": "Antrenör Bul Adımı",
    "ikon": "fa-wand-magic-sparkles",
-   "modul_ad": "Antrenör ve Satış",
+   "modul_ad": "Antrenörler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1071,7 +1071,7 @@ window.PANEL = {
   "kesif.etkinlikler": {
    "baslik": "Etkinlikler",
    "ikon": "fa-calendar-days",
-   "modul_ad": "Keşif",
+   "modul_ad": "Challenge ve Etkinlikler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1084,7 +1084,7 @@ window.PANEL = {
   "kesif.etkinlik": {
    "baslik": "Etkinlik Düzenle",
    "ikon": "fa-calendar-days",
-   "modul_ad": "Keşif",
+   "modul_ad": "Spor Salonları",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1097,7 +1097,7 @@ window.PANEL = {
   "kesif.rotalar": {
    "baslik": "Rotalar",
    "ikon": "fa-route",
-   "modul_ad": "Keşif",
+   "modul_ad": "Diğer İçerikler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1110,7 +1110,7 @@ window.PANEL = {
   "kesif.rota": {
    "baslik": "Rota Düzenle",
    "ikon": "fa-route",
-   "modul_ad": "Keşif",
+   "modul_ad": "Spor Salonları",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1123,7 +1123,7 @@ window.PANEL = {
   "kesif.salonlar": {
    "baslik": "Spor Salonları",
    "ikon": "fa-building",
-   "modul_ad": "Keşif",
+   "modul_ad": "Spor Salonları",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1136,7 +1136,7 @@ window.PANEL = {
   "kesif.salon": {
    "baslik": "Spor Salonu",
    "ikon": "fa-building",
-   "modul_ad": "Keşif",
+   "modul_ad": "Spor Salonları",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1149,7 +1149,7 @@ window.PANEL = {
   "kesif.salon-basvurulari": {
    "baslik": "Salon Başvuruları",
    "ikon": "fa-building-circle-check",
-   "modul_ad": "Keşif",
+   "modul_ad": "Spor Salonları",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1162,7 +1162,7 @@ window.PANEL = {
   "kesif.salon-basvuru": {
    "baslik": "Salon Başvurusu",
    "ikon": "fa-building-circle-check",
-   "modul_ad": "Keşif",
+   "modul_ad": "Spor Salonları",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1175,7 +1175,7 @@ window.PANEL = {
   "kesif.sahiplenme": {
    "baslik": "Sahiplenme Talepleri",
    "ikon": "fa-hand",
-   "modul_ad": "Keşif",
+   "modul_ad": "Spor Salonları",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1188,7 +1188,7 @@ window.PANEL = {
   "kesif.sahiplenme-talebi": {
    "baslik": "Sahiplenme Talebi",
    "ikon": "fa-hand",
-   "modul_ad": "Keşif",
+   "modul_ad": "Spor Salonları",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1201,7 +1201,7 @@ window.PANEL = {
   "kesif.salon-onaylari": {
    "baslik": "Salon Değişiklik Onayları",
    "ikon": "fa-pen-ruler",
-   "modul_ad": "Keşif",
+   "modul_ad": "Spor Salonları",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1214,7 +1214,7 @@ window.PANEL = {
   "kesif.salon-degisikligi": {
    "baslik": "Salon Değişikliği",
    "ikon": "fa-pen-ruler",
-   "modul_ad": "Keşif",
+   "modul_ad": "Spor Salonları",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1227,7 +1227,7 @@ window.PANEL = {
   "kesif.deneme-dersleri": {
    "baslik": "Deneme Dersi Talepleri",
    "ikon": "fa-ticket",
-   "modul_ad": "Keşif",
+   "modul_ad": "Spor Salonları",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1240,7 +1240,7 @@ window.PANEL = {
   "kesif.deneme-dersi": {
    "baslik": "Deneme Dersi Talebi",
    "ikon": "fa-ticket",
-   "modul_ad": "Keşif",
+   "modul_ad": "Spor Salonları",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1253,7 +1253,7 @@ window.PANEL = {
   "kesif.isletme-paketleri": {
    "baslik": "Listeleme Paketleri",
    "ikon": "fa-crown",
-   "modul_ad": "Keşif",
+   "modul_ad": "Spor Salonları",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1279,7 +1279,7 @@ window.PANEL = {
   "kesif.salon-bul": {
    "baslik": "Salon Bul Sihirbazı",
    "ikon": "fa-wand-magic-sparkles",
-   "modul_ad": "Keşif",
+   "modul_ad": "Spor Salonları",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1292,7 +1292,7 @@ window.PANEL = {
   "kesif.salon-bul-adim": {
    "baslik": "Salon Bul Adımı",
    "ikon": "fa-wand-magic-sparkles",
-   "modul_ad": "Keşif",
+   "modul_ad": "Spor Salonları",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1604,7 +1604,7 @@ window.PANEL = {
   "sosyal-medya.gonderi": {
    "baslik": "Gönderi Oluştur",
    "ikon": "fa-pen-to-square",
-   "modul_ad": "Sosyal Medya Merkezi",
+   "modul_ad": "Sosyal Medya",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1616,7 +1616,7 @@ window.PANEL = {
   "sosyal-medya.kuyruk": {
    "baslik": "Yayın Takvimi",
    "ikon": "fa-calendar-check",
-   "modul_ad": "Sosyal Medya Merkezi",
+   "modul_ad": "Sosyal Medya",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1629,7 +1629,7 @@ window.PANEL = {
   "sosyal-medya.hesaplar": {
    "baslik": "Hesaplar",
    "ikon": "fa-share-nodes",
-   "modul_ad": "Sosyal Medya Merkezi",
+   "modul_ad": "Sosyal Medya",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1641,7 +1641,7 @@ window.PANEL = {
   "etkilesim.push": {
    "baslik": "Push Bildirimleri",
    "ikon": "fa-bell",
-   "modul_ad": "Etkileşim",
+   "modul_ad": "Üyeler ve Etkileşim",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1653,7 +1653,7 @@ window.PANEL = {
   "etkilesim.push-duzenle": {
    "baslik": "Push Bildirimi Düzenle",
    "ikon": "fa-bell",
-   "modul_ad": "Etkileşim",
+   "modul_ad": "Üyeler ve Etkileşim",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1940,7 +1940,7 @@ window.PANEL = {
   "kullanicilar.liste": {
    "baslik": "Kullanıcılar",
    "ikon": "fa-users",
-   "modul_ad": "Kullanıcılar",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1951,7 +1951,7 @@ window.PANEL = {
   "kullanicilar.uye": {
    "baslik": "Ekip Üyesi",
    "ikon": "fa-user",
-   "modul_ad": "Kullanıcılar",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1962,7 +1962,7 @@ window.PANEL = {
   "kullanicilar.davet": {
    "baslik": "Ekip Üyesi Davet Et",
    "ikon": "fa-user-plus",
-   "modul_ad": "Kullanıcılar",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1973,7 +1973,7 @@ window.PANEL = {
   "kullanicilar.okurlar": {
    "baslik": "Üyeler",
    "ikon": "fa-user-group",
-   "modul_ad": "Kullanıcılar",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1984,7 +1984,7 @@ window.PANEL = {
   "kullanicilar.okur": {
    "baslik": "Üye Detayı",
    "ikon": "fa-user",
-   "modul_ad": "Kullanıcılar",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1995,7 +1995,7 @@ window.PANEL = {
   "kimlik-yetki.roller": {
    "baslik": "Roller ve Yetki",
    "ikon": "fa-user-shield",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2006,7 +2006,7 @@ window.PANEL = {
   "kimlik-yetki.rol": {
    "baslik": "Rol Düzenle",
    "ikon": "fa-user-shield",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2017,7 +2017,7 @@ window.PANEL = {
   "kimlik-yetki.izin-gruplari": {
    "baslik": "İzin Grupları",
    "ikon": "fa-layer-group",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2028,7 +2028,7 @@ window.PANEL = {
   "kimlik-yetki.izin-grubu": {
    "baslik": "İzin Grubu Düzenle",
    "ikon": "fa-layer-group",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2039,7 +2039,7 @@ window.PANEL = {
   "kimlik-yetki.oturumlar": {
    "baslik": "Aktif Oturumlar",
    "ikon": "fa-laptop",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2054,7 +2054,7 @@ window.PANEL = {
   "kimlik-yetki.bildirimler": {
    "baslik": "Bildirimler",
    "ikon": "fa-bell",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2069,7 +2069,7 @@ window.PANEL = {
   "kimlik-yetki.guvenlik": {
    "baslik": "Güvenlik Politikası",
    "ikon": "fa-shield-halved",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2080,7 +2080,7 @@ window.PANEL = {
   "kimlik-yetki.profil": {
    "baslik": "Profilim",
    "ikon": "fa-user",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2095,7 +2095,7 @@ window.PANEL = {
   "kimlik-yetki.giris": {
    "baslik": "Giriş",
    "ikon": "fa-right-to-bracket",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2110,7 +2110,7 @@ window.PANEL = {
   "kimlik-yetki.dogrulama": {
    "baslik": "İki Adımlı Doğrulama",
    "ikon": "fa-shield",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2125,7 +2125,7 @@ window.PANEL = {
   "kimlik-yetki.sifremi-unuttum": {
    "baslik": "Şifremi Unuttum",
    "ikon": "fa-key",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2140,7 +2140,7 @@ window.PANEL = {
   "kimlik-yetki.yeni-sifre": {
    "baslik": "Yeni Şifre",
    "ikon": "fa-key",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2155,7 +2155,7 @@ window.PANEL = {
   "kimlik-yetki.davet-kabul": {
    "baslik": "Davet ve E-posta Onayı",
    "ikon": "fa-envelope-circle-check",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2170,7 +2170,7 @@ window.PANEL = {
   "kimlik-yetki.dogrulama-kurulum": {
    "baslik": "2FA Kurulumu",
    "ikon": "fa-shield",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2185,7 +2185,7 @@ window.PANEL = {
   "kimlik-yetki.davet-eposta": {
    "baslik": "Davet E-postası Önizlemesi",
    "ikon": "fa-envelope",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2196,7 +2196,7 @@ window.PANEL = {
   "kimlik-yetki.baglanti-gecersiz": {
    "baslik": "Bağlantı Geçersiz",
    "ikon": "fa-link-slash",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2211,7 +2211,7 @@ window.PANEL = {
   "kimlik-yetki.yetki-yok": {
    "baslik": "Yetki Yok (403)",
    "ikon": "fa-ban",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2226,7 +2226,7 @@ window.PANEL = {
   "kimlik-yetki.bulunamadi": {
    "baslik": "Sayfa Bulunamadı (404)",
    "ikon": "fa-circle-question",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2241,7 +2241,7 @@ window.PANEL = {
   "kimlik-yetki.cikis": {
    "baslik": "Oturum Sonlandırıldı",
    "ikon": "fa-right-from-bracket",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2252,7 +2252,7 @@ window.PANEL = {
   "kimlik-yetki.500": {
    "baslik": "Sunucu Hatası",
    "ikon": "fa-triangle-exclamation",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2263,7 +2263,7 @@ window.PANEL = {
   "kimlik-yetki.bakim": {
    "baslik": "Bakım Modu",
    "ikon": "fa-screwdriver-wrench",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2274,7 +2274,7 @@ window.PANEL = {
   "kimlik-yetki.cevrimdisi": {
    "baslik": "Bağlantı Yok",
    "ikon": "fa-wifi",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2285,7 +2285,7 @@ window.PANEL = {
   "kimlik-yetki.basarili": {
    "baslik": "İşlem Tamamlandı",
    "ikon": "fa-circle-check",
-   "modul_ad": "Kimlik ve Yetki",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2296,7 +2296,7 @@ window.PANEL = {
   "site-ayarlari.ayarlar": {
    "baslik": "Site Ayarları",
    "ikon": "fa-sliders",
-   "modul_ad": "Site Ayarları",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2307,7 +2307,7 @@ window.PANEL = {
   "site-ayarlari.fit-ayarlar": {
    "baslik": "DadaFit Ayar Kayıtları",
    "ikon": "fa-sliders",
-   "modul_ad": "Site Ayarları",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2318,7 +2318,7 @@ window.PANEL = {
   "entegrasyonlar.liste": {
    "baslik": "Entegrasyonlar",
    "ikon": "fa-plug",
-   "modul_ad": "Entegrasyonlar",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2328,7 +2328,7 @@ window.PANEL = {
   "entegrasyonlar.ayar": {
    "baslik": "Entegrasyon Ayarı",
    "ikon": "fa-gear",
-   "modul_ad": "Entegrasyonlar",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2338,7 +2338,7 @@ window.PANEL = {
   "entegrasyonlar.api": {
    "baslik": "API Anahtarları",
    "ikon": "fa-key",
-   "modul_ad": "Entegrasyonlar",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2348,7 +2348,7 @@ window.PANEL = {
   "entegrasyonlar.fit-servisler": {
    "baslik": "DadaFit Servis Bağlantıları",
    "ikon": "fa-plug",
-   "modul_ad": "Entegrasyonlar",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2358,7 +2358,7 @@ window.PANEL = {
   "entegrasyonlar.fit-servis": {
    "baslik": "DadaFit Servis Bağlantısı",
    "ikon": "fa-plug",
-   "modul_ad": "Entegrasyonlar",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2368,7 +2368,7 @@ window.PANEL = {
   "yasal-metinler.liste": {
    "baslik": "Yasal Metinler",
    "ikon": "fa-file-contract",
-   "modul_ad": "Yasal Metinler",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2379,7 +2379,7 @@ window.PANEL = {
   "yasal-metinler.duzenle": {
    "baslik": "Yasal Metin Düzenle",
    "ikon": "fa-file-pen",
-   "modul_ad": "Yasal Metinler",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2390,7 +2390,7 @@ window.PANEL = {
   "yasal-metinler.surumler": {
    "baslik": "Sürüm Geçmişi",
    "ikon": "fa-clock-rotate-left",
-   "modul_ad": "Yasal Metinler",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2401,7 +2401,7 @@ window.PANEL = {
   "yasal-metinler.onaylar": {
    "baslik": "Onay Kayıtları",
    "ikon": "fa-list-check",
-   "modul_ad": "Yasal Metinler",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2412,7 +2412,7 @@ window.PANEL = {
   "yasal-metinler.fit-metinler": {
    "baslik": "DadaFit Metin Sürümleri",
    "ikon": "fa-scale-balanced",
-   "modul_ad": "Yasal Metinler",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2423,7 +2423,7 @@ window.PANEL = {
   "yasal-metinler.fit-metin": {
    "baslik": "DadaFit Metin Sürümü",
    "ikon": "fa-scale-balanced",
-   "modul_ad": "Yasal Metinler",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2434,7 +2434,7 @@ window.PANEL = {
   "sayfalar.liste": {
    "baslik": "Sayfalar",
    "ikon": "fa-file-lines",
-   "modul_ad": "Sayfalar",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2445,7 +2445,7 @@ window.PANEL = {
   "sayfalar.duzenle": {
    "baslik": "Sayfa Düzenle",
    "ikon": "fa-file-pen",
-   "modul_ad": "Sayfalar",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2456,7 +2456,7 @@ window.PANEL = {
   "sayfalar.fit-sayfalar": {
    "baslik": "DadaFit Sayfaları ve SEO",
    "ikon": "fa-file-lines",
-   "modul_ad": "Sayfalar",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2467,7 +2467,7 @@ window.PANEL = {
   "sayfalar.fit-sayfa": {
    "baslik": "DadaFit Sayfası",
    "ikon": "fa-file-lines",
-   "modul_ad": "Sayfalar",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2478,7 +2478,7 @@ window.PANEL = {
   "raporlar.liste": {
    "baslik": "Sistem Raporu",
    "ikon": "fa-chart-pie",
-   "modul_ad": "Raporlar",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2493,7 +2493,7 @@ window.PANEL = {
   "raporlar.site": {
    "baslik": "Site İstatistikleri",
    "ikon": "fa-chart-line",
-   "modul_ad": "Raporlar",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2505,7 +2505,7 @@ window.PANEL = {
   "raporlar.disa-aktarim": {
    "baslik": "Dışa Aktarımlar",
    "ikon": "fa-file-export",
-   "modul_ad": "Raporlar",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2520,7 +2520,7 @@ window.PANEL = {
   "raporlar.fit-raporlar": {
    "baslik": "DadaFit Raporları",
    "ikon": "fa-chart-column",
-   "modul_ad": "Raporlar",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2535,7 +2535,7 @@ window.PANEL = {
   "raporlar.fit-istatistik": {
    "baslik": "DadaFit İçerik Envanteri",
    "ikon": "fa-chart-line",
-   "modul_ad": "Raporlar",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2550,7 +2550,7 @@ window.PANEL = {
   "denetim-izi.liste": {
    "baslik": "Denetim İzi",
    "ikon": "fa-clipboard-list",
-   "modul_ad": "Denetim İzi",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2562,7 +2562,7 @@ window.PANEL = {
   "denetim-izi.loglar": {
    "baslik": "Sistem Logları",
    "ikon": "fa-terminal",
-   "modul_ad": "Denetim İzi",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2574,7 +2574,7 @@ window.PANEL = {
   "denetim-izi.kayit": {
    "baslik": "Denetim Kaydı",
    "ikon": "fa-file-lines",
-   "modul_ad": "Denetim İzi",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2586,7 +2586,7 @@ window.PANEL = {
   "denetim-izi.log": {
    "baslik": "Log Kaydı",
    "ikon": "fa-terminal",
-   "modul_ad": "Denetim İzi",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2598,7 +2598,7 @@ window.PANEL = {
   "denetim-izi.fit-log": {
    "baslik": "DadaFit Log Kayıtları",
    "ikon": "fa-clipboard-list",
-   "modul_ad": "Denetim İzi",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2610,7 +2610,7 @@ window.PANEL = {
   "sistem-sagligi.ana": {
    "baslik": "Sistem Sağlığı",
    "ikon": "fa-heart-pulse",
-   "modul_ad": "Sistem Sağlığı",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2620,7 +2620,7 @@ window.PANEL = {
   "sistem-sagligi.onbellek": {
    "baslik": "Önbellek ve Rutin Temizlik",
    "ikon": "fa-broom",
-   "modul_ad": "Sistem Sağlığı",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2630,7 +2630,7 @@ window.PANEL = {
   "sistem-sagligi.fit-durum": {
    "baslik": "DadaFit Servis Durumu",
    "ikon": "fa-heart-pulse",
-   "modul_ad": "Sistem Sağlığı",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2640,7 +2640,7 @@ window.PANEL = {
   "yardim.arama": {
    "baslik": "Arama Sonuçları",
    "ikon": "fa-magnifying-glass",
-   "modul_ad": "Yardım ve Kurumsal",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2658,7 +2658,7 @@ window.PANEL = {
   "yardim.hakkimizda": {
    "baslik": "Hakkımızda",
    "ikon": "fa-building-columns",
-   "modul_ad": "Yardım ve Kurumsal",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2676,7 +2676,7 @@ window.PANEL = {
   "yardim.iletisim": {
    "baslik": "İletişim",
    "ikon": "fa-envelope",
-   "modul_ad": "Yardım ve Kurumsal",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2694,7 +2694,7 @@ window.PANEL = {
   "yardim.sss": {
    "baslik": "Sıkça Sorulan Sorular",
    "ikon": "fa-circle-question",
-   "modul_ad": "Yardım ve Kurumsal",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2712,7 +2712,7 @@ window.PANEL = {
   "yardim.kvkk": {
    "baslik": "KVKK Aydınlatma Metni",
    "ikon": "fa-user-lock",
-   "modul_ad": "Yardım ve Kurumsal",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2730,7 +2730,7 @@ window.PANEL = {
   "yardim.gizlilik": {
    "baslik": "Gizlilik Politikası",
    "ikon": "fa-lock",
-   "modul_ad": "Yardım ve Kurumsal",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2748,7 +2748,7 @@ window.PANEL = {
   "yardim.kullanim": {
    "baslik": "Kullanım Koşulları",
    "ikon": "fa-file-contract",
-   "modul_ad": "Yardım ve Kurumsal",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2766,7 +2766,7 @@ window.PANEL = {
   "yardim.cerez": {
    "baslik": "Çerez Politikası",
    "ikon": "fa-cookie-bite",
-   "modul_ad": "Yardım ve Kurumsal",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2784,7 +2784,7 @@ window.PANEL = {
   "yardim.durumlar": {
    "baslik": "Durum Ekranları",
    "ikon": "fa-layer-group",
-   "modul_ad": "Yardım ve Kurumsal",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -3099,6 +3099,28 @@ window.PANEL = {
   "reklam.sunum-ayarlari": {
    "baslik": "Sunum Ayarları",
    "ikon": "fa-sliders",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "reklam.geri-bildirimler": {
+   "baslik": "Reklam Geri Bildirimleri",
+   "ikon": "fa-comment-dots",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "reklam.geri-bildirim": {
+   "baslik": "Reklam Geri Bildirimi",
+   "ikon": "fa-comment-dots",
    "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,

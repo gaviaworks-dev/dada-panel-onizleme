@@ -256,7 +256,7 @@
     },
     {
       "id": "tarif",
-      "ad": "Tarif Merkezi",
+      "ad": "Tarifler",
       "sira": 2
     },
     {
@@ -265,49 +265,59 @@
       "sira": 3
     },
     {
-      "id": "sef",
-      "ad": "Şefler ve Satış",
+      "id": "health",
+      "ad": "Dada Health",
       "sira": 4
-    },
-    {
-      "id": "mobil",
-      "ad": "Mobil Uygulama",
-      "sira": 5
     },
     {
       "id": "kids",
       "ad": "Dada Kids",
+      "sira": 5
+    },
+    {
+      "id": "sef",
+      "ad": "Şefler",
       "sira": 6
     },
     {
-      "id": "health",
-      "ad": "Dada Health",
+      "id": "mobil",
+      "ad": "Mobil Uygulama",
       "sira": 7
+    },
+    {
+      "id": "diger",
+      "ad": "Diğer İçerikler",
+      "sira": 8
+    },
+    {
+      "id": "satis",
+      "ad": "Satış",
+      "sira": 9
     },
     {
       "id": "reklam-satis",
       "ad": "Reklam Satışı",
-      "sira": 8
+      "sira": 10
     },
     {
       "id": "uye",
       "ad": "Üyeler ve Etkileşim",
-      "sira": 9
+      "sira": 11
     },
     {
       "id": "sosyal",
       "ad": "Sosyal Medya",
-      "sira": 10
+      "sira": 12
     },
     {
       "id": "site",
       "ad": "Site Yönetimi",
-      "sira": 11
+      "sira": 13
     },
     {
       "id": "sistem",
       "ad": "Sistem",
-      "sira": 12
+      "sira": 14
     }
   ],
   "sosyal_baglantilar": {
@@ -499,7 +509,8 @@
           "ikon": "fa-clapperboard",
           "dosya": "moduller/tarif/video.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "diger"
         },
         {
           "id": "video-duzenle",
@@ -557,7 +568,8 @@
           "ikon": "fa-list-check",
           "dosya": "moduller/tarif/hazir-menuler.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "diger"
         },
         {
           "id": "hazir-menu",
@@ -681,7 +693,8 @@
           "ikon": "fa-layer-group",
           "dosya": "moduller/mutfak/sozluk-kategorileri.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "diger"
         },
         {
           "id": "sozluk-kategorisi",
@@ -826,7 +839,8 @@
           "ikon": "fa-box-open",
           "dosya": "moduller/sef/paketler.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "satis"
         },
         {
           "id": "paket",
@@ -842,7 +856,8 @@
           "ikon": "fa-cart-shopping",
           "dosya": "moduller/sef/paket-alimlari.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "satis"
         },
         {
           "id": "paket-alim",
@@ -858,7 +873,8 @@
           "ikon": "fa-credit-card",
           "dosya": "moduller/sef/odemeler.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "satis"
         },
         {
           "id": "faturalar",
@@ -866,7 +882,8 @@
           "ikon": "fa-file-invoice",
           "dosya": "moduller/sef/faturalar.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "satis"
         },
         {
           "id": "fatura",
@@ -882,7 +899,8 @@
           "ikon": "fa-ticket",
           "dosya": "moduller/sef/kuponlar.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "satis"
         },
         {
           "id": "kupon",
@@ -1571,6 +1589,22 @@
           "baslik": "Reklam Teklifi",
           "ikon": "fa-envelope-open-text",
           "dosya": "moduller/reklam-satis/teklif.html",
+          "hazir": true,
+          "menude": false
+        },
+        {
+          "id": "geri-bildirimler",
+          "baslik": "Reklam Geri Bildirimleri",
+          "ikon": "fa-comment-dots",
+          "dosya": "moduller/reklam-satis/geri-bildirimler.html",
+          "hazir": true,
+          "menude": true
+        },
+        {
+          "id": "geri-bildirim",
+          "baslik": "Reklam Geri Bildirimi",
+          "ikon": "fa-comment-dots",
+          "dosya": "moduller/reklam-satis/geri-bildirim.html",
           "hazir": true,
           "menude": false
         }
@@ -3813,36 +3847,24 @@
   "menu_sirasi": {
     "tarif": [
       "tarif.tarifler",
-      "tarif.puf-noktalari",
-      "tarif.video",
       "tarif.ne-pisirsem",
-      "tarif.hazir-menuler"
+      "tarif.puf-noktalari"
     ],
     "mutfak": [
       "mutfak.mutfaga-giris",
       "mutfak.ansiklopedi",
       "mutfak.sozluk",
-      "mutfak.sozluk-kategorileri",
       "mutfak.olcu-birimleri",
       "mutfak.sofra-duzeni"
     ],
-    "sef": [
-      "sef.sefler",
-      "sef.sef-abonelikleri",
-      "sef.onur-listesi",
-      "sef.paketler",
-      "sef.paket-alimlari",
-      "sef.odemeler",
-      "sef.faturalar",
-      "sef.kuponlar"
-    ],
-    "mobil": [
-      "mobil.mobil-ayarlar",
-      "mobil.acilis-vitrini",
-      "mobil.ai-isleri",
-      "mobil.barkod-urunleri",
-      "mobil.saklama-sureleri",
-      "mobil.dolabim-istatistik"
+    "health": [
+      "health.modlar",
+      "health.yazilar",
+      "health.sss",
+      "health.ikame",
+      "health.kurumlar",
+      "health.istisnalar",
+      "health.malzemeler"
     ],
     "kids": [
       "kids.tarifler",
@@ -3857,14 +3879,30 @@
       "kids.vitrin",
       "kids.arac-verileri"
     ],
-    "health": [
-      "health.modlar",
-      "health.yazilar",
-      "health.sss",
-      "health.ikame",
-      "health.kurumlar",
-      "health.istisnalar",
-      "health.malzemeler"
+    "sef": [
+      "sef.sefler",
+      "sef.sef-abonelikleri",
+      "sef.onur-listesi"
+    ],
+    "mobil": [
+      "mobil.mobil-ayarlar",
+      "mobil.acilis-vitrini",
+      "mobil.ai-isleri",
+      "mobil.barkod-urunleri",
+      "mobil.saklama-sureleri",
+      "mobil.dolabim-istatistik"
+    ],
+    "diger": [
+      "tarif.video",
+      "tarif.hazir-menuler",
+      "mutfak.sozluk-kategorileri"
+    ],
+    "satis": [
+      "sef.paketler",
+      "sef.paket-alimlari",
+      "sef.odemeler",
+      "sef.faturalar",
+      "sef.kuponlar"
     ],
     "reklam-satis": [
       "site.reklam-alanlar",
@@ -3882,7 +3920,8 @@
       "reklam-satis.sponsorlar",
       "reklam-satis.sunum-ayarlari",
       "reklam-satis.onizleme",
-      "reklam-satis.teklifler"
+      "reklam-satis.teklifler",
+      "reklam-satis.geri-bildirimler"
     ],
     "uye": [
       "uye.uyeler",

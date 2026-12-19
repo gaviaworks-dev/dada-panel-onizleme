@@ -234,49 +234,54 @@
       "sira": 1
     },
     {
-      "id": "icerik",
-      "ad": "İçerik",
+      "id": "kesif",
+      "ad": "Keşif",
       "sira": 2
+    },
+    {
+      "id": "isletme",
+      "ad": "İşletmeler",
+      "sira": 3
     },
     {
       "id": "topluluk",
       "ad": "Topluluk",
-      "sira": 3
-    },
-    {
-      "id": "isletme",
-      "ad": "İşletme ve Satış",
       "sira": 4
     },
     {
-      "id": "kesif",
-      "ad": "Keşif",
+      "id": "diger",
+      "ad": "Diğer İçerikler",
       "sira": 5
+    },
+    {
+      "id": "satis",
+      "ad": "Satış",
+      "sira": 6
     },
     {
       "id": "reklam-satis",
       "ad": "Reklam Satışı",
-      "sira": 6
+      "sira": 7
     },
     {
       "id": "uye",
       "ad": "Üyeler ve Etkileşim",
-      "sira": 7
+      "sira": 8
     },
     {
       "id": "sosyal",
       "ad": "Sosyal Medya",
-      "sira": 8
+      "sira": 9
     },
     {
       "id": "site",
       "ad": "Site Yönetimi",
-      "sira": 9
+      "sira": 10
     },
     {
       "id": "sistem",
       "ad": "Sistem",
-      "sira": 10
+      "sira": 11
     }
   ],
   "sosyal_baglantilar": {
@@ -350,7 +355,8 @@
           "ikon": "fa-utensils",
           "dosya": "moduller/icerik/index.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "kesif"
         },
         {
           "id": "lezzet",
@@ -366,7 +372,8 @@
           "ikon": "fa-book-open",
           "dosya": "moduller/icerik/rehberler.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "diger"
         },
         {
           "id": "rehber",
@@ -382,7 +389,8 @@
           "ikon": "fa-map-location-dot",
           "dosya": "moduller/icerik/konumlar.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "diger"
         },
         {
           "id": "konum",
@@ -617,7 +625,8 @@
           "ikon": "fa-box-open",
           "dosya": "moduller/isletme/paketler.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "satis"
         },
         {
           "id": "paket",
@@ -633,7 +642,8 @@
           "ikon": "fa-cart-shopping",
           "dosya": "moduller/isletme/paket-alimlari.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "satis"
         },
         {
           "id": "paket-alim",
@@ -649,7 +659,8 @@
           "ikon": "fa-credit-card",
           "dosya": "moduller/isletme/odemeler.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "satis"
         },
         {
           "id": "iadeler",
@@ -657,7 +668,8 @@
           "ikon": "fa-rotate-left",
           "dosya": "moduller/isletme/iadeler.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "satis"
         },
         {
           "id": "faturalar",
@@ -665,7 +677,8 @@
           "ikon": "fa-file-invoice",
           "dosya": "moduller/isletme/faturalar.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "satis"
         },
         {
           "id": "fatura",
@@ -681,7 +694,8 @@
           "ikon": "fa-ticket",
           "dosya": "moduller/isletme/kuponlar.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "satis"
         },
         {
           "id": "kupon",
@@ -738,7 +752,8 @@
           "ikon": "fa-code-branch",
           "dosya": "moduller/kesif/subeler.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "isletme"
         },
         {
           "id": "sube",
@@ -3266,6 +3281,22 @@
           "dosya": "moduller/reklam/sunum-ayarlari.html",
           "hazir": true,
           "menude": true
+        },
+        {
+          "id": "geri-bildirimler",
+          "baslik": "Reklam Geri Bildirimleri",
+          "ikon": "fa-comment-dots",
+          "dosya": "moduller/reklam/geri-bildirimler.html",
+          "hazir": true,
+          "menude": true
+        },
+        {
+          "id": "geri-bildirim",
+          "baslik": "Reklam Geri Bildirimi",
+          "ikon": "fa-comment-dots",
+          "dosya": "moduller/reklam/geri-bildirim.html",
+          "hazir": true,
+          "menude": false
         }
       ]
     }
@@ -3392,34 +3423,36 @@
     "uye.reklam-teklifi": "uye.reklam-teklifleri"
   },
   "menu_sirasi": {
-    "icerik": [
+    "kesif": [
+      "kesif.mekanlar",
+      "kesif.mekan-bul",
       "icerik.lezzetler",
-      "icerik.rehberler",
-      "icerik.konumlar"
+      "kesif.dada-route",
+      "kesif.etkinlikler"
+    ],
+    "isletme": [
+      "isletme.isletmeler",
+      "kesif.subeler",
+      "isletme.basvurular",
+      "isletme.degisiklik-onaylari",
+      "isletme.rezervasyonlar"
     ],
     "topluluk": [
       "topluluk.mekan-onerileri",
       "topluluk.etkinlik-onerileri",
       "topluluk.bilgi-hatalari"
     ],
-    "isletme": [
-      "isletme.isletmeler",
-      "isletme.basvurular",
-      "isletme.degisiklik-onaylari",
-      "isletme.rezervasyonlar",
+    "diger": [
+      "icerik.rehberler",
+      "icerik.konumlar"
+    ],
+    "satis": [
       "isletme.paketler",
       "isletme.paket-alimlari",
       "isletme.odemeler",
       "isletme.iadeler",
       "isletme.faturalar",
       "isletme.kuponlar"
-    ],
-    "kesif": [
-      "kesif.mekanlar",
-      "kesif.subeler",
-      "kesif.mekan-bul",
-      "kesif.etkinlikler",
-      "kesif.dada-route"
     ],
     "reklam-satis": [
       "site.reklam-alanlari",
@@ -3438,7 +3471,8 @@
       "reklam.sponsorluk",
       "reklam.sunum-ayarlari",
       "reklam.onizleme",
-      "uye.reklam-teklifleri"
+      "uye.reklam-teklifleri",
+      "reklam.geri-bildirimler"
     ],
     "uye": [
       "uye.uyeler",

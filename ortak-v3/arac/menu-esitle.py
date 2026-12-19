@@ -3,23 +3,51 @@
 Tek kaynak: <panel>/moduller.json "menu_sirasi" (grup → sayfa kimlikleri, sırayla). Dosyalar ve adresler değişmez; yalnız menüdeki yer değişir.
 Kullanım: python3 -I ortak-v3/arac/menu-esitle.py [--kontrol] [--kur]
   --kur: menu_sirasi'nı aşağıdaki ortak düzenden yeniden yazar (bugünkü menüdeki öbür gruplar olduğu gibi kalır)."""
-import glob, json, os, re, sys
+import glob, html, json, os, re, sys
 B = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
 P = ['gastro', 'gourmet', 'fit', 'diet']
 KONTROL = '--kontrol' in sys.argv
 # ortak gruplar: menü adına göre sıra; panelde olmayan ad atlanır
 ORTAK = {
- 'reklam-satis': ['Reklam Alanları', 'Reklam ve Sponsorluk', 'Reklam Verenler', 'Kreatifler', 'Reklam Noktaları', 'Konumlar', 'Reklam Paketleri', 'Rezervasyon Takvimi', 'Sektörler', 'Araç Modelleri', 'Komisyon', 'Performans ve Metrikler', 'Reklam Raporları', 'Sponsorlar', 'Sunum Ayarları', 'Önizleme', 'Reklam Teklifleri'],
+ 'reklam-satis': ['Reklam Alanları', 'Reklam ve Sponsorluk', 'Reklam Verenler', 'Kreatifler', 'Reklam Noktaları', 'Konumlar', 'Reklam Paketleri', 'Rezervasyon Takvimi', 'Sektörler', 'Araç Modelleri', 'Komisyon', 'Performans ve Metrikler', 'Reklam Raporları', 'Sponsorlar', 'Sunum Ayarları', 'Önizleme', 'Reklam Teklifleri', 'Reklam Geri Bildirimleri'],
  'uye': ['Üyeler', 'Hoş Geldin Sihirbazı', 'Rozetler ve Kademeler', 'Destek Talepleri', 'Geri Bildirimler', 'Moderasyon', 'İçerik Onayları', 'Destek Grupları', 'Formlar ve Başvurular', 'Bildirim Şablonları', 'Duyurular', 'İletişim Kayıtları', 'Değerlendirmeler', 'Mesaj Denetimi', 'Davet ve Referans', 'Veri ve İzin Talepleri', 'Push Bildirimleri'],
  'site': ['Medya Kütüphanesi', 'Menü ve Navigasyon', 'Çapraz Marka Kartları', 'Sıkça Sorulan Sorular', 'Arama Yönetimi', 'Yönlendirmeler', 'Dil ve Çeviri', 'Çeviri Eksikleri', 'İçe ve Dışa Aktarım', 'Sistem Bildirimleri', 'Görevler', 'Ana Sayfa Düzeni', 'Ana Sayfa Sırası', 'Partner Başvuruları', 'Arayüz Kapsamı'],
  'sistem': ['Kullanıcılar', 'Roller ve Yetki', 'Site Ayarları', 'Taksonomi', 'Entegrasyonlar', 'Özellik Anahtarları', 'Yasal Metinler', 'Sayfalar', 'Sistem Raporu', 'Site İstatistikleri', 'Denetim İzi', 'Sistem Sağlığı'],
 }
-AD = {'gourmet': {'raporlar.liste': 'Sistem Raporu'}}   # sayfanın kendi başlığı da bu
+# markaya özel gruplar: sitenin üst menüsündeki gruplar ve sıra; üst menüde olmayan ekran Satış'a ya da Diğer İçerikler'e gider
+SATIS = ('satis', 'Satış', ['Paketler ve Özellikler', 'Paket Alımları', 'Ödemeler', 'İade Talepleri', 'Faturalar', 'Kuponlar'])
+MARKA = {
+ 'diet': [
+  ('saglik', 'Sağlık Araçları', ['Hesaplayıcılar', 'Sağlık Testleri', 'Akıllı Tabak ve Değişim', 'Aralıklı Oruç']),
+  ('beslenme', 'Beslenme', ['Besin Kütüphanesi', 'Besin Karşılaştır', 'Kaç Kalori', 'Beslenme Rehberi', 'Beslenme İpuçları', 'Püf Noktaları', 'Dışarıda Ne Yesem']),
+  ('program', 'Programlar', ['Programını Bul', 'Beslenme Programları', 'Meydan Okumalar']),
+  ('diyetisyen', 'Diyetisyenler', ['Diyetisyenler', 'Hizmet Paketleri', 'Randevular', 'Hakediş Defteri']),
+  ('diger', 'Diğer İçerikler', ['Sağlıklı Tarifler', 'Makro Rehberi', 'Dışarıda Konseptleri', 'Durum Önerileri', 'Tahlil Sözlüğü', 'Menü Planlayıcı', 'Öğün Şablonları', 'Barkod Kataloğu', 'Katkı ve Etiket Sözlüğü']), SATIS],
+ 'fit': [
+  ('hareket', 'Hareket', ['DadaFit Egzersizleri', 'Hareket Rehberi', 'Spor Sözlüğü', 'Anatomi Haritası', 'Antrenman Oluşturucu']),
+  ('program', 'Programlar', ['Programlar', 'Programını Bul', 'Fit Testleri']),
+  ('challenge', 'Challenge ve Etkinlikler', ["Challenge'lar", 'Etkinlikler']),
+  ('antrenor', 'Antrenörler', ['Antrenörler', 'Antrenör Bul Sihirbazı', 'Antrenör Başvuruları', 'Profil Değişiklik Onayları', 'Hizmetler ve Satışlar', 'Seans ve Randevular', 'Kimlik, Vergi ve Banka', 'Panel Hesapları']),
+  ('kesif', 'Spor Salonları', ['Spor Salonları', 'Salon Bul Sihirbazı', 'Salon Başvuruları', 'Sahiplenme Talepleri', 'Salon Değişiklik Onayları', 'Deneme Dersi Talepleri', 'Listeleme Paketleri']),
+  ('diger', 'Diğer İçerikler', ['Dönem Programları', 'Rotalar']), SATIS],
+ 'gourmet': [
+  ('kesif', 'Keşif', ['Mekânlar', 'Mekân Bul Sihirbazı', 'Gurme Lezzetler', 'Dada Route', 'Etkinlikler']),
+  ('isletme', 'İşletmeler', ['İşletme Profilleri', 'Şubeler', 'İşletme Başvuruları', 'Mekân Değişiklik Onayları', 'Rezervasyon Talepleri']),
+  ('topluluk', 'Topluluk', ['Mekân Önerileri', 'Etkinlik Önerileri', 'Mekân Bilgi Hataları']),
+  ('diger', 'Diğer İçerikler', ['Şehir Rehberleri', 'Konum Sözlüğü']), SATIS],
+ 'gastro': [
+  ('tarif', 'Tarifler', ['Tarifler', 'Ne Pişirsem?', 'Püf Noktaları']),
+  ('mutfak', 'Mutfak Sırları', ['Mutfağa Giriş', 'Mutfak Ansiklopedisi', 'Mutfak Sözlüğü', 'Ölçü Birimleri', 'Sofra Düzeni']),
+  ('health', 'Dada Health', None), ('kids', 'Dada Kids', None),
+  ('sef', 'Şefler', ['Şefler', 'Şef Abonelikleri', 'Onur Listesi']), ('mobil', 'Mobil Uygulama', None),
+  ('diger', 'Diğer İçerikler', ['Gastro TV', 'Hazır Menüler', 'Sözlük Kategorileri']), SATIS],
+}
+AD = {'gourmet': {'raporlar.liste': 'Sistem Raporu'}, 'diet': {'saglik.testler': 'Sağlık Testleri', 'saglik.akilli-tabak': 'Akıllı Tabak ve Değişim'}}   # menüdeki ad sayfanın başlığı ve sitenin üst menüsüyle aynı
 NAV = re.compile(r'<nav class="sa-menu".*?</nav>', re.S)
 GRUP = re.compile(r'(<div class="sa-mgrp[^"]*" data-grup="([^"]+)">.*?<div class="sa-mgrp-list"><div>)(.*?)(</div></div></div>)', re.S)
 BAG = re.compile(r'<a class="sa-mlink.*?</a>', re.S)
 kim = lambda a: re.search(r'data-sayfa="([^"]+)"', a)[1]
-def adi(a): return re.search(r'class="ml-ad">([^<]+)', a)[1].replace('&amp;', '&')
+def adi(a): return html.unescape(re.search(r'class="ml-ad">([^<]+)', a)[1])
 hata = 0
 def say(*a):
     global hata; hata += 1; print('HATA', *a)
@@ -31,11 +59,14 @@ for p in P:
     if '--kur' in sys.argv:
         n = adla(NAV.search(open(kok + 'moduller/kontrol-paneli/index.html', encoding='utf-8').read())[0])
         G = [(g[2], BAG.findall(g[3])) for g in GRUP.finditer(n)]; H = {adi(a): kim(a) for _, L in G for a in L}
-        ortak = {a for L in ORTAK.values() for a in L}; S = {}
-        for g, L in G:
-            S[g] = [H[a] for a in ORTAK[g] if a in H] if g in ORTAK else [kim(a) for a in L if adi(a) not in ortak]
-            for a in L:
-                if g in ORTAK and adi(a) not in ortak: say(p, 'ortak düzende yeri yok:', adi(a))
+        S = {}; gor = set(); son = ['reklam-satis', 'uye', 'sosyal', 'site', 'sistem']; eski = dict(G)
+        for g, ad, L in MARKA[p]: S[g] = [H[a] for a in L if a in H] if L else [kim(a) for a in eski[g]]
+        for g in son: S[g] = [H[a] for a in ORTAK[g] if a in H] if g in ORTAK else [kim(a) for a in eski[g]]
+        for a, i in H.items():
+            n = sum(i in L for L in S.values())
+            if n != 1: say(p, 'düzende', n, 'kez:', a)
+        ad = {g['id']: g['ad'] for g in K['gruplar']}; ad.update({g: a for g, a, _ in MARKA[p]})
+        K['gruplar'] = [K['gruplar'][0]] + [{'id': g, 'ad': ad[g], 'sira': n} for n, g in enumerate(S, 2)]
         K['menu_sirasi'] = S
     S = K['menu_sirasi']; yer = {i: g for g, L in S.items() for i in L}; gad = {g['id']: g['ad'] for g in K['gruplar']}; tasinan = set()
     for m in K['moduller']:
@@ -46,6 +77,7 @@ for p in P:
                 if yer[i] != m['grup']: s['grup'] = yer[i]; tasinan.add(i)
                 else: s.pop('grup', None)
                 if i in AD.get(p, {}): s['baslik'] = AD[p][i]
+    SAY = {m['id'] + '.' + q['id']: (q, m) for m in K['moduller'] for q in m['sayfalar']}
     n = 0; F = sorted(glob.glob(kok + '**/*.html', recursive=True))
     for f in F:
         s = open(f, encoding='utf-8', newline='').read(); v = NAV.search(s)
@@ -56,16 +88,24 @@ for p in P:
             for a in BAG.findall(g[3]):
                 if kim(a) in L: say(f, 'iki kez', kim(a))
                 L[kim(a)] = a
+        for i in yer:   # kayıtta olup sayfada olmayan satır (yeni ekran) kayıttan yazılır
+            if i not in L and i in SAY:
+                q, m = SAY[i]; h = os.path.relpath(kok + q['dosya'], os.path.dirname(f)); ad = q['baslik'].replace('&', '&amp;')
+                L[i] = f'<a class="sa-mlink" href="{h}" data-sayfa="{i}" data-roller="{" ".join(q.get("roller") or m["roller"])}" data-tip="{ad}"><i class="fa-solid {q["ikon"]}" aria-hidden="true"></i><span class="ml-ad">{ad}</span></a>'
         if set(L) != set(yer): say(f, 'menü kayıtla uyuşmuyor', set(L) ^ set(yer)); continue
-        if {g[2] for g in GRUP.finditer(nav)} != set(S): say(f, 'grup eksik'); continue
-        y = GRUP.sub(lambda g: g[1] + ''.join(L[i] for i in S[g[2]]) + g[4], nav)
+        gg = list(GRUP.finditer(nav)); arasi = ''.join(nav[a.end():b.start()] for a, b in zip(gg, gg[1:]))
+        if arasi.strip(): say(f, 'grupların arasında tanınmayan parça'); continue
+        yg = ''.join(f'<div class="sa-mgrp{" is-etkin" if any(" is-active" in L[i] for i in S[g]) else ""}" data-grup="{g}"><button class="sa-msec" type="button" aria-expanded="true">{gad[g]}<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="sa-mgrp-list"><div>' + ''.join(L[i] for i in S[g]) + '</div></div></div>' for g in S)
+        y = nav[:gg[0].start()] + yg + nav[gg[-1].end():]
         if y != v[0]:
             n += 1
             if not KONTROL: open(f, 'w', encoding='utf-8', newline='').write(s[:v.start()] + y + s[v.end():])
     # arama kutusu grup adını kayit.js'ten okur
     jf = kok + 'cekirdek/js/kayit.js'; j = open(jf, encoding='utf-8').read(); j0 = j
-    for i in yer:
-        ad = gad[yer[i]] if i in tasinan else None
+    mg = {m['id'] + '.' + q['id']: gad[m['grup']] for m in K['moduller'] for q in m['sayfalar'] if m['grup'] in gad and gad[m['grup']]}
+    for i in {**mg, **yer}:
+        ad = gad[yer[i]] if i in yer else mg[i]
+        if '"%s": {' % i not in j: continue
         if ad: j = re.sub(r'("%s": \{\s*"baslik": "[^"]*",\s*"ikon": "[^"]*",\s*"modul_ad": ")[^"]*' % re.escape(i), lambda m: m[1] + ad, j)
         if ad and not re.search(r'"%s": \{[^}]*"modul_ad": "%s"' % (re.escape(i), re.escape(ad)), j): say(p, 'kayit.js', i)
     for i, y in AD.get(p, {}).items(): j = re.sub(r'("%s": \{\s*"baslik": ")[^"]*' % re.escape(i), lambda m: m[1] + y, j)
