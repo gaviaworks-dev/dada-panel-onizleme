@@ -600,6 +600,22 @@
      "menude": true
     },
     {
+      "id": "besin-degisikligi",
+      "baslik": "Besin Düzenlemesi",
+      "ikon": "fa-apple-whole",
+      "dosya": "moduller/beslenme/besin-degisikligi.html",
+      "hazir": true,
+      "menude": false
+    },
+    {
+      "id": "besin-onaylari",
+      "baslik": "Besin Düzenleme Onayları",
+      "ikon": "fa-apple-whole",
+      "dosya": "moduller/beslenme/besin-onaylari.html",
+      "hazir": true,
+      "menude": false
+    },
+    {
      "id": "besinler-n-duzenle",
      "baslik": "Besin Kütüphanesi · Düzenle",
      "ikon": "fa-apple-whole",

@@ -596,6 +596,32 @@ window.PANEL = {
     "kat-ed"
    ]
   },
+  "beslenme.besin-degisikligi": {
+   "baslik": "Besin Düzenlemesi",
+   "ikon": "fa-apple-whole",
+   "modul_ad": "Beslenme",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
+  "beslenme.besin-onaylari": {
+   "baslik": "Besin Düzenleme Onayları",
+   "ikon": "fa-apple-whole",
+   "modul_ad": "Beslenme",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
   "beslenme.besinler-n-duzenle": {
    "baslik": "Besin Kütüphanesi · Düzenle",
    "ikon": "fa-apple-whole",
