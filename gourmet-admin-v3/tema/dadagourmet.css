@@ -57,7 +57,7 @@
 }
 
 /* logo — sitenin kelime işareti (kanon/varlik/dadagourmet-kelime.svg · oran ≈ 5.68) */
-:root{--logo-oran:5.68}
+:root{--logo-oran:5.68;--logo-taban:0.819}
 .kb-logo{background-image:url("dadagourmet.svg")}
 .kb-logo-isaret{background-image:url("dadagourmet.svg")}
 .kb-logo-acik{background-image:url("dadagourmet-koyu.svg")}
