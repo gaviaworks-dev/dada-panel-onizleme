@@ -29,3 +29,12 @@
 - Madde 49, `isletme-ekle-v1.html`: ülke kodlu telefon, il seçince ilçe, 7 branş, gün gün saat (kapalı, 7/24), en az ve en çok fiyat, özellikler, olanaklar, alan uyarıları. Fotoğraf ve belge düğmeleri dosya seçtiriyor. Sahiplenme formuna telefon, görev ve açıklama eklendi.
 - Yeni dosyalar (`assets/js/`): `il-ilce.js` (`ortak-v3/js/il-ilce.js` ile birebir aynı; biri değişirse öbürü de kopyalanır), `fit-il-ilce.js`, `fit-salon-veri.js` (Taksonomi'nin kopyası), `fit-isletme-ekle.js`.
 - Test: Chromium 1440 ve 390, WebKit iPhone 15'te 20'şer kontrol geçti. Form hiçbir yere kayıt göndermiyor.
+
+## Madde 107-108 · salon girişi, sahiplenme, yalnız e-posta ile giriş (19.12.2026)
+Dosyalar `docs/v3/bekleyen/107-fit-site/` içinde; yayında değil. Yayın sırası 92, 105, 107 (`fit-shell.js` 105 kopyasından türetildi).
+
+- `fit-giris.html`: hesap türü Kullanıcı, Antrenör, Salon. Antrenör ve Salon kendi v3 panelinin giriş ekranını açar (Antrenör önceden ana sayfaya gidiyordu). Kayıt Ol'da Salon başvurusu bağlantısı var. E-posta / Telefon sekmesi ve telefonla giriş alanı kalktı.
+- `salon-detay-v1.html`: "Bu işletme senin mi?" kartı Gourmet düzeninde; talep varsa durumunu gösterir. Son güncelleme tarihi yönetimden gelir.
+- `isletme-ekle-v1.html`: sahiplenme ve başvuru yönetime düşer, belge yüklenir, durum ve ek belge aynı sayfada izlenir. Gourmet paneline giden bağlar Fit salon paneline çevrildi (yukarıdaki 3. soru kapandı).
+- Altlıkta "Antrenör Ol"un altında "Salonunu Ekle": 66 sayfada `fit-shell.js`, altlığı gömülü 22 sayfada `fit-ortak.js`.
+- Sözleşme: `docs/v3/sahiplenme-sozlesme.md`. Test: `docs/v3/test-giris-sahiplenme-107.cjs` 457/457 (Chromium 1440 ve 390, WebKit iPhone 15 profili). Gerçek iPhone'da denenmedi.

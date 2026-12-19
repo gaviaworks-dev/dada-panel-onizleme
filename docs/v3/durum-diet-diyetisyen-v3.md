@@ -377,3 +377,15 @@ Tasarım aynı kaldı, kullanım sadeleşti. Çalışma saatleri ızgaradan hesa
 - Uzmanın değişikliği admin onayından sonra siteye çıkar; onaya kadar eski hâl durur. Sözleşme: `docs/v3/icerik-onay-sozlesme.md`.
 - Test: `test-icerik-onay-90-92.cjs` 246/246, `test-alan-denetimi-92.cjs` 369/369 (Chromium 1440 ve 390, WebKit iPhone 15 profili). Gerçek iPhone'da denenmedi.
 - Yayında değil; push ve Pages kullanıcı onayı bekliyor.
+
+## Madde 96 · Müsaitlikte gün kopyalama (19.12.2026)
+
+- Günü Kopyala penceresi kalktı. Gün listesinde her satırın sonunda Kopyala simgesi var; hedef seçilince hemen uygulanır, Geri al var. Hazır Düzen menüsündeki Günü Kopyala bu listeyi açar. Dolu saatler değişmez; ızgara ve düzen aynı kaldı. `takvim/gun-kopya.js`.
+- Test: `docs/v3/test-saatler-dersler-96-103.cjs` 248/248 (Chromium 1440 ve 390, WebKit iPhone 15 profili). Gerçek iPhone'da denenmedi. Yayında değil.
+
+## Madde 102 · Program haftaları süreden gelir (19.12.2026)
+
+- Hafta sayısı programın süresinden gelir, en çok 52 hafta (formda ve kaydederken). Süre kısalınca dolu hafta silinecekse onay sorulur; vazgeçince eski süre kalır, onaylanınca Geri al var.
+- `program/sablon.html`: her haftanın altında Haftayı Kopyala ve Sonraki Haftalara Uygula. `atama.html` ve `canli-plan.html`: plan süresi 1, 7 ya da 14 gün; 14 günde Haftayı Kopyala görünür, süre kısalırken dolu gün varsa sorulur.
+- Dosyalar: `program/plan-kurucu.js`, `program/plan-satir.js`, `program/program-form.js`. Kayıt biçimi değişmedi.
+- Test: `docs/v3/test-hafta-102.cjs` 309/309 (dört panel birlikte; Chromium 1440 ve 390, WebKit iPhone 15 profili). Gerçek iPhone'da denenmedi. Yayında değil.

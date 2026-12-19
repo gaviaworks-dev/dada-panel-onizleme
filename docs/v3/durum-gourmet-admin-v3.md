@@ -273,3 +273,8 @@ Test (dört panel birlikte): 187 sayfa ve kayıt taraması sorunsuz, 202 tıklam
 - Reklam raporu: "Reklam Verenin Gördüğü" sekmesi, PDF ile aynı belge sayfada.
 - Dosyalar: cekirdek/js/reklam-rapor-ek.js, cekirdek/css/reklam-rapor-ek.css (dört panelde aynı), assets/ornek-raporlar/reklam-rapor-veri.js (panel listelerinin kopyası; liste değişirse yenilenmeli). rapor.js ve veri.js değişmedi.
 - Performans sayfası `?kreatif=`, `?veren=`, `?sponsor=` değerini okuyup süzgeci seçili açar; kayıt yoksa uyarı verir. Kreatifler listesindeki 6 bağlantının hepsi denendi (Chromium 1440, WebKit iPhone 15). Günlük ölçümde karşılığı olmayan kreatif, listedeki toplam sayımıyla gösterilir.
+
+## Madde 95 · Çıplak sekme ve süzgeçler (19.12.2026)
+- Sayfa zemininde kartsız duran sekme ve süzgeç kalmadı. Düzelen sayfalar: Reklam Alanları, Konumlar, Sponsorlar, Rezervasyon Takvimi, Genel Bakış; Rozetler ve Kademeler'in dört sayfası Dada Route'taki bölüm geçişini kullanıyor ve başlığın hemen altında duruyor.
+- Desen: `section.pnl-card.kb-sekme-kart` (kart başlığı, sekmeler, tek süzgeç satırı ve içerik aynı kartta), yalnız dönem süzgeci olan sayfada `section.pnl-card.kb-suz-kart`. Stil `cekirdek/css/panel-ek.css` sonunda; alan, kayıt ve işlev değişmedi.
+- Test: `node docs/v3/test-ciplak-sekme-95.cjs` (bütün denetimler geçti; Chromium 1440 ve 390, WebKit iPhone 15 profili). `TUM=1` ile dört yönetim panelinin bütün sayfaları taranır. Gerçek iPhone'da denenmedi.

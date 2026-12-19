@@ -168,3 +168,35 @@ Fit'te sayfa değişmedi. İstatistikteki "Henüz Ölçülmeyenler" kartı Fit't
 - Dönem (7 / 30 gün) ve şube (Tüm şubeler dahil) seçimi bütün kartları birlikte değiştirir: `isletme/istatistik.js`. Sayılar örnektir; gerçek sayfada görüntülenme, tıklama ve kaynak ölçümü kurulmalı.
 - Onay bekleyen Bakırköy şubesinde sayı yerine boş durum görünür.
 - Test: `docs/v3/test-salon-istatistik-104.cjs` 144/144 (Chromium 1440 ve 390, WebKit iPhone 15 profili). Yayında değil.
+
+## Madde 96, 97, 101, 103 · Saatler ve Ders Programı (19.12.2026)
+
+- 96: "Saatleri diğer günlere uygula" penceresi kalktı. Her gün satırının sonunda Kopyala simgesi var; küçük menüde Hafta içine, Hafta sonuna, Tüm günlere ve tek tek günler. Basınca hemen uygulanır, Geri al var. `salon/gun-kopya.js`; `salon/saatler.html` ve `salon/alan.html`.
+- 101: gün adı, anahtar, saatler, günün toplam süresi ve Kopyala satırın genişliğine yayılır (`salon/saat-satir.js`). Havuz ve ek alan saatleri aynı satırı kullanır.
+- 97: Ders Programı tek kartta iki sekme: Haftalık Düzen ve Liste. Takvim antrenör takviminin ölçülerinde, kutu içinde kaydırma yok; telefonda tek gün.
+- 103: boş saat Ders Ekle penceresini gün ve saati dolu açar; ders sürüklenerek taşınır; aynı yer ya da eğitmen aynı saatte doluysa uyarır. Telefonda derse dokununca Düzenle, Taşı. Klavyede aynı menü dersin ⋯ düğmesinde.
+- Kayıt: `dadaDersler:fit-isletme` (`uyelik/ders-kayit.js`); takvim, liste ve `ders.html` aynı kaydı okur ve yazar. Sunucuda karşılığı ders kaydının kendisidir.
+- Ders birden çok günde tekrarlanacaksa her gün ayrı ders olarak eklenir (hazır derslerdeki düzen). Dersler şubeye göre ayrılmıyor.
+- Test: `docs/v3/test-saatler-dersler-96-103.cjs` 248/248 (Chromium 1440 ve 390, WebKit iPhone 15 profili). Gerçek iPhone'da denenmedi. Yayında değil.
+
+## Madde 98 · Şube seçici ve tam şube sayfası
+
+- Üst çubukta, profilin solunda tek seçici: `cekirdek/js/sube-sec.js` (kayıt `dp_sube`, "Tüm şubeler" = `tumu`). Sayfa içi seçiciler kalktı. `araclar/menu_yaz.py` değişmedi; seçiciyi betik çizer.
+- Salon Sayfası ekranları seçili şubenin verisini gösterir ve kaydeder: `salon/sube-veri.js`, kayıt `dadaSube:fit`. Yalnız ana salondan farklı alan saklanır; gerisi ana salondan gelir. Değişen alanın yanında "Şubeye özel" yazar.
+- "Tüm şubeler" düzenleme ekranında "Hangi şubeyi düzenleyeceksin?" listesi açar.
+- `ekip/sube.html` sekmeli: Şube, Salon Bilgileri, Görseller, Adres ve İletişim, Saatler ve Tatiller, Ekipman ve Olanaklar, Alanlar, Yayın. Salon ekranlarıyla aynı kaydı kullanır. Salon ekranına alan eklenirse buraya da eklenir.
+- Yeni şube üç sekmeyle açılır; kopyalanmayan olanaklar boş, saatler kapalı gelir.
+- Şube yetkilisi görünümü: şube sayfasında "Yetkilinin gördüğünü göster" (kayıt `dp_yetki`). Gerçek yetki sunucuda denetlenmelidir.
+- Üyelik, ders ve talep listelerinin örnek kayıtları şubeye göre ayrılmaz; orada yalnız seçili şubenin adı değişir.
+- Test: `test-sube-98.cjs`.
+
+## Madde 100 · Konum ve iletişim
+
+- `salon/konum-iletisim.js` ve `.css`, `gourmet-isletme-v3/mekan/` içinde birebir aynı durur. Kullanıldığı yer: `salon/konum.html`, `ekip/sube.html`, gourmet `mekan/konum.html`, `mekan/sube.html`.
+- Konum: `enlem` ve `boylam` gizli alan, "40,9897" biçiminde. Kısa bağlantıda koordinat olmadığı için uzun adres istenir.
+- Site için veri biçimi:
+  - `telefon`: ana numara (zorunlu), `telefon-whatsapp`: true/false.
+  - `iletisim`: `[{"tur":"telefon|sabit-hat|whatsapp|faks","kod":"90","no":"5320000001","whatsapp":true},{"tur":"e-posta","deger":"ad@alan.com"}]`
+  - Ara düğmesi: ana telefon, `tel:+<kod><no>`.
+  - WhatsApp düğmesi: `telefon-whatsapp` açıksa ana telefon; değilse `iletisim` içinde türü `whatsapp` olan ya da `whatsapp:true` taşıyan ilk satır, `https://wa.me/<kod><no>`. Hiçbiri yoksa düğme gösterilmez.
+- Test: `test-konum-iletisim-100.cjs`.

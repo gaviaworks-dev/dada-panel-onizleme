@@ -393,3 +393,22 @@ Sunucu işi: salona ve üyeye giden bildirimler önizlemede gerçekten gitmez. S
 - Uzmanın değişikliği admin onayından sonra siteye çıkar; onaya kadar eski hâl durur. Sözleşme: `docs/v3/icerik-onay-sozlesme.md`.
 - Test: `test-icerik-onay-90-92.cjs` 246/246, `test-alan-denetimi-92.cjs` 369/369 (Chromium 1440 ve 390, WebKit iPhone 15 profili). Gerçek iPhone'da denenmedi.
 - Yayında değil; push ve Pages kullanıcı onayı bekliyor.
+
+## Madde 102 · Program haftaları süreden gelir (19.12.2026)
+
+- Hafta sayısı programın süresinden gelir, en çok 52 hafta (formda ve kaydederken). Süre kısalınca dolu hafta silinecekse onay sorulur; vazgeçince eski süre kalır, onaylanınca Geri al var.
+- Haftayı Kopyala seçilen haftalara o haftanın günlerini ve evresini yazar. Sonraki Haftalara Uygula yalnız o haftaya özel günleri ve evreyi taşır; her hafta tekrarlanan gün zaten bütün haftalarda vardır. Kayıt biçimi değişmedi.
+- 104 hafta nereden geliyordu: ortak `kayit-doldur.js` listedeki "12 hafta · haftada 3 gün" metninin bütün rakamlarını birleştirip süreye 123 yazıyordu, `program-ek.js` de bunu 104'e indiriyordu. Ortak dosya değişmedi; süre ve gün `program-ek.js` içinde doğru okunuyor.
+- `program-kurgu.html` sayfasında süre alanı yoktu, eklendi. Dosyalar: `cekirdek/js/program-form.js`, `cekirdek/js/program-ek.js`, `cekirdek/css/program-ek.css` (antrenör panelindeki kopyalarla aynı kalmalı).
+- Test: `docs/v3/test-hafta-102.cjs` 309/309 (dört panel birlikte; Chromium 1440 ve 390, WebKit iPhone 15 profili). Gerçek iPhone'da denenmedi. Yayında değil.
+
+## Madde 95 · Çıplak sekme ve süzgeçler (19.12.2026)
+- `reklam/konumlar`, `reklam/sponsorluk` ve `reklam/takvim`: kart başlığı, sekmeler, süzgeçler, renk etiketleri ve liste tek kartta (`section.pnl-card.kb-sekme-kart`; stil `cekirdek/css/panel-ek.css` sonunda, dört yönetim panelinde aynı blok). Alan, kayıt ve işlev değişmedi.
+- Takvimde Dönem, Konum, Marka, Durum ve renk etiketleri "Takvim" sekmesinin içinde; "Liste" sekmesini zaten etkilemiyorlardı, o sekmenin kendi süzgeçleri duruyor.
+- Test: `node docs/v3/test-ciplak-sekme-95.cjs` (Chromium 1440 ve 390, WebKit iPhone 15 profili); `TUM=1` dört panelin bütün sayfalarını tarar. Gerçek iPhone'da denenmedi.
+
+## Madde 107 · Siteden gelen sahiplenme ve salon başvuruları (19.12.2026)
+- Sahiplenme Talepleri ve Salon Başvuruları siteden gelen kayıtları listeler; ayrıntıda belge açılır, onay, ek belge ve ret sonucu siteye yansır. Aynı salonun talepleri karşılaştırılır; biri onaylanınca açık öbürleri kapanır.
+- Salon formunda "Son doğrulama tarihi" (sitedeki "Son güncelleme" satırı). Boşsa satır görünmez.
+- Sahiplenme listesinde örnek "Devredildi" etiketi kırmızıydı, ayrıntıdaki gibi yeşil oldu.
+- Yeni dosyalar: `cekirdek/js/sahiplenme-onay.js`, `cekirdek/js/salon-dogrulama.js`. Ortak dosyalar değişmedi. Sözleşme: `docs/v3/sahiplenme-sozlesme.md`. Test: `docs/v3/test-giris-sahiplenme-107.cjs` 457/457. Yayında değil.

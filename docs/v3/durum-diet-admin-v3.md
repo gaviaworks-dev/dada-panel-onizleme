@@ -284,3 +284,15 @@ Test (dört panel birlikte): 187 sayfa ve kayıt taraması sorunsuz, 202 tıklam
 - Uzmanın değişikliği admin onayından sonra siteye çıkar; onaya kadar eski hâl durur. Sözleşme: `docs/v3/icerik-onay-sozlesme.md`.
 - Test: `test-icerik-onay-90-92.cjs` 246/246, `test-alan-denetimi-92.cjs` 369/369 (Chromium 1440 ve 390, WebKit iPhone 15 profili). Gerçek iPhone'da denenmedi.
 - Yayında değil; push ve Pages kullanıcı onayı bekliyor.
+
+## Madde 102 · Program haftaları süreden gelir (19.12.2026)
+
+- Hafta sayısı programın süresinden gelir, en çok 52 hafta (formda ve kaydederken). Süre kısalınca dolu hafta silinecekse onay sorulur; vazgeçince eski süre kalır, onaylanınca Geri al var.
+- Haftalık Kurgu: Süre alanı eklendi, hafta blokları ona göre artar ve azalır; haftanın altında Haftayı Kopyala ve Sonraki Haftalara Uygula. Kopyalanan haftanın satırları hafta açılınca kurulur, 52 haftada sayfa ağırlaşmaz.
+- Program formu: Toplam gün süreyle birlikte değişir, Haftalık Kurgu bağlantısı süreyi taşır (`?hafta=`). Yeni dosya: `moduller/program/program-hafta.js`.
+- Test: `docs/v3/test-hafta-102.cjs` 309/309 (dört panel birlikte; Chromium 1440 ve 390, WebKit iPhone 15 profili). Gerçek iPhone'da denenmedi. Yayında değil.
+
+## Madde 95 · Çıplak sekme ve süzgeçler (19.12.2026)
+- Sayfa zemininde kartsız duran sekme ve süzgeç kalmadı. Düzelen sayfalar: Reklam Alanları, Reklam Verenler (sayaçlar kartın üstüne alındı), Konumlar, Rezervasyon Takvimi, Genel Bakış.
+- Desen: `section.pnl-card.kb-sekme-kart` (kart başlığı, sekmeler, tek süzgeç satırı ve içerik aynı kartta), yalnız dönem süzgeci olan sayfada `section.pnl-card.kb-suz-kart`. Stil `cekirdek/css/panel-ek.css` sonunda; alan, kayıt ve işlev değişmedi.
+- Test: `node docs/v3/test-ciplak-sekme-95.cjs` (bütün denetimler geçti; Chromium 1440 ve 390, WebKit iPhone 15 profili). `TUM=1` ile dört yönetim panelinin bütün sayfaları taranır. Gerçek iPhone'da denenmedi.

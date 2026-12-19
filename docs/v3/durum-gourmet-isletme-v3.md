@@ -144,3 +144,16 @@ Canlı dalda olup V3'te bulunmayan alan yok (çizilmeyen durumlar yukarıda). Ş
 - 33: geliştirici notu görünümlü bölüm yok.
 - 36: Şirket ve Fatura Bilgileri'nde "Banka Hesabı Ekle" yalnız Banka Hesapları sekmesinde görünür.
 - Test: `docs/v3/test-revizyon36-diet.cjs`, üç ortamda geçti.
+
+## Madde 96 ve 101 · Çalışma saatleri (19.12.2026)
+
+- 96: "Saatleri diğer günlere uygula" penceresi kalktı. Her gün satırının sonunda Kopyala simgesi var; küçük menüde Hafta içine, Hafta sonuna, Tüm günlere ve tek tek günler. Basınca hemen uygulanır, Geri al var. `mekan/gun-kopya.js`.
+- 101: satır genişliğe yayılır; iki aralık geniş ekranda yan yana, telefonda alt alta (`mekan/saat-satir.js`). İki dosya da fit-isletme-v3/salon ile birebir aynıdır.
+- Test: `docs/v3/test-saatler-dersler-96-103.cjs` 248/248 (Chromium 1440 ve 390, WebKit iPhone 15 profili). Gerçek iPhone'da denenmedi. Yayında değil.
+
+## Madde 100 · Konum ve iletişim
+
+- `mekan/konum.html` ve `mekan/sube.html`: enlem/boylam elle yazılmaz; "Haritada Seç" ya da "Konum linki yapıştır". Telefonda "Bu numara WhatsApp", altında "İletişim bilgisi ekle" satırları.
+- Bileşen `mekan/konum-iletisim.js` ve `.css`, `fit-isletme-v3/salon/` ile birebir aynı dosya. Veri biçimi `durum-fit-isletme-v3.md` madde 100'de.
+- `mekan/isletme-gorsel.js` fit ile aynı tutuldu (madde 98); gourmet davranışı değişmedi.
+- Test: `test-konum-iletisim-100.cjs`.

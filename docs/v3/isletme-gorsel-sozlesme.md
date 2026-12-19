@@ -10,7 +10,7 @@ Anahtar: localStorage `dadaIsletme:fit` ve `dadaIsletme:gourmet`. Değer:
 - `kapak` ya da `logo` anahtarı yoksa o görsel yoktur; ikisi de yoksa işletmenin anahtarı da silinir. Okuyan taraf o zaman bugünkü görünümünü korur.
 - `ad`, `durum` ve `galeri` isteğe bağlıdır; okuyan bilmediğini atlar, yazan bilmediği anahtarı silmez. `galeri` yalnız kapak galeriden seçildiyse bulunur.
 - Okuyan yalnız `data:image/(jpeg|png|webp);base64,` adreslerini gösterir, `aciklama`yı metin olarak basar (boşsa işletme adı). `storage` olayı dinlenir.
-- Kapak ve logo işletmenin bütün şubelerinde aynıdır; şube başına ayrı kayıt yoktur.
+- Ana salonun kaydı işletme kimliğiyle durur (`ornek-spor-merkezi`). Şube kendi kapağını ya da logosunu yüklerse aynı biçimde ayrı kayıt açılır: `ornek-spor-merkezi-<şube kodu>`. Şubenin kaydı yoksa ana salonunki gösterilir; şube kaydı ana salonun kaydını değiştirmez (madde 98, bugün yalnız DadaFit).
 - Yazan tek yer paneldir: Salon Bilgileri / Mekân Bilgileri sayfası, kendi Güncelle düğmesiyle. Galerideki "Kapak fotoğrafı" işareti de o sayfanın Güncelle'siyle aynı kayda yazar.
 - Onay (19.12.2026): kayıt `durum: "onay-bekliyor"` ile yazılır; admin `onaylandi` ya da `reddedildi` yapar ve `karar: { sonuc: onay|ret|duzeltme|inceleme, gerekce, kim, zaman }` ekler. Yeni gönderimde önceki onaylı görsel `onayli: { veri, aciklama, zaman, ad }` olarak durur.
 - Site yalnız onaylananı gösterir: durum `onaylandi` ise kayıttaki, değilse `onayli`; ikisi de yoksa sayfanın kendi görseli.
