@@ -17,6 +17,45 @@ AD={'fit-site':('DadaFit','DadaFit-Public-Site'),
 'diet-diyetisyen-v3':('DadaDiet','DadaDiet-Diyetisyen-Paneli')}
 K=sorted([d for d in os.listdir(Y) if os.path.isdir(Y+'/'+d) and not d.startswith('.')],key=len,reverse=True)
 DIS=re.compile(r'((?:\.\./)+)('+'|'.join(map(re.escape,K))+r')/([^"\'?#<>()\s\\,|]*)')
+BURA=os.path.dirname(os.path.abspath(__file__))
+YER=re.compile(r'(?<![\w$.])(?:(?:window|self|document)\.)?location(?=\.(?:href|assign|replace|reload|search|hash|pathname|origin|protocol|host|hostname|toString)\b)')
+def duzle(k,ad,R):
+    # Safari diskten açılan sayfada yalnız sayfanın kendi klasörünü okur: bütün sayfalar Sayfalar/ içinde yan yana, dosyaları Sayfalar/<panel>/ altında
+    import json
+    P=sorted(os.path.relpath(f,R) for f in glob.glob(R+'/**/*.html',recursive=True) if not re.match(r'(dis|assets|veri|tema)/',os.path.relpath(f,R)))
+    D={};var=set()
+    for p in sorted(P,key=lambda p:p.endswith('/index.html')):
+        a=re.sub(r'/index\.html$','.html',p).replace('/','__')
+        if a in var: a=p.replace('/','__')
+        var.add(a);D[p]=a
+    oku=lambda f:open(f,encoding='utf-8',errors='surrogateescape',newline='').read()
+    def yaz(f,s): open(f,'w',encoding='utf-8',errors='surrogateescape',newline='').write(s)
+    for f in glob.glob(R+'/**/*.js',recursive=True):
+        s=oku(f);e=YER.sub('__L',s)
+        if e!=s: yaz(f,e)
+    S=R+'/Sayfalar';K=S+'/'+k;ic=os.listdir(R);os.makedirs(K)
+    for x in ic: shutil.move(R+'/'+x,K+'/'+x)
+    # dış görseller: $X/gorsel/harita.json (adres → dosya) varsa pakete girer, internet yoksa duz.js onları koyar
+    G={};hj=os.environ['X']+'/gorsel/harita.json'
+    if os.path.isfile(hj):
+        tum='\n'.join(oku(f) for f in glob.glob(K+'/**/*',recursive=True) if f.endswith(('.html','.js','.json'))).replace('&amp;','&').replace('\\/','/')
+        for u,g in json.load(open(hj)).items():
+            if u in tum: G[u]=g;os.makedirs(K+'/dis/gorsel',exist_ok=True);shutil.copy2(os.environ['X']+'/gorsel/'+g,K+'/dis/gorsel/'+g)
+    yaz(K+'/duz.js','window.__DZ='+json.dumps({'panel':k,'ben':'','sayfa':D,'gorsel':G},ensure_ascii=False,separators=(',',':'))+';__DZ.ben=document.currentScript.getAttribute("data-ben");\n'+oku(BURA+'/duz.js'))
+    for p,a in D.items():
+        s=YER.sub('__L',oku(K+'/'+p));b=k+'/'+(os.path.dirname(p)+'/' if '/' in p else '')
+        kok='../'*p.count('/')
+        s=re.sub(r'(<meta http-equiv="refresh" content="\d+;\s*url=)([^"]+)',lambda m:m[1]+kok+'../'+D.get(os.path.normpath(os.path.join(os.path.dirname(p),m[2])),m[2]),s)
+        s,n=re.subn(r'(<head>)','\\1<base href="'+b+'"><script src="'+kok+'duz.js" data-ben="'+p+'"></script>',s,count=1);assert n,p
+        os.remove(K+'/'+p);yaz(S+'/'+a,s)
+    for r,d,f in os.walk(K,topdown=False):
+        if not os.listdir(r): os.rmdir(r)
+    g=D.get('hesap/giris.html') or D.get('giris.html') or D['index.html']
+    m=re.search(r'url=([^"]+)',oku(S+'/'+D['index.html']))
+    if m: g=os.path.basename(m[1])
+    bas=ad.replace('-',' ')
+    yaz(R+'/index.html','<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0;url=Sayfalar/'+g+'"><title>'+bas+'</title></head><body><a href="Sayfalar/'+g+'">'+bas+'</a></body></html>\n')
+    yaz(R+'/BENIOKU.txt',bas+' · internetsiz kopya\n\nindex.html paneli açar. Sayfalar klasöründeki her .html dosyası tek başına çift tıklanıp da açılır (Safari ve Chrome).\nSayfalar/'+k+' klasöründe yazı tipleri, görseller ve kodlar durur; taşımayın, adını değiştirmeyin.\n')
 for k in sys.argv[1:]:
     gr,ad=AD[k];T=tempfile.mkdtemp(prefix=k+'-',dir=os.environ['X']);R=T+'/'+ad;shutil.copytree(Y+'/'+k,R,ignore=shutil.ignore_patterns('.DS_Store','__pycache__','BENIOKU.md','araclar'))
     al=set();web=0;eksik=set()
@@ -62,6 +101,7 @@ for k in sys.argv[1:]:
             return 'url("data:font/'+m[3]+';base64,'+base64.b64encode(open(q,'rb').read()).decode()+'")'
         e=re.sub(r'url\((["\']?)((?!data:|https?:)[^)"\']+\.(woff2|woff|ttf|otf)(?:[?#][^)"\']*)?)\1\)',yt,s)
         if e!=s: open(f,'w',encoding='utf-8',errors='surrogateescape',newline='').write(e)
+    if k!='fit-site': duzle(k,ad,R)
     os.makedirs(H+'/'+gr,exist_ok=True);son=H+'/'+gr+'/'+ad
     subprocess.run(['ditto','-c','-k','--norsrc','--noextattr','--keepParent',R,T+'/'+ad+'.zip'],check=True)
     if os.path.isdir(son): shutil.rmtree(son)      # yalnız bu aracın kendi eski çıktısı
