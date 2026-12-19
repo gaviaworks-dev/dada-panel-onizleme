@@ -260,64 +260,69 @@
       "sira": 2
     },
     {
+      "id": "puf",
+      "ad": "Püf Noktaları",
+      "sira": 3
+    },
+    {
       "id": "mutfak",
       "ad": "Mutfak Sırları",
-      "sira": 3
+      "sira": 4
     },
     {
       "id": "health",
       "ad": "Dada Health",
-      "sira": 4
+      "sira": 5
     },
     {
       "id": "kids",
       "ad": "Dada Kids",
-      "sira": 5
+      "sira": 6
     },
     {
       "id": "sef",
       "ad": "Şefler",
-      "sira": 6
+      "sira": 7
     },
     {
       "id": "mobil",
       "ad": "Mobil Uygulama",
-      "sira": 7
+      "sira": 8
     },
     {
       "id": "diger",
       "ad": "Diğer İçerikler",
-      "sira": 8
+      "sira": 9
     },
     {
       "id": "satis",
       "ad": "Satış",
-      "sira": 9
+      "sira": 10
     },
     {
       "id": "reklam-satis",
       "ad": "Reklam Satışı",
-      "sira": 10
+      "sira": 11
     },
     {
       "id": "uye",
       "ad": "Üyeler ve Etkileşim",
-      "sira": 11
+      "sira": 12
     },
     {
       "id": "sosyal",
       "ad": "Sosyal Medya",
-      "sira": 12
+      "sira": 13
     },
     {
       "id": "site",
       "ad": "Site Yönetimi",
-      "sira": 13
+      "sira": 14
     },
     {
       "id": "sistem",
       "ad": "Sistem",
-      "sira": 14
+      "sira": 15
     }
   ],
   "sosyal_baglantilar": {
@@ -485,7 +490,8 @@
           "ikon": "fa-lightbulb",
           "dosya": "moduller/tarif/puf-noktalari.html",
           "hazir": true,
-          "menude": true
+          "menude": true,
+          "grup": "puf"
         },
         {
           "id": "puf",
@@ -3847,7 +3853,9 @@
   "menu_sirasi": {
     "tarif": [
       "tarif.tarifler",
-      "tarif.ne-pisirsem",
+      "tarif.ne-pisirsem"
+    ],
+    "puf": [
       "tarif.puf-noktalari"
     ],
     "mutfak": [

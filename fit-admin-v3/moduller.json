@@ -245,53 +245,58 @@
   },
   {
    "id": "challenge",
-   "ad": "Challenge ve Etkinlikler",
+   "ad": "Challenge",
    "sira": 4
+  },
+  {
+   "id": "etkinlik",
+   "ad": "Etkinlikler",
+   "sira": 5
   },
   {
    "id": "antrenor",
    "ad": "Antrenörler",
-   "sira": 5
+   "sira": 6
   },
   {
    "id": "kesif",
    "ad": "Spor Salonları",
-   "sira": 6
+   "sira": 7
   },
   {
    "id": "diger",
    "ad": "Diğer İçerikler",
-   "sira": 7
+   "sira": 8
   },
   {
    "id": "satis",
    "ad": "Satış",
-   "sira": 8
+   "sira": 9
   },
   {
    "id": "reklam-satis",
    "ad": "Reklam Satışı",
-   "sira": 9
+   "sira": 10
   },
   {
    "id": "uye",
    "ad": "Üyeler ve Etkileşim",
-   "sira": 10
+   "sira": 11
   },
   {
    "id": "sosyal",
    "ad": "Sosyal Medya",
-   "sira": 11
+   "sira": 12
   },
   {
    "id": "site",
    "ad": "Site Yönetimi",
-   "sira": 12
+   "sira": 13
   },
   {
    "id": "sistem",
    "ad": "Sistem",
-   "sira": 13
+   "sira": 14
   }
  ],
  "sosyal_baglantilar": {
@@ -1036,7 +1041,7 @@
      "dosya": "moduller/kesif/index.html",
      "hazir": true,
      "menude": true,
-     "grup": "challenge"
+     "grup": "etkinlik"
     },
     {
      "id": "etkinlik",
@@ -3699,7 +3704,9 @@
    "program.testler"
   ],
   "challenge": [
-   "program.challenge",
+   "program.challenge"
+  ],
+  "etkinlik": [
    "kesif.etkinlikler"
   ],
   "antrenor": [
