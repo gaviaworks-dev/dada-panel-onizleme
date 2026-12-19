@@ -59,7 +59,7 @@
 }
 
 /* logo — sitenin kelime işareti (kanon/varlik/dadafit-kelime.svg · viewBox 1129,594×288,296 · oran ≈ 3,92) */
-:root{--logo-oran:3.92;--logo-taban:1}
+:root{--logo-oran:3.92;--logo-orta:0.5}
 .kb-logo{background-image:url("dadafit.svg")}
 .kb-logo-isaret{background-image:url("dadafit.svg")}
 .kb-logo-acik{background-image:url("dadafit-koyu.svg")}
