@@ -14,7 +14,7 @@
   var tb = $('[data-rv-raporlar]');
   if(tb){
     var L = RK ? RK.raporlar.slice() : [], RP = window.RP;
-    if(!L.length){ ornek(); $('#rpListe').outerHTML = bos('Henüz rapor yok', 'Kampanyanızın dönem raporu hazır olunca burada listelenir.', '<a class="btn btn-ghost btn-sm" href="performans.html">Performansımı Aç</a>'); }
+    if(!L.length){ ornek(); $('#rpListe').outerHTML = bos('Henüz rapor yok', 'Reklamınızın dönem raporu hazır olunca burada listelenir.', '<a class="btn btn-ghost btn-sm" href="performans.html">Performansımı Aç</a>'); }
     else tb.innerHTML = L.map(function(r){
       var V = RP.hesap.rapor(r.kampanya, r.bas, r.bit), o = V.ozet, dn = RP.aralik(RP.gun(r.bas), RP.gun(r.bit)), h = 'rapor.html?rapor=' + encodeURIComponent(r.id), d = esc(V.ad + ' · ' + dn), y = esc(RK.yol + r.id);
       return '<tr data-satir="' + esc(r.id) + '" data-baslik="' + d + '" data-href="' + h + '" data-kampanya="' + esc(r.kampanya) + '" data-ara="' + esc(V.ad + ' ' + V.kod + ' ' + dn) + '"><td class="kb-ana"><div class="rcp-cell"><div class="rcp-id"><a class="rcp-name" href="' + h + '">' + esc(V.ad) + '</a><div class="rcp-by">' + dn + '</div></div></div></td>'
@@ -27,7 +27,7 @@
   var S = $('[data-rv-kampanya]');
   if(S){
     var K = RK ? RK.kampanyalar : [], kok = $('[data-rp]');
-    if(!K.length){ ornek(); kok.outerHTML = bos('Henüz ölçüm yok', 'Kampanyanız yayına girince gösterim ve tıklamalar burada toplanır.', '<a class="btn btn-ghost btn-sm" href="../reklam/index.html">Kampanyalarımı Aç</a>'); return; }
+    if(!K.length){ ornek(); kok.outerHTML = bos('Henüz ölçüm yok', 'Reklamınız yayına girince gösterim ve tıklamalar burada toplanır.', '<a class="btn btn-ghost btn-sm" href="../reklam/index.html">Reklamlarımı Aç</a>'); return; }
     var kl = $('.kb-secim', S), q = (new URLSearchParams(location.search).get('kampanya') || '').toLowerCase(), sec = K.filter(function(k){ return q && (k.id === q || String(k.kod).toLowerCase() === q); })[0];
     $('.kb-secim-liste', kl).insertAdjacentHTML('beforeend', K.map(function(k){ return '<button type="button" data-deger="' + esc(k.id) + '" data-ad="' + esc(k.ad) + '"' + (sec === k ? ' class="is-sec"' : '') + '>' + esc(k.ad) + '<span class="ks-alt">' + esc(k.kod) + '</span></button>'; }).join(''));
     if(sec){ kl.dataset.deger = sec.id; kl.classList.add('is-dolu'); $('.ks-deger', kl).textContent = sec.ad; }

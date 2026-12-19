@@ -403,3 +403,4 @@ Her alanda, alanda bulunan işlemler denendi: yükle, havuzdan seç, odak sürü
 - PANEL HTML PAKETİ SIRASI (kullanıcı, 19.12.2026): grup grup link ver, kullanıcı onaylayınca YALNIZ o grubun HTML ve zipini çıkar: 1) dört yönetim paneli, 2) diyetisyen + antrenör, 3) spor salonu + işletme, 4) dört reklam veren paneli. 1. grubun linkleri verildi, onay bekliyor.
 - 118 kaynağı kullanıcının gösterdiği üç zip: Masaüstündeki dadagastro, dadadiet-view ve dadagourmet statik 2026-12-13 (1).
 - 120 (kullanıcı): açık menü grubunun oku da görünür ve çalışır (kabuk.css + ortak kabuk.js); sayfa açılırken etkin grup yine açık gelir. On iki panelde.
+- 121 (kullanıcı: "reklamlarım olsun onun ismi"): reklam veren panelinde Kampanyalarım → Reklamlarım, üst başlık Reklamlar; panelin kendi metinlerinde kampanya → reklam. Performansım sayfasındaki ortak rapor metinlerinde "kampanya" kaldı (yönetim raporuyla ortak).

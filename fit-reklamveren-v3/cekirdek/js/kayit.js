@@ -44,9 +44,9 @@ window.PANEL = {
    ]
   },
   "reklam.kampanyalar": {
-   "baslik": "Kampanyalarım",
+   "baslik": "Reklamlarım",
    "ikon": "fa-bullhorn",
-   "modul_ad": "Reklamlarım",
+   "modul_ad": "Reklamlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -56,7 +56,7 @@ window.PANEL = {
   "reklam.gorseller": {
    "baslik": "Reklam Görsellerim",
    "ikon": "fa-images",
-   "modul_ad": "Reklamlarım",
+   "modul_ad": "Reklamlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -144,9 +144,9 @@ window.PANEL = {
    ]
   },
   "reklam.kampanya": {
-   "baslik": "Kampanya",
+   "baslik": "Reklam",
    "ikon": "fa-file",
-   "modul_ad": "Reklamlarım",
+   "modul_ad": "Reklamlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -156,7 +156,7 @@ window.PANEL = {
   "reklam.gorsel": {
    "baslik": "Reklam Görseli",
    "ikon": "fa-file",
-   "modul_ad": "Reklamlarım",
+   "modul_ad": "Reklamlar",
    "hazir": true,
    "acik": true,
    "roller": [
