@@ -9,7 +9,7 @@ window.GN = {
  "seansAlan": "Seans notu",
  "seansDurum": "Seans durumu",
  "ilkSeans": "14-12-2026-08-00",
- "ozel": "Yalnız ben",
+ "ozel": "Yalnız bende",
  "cop": true,
  "silAd": "Çöpe Taşı",
  "silBaslik": "Görüşme notu çöpe taşınsın mı?",

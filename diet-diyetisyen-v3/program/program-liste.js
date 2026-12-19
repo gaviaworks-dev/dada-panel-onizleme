@@ -4,7 +4,7 @@
   'use strict';
   var L = document.getElementById('psListe'), T = L && L.querySelector('tbody[data-satirlar]'); if (!T) return;
   var D; try { D = JSON.parse(localStorage.getItem('dadaProgram:diet') || '{}'); } catch (e) {} if (!D || typeof D !== 'object' || Array.isArray(D)) return;
-  var DURUM = { taslak: ['taslak', 'Taslak', 'wait'], 'onay-bekliyor': ['onay', 'Onay bekliyor', 'wait'], 'duzeltme-istendi': ['onay', 'Düzeltme istendi', 'bad'], yayinda: ['yayinda', 'Yayında', 'ok'], 'yayindan-kaldirildi': ['taslak', 'Yayından kaldırıldı', 'bad'] };
+  var DURUM = { taslak: ['taslak', 'Taslak', 'off'], 'onay-bekliyor': ['onay', 'Onay bekliyor', 'wait'], 'duzeltme-istendi': ['onay', 'Düzeltme istendi', 'bad'], yayinda: ['yayinda', 'Yayında', 'ok'], 'yayindan-kaldirildi': ['taslak', 'Yayından kaldırıldı', 'bad'] };
   function yaz(tr, s, v){ var e = tr.querySelector(s); if (e) e.textContent = v; }
   function tarih(z){ var t = new Date(z); return isNaN(t) ? '—' : t.toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul', day: '2-digit', month: '2-digit', year: 'numeric' }); }
   Object.keys(D).forEach(function(id){
@@ -38,7 +38,7 @@
       var h = /[?&]id=([^&]*)/.exec(tr.getAttribute('data-href') || ''); adr = 'sablon.html?id=' + (h ? h[1] : asil) + '&kopya=' + id;
     }
     k.setAttribute('data-satir', id); k.setAttribute('data-href', adr); k.setAttribute('data-baslik', yad); k.setAttribute('data-durum', 'taslak'); k.setAttribute('data-ara', yad + ' Taslak');
-    n.textContent = yad; n.title = yad; p.className = 'pstat wait'; p.textContent = 'Taslak'; yaz(k, '[data-etk="Atama"] .kb-kisa', '0 danışan'); yaz(k, '[data-etk="Son güncelleme"] .kb-tarih', '—');
+    n.textContent = yad; n.title = yad; p.className = 'pstat off'; p.textContent = 'Taslak'; yaz(k, '[data-etk="Atama"] .kb-kisa', '0 danışan'); yaz(k, '[data-etk="Son güncelleme"] .kb-tarih', '—');
     Array.prototype.forEach.call(k.querySelectorAll('.row-acts a'), function(x){ x.setAttribute('href', /atama\.html/.test(x.getAttribute('href')) ? 'atama.html?yeni=1&sablon=' + id : adr); });
     T.insertBefore(k, tr); yenile();
     window.kbBildir('Şablon kopyalandı; kopya Taslak sekmesinde', function(){ T.removeChild(k); koy(id, null); yenile(); });
