@@ -494,3 +494,5 @@ body .btn[data-liste-kolon]{padding:7px 14px;font-size:var(--fs-12-5);font-weigh
 @media(max-width:1024px){body .pnl-main .btn[data-liste-kolon]{min-height:35px}}
 body .pnl-main .kb-gorsel-kucuk.fm-bos .kg-acts{justify-content:flex-start;align-items:flex-start;text-align:left}
 [data-liste][data-kart-etiketli][data-gorunum="izgara"] .ptable td.m-alt[data-etk] .kb-alt-not::before{content:none}
+/* galeri: düğmeler son satıra yapışmaz (sınıfı eksik kutuda da) */
+[data-ft-kareler]{display:flex;flex-direction:column;gap:12px;min-width:0}

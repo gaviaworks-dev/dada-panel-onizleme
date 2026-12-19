@@ -338,7 +338,7 @@
     if(document.readyState !== 'loading') window.kbSecenekDuzenle(); else document.addEventListener('DOMContentLoaded', function(){ window.kbSecenekDuzenle(); });
   })();
 
-  /* KURAL · yapışkan alan: sağ sütun (.side-card) üst bar ile kaydet çubuğu arasına sığmıyorsa yapışkan olmaz (.is-akar).
+  /* KURAL · yapışkan alan: sağ sütun (.side-card) üst bar ile kaydet çubuğu arasına sığmıyorsa sayfayla akar, altı görününce durur.
      Sekme değişince, pencere boyu ya da sütunun içeriği değişince yeniden ölçülür. */
   window.kbYapiskanSigdir = function(){
     var ust = document.querySelector('.pnl-top'), uh = ust ? ust.getBoundingClientRect().height : 64, vh = window.innerHeight;
@@ -349,15 +349,14 @@
     if(kk && kk.previousElementSibling){ /* çubuğun akıştaki (yapışmamış) yeri: önceki kardeşin altı + üst boşluk */
       var de = document.documentElement, dogal = kk.previousElementSibling.getBoundingClientRect().bottom + window.scrollY + parseFloat(getComputedStyle(kk).marginTop);
       var sonUst = vh - (de.scrollHeight - dogal); if(de.scrollHeight > vh + 4) sinir = Math.min(sinir, Math.max(sonUst, uh + 160)); }
-    /* KURAL · sağ sütun her düzenleme sayfasında yapışkandır, istisna yok (Ekip, 25.11.2026): üst barın altına yapışır;
-       üst bar ile kaydet çubuğu arasına sığmayan sütun yine yapışkan kalır ve kendi içinde kayar (ince kaydırma çubuğu). */
+    /* KURAL · sağ sütun her düzenleme sayfasında yapışkandır; hiçbir kart kırpılmaz, sütunun kendi kaydırması yoktur (madde 94, 19.12.2026).
+       Sığan sütun üst barın altına yapışır. Sığmayan sütun sayfayla birlikte akar, altı kaydet çubuğunun üstüne gelince orada durur
+       (eksi top değeri): kullanıcı aşağı indikçe bütün kartları tam görür. */
     document.querySelectorAll('.side-card').forEach(function(s){
       s.classList.remove('is-akar'); s.style.top = '';
       if(getComputedStyle(s).position !== 'sticky'){ s.style.maxHeight = ''; s.classList.remove('is-uzun'); return; }
-      /* içerik yüksekliği scrollHeight'ten okunur (sınır kaldırılmadan; kaydırmada yinelenince sütunun iç kaydırması sıfırlanmaz) */
-      var bos = parseFloat(getComputedStyle(s).top) || (uh + 24), h = s.scrollHeight, mx = Math.floor(sinir - 8 - bos);
-      if(bos + h + 8 > sinir){ if(s.style.maxHeight !== mx + 'px') s.style.maxHeight = mx + 'px'; s.classList.add('is-uzun'); } /* uzun sütun yapışkan kalır, kendi içinde kayar */
-      else if(s.classList.contains('is-uzun')){ s.style.maxHeight = ''; s.classList.remove('is-uzun'); }
+      var bos = parseFloat(getComputedStyle(s).top) || (uh + 24), h = s.offsetHeight;
+      if(bos + h + 12 > sinir) s.style.top = Math.floor(sinir - 12 - h) + 'px';
     });
   };
   (function(){
