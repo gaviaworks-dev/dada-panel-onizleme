@@ -1,11 +1,20 @@
 # yayın kopyasındaki paneli masaüstüne kendi başına açılan klasör + zip olarak koyar. kullanım: paket.py <panel> …
 import os,re,sys,glob,shutil,subprocess,tempfile,html
-Y=os.path.abspath('../dada-panel-onizleme-v3-yayin');H=os.path.expanduser("~/Desktop/Dada Mentor En Güncel Arayüz HTML'leri")
+Y=os.path.abspath('../dada-panel-onizleme-v3-yayin');H=os.path.expanduser("~/Desktop/DadaMentor")
 W='https://gaviaworks-dev.github.io/dada-panel-onizleme/'
-AD={'fit-site':('1-Web-Siteleri','DadaFit-Site'),'gastro-admin-v3':('2-Yonetim-Panelleri','DadaGastro-Yonetim-Paneli'),'gourmet-admin-v3':('2-Yonetim-Panelleri','DadaGourmet-Yonetim-Paneli'),'fit-admin-v3':('2-Yonetim-Panelleri','DadaFit-Yonetim-Paneli'),'diet-admin-v3':('2-Yonetim-Panelleri','DadaDiet-Yonetim-Paneli'),
-'gourmet-isletme-v3':('4-Spor-Salonu-ve-Isletme-Panelleri','DadaGourmet-Isletme-Paneli'),'diet-diyetisyen-v3':('3-Diyetisyen-ve-Antrenor-Panelleri','DadaDiet-Diyetisyen-Paneli'),
-'fit-antrenor-v3':('3-Diyetisyen-ve-Antrenor-Panelleri','DadaFit-Antrenor-Paneli'),'fit-isletme-v3':('4-Spor-Salonu-ve-Isletme-Panelleri','DadaFit-Spor-Salonu-Paneli'),
-'gastro-reklamveren-v3':('5-Reklam-Veren-Panelleri','DadaGastro-Reklam-Veren-Paneli'),'gourmet-reklamveren-v3':('5-Reklam-Veren-Panelleri','DadaGourmet-Reklam-Veren-Paneli'),'fit-reklamveren-v3':('5-Reklam-Veren-Panelleri','DadaFit-Reklam-Veren-Paneli'),'diet-reklamveren-v3':('5-Reklam-Veren-Panelleri','DadaDiet-Reklam-Veren-Paneli')}
+AD={'fit-site':('DadaFit','DadaFit-Public-Site'),
+'gastro-admin-v3':('DadaGastro','DadaGastro-Yonetim-Paneli'),
+'gastro-reklamveren-v3':('DadaGastro','DadaGastro-Reklam-Is-Birligi'),
+'gourmet-admin-v3':('DadaGourmet','DadaGourmet-Yonetim-Paneli'),
+'gourmet-reklamveren-v3':('DadaGourmet','DadaGourmet-Reklam-Is-Birligi'),
+'fit-admin-v3':('DadaFit','DadaFit-Yonetim-Paneli'),
+'fit-reklamveren-v3':('DadaFit','DadaFit-Reklam-Is-Birligi'),
+'diet-admin-v3':('DadaDiet','DadaDiet-Yonetim-Paneli'),
+'diet-reklamveren-v3':('DadaDiet','DadaDiet-Reklam-Is-Birligi'),
+'gourmet-isletme-v3':('DadaGourmet','DadaGourmet-Isletme-Paneli'),
+'fit-isletme-v3':('DadaFit','DadaFit-Spor-Salonu-Paneli'),
+'fit-antrenor-v3':('DadaFit','DadaFit-Antrenor-Paneli'),
+'diet-diyetisyen-v3':('DadaDiet','DadaDiet-Diyetisyen-Paneli')}
 K=sorted([d for d in os.listdir(Y) if os.path.isdir(Y+'/'+d) and not d.startswith('.')],key=len,reverse=True)
 DIS=re.compile(r'((?:\.\./)+)('+'|'.join(map(re.escape,K))+r')/([^"\'?#<>()\s\\,|]*)')
 for k in sys.argv[1:]:
