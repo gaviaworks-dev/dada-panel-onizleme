@@ -503,8 +503,23 @@
       T.classList.add('is-dar'); if (!T.querySelector('td.kb-ana, th.kb-ana')) return;
       aday().forEach(function(i){ if (gizli.indexOf(i) < 0 && dar()) { gizli.push(i); ciz(); } });
     }
-    function planla(bastan){ clearTimeout(zam); zam = setTimeout(function(){ olc(bastan); }, 40); }
-    olc(true);
+    /* boşluk bütün sütunlara dağılır; ilk sütunda kısalan ad artıyorsa payı büyütülür, yine sığmazsa eski düzen kalır */
+    function kisalan(R){ var n = 0; R.forEach(function(r){ var a = r.querySelector('td.kb-ana'); if (a && [a].concat(Array.prototype.slice.call(a.querySelectorAll('.rcp-name,.rcp-by'))).some(function(x){ return x.scrollWidth > x.clientWidth + 1; })) n++; }); return n; }
+    function denge(){
+      T.classList.remove('is-dengeli');
+      if (window.innerWidth < 1025 || bos() || T.classList.contains('is-dar')) return;
+      var H = Array.prototype.filter.call(bas.cells, function(h){ return h.offsetParent; }), son = H[H.length - 1], R = gorunur(); if (!R.length) return;
+      var ara = H.filter(function(h){ return !/(^| )(kb-ana|kb-sec-hucre)( |$)/.test(h.className) && !(h === son && h.querySelector('.sr-only')); }).length, pay = { 1: 62, 2: 50, 3: 43, 4: 36, 5: 32 }[ara];
+      if (!pay || !bas.querySelector('th.kb-ana')) return;
+      var once = kisalan(R);
+      for (; pay <= 76; pay += 7) {
+        T.style.setProperty('--pay-ana', pay + '%'); T.style.setProperty('--pay-ara', ((100 - pay) / ara).toFixed(2) + '%'); T.classList.add('is-dengeli');
+        if (kisalan(R) <= once && W.scrollWidth <= W.clientWidth + 2) return;
+      }
+      T.classList.remove('is-dengeli');
+    }
+    function planla(bastan){ clearTimeout(zam); zam = setTimeout(function(){ if (bastan) T.classList.remove('is-dengeli'); olc(bastan); denge(); }, 40); }
+    olc(true); denge();
     if (window.ResizeObserver) new ResizeObserver(function(){ var g = W.clientWidth; if (g === sonG) return; sonG = g; requestAnimationFrame(function(){ planla(true); }); }).observe(W);
     /* satır eklenince ve sayfa/süzgeç değişince yalnız gerekiyorsa daralır; sütunlar ileri geri oynamaz */
     Array.prototype.forEach.call(T.tBodies, function(b){ new MutationObserver(function(){ planla(false); }).observe(b, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); });

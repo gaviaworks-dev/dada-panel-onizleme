@@ -513,3 +513,12 @@ html.kb-dar .dp-marka-ek{display:none}
 .kb-giris-marka::after{inset:0;z-index:-1;width:auto;height:auto;border-radius:0;background:linear-gradient(90deg,rgba(12,12,12,.5) 0,rgba(12,12,12,0) 75%),linear-gradient(180deg,rgba(12,12,12,.78) 0,rgba(12,12,12,.52) 30%,rgba(12,12,12,.62) 60%,rgba(12,12,12,.88) 100%)}
 .kb-giris-marka p{color:rgba(255,255,255,.86)}
 .kb-giris-marka h2+p{margin-top:12px}
+/* liste sütunları (131): işlem sütununun başlığı görünür ve düğmelerle aynı sağ hizada; boşluk yalnız ilk sütuna değil bütün sütunlara dağılır */
+.ptable thead th:last-child>.sr-only:only-child{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+.ptable tbody td.m-eylem{text-align:right}
+/* boşluk payı (js/v3.js denge): yalnız ilk sütundaki ad ve açıklamalar kısalmadan sığıyorsa .is-dengeli gelir */
+@media(min-width:1025px){
+  .ptable.is-dengeli :is(th,td):not(.kb-ana,.kb-sec-hucre,[colspan]){width:var(--pay-ara)}
+  .ptable.is-dengeli :is(th,td).kb-ana{width:var(--pay-ana)}
+  .ptable.is-dengeli :is(.kb-sec-hucre,th:last-child:has(>.sr-only:only-child),td.m-eylem:last-child,td:last-child:has(>.row-acts)){width:1px}
+}
