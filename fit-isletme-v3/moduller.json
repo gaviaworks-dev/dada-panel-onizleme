@@ -430,7 +430,7 @@
    "sayfalar": [
     {
      "id": "deneme-talepleri",
-     "baslik": "Deneme Dersi Talepleri",
+     "baslik": "Deneme Dersleri",
      "ikon": "fa-ticket",
      "dosya": "talep/index.html",
      "hazir": true,
