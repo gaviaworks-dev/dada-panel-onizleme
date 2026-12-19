@@ -85,8 +85,7 @@
       yaz('kisiler', v.temsilciler.map(function(t){ return '<section class="pnl-card rv-kisi"><div class="rv-kisi-bas"><span class="rv-ava" aria-hidden="true">' + e(RV.basHarf(t.ad.replace(/\d+/, ''))) + '</span><div><h2>' + e(t.ad) + '</h2><p>' + e(t.gorev) + '</p></div>' + (t.birincil ? RV.rozet('Birinci temsilci', 'info') : '') + '</div><div class="pc-body">' + dl([['E-posta', e(t.eposta)], ['Telefon', e(t.tel)]]) + '</div></section>'; }).join(''));
     },
     'hesap.profil': function(){
-      var p = RV.profil(), t = v.temsilciler[0], F = document.getElementById('rvProfil');
-      yaz('kisisel', dl([['Ad soyad', e(t.ad)], ['E-posta', e(t.eposta)], ['Telefon', e(t.tel)]], 'kb-degerler rv-kunye')); kunye();
+      var p = RV.profil(), F = document.getElementById('rvProfil');
       function al(a){ return F.querySelector('[data-alan-id="' + a + '"]'); }
       ['b-yanit', 'b-rapor', 'b-kampanya'].forEach(function(a){ if (p[a] === false) al(a).checked = false; });
       var d = document.querySelector('.kb-kaydet [data-kaydet]');
