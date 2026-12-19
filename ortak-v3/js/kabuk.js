@@ -113,16 +113,15 @@
   var kapali = [];
   if(ayar.durumu_hatirla){ try{ kapali = JSON.parse(localStorage.getItem('dh_menu_kapali') || '[]'); }catch(e){} }
   function grupDurum(g, kapat){
-    if(kapat && ayar.etkin_grup_acik && g === etkinGrup) kapat = false;
     g.classList.toggle('is-kapali', kapat);
     var b = g.querySelector('.sa-msec'); if(b) b.setAttribute('aria-expanded', kapat ? 'false' : 'true');
   }
   document.querySelectorAll('.sa-mgrp').forEach(function(g){
-    grupDurum(g, ayar.katlanir && kapali.indexOf(g.dataset.grup) > -1);
+    /* etkin grup sayfa açılırken hep açık gelir; oku öbür gruplardaki gibi çalışır */
+    grupDurum(g, ayar.katlanir && kapali.indexOf(g.dataset.grup) > -1 && !(ayar.etkin_grup_acik && g === etkinGrup));
     var b = g.querySelector('.sa-msec');
     if(!b || !ayar.katlanir) return;
     b.addEventListener('click', function(){
-      if(ayar.etkin_grup_acik && g === etkinGrup) return;
       grupDurum(g, !g.classList.contains('is-kapali'));
       kapali = Array.prototype.filter.call(document.querySelectorAll('.sa-mgrp.is-kapali'), function(x){return true;}).map(function(x){ return x.dataset.grup; });
       if(ayar.durumu_hatirla){ try{ localStorage.setItem('dh_menu_kapali', JSON.stringify(kapali)); }catch(e){} }
