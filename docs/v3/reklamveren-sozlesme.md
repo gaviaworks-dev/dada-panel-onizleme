@@ -39,18 +39,19 @@ Kimlik: Gastro admin satırları `rv-1` biçimindedir; `adminId` `1` olur, `id` 
 Varsayılan dört reklam verenin en az bir görünür raporu olmalı; yoksa admin örnek verisine de eklenir (iki tarafta aynı rapor, aynı sayı).
 
 ## Geri bildirim verisi (localStorage `dadaReklamGB:<marka>`, dizi)
-`{ id:'rgb-…', no:'GB-2026-0001', veren:{id,adminId,ad}, kampanya:{id,ad}|null, gorsel:{id,ad}|null, rapor:{id,ad}|null, tur:'gorsel-duzeltme'|'metin-duzeltme'|'yer-zaman'|'sonuc-sorusu'|'sorun'|'diger', konu, durum:'yeni'|'inceleniyor'|'yanitlandi'|'cozuldu', zaman:ISO, mesajlar:[{kim:'veren'|'yonetim', ad, metin, zaman, ek?:[{ad,tip,veri}]}], okundu:{veren:bool,yonetim:bool}, icNot?:[{ad,metin,zaman}], gecmis:[{ne,kim,zaman}] }`
+`{ id:'rgb-…', no:'GB-2026-0001', veren:{id,adminId,ad}, kampanya:{id,ad}|null, gorsel:{id,ad}|null, rapor:{id,ad}|null, tur:'gorsel-duzeltme'|'metin-duzeltme'|'yer-zaman'|'sonuc-sorusu'|'sorun'|'diger', konu, durum:'yeni'|'inceleniyor'|'yanitlandi'|'cozuldu'|'kapatildi', zaman:ISO, mesajlar:[{kim:'veren'|'yonetim', ad, metin, zaman, ek?:[{ad,tip,veri}], konu?, dosya?:[[ad,boyut]]}], okundu:{veren:bool,yonetim:bool}, icNot?:[{ad,metin,zaman}], gecmis:[{ne,kim,zaman}] }`
 - `icNot` ve `gecmis` içindeki iç işler reklam veren panelinde okunmaz, çizilmez.
-- Durumlar ekranda: Yeni, İnceleniyor, Yanıtlandı, Çözüldü. Reklam veren yeniden yazarsa çözülmüş kayıt "Yeni" olur.
+- Sohbet yoktur: marka bir kez yazar, yanıt e-postayla gider. `kim:'yonetim'` gönderilen e-postadır; metni marka panelinde görünmez, yalnız gönderildiği gün görünür.
+- Durumlar ekranda destek talebiyle aynı: Açık, İnceleniyor, Yanıtlandı, Çözüldü, Kapatıldı. Kapatılan kayda e-posta gönderilmez.
 - Ek: en çok 3 görsel, küçültülmüş JPEG/PNG/WEBP, toplam ~400 KB; okunurken yalnız `data:image/(jpeg|png|webp);base64,` kabul edilir. Metinler her zaman düz metin basılır.
 - Kota dolarsa ya da kayıt yapılamazsa kullanıcıya açık hata yazılır, başarı mesajı verilmez.
 
 `ortak-v3/js/reklam-gb.js` → `window.DadaGB`:
-`liste(marka, verenId?)`, `bul(marka, id, verenId?)`, `ekle(marka, kayit)`, `yaz(marka, id, {kim,ad,metin,ek})`, `durum(marka, id, durum, kim)`, `okundu(marka, id, taraf)`, `sayi(marka, taraf, verenId?)` (okunmamış), `dinle(fn)` (storage + sayfa içi olay). İlk açılışta örnek kayıt: her markanın varsayılan reklam vereninden iki kayıt (biri yanıtlanmış, biri yeni); `ornek:true` taşır.
+`liste(marka, verenId?)`, `bul(marka, id, verenId?)`, `ekle(marka, kayit)`, `eposta(marka, id, {ad,konu,metin,dosya})`, `durum(marka, id, durum, kim)`, `okundu(marka, id, taraf)`, `sayi(marka, taraf, verenId?)` (okunmamış), `dinle(fn)` (storage + sayfa içi olay). İlk açılışta örnek kayıt: her markanın varsayılan reklam vereninden iki kayıt (biri yanıtlanmış, biri yeni); `ornek:true` taşır.
 
 ## Admin
 - Liste: gastro `moduller/reklam-satis/geri-bildirimler.html`, gourmet ve fit `moduller/reklam/geri-bildirimler.html`, diet `moduller/site/reklam-geri-bildirimler.html`. Ayrıntı aynı klasörde `geri-bildirim.html?id=` (diet `reklam-geri-bildirim.html?id=`). Kimlikler: `reklam-satis.geri-bildirimler`, `reklam.geri-bildirimler`, `site.reklam-geri-bildirimler` (menü satırı bütün admin sayfalarında hazır).
-- Liste panelin ortak liste bileşeniyle (arama, süzgeç, sekme, sayfalama, boş durum), ayrıntı talep ayrıntısı düzeninde: solda yazışma ve yanıt, sağda kayıt bilgisi, durum, iç not, geçmiş; kampanya, görsel ve reklam verene bağlantı.
+- Liste panelin ortak liste bileşeniyle (arama, süzgeç, sekme, sayfalama, boş durum), ayrıntı destek talebiyle aynı düzende: solda geri bildirim, e-posta yanıtı, gönderilen e-postalar ve iç not; sağda durum, kayıt bilgisi, geçmiş; kampanya, görsel ve reklam verene bağlantı.
 - Menü satırında okunmamış sayısı (Destek Talepleri'ndeki `pl-cnt` gibi), bildirim zilinde yeni geri bildirim satırı.
 - Reklam veren sayfasında "Panelini Aç" düğmesi (`../../../<marka>-reklamveren-v3/genel-bakis/index.html?marka=<id>`) ve o markanın geri bildirimleri.
 

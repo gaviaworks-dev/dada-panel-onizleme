@@ -103,7 +103,7 @@
     },
     'hesap.bildirimler': function(){
       function c(){ var L = RV.bildirimler(); $('okudum').disabled = !L.some(function(x){ return x.yeni; });
-        yaz('bildirimler', L.length ? L.map(function(x){ return '<a class="act-row' + (x.yeni ? ' rv-yeni' : '') + '" data-rv-bld="' + e(x.id) + '" ' + RV.tiklar(x.git) + '><span class="act-ico">' + ik(x.ikon) + '</span><span class="act-info"><b>' + e(x.baslik) + '</b><span>' + e(x.metin) + '</span></span><span class="rv-zaman">' + e(x.zaman.replace(':', '.')) + '</span>' + (x.yeni ? RV.rozet('Yeni', 'info') : '') + '</a>'; }).join('') : RV.bos('fa-bell', 'Bildiriminiz yok', 'Geri bildiriminize yanıt gelince, rapor hazır olunca ve reklamınız başlarken burada haber verilir.')); }
+        yaz('bildirimler', L.length ? L.map(function(x){ return '<a class="act-row' + (x.yeni ? ' rv-yeni' : '') + '" data-rv-bld="' + e(x.id) + '" ' + RV.tiklar(x.git) + '><span class="act-ico">' + ik(x.ikon) + '</span><span class="act-info"><b>' + e(x.baslik) + '</b><span>' + e(x.metin) + '</span></span><span class="rv-zaman">' + e(x.zaman.replace(':', '.')) + '</span>' + (x.yeni ? RV.rozet('Yeni', 'info') : '') + '</a>'; }).join('') : RV.bos('fa-bell', 'Bildiriminiz yok', 'Geri bildiriminiz yanıtlanınca, rapor hazır olunca ve reklamınız başlarken burada haber verilir.')); }
       c(); document.addEventListener('rv-tazele', c); $('okudum').addEventListener('click', function(){ RV.bildirimOku(RV.bildirimler().map(function(x){ return x.id; })); window.kbBildir('Bütün bildirimler okundu sayıldı'); });
     },
     'hesap.giris': function(){

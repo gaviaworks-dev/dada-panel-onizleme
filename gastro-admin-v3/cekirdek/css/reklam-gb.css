@@ -1,10 +1,8 @@
 /* Reklam geri bildirimi (madde 112) · yönetim panelleri ve reklam veren panelleri aynı dosyayı kullanır (js/reklam-gb.js ile) */
-.gb-yazisma{display:grid;gap:12px}
-.gb-yazisma .kb-mesaj{min-width:0;max-width:86%;margin:0;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.gb-yazisma .kb-mesaj.is-ekip{margin-left:auto;background:var(--bg)}
-.gb-yazisma .kb-mesaj header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:6px;font-size:var(--fs-12-5)}
-.gb-yazisma .kb-mesaj time{color:var(--muted);font-size:var(--fs-12);font-variant-numeric:tabular-nums}
-.gb-yazisma .kb-mesaj p,.gb-not p{margin:0;font-size:var(--fs-13-5);line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.gb-metin+.gb-metin{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.gb-durum{display:grid;gap:12px;justify-items:start}
+.gb-durum>:not(.btn){width:100%}
+.gb-not p{margin:0;font-size:var(--fs-13-5);line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
 .gb-ekler,.gb-ek-liste{display:flex;flex-wrap:wrap;gap:8px}
 .gb-ekler{margin-top:10px}
 .gb-ekler button{padding:0;border:1px solid var(--line);border-radius:10px;background:var(--paper);overflow:hidden;cursor:zoom-in}
@@ -19,7 +17,6 @@
 .gb-ek-sec{position:relative;cursor:pointer}
 .gb-ek-sec input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:0}
 .gb-ek-sec:focus-within{outline:2px solid var(--acc);outline-offset:2px}
-.gb-yanit{display:grid;gap:12px}
 .gb-dugme{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .gb-hata{flex:1 1 100%;margin:0;padding:10px 12px;border-radius:10px;background:var(--danger-tint);color:var(--danger);font-size:var(--fs-13);line-height:1.5}
 .gb-hata[hidden]{display:none}
@@ -42,7 +39,6 @@
 .gb-gecmis .kb-gecmis li:last-child{border-bottom:0}
 .gb-gecmis .kb-gecmis span{display:block;color:var(--muted);font-size:var(--fs-12)}
 @media(max-width:640px){
-  .gb-yazisma .kb-mesaj{max-width:100%}
   .gb-reklam{align-items:flex-start}
   .gb-reklam-gorsel{width:84px;height:64px}
 }
@@ -72,7 +68,6 @@
 .gb-sahne .rk-onizleme{padding:0;border:0;background:none;box-shadow:none}
 .gb-sahne :is(.rk-on-bas,.rk-on-alt){display:none}
 .side-card .gb-sahne{height:200px;border:1px solid var(--line);border-radius:10px}
-.gb-anlam{margin:10px 0 0;font-size:var(--fs-13);line-height:1.5;color:var(--slate-2,var(--muted))}
 .gb-orta{justify-content:center;margin-top:16px}
 .form-sec.gb-dugme{margin-top:0}
 .gb-gorsel input{background:#fff;border-radius:50%}

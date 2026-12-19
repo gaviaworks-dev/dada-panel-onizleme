@@ -36,7 +36,7 @@ for (const id of L) {
   n += kopya(B + 'gourmet-admin-v3/cekirdek/js/erken.js', P + 'cekirdek/js/erken.js'); /* fit yönetimininki program onayı betiğini de çağırır; dördü aynı sade hâli kullanır */
   /* 2 · ortak çekirdek ve reklam çizimi */
   const d = spawnSync('python3', ['-I', B + 'ortak-v3/dagit.py', M.panel, '--cekirdek'], { encoding: 'utf8' }); if (d.status) { console.error(d.stderr || d.stdout); hata = 1; continue; }
-  for (const x of [['ortak-v3/reklam/reklam.js', 'cekirdek/js/reklam.js'], ['ortak-v3/reklam/reklam.css', 'cekirdek/css/reklam.css'], ['ortak-v3/js/reklam-gb.js', 'cekirdek/js/reklam-gb.js'], ['ortak-v3/css/reklam-gb.css', 'cekirdek/css/reklam-gb.css'], ['ortak-v3/reklamveren/dis.css', 'cekirdek/css/dis.css'], ['ortak-v3/reklamveren/gb-veren.js', 'cekirdek/js/gb-veren.js']]) n += kopya(B + x[0], P + x[1]);
+  for (const x of [['ortak-v3/reklam/reklam.js', 'cekirdek/js/reklam.js'], ['ortak-v3/reklam/reklam.css', 'cekirdek/css/reklam.css'], ['ortak-v3/js/reklam-gb.js', 'cekirdek/js/reklam-gb.js'], ['ortak-v3/css/reklam-gb.css', 'cekirdek/css/reklam-gb.css'], ['ortak-v3/reklamveren/dis.css', 'cekirdek/css/dis.css'], ['ortak-v3/reklamveren/gb-veren.js', 'cekirdek/js/gb-veren.js'], ['ortak-v3/js/destek.js', 'cekirdek/js/destek.js'], ['ortak-v3/css/destek.css', 'cekirdek/css/destek.css']]) n += kopya(B + x[0], P + x[1]);
 
   /* 3 · reklam veren kayıtları: her hesap ayrı dosya; liste yalnız giriş sayfasındaki önizleme seçimi için */
   const veriler = M.verenler.map(v => [`veri/marka/${v.id}.js`, 'window.RV_VERI = ' + JSON.stringify(v) + ';\n']), surum = oz(veriler.map(x => x[1]).join(''));

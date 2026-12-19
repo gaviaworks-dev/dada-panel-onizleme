@@ -2,7 +2,7 @@
    kabuk.js, menüsünde "Reklam Geri Bildirimleri" satırı olan her sayfada iki dosyayı bilesen.js'ten önce yükler; sayfaya betik etiketi gerekmez.
    - her sayfa: menü satırında okunmamış sayısı, zilde yeni geri bildirim satırları
    - liste:     <section data-liste data-gb-liste>   satırlar ve süzgeç seçenekleri kayıttan
-   - ayrıntı:   <main data-gb-detay> + <div data-gb-govde>
+   - ayrıntı:   <main data-gb-detay> + <div data-gb-govde>   destek talebiyle aynı düzen: sayfa destek.js ve destek.css'i de yükler
    - reklam veren sayfası: <main data-gb-veren="varsayılan kayıt kimliği">  Panelini Aç, kendi kampanyaları, geri bildirimleri (veri/reklam-onizleme.js ister) */
 (function(){
   'use strict'; var G = window.DadaGB, SATIR = document.querySelector('.sa-mlink:is([data-sayfa="reklam-satis.geri-bildirimler"],[data-sayfa="reklam.geri-bildirimler"],[data-sayfa="site.reklam-geri-bildirimler"])'); if (!G || !SATIR || window.kbGbAdmin) return; window.kbGbAdmin = true;
@@ -16,7 +16,6 @@
   function bildir(m, tur){ if (window.kbBildir) window.kbBildir(m, null, tur); }
   function ben(){ return tz(($('#pmName') || {}).textContent) || 'Reklam ekibi'; }
   function kime(k){ return k.gorsel ? k.gorsel.ad : k.kampanya ? k.kampanya.ad : k.rapor ? k.rapor.ad : ''; }
-  function onceki(k){ return k.mesajlar[k.mesajlar.length - 1] || {}; }
 
   /* ---------- menü sayacı ve bildirim zili (her sayfa) ---------- */
   var ZIL = 'dadaGBZil:' + M;
@@ -26,16 +25,16 @@
     var L = G.liste(M).filter(function(k){ return !k.okundu.yonetim; }), n = L.length, s = $('.pl-cnt[data-gb-say]', SATIR);
     if (!n) { if (s) s.remove(); } else { if (!s) { s = document.createElement('span'); s.className = 'pl-cnt'; s.setAttribute('data-gb-say', ''); SATIR.appendChild(s); } s.textContent = n; s.title = n + ' okunmamış geri bildirim'; s.setAttribute('aria-label', s.title); }
     var Z = $('#bildirimMenu .kb-bld-liste'); if (!Z) return; $$('[data-gb-zil]', Z).forEach(function(x){ x.remove(); }); var sinir = zilSinir();
-    Z.insertAdjacentHTML('afterbegin', L.slice(0, 3).map(function(k){ var z = onceki(k).zaman || k.zaman; return '<a class="kb-bld' + (Date.parse(z) > sinir ? ' is-yeni' : '') + '" data-gb-zil href="' + KLASOR + DETAY + '?id=' + encodeURIComponent(k.id) + '" data-roller="' + esc(SATIR.getAttribute('data-roller')) + '"><span class="kb-bld-ico info">' + ik('fa-comment-dots') + '</span><span class="kb-bld-yazi"><b>Reklam geri bildirimi</b><span>' + esc(k.veren.ad + ' · ' + k.konu) + '</span></span><span class="kb-bld-saat">' + saat(z) + '</span></a>'; }).join(''));
+    Z.insertAdjacentHTML('afterbegin', L.slice(0, 3).map(function(k){ var z = G.son(k); return '<a class="kb-bld' + (Date.parse(z) > sinir ? ' is-yeni' : '') + '" data-gb-zil href="' + KLASOR + DETAY + '?id=' + encodeURIComponent(k.id) + '" data-roller="' + esc(SATIR.getAttribute('data-roller')) + '"><span class="kb-bld-ico info">' + ik('fa-comment-dots') + '</span><span class="kb-bld-yazi"><b>Reklam geri bildirimi</b><span>' + esc(k.veren.ad + ' · ' + k.konu) + '</span></span><span class="kb-bld-saat">' + saat(z) + '</span></a>'; }).join(''));
     if (window.kbRolUygula) window.kbRolUygula();
   }
   sayac(); var oku = $('[data-bld-oku]'); if (oku) oku.addEventListener('click', function(){ try { sessionStorage.setItem(ZIL, Date.now()); } catch (e) {} });
 
   /* ---------- liste ---------- */
   function satir(k){
-    var h = DETAY + '?id=' + encodeURIComponent(k.id), d = G.DURUM[k.durum], n = k.mesajlar.length, t = G.tarih(G.son(k)), yeni = !k.okundu.yonetim;
+    var h = DETAY + '?id=' + encodeURIComponent(k.id), d = G.DURUM[k.durum], t = G.tarih(G.son(k)), yeni = !k.okundu.yonetim;
     return '<tr data-satir="' + esc(k.id) + '" data-durum="' + k.durum + '" data-baslik="' + esc(k.konu) + '" data-href="' + h + '" data-veren="' + esc(k.veren.id) + '" data-tur="' + k.tur + '" data-okunma="' + (yeni ? 'okunmadi' : 'okundu') + '" data-ara="' + esc([k.no, k.konu, k.veren.ad, kime(k), k.kampanya ? k.kampanya.ad : '', G.TUR[k.tur], d[0]].concat(k.mesajlar.map(function(m){ return m.metin; })).join(' ')) + '">'
-      + '<td class="kb-ana"><div class="rcp-cell"><div class="rcp-id"><div class="rcp-name gb-konu">' + (yeni ? '<span class="gb-okunmadi" role="img" aria-label="Okunmadı" title="Okunmadı"></span>' : '') + '<span>' + esc(k.konu) + '</span></div><div class="rcp-by">' + esc(k.no + ' · ' + G.TUR[k.tur] + ' · ' + n + ' mesaj') + '</div></div></div></td>'
+      + '<td class="kb-ana"><div class="rcp-cell"><div class="rcp-id"><div class="rcp-name gb-konu">' + (yeni ? '<span class="gb-okunmadi" role="img" aria-label="Okunmadı" title="Okunmadı"></span>' : '') + '<span>' + esc(k.konu) + '</span></div><div class="rcp-by">' + esc(k.no + ' · ' + G.TUR[k.tur]) + '</div></div></div></td>'
       + '<td class="m-alt"><span class="kb-kisa">' + esc(k.veren.ad) + '</span></td><td class="kb-gizle-m m-yok"><span class="kb-kisa">' + (esc(kime(k)) || '—') + '</span>' + (k.gorsel && k.kampanya ? '<div class="rcp-by">' + esc(k.kampanya.ad) + '</div>' : '') + '</td>'
       + '<td class="m-durum">' + G.rozet(k.durum) + '</td><td class="kb-gizle-t m-yok"><span class="kb-tarih">' + t + '</span></td><td class="m-eylem"><div class="row-acts"><a class="ia-btn" href="' + h + '" aria-label="Aç: ' + esc(k.konu) + '" title="Aç">' + ik('fa-arrow-right') + '</a></div></td></tr>';
   }
@@ -50,14 +49,13 @@
   if (LS) listele(true);
 
   /* ---------- ayrıntı ---------- */
-  var DT = $('main[data-gb-detay]'), ID = Q.get('id') || '', GV = DT && $('[data-gb-govde]', DT), EK = null;
+  var DT = $('main[data-gb-detay]'), ID = Q.get('id') || '', GV = DT && $('[data-gb-govde]', DT), DS = window.DadaDestek, P = null;
   function sec(ikon, ad, ic, ek){ return '<div class="form-sec"' + (ek || '') + '><div class="form-sec-tt">' + ik(ikon) + ad + '</div>' + ic + '</div>'; }
   function kart(ikon, ad, ic, ek){ return '<section class="pnl-card"' + (ek || '') + '><div class="pc-head"><h2 class="pc-title">' + ik(ikon) + ad + '</h2></div><div class="pc-body sc-stack">' + ic + '</div></section>'; }
   function bagli(tur, x){ return x ? '<a href="' + YOL[tur] + encodeURIComponent(tur === 'veren' ? x.adminId : x.id) + '">' + esc(x.ad) + '</a>' : '—'; }
   function ciz(){
     var k = G.bul(M, ID); if (!k) return;
-    $('[data-gb="yazisma"]', DT).innerHTML = G.yazisma(k, 'yonetim'); $('[data-gb="rozet"]', DT).innerHTML = G.rozet(k.durum);
-    $('[data-gb="notlar"]', DT).innerHTML = k.icNot.map(function(n){ return '<div class="gb-not"><small>' + esc(n.ad) + ' · ' + G.tarih(n.zaman) + '</small><p>' + esc(n.metin) + '</p></div>'; }).join('');
+    P.ciz(); P.kapali(k.durum === 'kapatildi'); $('[data-gb="rozet"]', DT).innerHTML = G.rozet(k.durum);
     $('[data-gb="gecmis"]', DT).innerHTML = '<ol class="kb-gecmis">' + k.gecmis.slice().reverse().map(function(g){ return '<li><b>' + esc(g.ne) + '</b><span>' + G.tarih(g.zaman) + ' · ' + esc(g.kim) + '</span></li>'; }).join('') + '</ol>';
     var sc = $('[data-gb="durum"]', DT); sc.setAttribute('data-deger', k.durum); $('.ks-deger', sc).textContent = G.DURUM[k.durum][0]; $$('[data-deger]', sc).forEach(function(b){ b.classList.toggle('is-sec', b.getAttribute('data-deger') === k.durum); });
     if (!DT.hidden && !k.okundu.yonetim && document.visibilityState === 'visible') G.okundu(M, ID, 'yonetim');
@@ -75,22 +73,18 @@
     if (!k) { bas.textContent = 'Reklam Geri Bildirimi'; alt.textContent = ''; GV.innerHTML = '<section class="pnl-card"><div class="pnl-empty"><div class="pe-ico">' + ik('fa-comment-dots') + '</div><h2>Geri bildirim bulunamadı</h2><p>Adresteki kayıt silinmiş ya da hiç olmamış olabilir.</p><a class="pe-tag" href="' + LISTE + '">' + ik('fa-arrow-left') + 'Geri Bildirimlere Dön</a></div></section>'; return; }
     document.title = k.konu + ' · ' + document.title.split(' · ').pop(); bas.textContent = k.konu; alt.innerHTML = esc([k.no, k.veren.ad, G.tarih(k.zaman)].join(' · ')) + ' <span data-gb="rozet"></span>';
     $('.ph-actions', DT).insertAdjacentHTML('beforeend', '<a class="btn btn-ghost btn-sm" href="' + YOL.veren + encodeURIComponent(k.veren.adminId) + '">' + ik('fa-building') + 'Reklam Veren Sayfası</a>');
-    GV.innerHTML = '<div class="form-layout"><div class="ft-sol"><section class="pnl-card" aria-label="Geri bildirim">' + reklam(k)
-      + sec('fa-comments', 'Yazışma', '<div data-gb="yazisma" aria-live="polite"></div>')
-      + sec('fa-reply', 'Yanıtla', '<div class="gb-yanit"><div class="frow"><label for="gbYanit">Reklam verene gidecek yanıt <span class="zorunlu">*</span></label><textarea class="ftext" id="gbYanit" rows="5" maxlength="4000" data-duz></textarea><div class="ferr">' + ik('fa-circle-exclamation') + '<span>Yanıt zorunlu.</span></div></div><div data-gb="ek"></div><div class="gb-dugme"><p class="gb-hata" data-gb-hata="yanit" role="alert" hidden></p><button type="button" class="btn btn-acc btn-sm" data-gb-is="yanit">' + ik('fa-paper-plane') + 'Yanıtı Gönder</button></div></div>') + '</section></div>'
+    GV.innerHTML = '<div class="form-layout"><div class="ft-sol"><div data-gb="yanit"></div></div>'
       + '<aside class="side-card" aria-label="Kayıt bilgisi">' + kart('fa-flag', 'Durum', '<div class="sc-field"><span class="flabel">Geri bildirimin durumu</span><div class="kb-secim is-dolu" data-gb="durum" data-deger="' + k.durum + '" data-bos="Seçin"><button type="button" class="kb-secim-btn" data-acilir="gbDurum" aria-expanded="false" aria-haspopup="listbox" aria-label="Geri bildirimin durumu"><span class="ks-deger"></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="pnl-menu kb-secim-menu" id="gbDurum"><div class="kb-secim-liste" role="listbox">' + Object.keys(G.DURUM).map(function(d){ return '<button type="button" data-deger="' + d + '" data-ad="' + G.DURUM[d][0] + '">' + G.DURUM[d][0] + '</button>'; }).join('') + '</div></div></div><span class="fhint">Reklam veren bu durumu kendi panelinde görür.</span><p class="gb-hata" data-gb-hata="durum" role="alert" hidden></p></div>')
       + kart('fa-circle-info', 'Kayıt Bilgisi', '<dl class="kb-degerler kb-d1 gb-bilgi"><div><dt>Reklam veren</dt><dd>' + bagli('veren', k.veren) + '</dd></div><div><dt>Tür</dt><dd>' + G.TUR[k.tur] + '</dd></div><div><dt>Kampanya</dt><dd>' + bagli('kampanya', k.kampanya) + '</dd></div><div><dt>Reklam görseli</dt><dd>' + bagli('gorsel', k.gorsel) + '</dd></div>' + (k.rapor ? '<div><dt>Rapor</dt><dd>' + bagli('rapor', k.rapor) + '</dd></div>' : '') + '</dl>')
-      + kart('fa-note-sticky', 'İç Not', '<div class="gb-notlar" data-gb="notlar"></div><div class="frow"><label class="sr-only" for="gbNot">İç not</label><textarea class="ftext" id="gbNot" rows="3" maxlength="2000" data-duz placeholder="Yalnız ekip görür"></textarea><div class="ferr">' + ik('fa-circle-exclamation') + '<span>Not zorunlu.</span></div></div><div class="gb-dugme"><p class="gb-hata" data-gb-hata="not" role="alert" hidden></p><button type="button" class="btn btn-ghost btn-sm" data-gb-is="not">' + ik('fa-plus') + 'Not Ekle</button></div>')
       + kart('fa-clock-rotate-left', 'Geçmiş', '<div class="gb-gecmis" data-gb="gecmis"></div>') + '</aside></div>';
-    EK = G.ekAlani($('[data-gb="ek"]', DT)); ciz();
-    function bos(t, b){ t.closest('.frow').classList.toggle('has-error', b); t.setAttribute('aria-invalid', b ? 'true' : 'false'); if (b) t.focus(); return b; }
-    DT.addEventListener('input', function(e){ if (e.target.matches('#gbYanit, #gbNot') && tz(e.target.value)) bos(e.target, false); });
-    DT.addEventListener('click', function(e){
-      var b = e.target.closest('[data-gb-is]'); if (!b) return; var yanit = b.getAttribute('data-gb-is') === 'yanit', t = $(yanit ? '#gbYanit' : '#gbNot', DT), a = yanit ? 'yanit' : 'not'; hataYaz(a, ''); if (bos(t, !tz(t.value))) return;
-      if (yanit && EK.bekliyor()) return hataYaz(a, 'Görsel hazırlanıyor; birkaç saniye sonra yeniden deneyin.');
-      var r = yanit ? G.yaz(M, ID, { kim:'yonetim', ad:ben(), metin:t.value, ek:EK.al() }) : G.not(M, ID, { ad:ben(), metin:t.value }); if (!r.ok) return hataYaz(a, r.mesaj);
-      t.value = ''; if (yanit) EK.bosalt(); bildir(yanit ? 'Yanıt gönderildi' : 'İç not eklendi');
-    });
+    function simdiki(){ return G.bul(M, ID) || k; } function terse(L, fn){ return L.slice().reverse().map(fn); }
+    P = DS.yonetim($('[data-gb="yanit"]', DT), { ad:'Geri Bildirim', ikon:'fa-comment-dots', etiket:'geri bildirim', kim:k.veren.ad, kapali:'Kapatılan geri bildirime e-posta gönderilmez; önce durumunu değiştirin.', ust:G.metin(k), alt:reklam(k),
+      konu:function(){ return 'Yanıt: ' + k.konu + ' · ' + k.no; },
+      epostalar:function(){ return terse(G.epostalar(simdiki()), function(m){ return { tarih:G.tarih(m.zaman), kim:m.ad || 'Reklam ekibi', konu:m.konu, metin:m.metin, ekler:m.dosya, gorseller:G.gorseller(m) }; }); },
+      notlar:function(){ return terse(simdiki().icNot, function(n){ return { tarih:G.tarih(n.zaman), kim:n.ad, metin:n.metin }; }); },
+      gonder:function(x){ var r = G.eposta(M, ID, { ad:ben(), konu:x.konu, metin:x.metin, dosya:x.ekler }); return r.ok ? '' : r.mesaj; },
+      notEkle:function(m){ var r = G.not(M, ID, { ad:ben(), metin:m }); return r.ok ? '' : r.mesaj; } });
+    ciz();
     $('[data-gb="durum"]', DT).addEventListener('kb-secim', function(){ var d = this.getAttribute('data-deger'), k = G.bul(M, ID); if (!k || !d || k.durum === d) return; hataYaz('durum', ''); var r = G.durum(M, ID, d, ben()); if (r.ok) bildir('Durum: ' + G.DURUM[d][0]); else { hataYaz('durum', r.mesaj); ciz(); } });
     document.addEventListener('visibilitychange', ciz);
   })();
@@ -120,6 +114,6 @@
     S.insertAdjacentHTML('afterend', sec('fa-comment-dots', 'Reklam geri bildirimleri', '<div data-gb="veren"></div>', ' data-yeni-gizle')); verenGb();
   });
 
-  G.dinle(function(m){ if (m && m !== M) return; sayac(); if (LS) listele(); if (DT && $('[data-gb="yazisma"]', DT)) ciz(); if (VR) verenGb(); });
+  G.dinle(function(m){ if (m && m !== M) return; sayac(); if (LS) listele(); if (DT && P) ciz(); if (VR) verenGb(); });
   if (DT) sayac(); /* açılışta okundu olan kayıt sayaçtan düşer */
 })();

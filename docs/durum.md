@@ -432,3 +432,5 @@ Her alanda, alanda bulunan işlemler denendi: yükle, havuzdan seç, odak sürü
 - **134 YAYINDA** (patron kararı, kullanıcı: "Chat olmaz… e posta olarak düşüyor"): Destek Talepleri sohbet değil. Dört üye panelinde talep + durum + "Yanıtımız e-posta adresinize gönderilir"; dört yönetimde "E-posta Yanıtı" formu, gönderilen e-postalar, iç not. Kaynak: ortak-v3/js/destek.js, ortak-v3/css/destek.css. Danışan mesajları ayrı, dokunulmadı.
 - **133 eki:** dört yönetimin Paketler, Satış ve Reklam listelerinde durum adları ve sütunlar eşit (Arşivlendi, Onay bekliyor, Planlandı).
 - **118 eki:** panel paketlerinde bütün sayfalar Sayfalar/ içinde yan yana (Safari yalnız sayfanın kendi klasörünü okur); ortak-v3/arac/paket.py + duz.js.
+- **134 eki YAYINDA:** reklam geri bildirimlerinde de sohbet yok (dört iş birliği + dört yönetim); düzen destekle ortak (destek.js). Durumlar: Açık, İnceleniyor, Yanıtlandı, Çözüldü, Kapatıldı.
+- **118 eki:** üç sitede uzantı .html, sitenin ana sayfası Sayfalar/ana-sayfa.html; masaüstünde DadaMentor klasörü ve DadaMentor.zip.
