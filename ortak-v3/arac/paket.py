@@ -3,8 +3,8 @@ import os,re,sys,glob,shutil,subprocess,tempfile,html
 Y=os.path.abspath('../dada-panel-onizleme-v3-yayin');H=os.path.expanduser("~/Desktop/Dada Mentor En Güncel Arayüz HTML'leri")
 W='https://gaviaworks-dev.github.io/dada-panel-onizleme/'
 AD={'gastro-admin-v3':('2-Yonetim-Panelleri','DadaGastro-Yonetim-Paneli'),'gourmet-admin-v3':('2-Yonetim-Panelleri','DadaGourmet-Yonetim-Paneli'),'fit-admin-v3':('2-Yonetim-Panelleri','DadaFit-Yonetim-Paneli'),'diet-admin-v3':('2-Yonetim-Panelleri','DadaDiet-Yonetim-Paneli'),
-'gourmet-isletme-v3':('3-Isletme-ve-Diyetisyen-Panelleri','DadaGourmet-Isletme-Paneli'),'diet-diyetisyen-v3':('3-Isletme-ve-Diyetisyen-Panelleri','DadaDiet-Diyetisyen-Paneli'),
-'fit-antrenor-v3':('4-Antrenor-ve-Spor-Salonu-Panelleri','DadaFit-Antrenor-Paneli'),'fit-isletme-v3':('4-Antrenor-ve-Spor-Salonu-Panelleri','DadaFit-Spor-Salonu-Paneli'),
+'gourmet-isletme-v3':('4-Spor-Salonu-ve-Isletme-Panelleri','DadaGourmet-Isletme-Paneli'),'diet-diyetisyen-v3':('3-Diyetisyen-ve-Antrenor-Panelleri','DadaDiet-Diyetisyen-Paneli'),
+'fit-antrenor-v3':('3-Diyetisyen-ve-Antrenor-Panelleri','DadaFit-Antrenor-Paneli'),'fit-isletme-v3':('4-Spor-Salonu-ve-Isletme-Panelleri','DadaFit-Spor-Salonu-Paneli'),
 'gastro-reklamveren-v3':('5-Reklam-Veren-Panelleri','DadaGastro-Reklam-Veren-Paneli'),'gourmet-reklamveren-v3':('5-Reklam-Veren-Panelleri','DadaGourmet-Reklam-Veren-Paneli'),'fit-reklamveren-v3':('5-Reklam-Veren-Panelleri','DadaFit-Reklam-Veren-Paneli'),'diet-reklamveren-v3':('5-Reklam-Veren-Panelleri','DadaDiet-Reklam-Veren-Paneli')}
 K=sorted([d for d in os.listdir(Y) if os.path.isdir(Y+'/'+d) and not d.startswith('.')],key=len,reverse=True)
 DIS=re.compile(r'((?:\.\./)+)('+'|'.join(map(re.escape,K))+r')/([^"\'?#<>()\s\\,|]*)')
