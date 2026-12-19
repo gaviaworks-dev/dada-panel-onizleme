@@ -6,7 +6,7 @@ const MARKA = {
   diet: { id: 'diet', ad: 'Dada Diet', alan: 'dadadiet.com', site: 'https://dadadiet.com/', tema: 'dadadiet', temaEk: [], kaynakCss: [], varsayilan: 'eti-lifalif', da: 'Dada Diet’te' }
 };
 Object.values(MARKA).forEach(m => { m.admin = m.id + '-admin-v3'; m.panel = m.id + '-reklamveren-v3'; });
-const ETIKET = 'Reklam Veren';
+const ETIKET = 'İş Birliği';
 
 /* [kimlik, ad, ikon, dosya, sayaç?] */
 const MENU = [
@@ -37,7 +37,7 @@ function ust(M, k) {
     + `<div class="kb-bld-kap"><button class="pnl-bell" type="button" data-acilir="bildirimMenu" aria-expanded="false" aria-haspopup="true" data-tip="Bildirimler" aria-label="Bildirimler">${ik('fa-bell')}<span class="pb-dot" hidden></span></button><div class="pnl-menu kb-bildirim" id="bildirimMenu" role="menu"><div class="kb-bld-bas"><b>Bildirimler</b><span class="kb-bld-say"></span><button type="button" class="kb-bld-oku" data-bld-oku>Tümünü okundu say</button></div><div class="kb-bld-liste" data-rv-zil></div><a class="kb-bld-alt" href="${k}hesap/bildirimler.html">Bütün bildirimler${ik('fa-arrow-right')}</a></div></div>`
     + `<div class="kb-hesap"><button class="pnl-me" type="button" data-acilir="hesapMenu" aria-expanded="false" aria-haspopup="true"><span class="pm-ava" id="pmAva"></span><span class="pm-id"><span class="pm-name" id="pmName"></span><span class="pm-role" id="pmRole"></span></span>${ik('fa-chevron-down')}</button><div class="pnl-menu" id="hesapMenu" role="menu"><div class="pmenu-head"><b id="pmMenuAd"></b><span id="pmMenuEposta"></span></div><a href="${k}hesap/profil.html">${ik('fa-user-gear')}Hesap Ayarları</a><a href="${k}hesap/kunye.html">${ik('fa-id-card')}Marka Künyesi</a><a class="kb-yalniz-tel" href="${M.site}" target="_blank" rel="noopener">${ik('fa-globe')}Siteyi görüntüle</a><div class="pmenu-div"></div><a class="danger" href="${k}hesap/cikis.html" data-cikis>${ik('fa-right-from-bracket')}Çıkış</a></div></div></div></header>`;
 }
-const girisYan = M => `<aside class="kb-giris-marka" aria-label="${M.ad} ${ETIKET}"><span class="dp-marka-satir"><span class="kb-logo" role="img" aria-label="${M.ad}"></span><span class="dp-marka-ek">${ETIKET}</span></span><div><h2>Reklamların ${M.da} nasıl gidiyor, tek ekranda gör.</h2><p>Reklamlarını ve görsellerini incele, raporlarını gör, reklamın hakkında geri bildirim ver.</p></div><p>Yalnız ${M.ad} reklam verenleri içindir.</p></aside>`;
+const girisYan = M => `<aside class="kb-giris-marka" aria-label="${M.ad} ${ETIKET}"><span class="dp-marka-satir"><span class="kb-logo" role="img" aria-label="${M.ad}"></span><span class="dp-marka-ek">${ETIKET}</span></span><div><h2>İş birliğin ${M.da} nasıl gidiyor, tek ekranda gör.</h2><p>Reklamlarını ve görsellerini incele, raporlarını gör, reklamın hakkında geri bildirim ver.</p></div><p>Yalnız ${M.ad} ile iş birliği yapan işletmeler içindir.</p></aside>`;
 
 /* ?v= uret.cjs'te eklenir: yollar {{k}} ile köke bağlanır */
 function cssListe(M) { return ['assets/vendor/fontawesome-6.5.2/css/all.min.css', `tema/${M.tema}.css`, 'cekirdek/css/kabuk.css', 'cekirdek/css/bilesen.css', 'cekirdek/css/fit-ek.css', ...M.temaEk, ...M.kaynakCss.map(x => `cekirdek/css/${x}.css`), 'cekirdek/css/tarih-sec.css', 'cekirdek/css/revize.css', 'cekirdek/css/v3.css', 'cekirdek/css/dis.css']; }
