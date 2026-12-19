@@ -491,3 +491,8 @@ body:has(#pBanka:not([hidden])) .kb-kaydet{display:none}
 .dp-saat-tablo>div:last-child{border-bottom:none}
 .dp-saat-tablo dt{color:var(--slate-2)}.dp-saat-tablo small{display:block;color:var(--muted);font-size:var(--fs-12)}
 .dp-saat-tablo dd{margin:0;text-align:right;color:var(--slate);font-weight:var(--fw-yari)}
+/* üst çubuktaki şube seçici (122) · spor merkezi paneliyle aynı */
+.dp-sube-ust{flex:none}.dp-sube-ust .kb-secim-btn{height:40px;max-width:230px}.dp-sube-ust .ks-deger{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dp-sube-ust .kb-secim-menu{left:auto;right:0}.dp-sube-ust.is-tek .kb-secim-btn{cursor:default}
+.dp-sube-ust[hidden]{display:none}
+@media(max-width:640px){.dp-sube-ust{flex:0 1 auto;min-width:0}.dp-sube-ust .kb-secim-btn{max-width:132px;min-height:40px;padding:0 10px;gap:6px}.dp-sube-ust .ks-etk,.dp-sube-ust .ks-ikon{display:none}}

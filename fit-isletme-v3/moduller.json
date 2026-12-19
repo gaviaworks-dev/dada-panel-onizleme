@@ -535,7 +535,7 @@
     {
      "id": "subeler",
      "baslik": "Şubeler",
-     "ikon": "fa-sitemap",
+     "ikon": "fa-code-branch",
      "dosya": "ekip/subeler.html",
      "hazir": true,
      "menude": true
@@ -543,7 +543,7 @@
     {
      "id": "sube",
      "baslik": "Şube",
-     "ikon": "fa-sitemap",
+     "ikon": "fa-code-branch",
      "dosya": "ekip/sube.html",
      "hazir": true,
      "menude": false
