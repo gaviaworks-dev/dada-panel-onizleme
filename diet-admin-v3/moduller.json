@@ -232,33 +232,43 @@
   },
   {
    "id": "diyetisyen",
-   "ad": "Diyetisyen ve Satış",
+   "ad": "Diyetisyenler",
    "sira": 5
+  },
+  {
+   "id": "diger",
+   "ad": "Diğer İçerikler",
+   "sira": 6
+  },
+  {
+   "id": "satis",
+   "ad": "Satış",
+   "sira": 7
   },
   {
    "id": "reklam-satis",
    "ad": "Reklam Satışı",
-   "sira": 6
+   "sira": 8
   },
   {
    "id": "uye",
    "ad": "Üyeler ve Etkileşim",
-   "sira": 7
+   "sira": 9
   },
   {
    "id": "sosyal",
    "ad": "Sosyal Medya",
-   "sira": 8
+   "sira": 10
   },
   {
    "id": "site",
    "ad": "Site Yönetimi",
-   "sira": 9
+   "sira": 11
   },
   {
    "id": "sistem",
    "ad": "Sistem",
-   "sira": 10
+   "sira": 12
   }
  ],
  "sosyal_baglantilar": {
@@ -352,7 +362,7 @@
     },
     {
      "id": "testler",
-     "baslik": "Beslenme Testleri",
+     "baslik": "Sağlık Testleri",
      "ikon": "fa-clipboard-question",
      "dosya": "moduller/saglik/testler.html",
      "hazir": true,
@@ -376,7 +386,7 @@
     },
     {
      "id": "akilli-tabak",
-     "baslik": "Akıllı Tabak",
+     "baslik": "Akıllı Tabak ve Değişim",
      "ikon": "fa-plate-wheat",
      "dosya": "moduller/saglik/akilli-tabak.html",
      "hazir": true,
@@ -436,7 +446,8 @@
      "ikon": "fa-notes-medical",
      "dosya": "moduller/saglik/durum-onerileri.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "diger"
     },
     {
      "id": "durum-onerileri-n-duzenle",
@@ -484,7 +495,8 @@
      "ikon": "fa-vial",
      "dosya": "moduller/saglik/tahlil-sozlugu.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "diger"
     },
     {
      "id": "tahlil-sozlugu-n-duzenle",
@@ -508,7 +520,8 @@
      "ikon": "fa-calendar-week",
      "dosya": "moduller/saglik/menu-planlayici.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "diger"
     },
     {
      "id": "menu-planlayici-fiyat-siniflari",
@@ -524,7 +537,8 @@
      "ikon": "fa-utensils",
      "dosya": "moduller/saglik/ogun-sablonlari.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "diger"
     },
     {
      "id": "ogun-sablonlari-n-duzenle",
@@ -781,7 +795,8 @@
      "ikon": "fa-bowl-food",
      "dosya": "moduller/beslenme/disarida-konseptleri.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "diger"
     },
     {
      "id": "disarida-konseptleri-n-duzenle",
@@ -869,7 +884,8 @@
      "ikon": "fa-chart-pie",
      "dosya": "moduller/beslenme/makro.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "diger"
     },
     {
      "id": "makro-n-duzenle",
@@ -893,7 +909,8 @@
      "ikon": "fa-barcode",
      "dosya": "moduller/beslenme/barkod-urunleri.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "diger"
     },
     {
      "id": "barkod-urunleri-n-duzenle",
@@ -917,7 +934,8 @@
      "ikon": "fa-flask",
      "dosya": "moduller/beslenme/katki-sozlugu.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "diger"
     },
     {
      "id": "katki-sozlugu-n-duzenle",
@@ -998,7 +1016,8 @@
      "ikon": "fa-kitchen-set",
      "dosya": "moduller/beslenme/tarifler.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "diger"
     },
     {
      "id": "tarif-form",
@@ -1232,7 +1251,8 @@
      "ikon": "fa-cart-shopping",
      "dosya": "moduller/diyetisyen/siparisler.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "satis"
     },
     {
      "id": "siparisler-n",
@@ -1248,7 +1268,8 @@
      "ikon": "fa-credit-card",
      "dosya": "moduller/diyetisyen/odemeler.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "satis"
     },
     {
      "id": "faturalar",
@@ -1256,7 +1277,8 @@
      "ikon": "fa-file-invoice",
      "dosya": "moduller/diyetisyen/faturalar.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "satis"
     },
     {
      "id": "faturalar-n",
@@ -1304,7 +1326,8 @@
      "ikon": "fa-crown",
      "dosya": "moduller/diyetisyen/paketler.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "satis"
     },
     {
      "id": "paketler-n-duzenle",
@@ -2689,6 +2712,23 @@
      "dosya": "moduller/site/ceviri.html",
      "hazir": true,
      "menude": false
+    },
+    {
+     "id": "reklam-geri-bildirimler",
+     "baslik": "Reklam Geri Bildirimleri",
+     "ikon": "fa-comment-dots",
+     "dosya": "moduller/site/reklam-geri-bildirimler.html",
+     "hazir": true,
+     "menude": true,
+     "grup": "reklam-satis"
+    },
+    {
+     "id": "reklam-geri-bildirim",
+     "baslik": "Reklam Geri Bildirimi",
+     "ikon": "fa-comment-dots",
+     "dosya": "moduller/site/reklam-geri-bildirim.html",
+     "hazir": true,
+     "menude": false
     }
    ]
   },
@@ -4016,40 +4056,44 @@
    "saglik.hesaplayicilar",
    "saglik.testler",
    "saglik.akilli-tabak",
-   "saglik.aralikli-oruc",
-   "saglik.durum-onerileri",
-   "saglik.tahlil-sozlugu",
-   "saglik.menu-planlayici",
-   "saglik.ogun-sablonlari"
+   "saglik.aralikli-oruc"
   ],
   "beslenme": [
-   "beslenme.rehberler",
    "beslenme.besinler",
-   "beslenme.kac-kalori",
-   "beslenme.ipuclari",
-   "beslenme.gurme",
-   "beslenme.puf-noktalari",
    "beslenme.besin-karsilastir",
-   "beslenme.disarida-konseptleri",
-   "beslenme.makro",
-   "beslenme.barkod-urunleri",
-   "beslenme.katki-sozlugu",
-   "beslenme.tarifler"
+   "beslenme.kac-kalori",
+   "beslenme.rehberler",
+   "beslenme.ipuclari",
+   "beslenme.puf-noktalari",
+   "beslenme.gurme"
   ],
   "program": [
-   "program.programlar",
    "program.program-bul",
+   "program.programlar",
    "program.meydan-okumalar"
   ],
   "diyetisyen": [
    "diyetisyen.diyetisyenler",
    "diyetisyen.hizmet-paketleri",
    "diyetisyen.randevular",
+   "diyetisyen.hakedisler"
+  ],
+  "diger": [
+   "beslenme.tarifler",
+   "beslenme.makro",
+   "beslenme.disarida-konseptleri",
+   "saglik.durum-onerileri",
+   "saglik.tahlil-sozlugu",
+   "saglik.menu-planlayici",
+   "saglik.ogun-sablonlari",
+   "beslenme.barkod-urunleri",
+   "beslenme.katki-sozlugu"
+  ],
+  "satis": [
+   "diyetisyen.paketler",
    "diyetisyen.siparisler",
    "diyetisyen.odemeler",
-   "diyetisyen.faturalar",
-   "diyetisyen.hakedisler",
-   "diyetisyen.paketler"
+   "diyetisyen.faturalar"
   ],
   "reklam-satis": [
    "site.reklam-alanlar",
@@ -4067,7 +4111,8 @@
    "site.reklam-sponsorlar",
    "site.reklam-sunum-ayarlari",
    "site.reklam-onizleme",
-   "site.reklam-teklifleri"
+   "site.reklam-teklifleri",
+   "site.reklam-geri-bildirimler"
   ],
   "uye": [
    "uye.uyeler",
