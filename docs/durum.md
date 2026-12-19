@@ -386,3 +386,6 @@ Her alanda, alanda bulunan işlemler denendi: yükle, havuzdan seç, odak sürü
 - 112 (Reklam Veren Paneli ve admin'de Reklam Geri Bildirimleri) SÜRÜYOR: sözleşme `docs/v3/reklamveren-sozlesme.md`, üç ajan. Menüdeki "Reklam Geri Bildirimleri" satırı 112 ile birlikte yayına çıkar.
 - 113 (İstatistikler ana bölümü: Site İstatistikleri, Ziyaretçiler, Etkileşimler; GA4) SÜRÜYOR: "istatistik" ajanı. Menü satırları hazır.
 - Bilinen: yönetim panelinde kampanya listesindeki gösterim ile rapor sayfasındaki örnek sayı aynı kampanyada tutmuyor (Gastro, Diet); kullanıcıya bildirilecek.
+- 114 (Gourmet işletme ve Fit salon panelinde Mekân/Salon Bilgileri tek ekran, sekmeli; menü ve rezervasyon ayarları da içeride, etkinlikler ve şubeler solda; iki panel aynı düzen) SÜRÜYOR: "mekan" ajanı.
+- 115 (iki işletme panelinde ayrıntılı istatistik, Gastro raporu düzeyinde) SÜRÜYOR: "isletme-istatistik" ajanı.
+- 112'de reklam veren paneli dört markada ayrı klasör ve ayrı giriş linki; raporda dördü ayrı ayrı verilecek.
