@@ -404,3 +404,5 @@ Her alanda, alanda bulunan işlemler denendi: yükle, havuzdan seç, odak sürü
 - 118 kaynağı kullanıcının gösterdiği üç zip: Masaüstündeki dadagastro, dadadiet-view ve dadagourmet statik 2026-12-13 (1).
 - 120 (kullanıcı): açık menü grubunun oku da görünür ve çalışır (kabuk.css + ortak kabuk.js); sayfa açılırken etkin grup yine açık gelir. On iki panelde.
 - 121 (kullanıcı: "reklamlarım olsun onun ismi"): reklam veren panelinde Kampanyalarım → Reklamlarım, üst başlık Reklamlar; panelin kendi metinlerinde kampanya → reklam. Performansım sayfasındaki ortak rapor metinlerinde "kampanya" kaldı (yönetim raporuyla ortak).
+- 118: DadaFit sitesi masaüstünde (1-Web-Siteleri/DadaFit-Site, klasör + zip; paket.py fit-site). Gastro, Gourmet ve Diet statik-paket ajanında.
+- KULLANICI KURALI (19.12): bütün hatlar paralel, biri öbürünü beklemez. Ajanlar: panel=123 (Hesap Ayarları'nda marka bilgisi), mekan=işletme/salon tutarlılığı, uzman-tutarlilik=antrenör/diyetisyen tutarlılığı, statik-paket=118. 122 (reklam veren raporu yönetimdeki kadar ayrıntılı) kullanıcıdan teyit bekliyor.

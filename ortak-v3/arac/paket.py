@@ -2,7 +2,7 @@
 import os,re,sys,glob,shutil,subprocess,tempfile,html
 Y=os.path.abspath('../dada-panel-onizleme-v3-yayin');H=os.path.expanduser("~/Desktop/Dada Mentor En Güncel Arayüz HTML'leri")
 W='https://gaviaworks-dev.github.io/dada-panel-onizleme/'
-AD={'gastro-admin-v3':('2-Yonetim-Panelleri','DadaGastro-Yonetim-Paneli'),'gourmet-admin-v3':('2-Yonetim-Panelleri','DadaGourmet-Yonetim-Paneli'),'fit-admin-v3':('2-Yonetim-Panelleri','DadaFit-Yonetim-Paneli'),'diet-admin-v3':('2-Yonetim-Panelleri','DadaDiet-Yonetim-Paneli'),
+AD={'fit-site':('1-Web-Siteleri','DadaFit-Site'),'gastro-admin-v3':('2-Yonetim-Panelleri','DadaGastro-Yonetim-Paneli'),'gourmet-admin-v3':('2-Yonetim-Panelleri','DadaGourmet-Yonetim-Paneli'),'fit-admin-v3':('2-Yonetim-Panelleri','DadaFit-Yonetim-Paneli'),'diet-admin-v3':('2-Yonetim-Panelleri','DadaDiet-Yonetim-Paneli'),
 'gourmet-isletme-v3':('4-Spor-Salonu-ve-Isletme-Panelleri','DadaGourmet-Isletme-Paneli'),'diet-diyetisyen-v3':('3-Diyetisyen-ve-Antrenor-Panelleri','DadaDiet-Diyetisyen-Paneli'),
 'fit-antrenor-v3':('3-Diyetisyen-ve-Antrenor-Panelleri','DadaFit-Antrenor-Paneli'),'fit-isletme-v3':('4-Spor-Salonu-ve-Isletme-Panelleri','DadaFit-Spor-Salonu-Paneli'),
 'gastro-reklamveren-v3':('5-Reklam-Veren-Panelleri','DadaGastro-Reklam-Veren-Paneli'),'gourmet-reklamveren-v3':('5-Reklam-Veren-Panelleri','DadaGourmet-Reklam-Veren-Paneli'),'fit-reklamveren-v3':('5-Reklam-Veren-Panelleri','DadaFit-Reklam-Veren-Paneli'),'diet-reklamveren-v3':('5-Reklam-Veren-Panelleri','DadaDiet-Reklam-Veren-Paneli')}
@@ -27,10 +27,16 @@ for k in sys.argv[1:]:
             if os.path.isdir(q) and not m[3]: al.add(m[2]+'/');return m[0]
             return m[0]
         e=DIS.sub(d,s)
+        if k=='fit-site' and f.endswith('.html'):      # ikonlar internetsiz gelir, sunucu kökü bağlantısı diskte açılmaz
+            e=re.sub(r'<link[^>]*cdnjs\.cloudflare\.com/ajax/libs/font-awesome/6\.5\.2/css/all\.min\.css[^>]*>','<link rel="stylesheet" href="'+'../'*der+'dis/fontawesome/css/all.min.css">',e)
+            e=e.replace('href="/en"','href="#"')
         if e!=s: open(f,'w',encoding='utf-8',errors='surrogateescape',newline='').write(e)
     for a in al:
         if a.endswith('/'): eksik.add('ÖNEK '+a);continue
         os.makedirs(os.path.dirname(R+'/dis/'+a),exist_ok=True);shutil.copy2(Y+'/'+a,R+'/dis/'+a)
+    if k=='fit-site':
+        for q in ('css/all.min.css','webfonts'):
+            z=Y+'/fit-isletme-v3/assets/vendor/fontawesome-6.5.2/'+q;h=R+'/dis/fontawesome/'+q;os.makedirs(os.path.dirname(h),exist_ok=True);(shutil.copytree if os.path.isdir(z) else shutil.copy2)(z,h)
     os.makedirs(H+'/'+gr,exist_ok=True);son=H+'/'+gr+'/'+ad
     subprocess.run(['ditto','-c','-k','--norsrc','--noextattr','--keepParent',R,T+'/'+ad+'.zip'],check=True)
     if os.path.isdir(son): shutil.rmtree(son)      # yalnız bu aracın kendi eski çıktısı
