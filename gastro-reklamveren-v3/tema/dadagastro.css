@@ -59,7 +59,7 @@
 }
 
 /* logo — sitenin kelime işareti (kanon/varlik/dadagastro-kelime.svg · viewBox 1721,825×348,042 · oran ≈ 4,95) */
-:root{--logo-oran:4.95}
+:root{--logo-oran:4.95;--logo-taban:0.819}
 .kb-logo{background-image:url("dadagastro.svg")}
 .kb-logo-isaret{background-image:url("dadagastro.svg")}
 .kb-logo-acik{background-image:url("dadagastro-koyu.svg")}
