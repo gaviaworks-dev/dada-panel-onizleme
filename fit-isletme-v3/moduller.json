@@ -1,5 +1,5 @@
 {
- "_aciklama": "Modül kaydı (tek kaynak). Yan menü ve üst bar buradan üretilir: python3 -I araclar/menu_yaz.py",
+ "_aciklama": "Modül kaydı (tek kaynak). Yan menü ve sekme şeridi: python3 -I ortak-v3/arac/menu-isletme.py",
  "surum": 1,
  "proje": "dadafit-spor-merkezi",
  "proje_adi": "DadaFit",
@@ -245,7 +245,7 @@
      "ikon": "fa-location-dot",
      "dosya": "salon/konum.html",
      "hazir": true,
-     "menude": true
+     "menude": false
     },
     {
      "id": "gorseller",
@@ -253,7 +253,7 @@
      "ikon": "fa-images",
      "dosya": "salon/gorseller.html",
      "hazir": true,
-     "menude": true
+     "menude": false
     },
     {
      "id": "saatler",
@@ -261,15 +261,15 @@
      "ikon": "fa-clock",
      "dosya": "salon/saatler.html",
      "hazir": true,
-     "menude": true
+     "menude": false
     },
     {
      "id": "ozel-gunler",
-     "baslik": "Tatil ve Özel Günler",
+     "baslik": "Özel Günler",
      "ikon": "fa-calendar-xmark",
      "dosya": "salon/ozel-gunler.html",
      "hazir": true,
-     "menude": true
+     "menude": false
     },
     {
      "id": "ozel-gun",
@@ -285,7 +285,7 @@
      "ikon": "fa-dumbbell",
      "dosya": "salon/olanaklar.html",
      "hazir": true,
-     "menude": true
+     "menude": false
     },
     {
      "id": "alanlar",
@@ -293,7 +293,7 @@
      "ikon": "fa-vector-square",
      "dosya": "salon/alanlar.html",
      "hazir": true,
-     "menude": true
+     "menude": false
     },
     {
      "id": "alan",
@@ -309,7 +309,7 @@
      "ikon": "fa-tower-broadcast",
      "dosya": "salon/yayin.html",
      "hazir": true,
-     "menude": true
+     "menude": false
     }
    ]
   },
@@ -572,7 +572,7 @@
    "sayfalar": [
     {
      "id": "istatistik",
-     "baslik": "Sayfa İstatistikleri",
+     "baslik": "İstatistikler",
      "ikon": "fa-chart-line",
      "dosya": "isletme/index.html",
      "hazir": true,
@@ -840,5 +840,106 @@
     }
    ]
   }
- ]
+ ],
+ "menu_sirasi": {
+  "panel": [
+   "kontrol-paneli.ana"
+  ],
+  "salon": [
+   "salon.bilgiler"
+  ],
+  "uyelik": [
+   "uyelik.paketler",
+   "uyelik.dersler",
+   "uyelik.deneme",
+   "uyelik.kampanyalar",
+   "uyelik.etkinlikler"
+  ],
+  "talep": [
+   "talep.deneme-talepleri",
+   "talep.uyelik-talepleri",
+   "talep.mesajlar",
+   "talep.yorumlar"
+  ],
+  "ekip": [
+   "ekip.antrenorler",
+   "ekip.kullanicilar",
+   "ekip.subeler"
+  ],
+  "isletme": [
+   "isletme.istatistik",
+   "isletme.belgeler",
+   "isletme.sirket",
+   "isletme.abonelik",
+   "isletme.faturalar"
+  ],
+  "hesap": [
+   "destek.liste",
+   "destek.sss",
+   "kimlik-yetki.profil",
+   "kimlik-yetki.bildirim-tercihleri",
+   "kimlik-yetki.hareketler"
+  ]
+ },
+ "sekmeler": {
+  "salon.bilgiler": [
+   {
+    "sayfa": "salon.bilgiler",
+    "ad": "Bilgiler"
+   },
+   {
+    "sayfa": "salon.konum",
+    "ad": "Adres ve İletişim"
+   },
+   {
+    "sayfa": "salon.gorseller",
+    "ad": "Görseller"
+   },
+   {
+    "sayfa": "salon.saatler",
+    "ad": "Çalışma Saatleri"
+   },
+   {
+    "sayfa": "salon.ozel-gunler",
+    "ad": "Özel Günler"
+   },
+   {
+    "sayfa": "salon.olanaklar",
+    "ad": "Ekipman ve Olanaklar"
+   },
+   {
+    "sayfa": "salon.alanlar",
+    "ad": "Salon Alanları"
+   },
+   {
+    "sayfa": "salon.yayin",
+    "ad": "Yayın Durumu"
+   }
+  ]
+ },
+ "menu_ust": {
+  "destek.talep": "destek.liste",
+  "ekip.antrenor": "ekip.antrenorler",
+  "ekip.kullanici": "ekip.kullanicilar",
+  "ekip.sube": "ekip.subeler",
+  "isletme.banka-hesabi": "isletme.sirket",
+  "isletme.belge": "isletme.belgeler",
+  "kimlik-yetki.bildirimler": "kimlik-yetki.bildirim-tercihleri",
+  "kimlik-yetki.oturumlar": "kimlik-yetki.profil",
+  "salon.alan": "salon.bilgiler",
+  "salon.alanlar": "salon.bilgiler",
+  "salon.gorseller": "salon.bilgiler",
+  "salon.konum": "salon.bilgiler",
+  "salon.olanaklar": "salon.bilgiler",
+  "salon.ozel-gun": "salon.bilgiler",
+  "salon.ozel-gunler": "salon.bilgiler",
+  "salon.saatler": "salon.bilgiler",
+  "salon.yayin": "salon.bilgiler",
+  "talep.talep": "talep.deneme-talepleri",
+  "talep.yorum": "talep.yorumlar",
+  "uyelik.ders": "uyelik.dersler",
+  "uyelik.etkinlik": "uyelik.etkinlikler",
+  "uyelik.kampanya": "uyelik.kampanyalar",
+  "uyelik.paket": "uyelik.paketler"
+ }
 }

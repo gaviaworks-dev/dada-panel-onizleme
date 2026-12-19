@@ -1,0 +1,21 @@
+/* Mekân Bilgileri / Salon Bilgileri sekme şeridi (madde 114) · iki işletme panelinde aynı dosya. Kaynak: ortak-v3/isletme/sekme.css, dağıtan: ortak-v3/arac/menu-isletme.py
+   Şerit sayfa başlığının içindedir: geniş ekranda başlık ve düğmelerin altında, telefonda başlıkla düğmelerin arasında; böylece her sekmede aynı yükseklikte durur. */
+.pnl-page-head:has(>.sk-kap){margin-bottom:18px}
+.pnl-page-head>.sk-kap{position:relative;flex:0 0 100%;width:100%;min-width:0;max-width:100%}
+body .pnl-main .sk-serit{margin:0;position:relative}
+body .pnl-main .sk-serit .sa-form-tab{padding:0 12px;text-decoration:none}
+body .pnl-main .sk-serit .sa-form-tab:hover:not(.is-on){background:var(--bg);color:var(--ink)}
+body .pnl-main .sk-serit .sa-form-tab:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+/* devamı olan kenar solar; farede ok çıkar */
+.sk-kap.is-sag .sk-serit{-webkit-mask-image:linear-gradient(to left,transparent,#000 44px);mask-image:linear-gradient(to left,transparent,#000 44px)}
+.sk-kap.is-sol .sk-serit{-webkit-mask-image:linear-gradient(to right,transparent,#000 44px);mask-image:linear-gradient(to right,transparent,#000 44px)}
+.sk-kap.is-sol.is-sag .sk-serit{-webkit-mask-image:linear-gradient(to right,transparent,#000 44px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
+.sk-ok{display:none;position:absolute;top:50%;z-index:1;width:32px;height:32px;margin-top:-16px;padding:0;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--slate);font-size:12px;cursor:pointer}
+.sk-ok[data-yon="-1"]{left:0}.sk-ok[data-yon="1"]{right:0}
+@media(hover:hover) and (pointer:fine){.sk-kap.is-sol .sk-ok[data-yon="-1"],.sk-kap.is-sag .sk-ok[data-yon="1"]{display:grid}}
+@media(max-width:640px){
+  .pnl-page-head:has(>.sk-kap){gap:14px}
+  .pnl-page-head>.sk-kap{order:1;flex:none}
+  .pnl-page-head:has(>.sk-kap)>.ph-actions{order:2}
+  body .pnl-main .sk-serit .sa-form-tab{padding:0 14px}
+}

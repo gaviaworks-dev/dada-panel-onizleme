@@ -16,12 +16,17 @@ Ne yapar:
   6. Denetler: kırık yerel bağlantı, kapalı modüle bağlantı, hazır sayılan ama dosyası
      olmayan sayfa. Sorun varsa çıkış kodu 1.
 --kontrol: yalnızca denetler, dosya yazmaz.
+
+Madde 114'ten beri yan menüyü ve Salon Bilgileri sekmelerini ortak-v3/arac/menu-isletme.py yazar (Gourmet ile aynı kaynak).
+Bu betik eski düzeni geri getireceği için yalnız --kontrol ile çalışır.
 """
 import hashlib, html, json, os, re, sys
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
 KONTROL = "--kontrol" in sys.argv
+if not KONTROL:
+    raise SystemExit("Menüyü artık ortak-v3/arac/menu-isletme.py yazar: python3 -I ortak-v3/arac/menu-isletme.py")
 # --yalniz <klasör|dosya>[,…]: yalnız bunları yazar, kayit.js'e dokunmaz (yayılımda teammate'ler aynı anda çalışır); lead --kayit-js ekleyince kayit.js de yazılır
 YALNIZ = sys.argv[sys.argv.index("--yalniz") + 1] if "--yalniz" in sys.argv else None
 ATLANAN = {"docs", "tasks", "assets", "secenekler", ".git", "araclar", "veri"}

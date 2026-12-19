@@ -1,0 +1,35 @@
+/* İşletme ve salon istatistikleri (madde 115) · kaynak: ortak-v3/css/isletme-istatistik.css · üstüne kurulduğu stil: ortak-v3/rapor/rapor.css */
+.isi-not:not([hidden]){margin-bottom:16px}
+.isi-paneller .sa-form-panel{padding:0}
+.isi-paneller .dash-2{margin-bottom:16px}
+.isi-paneller .rp-kpi.n8{grid-template-columns:repeat(4,minmax(0,1fr))}
+.isi-cikti{display:none}
+@media(max-width:1199px){.isi-paneller .rp-kpi.n8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+  /* süzgeç satırı: dönem her zaman yazıyla, sığmayan seçici alt satıra iner */
+  #istIc .filter-bar .kb-arac-sag{flex-wrap:wrap;justify-content:flex-start;width:100%}
+  #istIc .filter-bar .kb-arac-aralik>.chip{min-height:44px}
+  #istIc .filter-bar .kb-arac-yazi{position:static;width:auto;height:auto;clip:auto;overflow:visible}
+  .isi-paneller .rp-segment{max-width:100%;overflow-x:auto;scrollbar-width:none}.isi-paneller .rp-segment button{padding:0 9px;flex:1 0 auto}
+  /* toplam satırı kart görünümünde tek çizgiyle ayrılır */
+  .isi-paneller .rp-tablo:not(.sik) tr.toplam>*{border-top:0}.isi-paneller .rp-tablo:not(.sik) tr.toplam{border-top:1px solid var(--line-2)}
+  /* günlük döküm telefonda da tablo kalır; kendi içinde kayar, ilk sütun yerinde durur */
+  .isi-paneller .rp-tw:has(.sik){overflow-x:auto}
+  .rp-gtablo .rp-tw{overflow:visible}
+  .isi-paneller .pnl-card>.rp-tw .rp-tablo.sik{min-width:100%;width:max-content}
+  .isi-paneller .pnl-card>.rp-tw .rp-tablo.sik .say{padding-left:8px!important;padding-right:8px!important}
+  .isi-paneller .pnl-card>.rp-tw .rp-tablo.sik :is(thead th:first-child,tbody th){position:sticky;left:0;z-index:1;background:var(--paper);width:96px!important;min-width:96px}
+}
+/* kâğıt: bütün bölümler tek belgede */
+@media print{
+  body.isi-yazdir #icerik>*:not(.isi-cikti){display:none!important}
+  body.isi-yazdir .isi-cikti{display:block;color:#222;font-size:10pt}
+  .isi-cikti header{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;padding-bottom:8px;border-bottom:2px solid var(--acc)}
+  .isi-cikti h1{flex:1 1 100%;margin:0;font-size:17pt}
+  .isi-cikti dl{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0}.isi-cikti dl div{display:flex;gap:5px}.isi-cikti dt{color:#666}.isi-cikti dd{margin:0;font-weight:600}
+  .isi-bolum+.isi-bolum{break-before:page}
+  .isi-cikti h2{margin:14px 0 8px;font-size:14pt}.isi-cikti h3{margin:12px 0 6px;font-size:11pt}
+  .isi-parca:not(.uzun){break-inside:avoid}.isi-cikti .fhint,.isi-cikti .rp-madde{padding-left:0;padding-right:0}
+  .isi-cikti .rp-tablo th,.isi-cikti .rp-tablo td{padding:4px 8px!important}.isi-cikti .rp-tablo a{color:inherit;text-decoration:none}
+  .isi-ct{width:100%;border-collapse:collapse}.isi-ct th,.isi-ct td{padding:4px 8px;border-bottom:1px solid #ddd;text-align:left;font-weight:400}.isi-ct td:nth-child(2){font-weight:700;text-align:right;white-space:nowrap}.isi-ct td:last-child{width:45%;color:#555}
+}
