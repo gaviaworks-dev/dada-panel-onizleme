@@ -89,9 +89,9 @@ window.RV_AYAR = {"marka":"gastro","ad":"DadaGastro","alan":"dadagastro.com","va
       ekle('gb:' + k.id + ':' + (y ? y.zaman : k.durum), 'fa-comment-dots', 'info', y ? 'Geri bildiriminize yanıt geldi' : 'Geri bildiriminizin durumu değişti', k.konu, G.tarih(G.son(k)), 'geri-bildirim/detay.html?id=' + encodeURIComponent(k.id), !k.okundu.veren); });
     v.raporOzet.forEach(function(r){ ekle('rapor:' + r.id, 'fa-file-lines', 'ok', 'Yeni raporunuz hazır', r.ad + ' · ' + r.bas + ' – ' + r.bit, r.tarih, 'rapor/rapor.html?rapor=' + encodeURIComponent(r.id)); });
     v.kampanyalar.forEach(function(k){ var n = RV.gunKaldi(k.bit), b = RV.gunKaldi(k.bas), h = 'reklam/kampanya.html?id=' + encodeURIComponent(k.id);
-      if (k.ds === 'yayinda' && n != null && n >= 0 && n <= 14) ekle('bitis:' + k.id + ':' + k.bit, 'fa-hourglass-half', 'warm', 'Kampanyanız bitiyor', k.ad + ' · son gün ' + k.bit, trGun(RV.gun(k.bit) - 14), h);
-      if (k.ds === 'yayinda' && b != null && b <= 0 && b >= -21) ekle('basladi:' + k.id, 'fa-bullhorn', 'ok', 'Kampanyanız yayında', k.ad, k.bas, h);
-      if (k.ds === 'reddedildi') ekle('ret:' + k.id, 'fa-circle-exclamation', 'warm', 'Kampanyanız onaylanmadı', k.ad, k.bas, h); });
+      if (k.ds === 'yayinda' && n != null && n >= 0 && n <= 14) ekle('bitis:' + k.id + ':' + k.bit, 'fa-hourglass-half', 'warm', 'Reklamınız bitiyor', k.ad + ' · son gün ' + k.bit, trGun(RV.gun(k.bit) - 14), h);
+      if (k.ds === 'yayinda' && b != null && b <= 0 && b >= -21) ekle('basladi:' + k.id, 'fa-bullhorn', 'ok', 'Reklamınız yayında', k.ad, k.bas, h);
+      if (k.ds === 'reddedildi') ekle('ret:' + k.id, 'fa-circle-exclamation', 'warm', 'Reklamınız onaylanmadı', k.ad, k.bas, h); });
     return L.sort(function(a, b){ return b.sira - a.sira; });
   };
   function trGun(n){ return new Date(n * 864e5).toISOString().slice(0, 10).split('-').reverse().join('.'); }
@@ -116,7 +116,7 @@ window.RV_AYAR = {"marka":"gastro","ad":"DadaGastro","alan":"dadagastro.com","va
     function ekAra(){
       var v = ara.value.trim().toLocaleLowerCase('tr'); if (!v || !son) return; var H = [];
       function grup(ad, L, ikon, h){ L = L.filter(function(x){ return (x.ad + ' ' + (x.kod || '') + ' ' + (x.yer || '')).toLocaleLowerCase('tr').indexOf(v) > -1; }).slice(0, 5); if (L.length) H.push('<div class="kb-ara-grup">' + ad + '</div>' + L.map(function(x){ return '<a ' + RV.tiklar(h + encodeURIComponent(x.id)) + ' role="option">' + RV.ik(ikon) + RV.e(x.ad) + '</a>'; }).join('')); }
-      grup('Kampanyalar', RV.ben.kampanyalar, 'fa-bullhorn', 'reklam/kampanya.html?id='); grup('Reklam görselleri', RV.ben.gorseller, 'fa-image', 'reklam/gorsel.html?id='); grup('Raporlar', RV.ben.raporOzet, 'fa-file-lines', 'rapor/rapor.html?rapor=');
+      grup('Reklamlar', RV.ben.kampanyalar, 'fa-bullhorn', 'reklam/kampanya.html?id='); grup('Reklam görselleri', RV.ben.gorseller, 'fa-image', 'reklam/gorsel.html?id='); grup('Raporlar', RV.ben.raporOzet, 'fa-file-lines', 'rapor/rapor.html?rapor=');
       if (!H.length) return; var bosY = son.querySelector('.kb-ara-bos'); if (bosY) son.innerHTML = ''; son.insertAdjacentHTML('beforeend', H.join(''));
     }
     if (ara) ['focus', 'input'].forEach(function(t){ ara.addEventListener(t, ekAra); });
