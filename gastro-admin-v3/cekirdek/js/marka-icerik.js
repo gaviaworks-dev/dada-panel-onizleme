@@ -1,5 +1,5 @@
 /* Marka içerikleri: ekibin marka için hazırladığı içerik, markanın onayı ve yayın (madde 126). Yönetim panelleri ve marka panelleri aynı dosyayı kullanır.
-   Önce reklam-gb.js (tarih, görsel küçültme) ve marka-icerik-ornek.js (markaya göre örnekler) yüklenir. Kayıt yeri: localStorage dadaMarkaIcerik:<marka>.
+   Önce reklam-gb.js (tarih, görsel küçültme) ve marka-icerik-ornek.js (markaya göre örnekler) yüklenir. Kayıt yeri: localStorage dadaMarkaIcerik2:<marka>.
    window.DadaMI
      liste(marka, veren?) · bul(marka, id, veren?)   veren verilirse yalnız o markaya gönderilmiş içerikler; taslak, iç not ve iç geçmiş çıkarılır
      olustur(marka, {veren, urun, turler, kim}) · kaydet(marka, id, ic, kim) · gonder(marka, id, {ic, not, kim}) · sil(marka, id)
@@ -9,7 +9,7 @@
    Kural: onaylanmamış içerik yayınlanamaz; gönderilen sürüm değişmez, onaylanan içerik düzenlenemez. */
 (function(){
   'use strict'; if (window.DadaMI) return; var G = window.DadaGB, O = window.DADA_MI_ORNEK, S = document.currentScript; if (!G || !O) return;
-  var KOK = S.src.replace(/cekirdek\/js\/[^\/]*$/, ''), ON = 'dadaMarkaIcerik:', esc = G.esc, RESIM = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/, DOSYA = /^[a-z0-9-]{1,60}$/;
+  var KOK = S.src.replace(/cekirdek\/js\/[^\/]*$/, ''), ON = 'dadaMarkaIcerik2:', ESKI = 'dadaMarkaIcerik:', esc = G.esc, RESIM = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/, DOSYA = /^[a-z0-9-]{1,60}$/;
   var DURUM = { taslak:['Taslak', 'off'], 'onay-bekliyor':['Onay bekliyor', 'wait'], 'duzeltme-istendi':['Düzeltme istendi', 'info'], onaylandi:['Onaylandı', 'ok'], reddedildi:['Reddedildi', 'warm'], yayinda:['Yayında', 'ok'] };
   /* alan: [etiket, biçim, zorunlu]; biçim: satir | metin | liste (her satır bir madde) */
   var ALAN = { baslik:['Başlık', 'satir', 1], gorsel:['Görsel', 'gorsel', 1], ozet:['Kısa açıklama', 'satir', 1], hazirlik:['Hazırlık süresi', 'satir'], pisirme:['Pişirme süresi', 'satir'], kisi:['Kişi sayısı', 'satir'], zorluk:['Zorluk', 'satir'], malzeme:['Malzemeler', 'liste', 1], adim:['Hazırlanışı', 'liste', 1],
@@ -49,32 +49,48 @@
       s.forEach(function(y, n){ g.push({ ne:n ? 'Sürüm ' + (n + 1) + ' gönderildi' : 'Onaya gönderildi', kim:ekip, zaman:y[1], not:y[2] || '' }); son = y[1]; var q = kr[n]; if (q) { g.push({ ne:SONUC[q[0]], kim:kisi, zaman:q[2], not:q[1] }); son = q[2]; } });
       if (x.y) { g.push({ ne:'Yayına girdi', kim:ekip, zaman:x.y }); son = x.y; }
       var sonIc = s.length ? s[s.length - 1][0] : null;
-      return { id:x.id, no:'Mİ-2026-' + ('000' + (i + 1)).slice(-4), veren:v, urun:x.u, tur:x.t, durum:x.d, zaman:ilk, son:son, okundu:{ veren:x.d !== 'onay-bekliyor', yonetim:x.d !== 'duzeltme-istendi' && x.d !== 'onaylandi' }, taslak:x.ic || null,
+      return { id:x.id, no:x.no || 'Mİ-2026-' + ('000' + (i + 1)).slice(-4), veren:v, urun:x.u, tur:x.t, durum:x.d, zaman:ilk, son:son, okundu:{ veren:x.d !== 'onay-bekliyor', yonetim:!!x.okundu || (x.d !== 'duzeltme-istendi' && x.d !== 'onaylandi') }, taslak:x.ic || null,
         surumler:s.map(function(y){ return { ic:y[0], zaman:y[1], not:y[2] || '' }; }), kararlar:kr.map(function(q, n){ return { sonuc:q[0], not:q[1], kim:kisi, zaman:q[2], surum:n + 1 }; }), yayin:x.y ? { zaman:x.y, adres:adres(x.t, sonIc.baslik) } : null, icNot:[], gecmis:g };
     });
   }
-  function oku(m){
-    var s = null, L; try { s = localStorage.getItem(ON + m); } catch (e) {}
-    if (s === null) { L = ornekler(m); try { localStorage.setItem(ON + m, JSON.stringify(L)); } catch (e) {} } else try { L = JSON.parse(s); } catch (e) { L = []; }
-    return dizi(L).map(duzelt).filter(Boolean);
+  /* Örnekler depoya yazılmaz; depoda yalnız bu tarayıcıda değişen ya da oluşturulan kayıtlar durur: { kayit:[…], silinen:[kimlik] }.
+     Böylece örnek liste yenilenince herkes yenisini görür, yapılan onay ve düzeltmeler yerinde kalır. */
+  var ORNEK = {};
+  function ornekListe(m){ if (!ORNEK[m]) ORNEK[m] = JSON.stringify(ornekler(m).map(duzelt).filter(Boolean)); return JSON.parse(ORNEK[m]); }
+  function oz(k){ return JSON.stringify([k.durum, k.taslak, k.surumler, k.kararlar, k.yayin, k.icNot, k.okundu]); }
+  function depo(m){
+    var s = null, e = null, d; try { s = localStorage.getItem(ON + m); if (s === null) e = localStorage.getItem(ESKI + m); } catch (x) {}
+    try { d = JSON.parse(s !== null ? s : e); } catch (x) { d = null; }
+    if (s === null && Array.isArray(d)) { /* eski biçim bütün örnekleri de saklıyordu: dokunulmamış olanlar bırakılır */
+      var T = {}, L = d.map(duzelt).filter(Boolean); ornekListe(m).forEach(function(k){ T[k.id] = k; });
+      return { kayit:L.filter(function(k){ return !T[k.id] || oz(T[k.id]) !== oz(k); }), silinen:L.length ? Object.keys(T).filter(function(i){ return /^mi-ornek-/.test(i) && T[i].durum === 'taslak' && !L.some(function(k){ return k.id === i; }); }) : [] };
+    }
+    d = d && typeof d === 'object' ? d : {}; return { kayit:dizi(d.kayit).map(duzelt).filter(Boolean), silinen:dizi(d.silinen).map(String) };
   }
-  function yazDepo(m, L, kayit){ try { localStorage.setItem(ON + m, JSON.stringify(L)); } catch (e) { return hata('kota'); } document.dispatchEvent(new CustomEvent('dada-mi', { detail:{ marka:m } })); return { ok:true, kayit:kayit }; }
+  function oku(m){ var d = depo(m), V = {}; d.kayit.forEach(function(k){ V[k.id] = 1; }); d.silinen.forEach(function(i){ V[i] = 1; }); return d.kayit.concat(ornekListe(m).filter(function(k){ return !V[k.id]; })); }
+  /* degisen: yazılacak kayıtlar; silinen: kaldırılacak kimlik */
+  function yazDepo(m, degisen, kayit, silinen){
+    var d = depo(m), V = {}; degisen.forEach(function(k){ V[k.id] = 1; }); if (silinen) { V[silinen] = 1; if (/^mi-o/.test(silinen)) d.silinen.push(silinen); }
+    try { localStorage.setItem(ON + m, JSON.stringify({ kayit:degisen.concat(d.kayit.filter(function(k){ return !V[k.id]; })), silinen:d.silinen })); } catch (e) { return hata('kota'); }
+    document.dispatchEvent(new CustomEvent('dada-mi', { detail:{ marka:m } })); return { ok:true, kayit:kayit };
+  }
   function sadele(k){ k.taslak = null; delete k.icNot; k.gecmis = k.gecmis.filter(function(g){ return !g.ic; }); return k; }
   function liste(m, v){ var L = oku(m).sort(function(a, b){ return (Date.parse(b.son) || 0) - (Date.parse(a.son) || 0); }); return v == null ? L : L.filter(function(k){ return k.veren.id === String(v) && k.surumler.length; }).map(sadele); }
   function bul(m, id, v){ return liste(m, v).filter(function(k){ return k.id === String(id); })[0] || null; }
-  function degistir(m, id, fn, v){ var L = oku(m), k = L.filter(function(x){ return x.id === String(id) && (v == null || (x.veren.id === String(v) && x.surumler.length)); })[0]; if (!k) return hata('yok'); return fn(k) || yazDepo(m, L, k); }
+  function degistir(m, id, fn, v){ var L = oku(m), k = L.filter(function(x){ return x.id === String(id) && (v == null || (x.veren.id === String(v) && x.surumler.length)); })[0]; if (!k) return hata('yok'); return fn(k) || yazDepo(m, [k], k); }
   function iz(k, ne, kim, ek){ var z = simdi(), g = { ne:ne, kim:yz(kim).trim() || 'Reklam ekibi', zaman:z }; Object.keys(ek || {}).forEach(function(a){ g[a] = ek[a]; }); k.gecmis.push(g); if (!g.ic) k.son = z; return z; }
 
   /* ---------- ekip ---------- */
-  function hazirIc(vid, urun, tur){
-    var u = O.hazir[vid] || {}, a = Object.keys(u).filter(function(x){ return x.toLocaleLowerCase('tr') === urun.toLocaleLowerCase('tr'); })[0], ic = a && u[a][tur] || O.genel[tur], koy = function(x){ return typeof x === 'string' ? x.split('{urun}').join(urun) : Array.isArray(x) ? x.map(koy) : x; }, y = {};
+  function hazirIc(vid, urun, tur, L){ /* markanın hazır içeriği; önce henüz kullanılmamış olan */
+    var S = O.setten ? O.setten(vid, urun, tur) : [], B = L.filter(function(k){ return k.veren.id === vid && k.tur === tur; }).map(function(k){ return calisma(k).baslik; }), bosta = S.filter(function(x){ return B.indexOf(x.baslik) < 0; })[0] || S[B.length % (S.length || 1)];
+    var u = O.hazir[vid] || {}, a = Object.keys(u).filter(function(x){ return x.toLocaleLowerCase('tr') === urun.toLocaleLowerCase('tr'); })[0], ic = (a && u[a][tur] && (B.indexOf(u[a][tur].baslik) < 0 || !bosta) ? u[a][tur] : bosta) || O.genel[tur], koy = function(x){ return typeof x === 'string' ? x.split('{urun}').join(urun) : Array.isArray(x) ? x.map(koy) : x; }, y = {};
     Object.keys(ic).forEach(function(k){ y[k] = koy(ic[k]); }); return temiz(tur, y);
   }
   function olustur(m, g){
     var v = g && g.veren, u = yz(g && g.urun).trim(), T = dizi(g && g.turler).filter(function(t){ return O.turler.indexOf(t) > -1; }); if (!v || !v.id || !u || !T.length) return hata('eksik', 'Marka, ürün ve en az bir içerik türü seçin.');
     var L = oku(m), yil = simdi().slice(0, 4), n = L.reduce(function(t, k){ var x = /^Mİ-(\d{4})-(\d+)$/.exec(k.no); return x && x[1] === yil ? Math.max(t, +x[2]) : t; }, 0), Y = T.map(function(t, i){
-      var k = duzelt({ id:'mi-' + Date.now().toString(36) + i + Math.random().toString(36).slice(2, 6), no:'Mİ-' + yil + '-' + ('000' + (n + i + 1)).slice(-4), veren:v, urun:u, tur:t, durum:'taslak', zaman:simdi(), okundu:{ veren:true, yonetim:true }, taslak:hazirIc(String(v.id), u, t) }); iz(k, 'İçerik oluşturuldu', g.kim, { ic:true }); return k; });
-    return yazDepo(m, Y.concat(L), Y);
+      var k = duzelt({ id:'mi-' + Date.now().toString(36) + i + Math.random().toString(36).slice(2, 6), no:'Mİ-' + yil + '-' + ('000' + (n + i + 1)).slice(-4), veren:v, urun:u, tur:t, durum:'taslak', zaman:simdi(), okundu:{ veren:true, yonetim:true }, taslak:hazirIc(String(v.id), u, t, L) }); iz(k, 'İçerik oluşturuldu', g.kim, { ic:true }); return k; });
+    return yazDepo(m, Y, Y);
   }
   function acik(k){ return k.durum === 'taslak' || k.durum === 'duzeltme-istendi' || k.durum === 'reddedildi'; }
   function calisma(k){ return k.taslak || (k.surumler.length ? k.surumler[k.surumler.length - 1].ic : temiz(k.tur, {})); }
@@ -91,7 +107,7 @@
     return degistir(m, id, function(k){ var s = k.surumler[k.surumler.length - 1], q = k.kararlar[k.kararlar.length - 1]; if (k.durum !== 'onaylandi' || !s || !q || q.sonuc !== 'onaylandi' || q.surum !== s.no) return hata('onaysiz', 'Marka onaylamadan yayınlanamaz.');
       var z = iz(k, 'Yayına girdi', kim); k.durum = 'yayinda'; k.yayin = { zaman:z, adres:adres(k.tur, s.ic.baslik) }; k.okundu = { veren:false, yonetim:true }; });
   }
-  function sil(m, id){ var L = oku(m), k = L.filter(function(x){ return x.id === String(id); })[0]; if (!k) return hata('yok'); if (k.durum !== 'taslak' || k.surumler.length) return hata('kapali', 'Markaya gönderilmiş içerik silinemez.'); return yazDepo(m, L.filter(function(x){ return x !== k; }), k); }
+  function sil(m, id){ var L = oku(m), k = L.filter(function(x){ return x.id === String(id); })[0]; if (!k) return hata('yok'); if (k.durum !== 'taslak' || k.surumler.length) return hata('kapali', 'Markaya gönderilmiş içerik silinemez.'); return yazDepo(m, [], k, k.id); }
   function not(m, id, g){ var mt = yz(g && g.metin, 2000).trim(); if (!mt) return hata('eksik', 'Not boş bırakılamaz.'); return degistir(m, id, function(k){ k.icNot.push({ ad:yz(g.ad) || 'Reklam ekibi', metin:mt, zaman:simdi() }); }); }
 
   /* ---------- marka ---------- */
@@ -133,5 +149,5 @@
   function sonKarar(k){ return k.kararlar[k.kararlar.length - 1] || null; }
 
   window.DadaMI = { liste:liste, bul:bul, olustur:olustur, kaydet:kaydet, gonder:gonder, sil:sil, karar:karar, yayinla:yayinla, not:not, okundu:okundu, sayi:sayi, bekleyen:bekleyen, dinle:dinle, rozet:rozet, gorselAdres:gorselAdres, gorunum:gorunum, farkCiz:farkCiz, gecmis:gecmis, sonIc:sonIc, sonKarar:sonKarar, calisma:calisma, acik:acik, eksikler:eksikler, etiket:etiket, temiz:temiz,
-    oneriler:function(vid){ return Object.keys(O.hazir[vid] || {}); }, turler:O.turler, TUR:TUR, DURUM:DURUM, ALAN:ALAN };
+    oneriler:function(vid){ return Object.keys(O.hazir[vid] || {}).concat(O.urunler ? O.urunler(vid) : []); }, turler:O.turler, TUR:TUR, DURUM:DURUM, ALAN:ALAN };
 })();

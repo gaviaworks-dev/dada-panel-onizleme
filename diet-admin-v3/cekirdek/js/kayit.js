@@ -3842,39 +3842,6 @@ window.PANEL = {
     "gyy"
    ]
   },
-  "site.marka-icerikleri": {
-   "baslik": "Marka İçerikleri",
-   "ikon": "fa-file-circle-check",
-   "modul_ad": "Reklam Satışı",
-   "hazir": true,
-   "acik": true,
-   "roller": [
-    "super",
-    "gyy"
-   ]
-  },
-  "site.marka-icerik-yeni": {
-   "baslik": "İçerik Oluştur",
-   "ikon": "fa-file-circle-check",
-   "modul_ad": "Site Yönetimi",
-   "hazir": true,
-   "acik": true,
-   "roller": [
-    "super",
-    "gyy"
-   ]
-  },
-  "site.marka-icerik": {
-   "baslik": "Marka İçeriği",
-   "ikon": "fa-file-circle-check",
-   "modul_ad": "Site Yönetimi",
-   "hazir": true,
-   "acik": true,
-   "roller": [
-    "super",
-    "gyy"
-   ]
-  },
   "site.reklam-geri-bildirim": {
    "baslik": "Reklam Geri Bildirimi",
    "ikon": "fa-comment-dots",

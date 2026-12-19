@@ -10,8 +10,9 @@ GOURMET = dict(ad='DadaGourmet', alan='dadagourmet.com', tutamac='@dadagourmet',
 FIT = dict(ad='DadaFit', alan='dadafit.com.tr', tutamac='@dadafit', ornek='programlar', v2='fit-admin')
 PANEL = {'gastro-admin-v3': GASTRO, 'diet-admin-v3': DIET, 'diet-diyetisyen-v3': DIET, 'gourmet-admin-v3': GOURMET, 'gourmet-isletme-v3': GOURMET, 'fit-admin-v3': FIT, 'fit-antrenor-v3': FIT, 'fit-isletme-v3': FIT,
   'gastro-reklamveren-v3': GASTRO, 'gourmet-reklamveren-v3': GOURMET, 'fit-reklamveren-v3': FIT, 'diet-reklamveren-v3': DIET}   # sayfalarını ortak-v3/reklamveren/uret.cjs üretir
+ICERIK = ('gastro-admin-v3',)   # Marka İçerikleri (madde 126) yalnız burada
 JS = ['kabuk', 'bilesen', 'tarih-sec', 'form', 'alan', 'kirp', 'satir', 'medya', 'editor', 'v3', 'il-ilce', 'kayit-doldur']
-YONETIM_JS = ['reklam-marka', 'sektor', 'uye-onay', 'uye-kayit', 'uye-liste','talep-detay', 'reklam-gb', 'reklam-gb-admin', 'marka-icerik', 'marka-icerik-admin']; YONETIM_CSS = ['reklam-marka', 'talep-detay', 'reklam-gb', 'marka-icerik']   # yalnız dört yönetim paneli
+YONETIM_JS = ['reklam-marka', 'sektor', 'uye-onay', 'uye-kayit', 'uye-liste','talep-detay', 'reklam-gb', 'reklam-gb-admin']; YONETIM_CSS = ['reklam-marka', 'talep-detay', 'reklam-gb']   # yalnız dört yönetim paneli
 ISTATISTIK = ('gourmet-isletme-v3', 'fit-isletme-v3')   # İstatistikler sayfası: rapor çekirdeği + isletme-istatistik
 MESAJ = ('fit-antrenor-v3', 'diet-diyetisyen-v3', 'fit-isletme-v3')   # ortak sohbet bileşeni
 CSS = ['bilesen', 'tarih-sec', 'v3']          # fit-ek, revize, kabuk ve tema markaya özeldir
@@ -33,10 +34,11 @@ def dagit(k):
     m = PANEL[k]; K = B + k + '/'; n = 0
     for d in ('js', 'css'): os.makedirs(K + 'cekirdek/' + d, exist_ok=True)
     js, css = (JS + YONETIM_JS, CSS + YONETIM_CSS) if '-admin-' in k else (JS, CSS)
+    if k in ICERIK: js, css = js + ['marka-icerik', 'marka-icerik-admin'], css + ['marka-icerik']
     if k in MESAJ: js, css = js + ['mesaj'], css + ['mesaj']
     for f in js: n += yaz(K + 'cekirdek/js/' + f + '.js', markala(f, oku(B + 'ortak-v3/js/' + f + '.js'), m))
     for f in css: n += yaz(K + 'cekirdek/css/' + f + '.css', oku(B + 'ortak-v3/css/' + f + '.css'))
-    if '-admin-' in k: n += yaz(K + 'cekirdek/js/marka-icerik-ornek.js', oku(B + 'ortak-v3/marka-icerik/' + k.split('-')[0] + '.js'))   # markaya göre örnek içerikler
+    if k in ICERIK: n += yaz(K + 'cekirdek/js/marka-icerik-ornek.js', oku(B + 'ortak-v3/marka-icerik/' + k.split('-')[0] + '.js'))   # markaya göre örnek içerikler
     if k in ISTATISTIK:
         for f in ('rapor/rapor.js', 'js/isletme-istatistik.js', 'rapor/rapor.css', 'css/isletme-istatistik.css'): n += yaz(K + 'cekirdek/' + f[-3:].strip('.') + '/' + f.split('/')[1], oku(B + 'ortak-v3/' + f))
     if not os.path.isfile(K + 'cekirdek/css/revize.css'): yaz(K + 'cekirdek/css/revize.css', oku(B + 'fit-admin-v3/cekirdek/css/revize.css'))

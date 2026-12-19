@@ -390,10 +390,10 @@
   window.kbMekanAnahtar = ANAHTAR;
 })();
 /* EK10 SON */
-/* Reklam geri bildirimleri (madde 112): menüsünde satırı olan yönetim panelinin her sayfasında sayaç ve zil; marka içerikleri (madde 126) de burada. Dosyalar bilesen.js'ten önce yüklenir (liste satırları hazır olsun). */
+/* Reklam geri bildirimleri (madde 112): menüsünde satırı olan yönetim panelinin her sayfasında sayaç ve zil; menüde Marka İçerikleri satırı varsa (yalnız Gastro, madde 126) onun dosyaları da yüklenir. Dosyalar bilesen.js'ten önce yüklenir (liste satırları hazır olsun). */
 (function(){
   var s = document.currentScript; if(!s || !/kabuk\.js/.test(s.src) || document.readyState !== 'loading') return;
   if(!document.querySelector('.sa-mlink:is([data-sayfa="reklam-satis.geri-bildirimler"],[data-sayfa="reklam.geri-bildirimler"],[data-sayfa="site.reklam-geri-bildirimler"])')) return;
   var k = s.src.split('kabuk.js');
-  ['reklam-gb', 'reklam-gb-admin', 'marka-icerik-ornek', 'marka-icerik', 'marka-icerik-admin'].forEach(function(a){ document.write('<script src="' + k[0] + a + '.js' + (k[1] || '') + '"><\/script>'); });
+  ['reklam-gb', 'reklam-gb-admin'].concat(document.querySelector('.sa-mlink[data-sayfa$=".marka-icerikleri"]') ? ['marka-icerik-ornek', 'marka-icerik', 'marka-icerik-admin'] : []).forEach(function(a){ document.write('<script src="' + k[0] + a + '.js' + (k[1] || '') + '"><\/script>'); });
 })();

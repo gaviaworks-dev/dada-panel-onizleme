@@ -11,11 +11,14 @@ const ETIKET = 'İş Birliği';
 /* [kimlik, ad, ikon, dosya, sayaç?] */
 const MENU = [
   { tek: ['genel-bakis.ana', 'Genel Bakış', 'fa-gauge-high', 'genel-bakis/index.html'] },
-  { grup: 'reklam', ad: 'Reklamlar', satir: [['reklam.kampanyalar', 'Reklamlarım', 'fa-bullhorn', 'reklam/index.html'], ['reklam.gorseller', 'Reklam Görsellerim', 'fa-images', 'reklam/gorseller.html'], ['icerik.liste', 'İçerik Onayları', 'fa-file-circle-check', 'icerik/index.html', 'mi']] },
+  { grup: 'reklam', ad: 'Reklamlar', satir: [['reklam.kampanyalar', 'Reklamlarım', 'fa-bullhorn', 'reklam/index.html'], ['reklam.gorseller', 'Reklam Görsellerim', 'fa-images', 'reklam/gorseller.html']] },
   { grup: 'rapor', ad: 'Raporlar', satir: [['rapor.performans', 'Performansım', 'fa-chart-line', 'rapor/performans.html'], ['rapor.liste', 'Raporlarım', 'fa-file-lines', 'rapor/index.html']] },
   { grup: 'geri-bildirim', ad: 'İletişim', satir: [['geri-bildirim.liste', 'Geri Bildirimlerim', 'fa-comment-dots', 'geri-bildirim/index.html', 'gb']] },
   { grup: 'hesap', ad: 'Hesap', satir: [['hesap.kunye', 'Marka Künyesi', 'fa-id-card', 'hesap/kunye.html'], ['hesap.temsilciler', 'Temsilciler', 'fa-address-book', 'hesap/temsilciler.html'], ['hesap.profil', 'Hesap Ayarları', 'fa-user-gear', 'hesap/profil.html']] }
 ];
+/* İçerik Onayları yalnız bu markalarda (madde 126) */
+const ICERIK = ['gastro'];
+const menusu = M => MENU.map(g => g.grup === 'reklam' && ICERIK.includes(M.id) ? { ...g, satir: [...g.satir, ['icerik.liste', 'İçerik Onayları', 'fa-file-circle-check', 'icerik/index.html', 'mi']] } : g);
 /* menüde kendi satırı olmayan sayfa → işaretlenecek satır */
 const UST = { 'icerik.detay': 'icerik.liste', 'reklam.kampanya': 'reklam.kampanyalar', 'reklam.gorsel': 'reklam.gorseller', 'rapor.rapor': 'rapor.liste', 'hesap.bildirimler': 'hesap.profil', 'geri-bildirim.yeni': 'geri-bildirim.liste', 'geri-bildirim.detay': 'geri-bildirim.liste', 'geri-bildirim.kayit': 'geri-bildirim.liste' };
 
@@ -28,7 +31,7 @@ function satir(s, k) {
 }
 function menu(M, k) {
   return `<nav class="sa-menu" id="saMenu" aria-label="Ana menü"><div class="sa-menu-head"><a class="kb-logo-bag" href="${k}genel-bakis/index.html" aria-label="${M.ad} ${ETIKET}"><span class="kb-logo"></span><span class="kb-logo-isaret"></span></a><span class="dp-marka-ek">${ETIKET}</span></div><div class="sa-mnav">`
-    + MENU.map(g => g.tek ? satir(g.tek, k) : g.satir.length === 1 ? satir(g.satir[0], k) : `<div class="sa-mgrp" data-grup="${g.grup}"><button class="sa-msec" type="button" aria-expanded="true">${g.ad}${ik('fa-chevron-down')}</button><div class="sa-mgrp-list"><div>${g.satir.map(s => satir(s, k)).join('')}</div></div></div>`).join('')
+    + menusu(M).map(g => g.tek ? satir(g.tek, k) : g.satir.length === 1 ? satir(g.satir[0], k) : `<div class="sa-mgrp" data-grup="${g.grup}"><button class="sa-msec" type="button" aria-expanded="true">${g.ad}${ik('fa-chevron-down')}</button><div class="sa-mgrp-list"><div>${g.satir.map(s => satir(s, k)).join('')}</div></div></div>`).join('')
     + `</div><div class="sa-menu-foot"><a class="sa-mlink" href="${k}hesap/cikis.html" data-cikis data-tip="Çıkış">${ik('fa-right-from-bracket')}<span class="ml-ad">Çıkış</span></a><a class="sa-sig" href="https://gaviaworks.com" target="_blank" rel="noopener" aria-label="Gaviaworks" data-tip="Gaviaworks"><img src="${k}assets/gavia-isaret.png" alt=""></a></div></nav><button class="sa-divider" id="saDivider" type="button" aria-controls="saMenu" aria-label="Menüyü daralt"><span class="sa-grip" aria-hidden="true"></span></button>`;
 }
 function ust(M, k) {
@@ -42,7 +45,7 @@ const girisYan = M => `<aside class="kb-giris-marka" aria-label="${M.ad} ${ETIKE
 /* ?v= uret.cjs'te eklenir: yollar {{k}} ile köke bağlanır */
 function cssListe(M) { return ['assets/vendor/fontawesome-6.5.2/css/all.min.css', `tema/${M.tema}.css`, 'cekirdek/css/kabuk.css', 'cekirdek/css/bilesen.css', 'cekirdek/css/fit-ek.css', ...M.temaEk, ...M.kaynakCss.map(x => `cekirdek/css/${x}.css`), 'cekirdek/css/tarih-sec.css', 'cekirdek/css/revize.css', 'cekirdek/css/v3.css', 'cekirdek/css/dis.css']; }
 const JS_ON = ['cekirdek/js/kayit.js', 'cekirdek/js/erken.js', 'cekirdek/js/dis.js'];
-const JS_VERI = ['cekirdek/js/reklam-gb.js', 'cekirdek/js/marka-icerik-ornek.js', 'cekirdek/js/marka-icerik.js'];
+const jsVeri = M => ['cekirdek/js/reklam-gb.js', ...(ICERIK.includes(M.id) ? ['cekirdek/js/marka-icerik-ornek.js', 'cekirdek/js/marka-icerik.js'] : [])];
 const JS_SON = ['kabuk', 'bilesen', 'tarih-sec', 'form', 'alan', 'kirp', 'satir', 'medya', 'v3'].map(x => `cekirdek/js/${x}.js`);
 const liste = x => x == null ? [] : Array.isArray(x) ? x : [x];
 const dosyaMi = x => /^[\w./-]+\.(css|js)$/.test(x);
@@ -70,14 +73,14 @@ ${ust(M, k)}
 ${s.govde}
 </main>
 </div>`}
-${[...JS_VERI.map(J), ...jsEk.map(jsParca), ...JS_SON.map(J), ...jsSon.map(jsParca)].join('\n')}
+${[...jsVeri(M).map(J), ...jsEk.map(jsParca), ...JS_SON.map(J), ...jsSon.map(jsParca)].join('\n')}
 </body>
 </html>
 `.replace(/\n{2,}/g, '\n');
 }
 function kayit(M, sayfalar) {
-  const s = {}, gr = {}; MENU.forEach(g => (g.tek ? [g.tek] : g.satir).forEach(x => { s[x[0]] = { baslik: x[1], ikon: x[2], modul_ad: g.tek ? g.tek[1] : g.ad, hazir: true, acik: true, roller: ['super'] }; }));
+  const s = {}, gr = {}; menusu(M).forEach(g => (g.tek ? [g.tek] : g.satir).forEach(x => { s[x[0]] = { baslik: x[1], ikon: x[2], modul_ad: g.tek ? g.tek[1] : g.ad, hazir: true, acik: true, roller: ['super'] }; }));
   sayfalar.forEach(x => { if (!s[x.kimlik] && !x.giris) { const u = s[x.ust || UST[x.kimlik]]; s[x.kimlik] = { baslik: x.baslik, ikon: 'fa-file', modul_ad: u ? u.modul_ad : 'Hesap', hazir: true, acik: true, roller: ['super'] }; } });
   return '/* ÜRETİLMİŞ DOSYA · kaynak: ortak-v3/reklamveren/kabuk.cjs */\nwindow.PANEL = ' + JSON.stringify({ proje_adi: M.ad, menu: { katlanir: true, etkin_grup_acik: true, durumu_hatirla: true, daraltma: 'ikon' }, roller: { super: { ad: ETIKET, izin_gruplari: ['*'] } }, rol_degistirici: ['super'], etkilesim: { satir: 'sayfa', kucuk_tanim: 'cekmece', onay: 'pencere' }, personalar: { super: { ad: '', bas_harf: '', unvan: '', eposta: '' } }, medya: {}, sayfalar: s }, null, 1) + ';\n';
 }
-module.exports = { MARKA, MENU, UST, ETIKET, sayfa, kayit, ik, esc, kokten };
+module.exports = { MARKA, MENU, ICERIK, UST, ETIKET, sayfa, kayit, ik, esc, kokten };

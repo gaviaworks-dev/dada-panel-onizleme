@@ -84,7 +84,7 @@ Yoğurt</textarea><span class="fhint">Her satıra bir malzeme. Boşsa stok oran�
 <div class="kb-kaydet" data-form-icin="kreatifForm"><div class="kk-durum"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span data-yeni-metin="Henüz kaydedilmedi">Kaydedildi</span></div><div class="kk-sag"><button type="button" class="btn btn-acc btn-sm" data-kaydet data-kaydet-metin="Kaydedildi" data-bildir="Kreatif güncellendi" data-yeni-bildir="Kreatif oluşturuldu; durumu Pasif"><i class="fa-solid fa-check" aria-hidden="true"></i><span data-yeni-metin="Kreatifi Kaydet">Güncelle</span></button></div></div>
 </main>
 </div>
-<script src="../../cekirdek/js/kabuk.js?v=8746a607"></script>
+<script src="../../cekirdek/js/kabuk.js?v=82169183"></script>
 <script src="../../cekirdek/js/bilesen.js?v=d5e80018"></script>
 <script src="../../cekirdek/js/tarih-sec.js?v=21aa50e8"></script>
 <script data-rk-esit>/* ?alan=<kod|no|anahtar> (canlı: alan_id): yeni kreatifte alan ön seçili; çekirdek kurulmadan önce yazılır */(function(){var v=new URLSearchParams(location.search).get("alan");if(!v)return;var S=document.querySelector('.kb-secim[data-alan-id="alan"]');if(!S)return;var b=Array.prototype.filter.call(S.querySelectorAll(".kb-secim-liste button"),function(x){return x.getAttribute("data-deger")===v||x.getAttribute("data-no")===v||x.getAttribute("data-anahtar")===v;})[0];if(!b)return;Array.prototype.forEach.call(S.querySelectorAll(".is-sec"),function(x){x.classList.remove("is-sec");});b.classList.add("is-sec");S.setAttribute("data-deger",b.getAttribute("data-deger"));S.setAttribute("data-yeni-deger",b.getAttribute("data-deger"));S.classList.add("is-dolu");S.querySelector(".ks-deger").textContent=b.getAttribute("data-ad");})();</script>

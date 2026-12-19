@@ -1,5 +1,5 @@
 /* Reklam veren paneli · Marka Künyesi, Temsilciler, Hesap Ayarları, Bildirimler, Giriş, Şifremi Unuttum, Çıkış (madde 112). İçerik rv-sayfa.js'te. */
-const { ik, dg, bas, secim, kart } = require('./parca.cjs');
+const { ik, dg, bas, secim, kart } = require('./parca.cjs'), { ICERIK } = require('./kabuk.cjs');
 const JS = ['cekirdek/js/rv-sayfa.js'], LOGO = '<span class="kb-logo kb-giris-dar-logo" aria-hidden="true"></span>';
 const hata = m => `<div class="ferr">${ik('fa-circle-exclamation')}<span>${m}</span></div>`;
 const eposta = id => `<div class="frow"><label for="${id}">E-posta</label><div class="kb-eposta"><input class="finput" id="${id}" type="email" data-eposta data-rv="eposta" value="" autocomplete="email" data-alan-id="eposta" data-zorunlu data-zorunlu-metin="E-posta adresinizi yazın.">${ik('fa-circle-check')}</div>${hata('Geçerli bir e-posta yazın.')}</div>`;
@@ -12,7 +12,7 @@ module.exports = M => [
   { dosya: 'hesap/temsilciler.html', kimlik: 'hesap.temsilciler', baslik: 'Temsilciler', js: JS, govde: bas('Temsilciler', 'Reklamlarınız için bu kişilerle görüşülür', dg('../geri-bildirim/yeni.html?konu=temsilci', 'fa-pen-to-square', 'Değişiklik İste', 1)) + '<div class="rv-kisiler" data-rv="kisiler"></div>' },
   { dosya: 'hesap/profil.html', kimlik: 'hesap.profil', baslik: 'Hesap Ayarları', js: JS, govde: bas('Hesap Ayarları', '<span data-rv="ad"></span>')
     + '<section class="pnl-card" id="rvProfil" data-form aria-label="Hesap ayarları">'
-    + sec('fa-bell', 'E-posta Bildirimleri', anahtar('b-icerik', 'Onayımı bekleyen içerik gelince') + anahtar('b-yanit', 'Geri bildirimime yanıt gelince') + anahtar('b-rapor', 'Yeni rapor hazır olunca') + anahtar('b-kampanya', 'Reklamım başlarken ve bitmeden önce'))
+    + sec('fa-bell', 'E-posta Bildirimleri', (ICERIK.includes(M.id) ? anahtar('b-icerik', 'Onayımı bekleyen içerik gelince') : '') + anahtar('b-yanit', 'Geri bildirimime yanıt gelince') + anahtar('b-rapor', 'Yeni rapor hazır olunca') + anahtar('b-kampanya', 'Reklamım başlarken ve bitmeden önce'))
     + sec('fa-key', 'Şifre', sifre('rvS1', 'Mevcut şifre', 'mevcut', 'current-password') + '<div class="frow" aria-hidden="true"></div>' + sifre('rvS2', 'Yeni şifre', 'yeni', 'new-password', 'En az 8 karakter; büyük harf, küçük harf ve rakam.') + sifre('rvS3', 'Yeni şifre (tekrar)', 'tekrar', 'new-password'), 1)
     + `</section><div class="kb-kaydet" data-form-icin="rvProfil"><div class="kk-durum">${ik('fa-circle-check')}<span>Değişiklik yok</span></div><div class="kk-sag"><button type="button" class="btn btn-acc btn-sm" data-kaydet data-kaydet-metin="Güncellendi" data-bildir="Hesap ayarları güncellendi">${ik('fa-check')}<span>Güncelle</span></button></div></div>` },
   { dosya: 'hesap/bildirimler.html', kimlik: 'hesap.bildirimler', baslik: 'Bildirimler', js: JS, govde: bas('Bildirimler', '', `${dg('profil.html', 'fa-sliders', 'Bildirim Tercihleri')}<button type="button" class="btn btn-ghost btn-sm" data-rv="okudum">${ik('fa-check-double')}Tümünü Okundu Say</button>`) + '<section class="pnl-card" aria-label="Bildirimler"><div class="act-list" data-rv="bildirimler"></div></section>' },

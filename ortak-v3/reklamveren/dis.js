@@ -9,25 +9,28 @@
      yok(geri, geriAd)   sayfanın yerine "Bu kayıt hesabınıza ait değil" boş durumu
      e(s) düz metin · ik(ad) · sayi(n) · oran(t, g) · rozet(ad, sınıf) · bos(ikon, başlık, metin, [adres, ad, ikon]) · tarih(d) · gunKaldi('31.12.2026')
      hazir(fn)    sayfa ağacı kurulunca (çekirdekten önce) çalışır
-   Seçili hesap: ?marka=<kimlik> > localStorage dadaReklamVeren:<marka> > varsayılan. Gerçek panelde hesap kendi markasına bağlıdır.
+   Seçili hesap: ?marka=<kimlik> > bu sekmede açılan hesap (sessionStorage) > son açılan hesap (localStorage) > varsayılan.
+   Hesap sekmeye bağlıdır: başka sekmede başka marka açılınca bu sekme o hesaba geçmez. Gerçek panelde hesap kendi markasına bağlıdır.
    Başka reklam verenin veri dosyası sayfaya hiç yüklenmez. Sunucu yok: gerçek sistemde her okuma bir API çağrısıdır. */
 (function(){
   'use strict';
   var S = document.currentScript, KOK = S.getAttribute('src').replace(/cekirdek\/js\/dis\.js.*$/, ''), A = window.RV_AYAR, q = new URLSearchParams(location.search), ANAHTAR = 'dadaReklamVeren:' + A.marka, id = q.get('marka');
   var uygun = function(x){ return typeof x === 'string' && /^[a-z0-9][a-z0-9-]{0,60}$/.test(x); };
   try { sessionStorage.removeItem('dh_bld_okundu'); localStorage.setItem('dh_rol', 'super'); } catch (e) {}
+  function hesapSec(x){ try { sessionStorage.setItem(ANAHTAR, x); } catch (e) {} try { localStorage.setItem(ANAHTAR, x); } catch (e) {} }
+  if (!uygun(id)) { try { id = sessionStorage.getItem(ANAHTAR); } catch (e) {} }
   if (!uygun(id)) { try { id = localStorage.getItem(ANAHTAR); } catch (e) {} if (!uygun(id)) id = A.varsayilan; }
   document.write('<script src="' + KOK + 'veri/marka/' + id + '.js?v=' + A.surum + '"><\/script>');
 
-  var RV = window.RV = { marka: A.marka, markaAd: A.ad, alan: A.alan, bugun: A.bugun, ben: null, kok: KOK };
+  var RV = window.RV = { marka: A.marka, markaAd: A.ad, alan: A.alan, bugun: A.bugun, ben: null, kok: KOK, hesapSec: hesapSec };
   RV.kur = function(){
     var v = window.RV_VERI;
     if (!v || v.id !== id) { /* bilinmeyen hesap: varsayılana döner */
-      try { localStorage.setItem(ANAHTAR, A.varsayilan); } catch (e) {}
+      hesapSec(A.varsayilan);
       if (id !== A.varsayilan) { q.delete('marka'); var s = q.toString(); location.replace(location.pathname + (s ? '?' + s : '') + location.hash); }
       return;
     }
-    try { localStorage.setItem(ANAHTAR, v.id); } catch (e) {}
+    hesapSec(v.id);
     RV.ben = v; var t = v.temsilciler[0] || { ad: v.ad, eposta: '' }, P = window.PANEL.personalar.super;
     P.ad = t.ad; P.eposta = t.eposta; P.unvan = v.ad; P.bas_harf = bas(v.ad);
   };

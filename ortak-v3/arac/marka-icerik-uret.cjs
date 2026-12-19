@@ -1,8 +1,8 @@
-/* Dört yönetim paneline Marka İçerikleri sayfalarını, marka listesini, görselleri ve menü kaydını yazar (madde 126).
-   Kullanım: node ortak-v3/arac/marka-icerik-uret.cjs   → ardından: python3 -I ortak-v3/arac/menu-esitle.py ve python3 -I ortak-v3/dagit.py gastro-admin-v3 gourmet-admin-v3 fit-admin-v3 diet-admin-v3
+/* Gastro yönetim paneline Marka İçerikleri sayfalarını, marka listesini, görselleri ve menü kaydını yazar (madde 126).
+   Kullanım: node ortak-v3/arac/marka-icerik-uret.cjs   → ardından: python3 -I ortak-v3/arac/menu-esitle.py ve python3 -I ortak-v3/dagit.py gastro-admin-v3
    Sayfa kabuğu aynı klasördeki Reklam Geri Bildirimleri sayfasından alınır. */
 const fs = require('fs'), path = require('path'), B = path.resolve(__dirname, '../..') + '/', K = require('../reklamveren/kabuk.cjs'), V = require('../reklamveren/veri.cjs'), { ik, secim } = require('../reklamveren/parca.cjs');
-const P = { gastro: ['reklam-satis', 'moduller/reklam-satis/', ''], gourmet: ['reklam', 'moduller/reklam/', ''], fit: ['reklam', 'moduller/reklam/', ''], diet: ['site', 'moduller/site/', 'reklam-'] };
+const P = { gastro: ['reklam-satis', 'moduller/reklam-satis/', ''] }; /* yalnız Gastro */
 const oku = f => fs.readFileSync(B + f, 'utf8'), yaz = (f, s) => { fs.mkdirSync(path.dirname(B + f), { recursive: true }); fs.writeFileSync(B + f, s); };
 const chip = (k, ad, on) => `<button type="button" class="chip${on ? ' is-on' : ''}" role="tab" aria-selected="${!!on}" data-sekme="${k}">${ad}<span class="ch-cnt">0</span></button>`;
 const bas = (h1, alt, sag) => `<div class="pnl-page-head"><div><h1>${h1}</h1><div class="ph-sub kb-tek">${alt}</div></div><div class="ph-actions">${sag}</div></div>\n`;
@@ -11,7 +11,7 @@ const bos = (nit, ikon, b, m, d) => `<tbody${nit}><tr${nit ? '' : ' class="kb-bo
 const LISTE = `<main class="pnl-main" id="icerik">\n` + bas('Marka İçerikleri', 'Markalar için hazırlanan ve onaya gönderilen içerikler.', `<a class="btn btn-acc btn-sm" href="marka-icerik-yeni.html">${ik('fa-plus')}İçerik Oluştur</a>`)
   + `<section class="pnl-card" id="miListe" data-liste data-mi-liste data-v3-liste data-liste-ad="içerik" data-sayfa-boy="20" aria-labelledby="miListeBas"><h2 class="sr-only" id="miListeBas">İçerik listesi</h2>
 <div class="kb-liste-ust"><div class="chips" role="tablist" aria-label="Duruma göre">${chip('hepsi', 'Tümü', 1)}${[['taslak', 'Taslak'], ['onay-bekliyor', 'Onay bekliyor'], ['duzeltme-istendi', 'Düzeltme istendi'], ['onaylandi', 'Onaylandı'], ['reddedildi', 'Reddedildi'], ['yayinda', 'Yayında']].map(x => chip(...x)).join('')}</div></div>
-<div class="filter-bar"><div class="fb-search">${ik('fa-magnifying-glass')}<label class="sr-only" for="miAra">Listede ara</label><input id="miAra" type="search" data-liste-ara placeholder="Başlık, marka ya da ürün ara" autocomplete="off"></div>${secim('data-suz="marka"', 'Marka', [['', 'Tümü']])}${secim('data-suz="tur"', 'Tür', [['', 'Tümü']])}<button type="button" class="kb-suz-temizle" data-suz-temizle hidden>Süzgeçleri temizle</button></div>
+<div class="filter-bar"><div class="fb-search">${ik('fa-magnifying-glass')}<label class="sr-only" for="miAra">Listede ara</label><input id="miAra" type="search" data-liste-ara placeholder="Başlık, marka ya da ürün ara" autocomplete="off"></div><div class="mi-marka-suz">${secim('data-suz="marka"', 'Marka', [['', 'Tümü']], { ad: 'Marka' })}</div>${secim('data-suz="tur"', 'Tür', [['', 'Tümü']])}<button type="button" class="kb-suz-temizle" data-suz-temizle hidden>Süzgeçleri temizle</button></div>
 <div class="ptable-wrap"><table class="ptable"><thead><tr><th class="kb-ana">İçerik</th><th>Marka</th><th class="kb-gizle-m">Tür</th><th>Durum</th><th class="kb-gizle-t">Son hareket</th><th><span class="sr-only">İşlemler</span></th></tr></thead>
 <tbody data-satirlar></tbody>
 ${bos('', 'fa-magnifying-glass', 'Bu süzgeçle sonuç yok', 'Süzgeci genişletin ya da aramayı değiştirin.', `<button type="button" class="pe-tag" data-suz-temizle>${ik('fa-filter-circle-xmark')}Süzgeçleri temizle</button>`)}
@@ -26,7 +26,7 @@ const DETAY = `<main class="pnl-main" id="icerik" data-mi-detay>\n` + bas('Marka
 
 for (const m of Object.keys(P)) {
   const [mod, kl, on] = P[m], A = m + '-admin-v3/', kay = oku(A + kl + on + 'geri-bildirimler.html'), M = Object.assign({}, K.MARKA[m], { bugun: '2026-12-19', kaynak: p => B + p });
-  for (const [id, baslik, main, ek] of [['marka-icerikleri', 'Marka İçerikleri', LISTE], ['marka-icerik-yeni', 'İçerik Oluştur', YENI, 1], ['marka-icerik', 'Marka İçeriği', DETAY]]) {
+  for (const [id, baslik, main, ek] of [['marka-icerikleri', 'Marka İçerikleri', LISTE, 1], ['marka-icerik-yeni', 'İçerik Oluştur', YENI, 1], ['marka-icerik', 'Marka İçeriği', DETAY]]) {
     let s = kay.slice(0, kay.indexOf('<main')) + main + kay.slice(kay.indexOf('</main>'));
     s = s.replace(/<title>[^<]* · /, `<title>${baslik} · `).replace(/<body data-sayfa="[^"]*"[^>]*>/, `<body data-sayfa="${mod}.${id}"${id === 'marka-icerikleri' ? '' : ` data-menu-ust="${mod}.marka-icerikleri"`}>`).replace(/(<link rel="stylesheet" href="[^"]*)reklam-gb\.css[^>]*>\n/, (x, y) => x + y + 'marka-icerik.css?v=0">\n');
     if (ek) s = s.replace(/<script src="[^"]*cekirdek\/js\/kabuk\.js/, x => '<script src="../../veri/marka-hesaplari.js?v=0"></script>\n' + x);

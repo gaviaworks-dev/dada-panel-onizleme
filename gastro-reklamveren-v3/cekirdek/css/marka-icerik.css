@@ -71,7 +71,10 @@ mark.mi-urun{padding:1px 5px;border-radius:5px;background:rgba(var(--acc-rgb),.1
 .mi-oneri:empty{display:none}
 .mi-kucuk{flex:none;width:56px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 [data-mi-liste] .rcp-cell{gap:12px}
-.mi-ac{max-width:860px}
+.mi-marka-suz{min-width:0}
+@media(max-width:640px){#miListe .kb-arac:has(.mi-marka-suz):not(.is-ara-acik){flex-wrap:wrap}#miListe .kb-arac:has(.mi-marka-suz):not(.is-ara-acik) .kb-arac-sol{flex:none}#miListe .kb-arac:has(.mi-marka-suz):not(.is-ara-acik) .kb-arac-sag{display:contents}#miListe .kb-arac:not(.is-ara-acik) .kb-suz-temizle{margin-left:auto}#miListe .kb-arac:not(.is-ara-acik) .mi-marka-suz{order:5;flex:1 0 100%}#miListe .mi-marka-suz .kb-secim-btn{width:100%;max-width:none}}
+.mi-marka-suz .kb-secim-btn{max-width:220px}
+.mi-marka-suz .ks-deger{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:1180px){.mi-ust{grid-template-columns:minmax(0,1fr)}.mi-gorsel{aspect-ratio:16/9;max-width:560px}.mi-govde.mi-iki{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
   .mi-icerik h2{font-size:22px}
