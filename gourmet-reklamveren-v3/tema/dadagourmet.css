@@ -64,3 +64,5 @@
 
 /* dokunma hedefi (bütün sayfalar tema dosyasını yükler): tablet ve telefonda düğmeler en az 44 px */
 @media(max-width:1024px){.pnl-main .btn{min-height:44px}}
+/* giriş ekranı fotoğrafı: markanın kendi sitesinden (129) */
+.kb-giris-marka::before{background-image:url("giris.webp");background-position:center 40%}
