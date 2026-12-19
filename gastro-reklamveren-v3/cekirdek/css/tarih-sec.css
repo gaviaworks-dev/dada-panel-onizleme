@@ -1,0 +1,44 @@
+/* ============================================================================
+   ORTAK BİLEŞEN · tarih-saat seçici (.kb-tarih-sec) — görünüm
+   DadaFit, DadaGourmet ve DadaGastro panellerinde birebir aynı. Davranış: cekirdek/js/tarih-sec.js.
+   Temel kurallar bilesen.css'teki .kb-tarih-* / .kt-* kurallarıdır (Dada Haber prototipiyle aynı);
+   bu dosya onların ÜSTÜNE, bilesen.css'ten sonra yüklenir. Renk yalnız tema değişkenlerinden gelir
+   (--acc, --btn-bg, --btn-fg, --line, --paper…): marka rengi her panelin tema dosyasından gelir.
+   Ölçü kuralı: seçicideki düğmeler 10px, açılan kart 14px köşe; yuvarlak (hap) düğme yok.
+   Seçiciyi açan alan, yanındaki form alanlarıyla aynı köşede kalır (.finput ile aynı).
+   ============================================================================ */
+
+/* açılan kart */
+.pnl-menu.kb-tarih-menu{border-radius:14px}
+
+/* düğmeler: hızlı seçim çipleri, ay geçişi, günler, −/+ kutuları, Temizle / Uygula */
+.pnl-menu .kt-hizli-ust button{border-radius:10px}
+.pnl-menu .kt-hizli-ust button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc-ink);background:rgba(var(--acc-rgb),.12)}
+.pnl-menu .kt-ay button{border-radius:10px}
+.pnl-menu .kt-gunler button{border-radius:10px}
+.kt-adim{border-radius:10px}
+.kb-tarih-menu .kt-alt .btn{border-radius:10px}
+
+/* yalnız saat kipi: takvim yok, kart daha dar, saat satırı üst çizgisiz */
+.pnl-menu.kb-tarih-menu.kt-kip-saat{width:min(320px,calc(100vw - 16px))}
+.kt-kip-saat .kt-saat{border-top:0}
+.kt-kip-saat .kt-hizli-ust+.kt-saat{border-top:0}
+
+/* telefonda dokunma hedefi: ay geçişi ve −/+ en az 40px; kart ekrana sığar */
+@media(max-width:640px){
+  .pnl-menu .kt-ay button{width:40px;height:40px}
+  .pnl-menu .kt-adim button{width:36px;height:40px}
+  .kt-adim input{height:40px}
+  .pnl-menu .kt-gunler button{height:40px}
+  .pnl-menu .kt-hizli-ust button{height:36px}
+}
+
+/* başlıktaki ay ve yıl düğmesi: yıl ve ay seçimini açar */
+.pnl-menu .kt-ay .kt-baslik{width:auto;gap:6px;padding:0 10px;border-color:transparent;background:none}
+.pnl-menu .kt-ay .kt-baslik:hover{border-color:var(--line)}
+.pnl-menu .kt-ay .kt-baslik i{font-size:var(--fs-10-5);color:var(--muted)}
+/* süresiz: tarih kapalı */
+.kb-tarih-sec.is-pasif .kb-tarih-btn{opacity:.55;cursor:not-allowed}
+.kb-suresiz{display:flex;align-items:center;gap:8px;min-height:32px;margin-top:6px;font-size:var(--fs-13);color:var(--slate-2);cursor:pointer}
+.kb-suresiz input{width:18px;height:18px;margin:0;accent-color:var(--acc)}
+@media(max-width:640px){.kb-suresiz{min-height:44px}}

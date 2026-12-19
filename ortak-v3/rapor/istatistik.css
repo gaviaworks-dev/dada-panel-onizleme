@@ -1,0 +1,42 @@
+/* Ziyaretçiler ve Etkileşimler · kaynak: ortak-v3/rapor/istatistik.css (panel kopyaları elle değiştirilmez). Kart, tablo ve grafik rapor.css'tedir. */
+.ist-en{font-size:var(--fs-13);color:var(--muted)}.ist-en b{color:var(--slate)}
+/* kaydın yönetim ekranına giden satır */
+[data-ist] .rp-tablo a.rp-ad::after{content:"\f061";margin-left:7px;font:900 10px/1 "Font Awesome 6 Free";color:var(--muted)}
+[data-ist] .rp-tablo a.rp-ad:hover::after{color:var(--acc-ink)}
+/* gün × saat ve geri gelme tabloları: koyuluk değerin kendisidir, sayı hep yazılıdır */
+.ist-isi-kap{padding:16px 22px 18px}
+.ist-isi{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:2px;font-variant-numeric:tabular-nums}
+.ist-isi th{padding:4px 2px;font-size:var(--fs-11);font-weight:var(--fw-orta);color:var(--muted);text-align:center;white-space:nowrap}
+.ist-isi tbody th{font-size:var(--fs-12-5);color:var(--slate-2);text-align:left}
+.ist-isi thead>tr>:first-child{width:46px}
+.ist-isi td{height:32px;padding:0 2px;border-radius:6px;background:rgba(var(--acc-rgb),var(--o,0));font-size:var(--fs-11);color:var(--slate);text-align:center;white-space:nowrap}
+.ist-isi thead td,.ist-isi td.duz{background:none}.ist-isi td.bos{background:var(--bg)}
+.ist-isi.kohort thead>tr>:first-child{width:84px;text-align:left}
+.ist-isi.kohort td{height:38px;font-size:var(--fs-12-5)}.ist-isi.kohort td.duz{font-weight:var(--fw-kalin)}
+.ist-isi-kap .fhint{margin:12px 0 0}.ist-kisa{display:none}
+/* adımlar */
+.ist-yol{list-style:none;margin:0;padding:8px 22px 2px}
+.ist-yol li{padding:12px 0;border-bottom:1px solid var(--line)}
+.ist-yol li:last-child{border-bottom:0}
+.ist-yol li>div:first-child{display:flex;justify-content:space-between;gap:14px;font-size:var(--fs-13-5);color:var(--slate)}
+.ist-yol span{font-weight:var(--fw-kalin);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ist-yol .cubuk{height:10px;margin:8px 0 6px;border-radius:5px;background:var(--bg);overflow:hidden}
+.ist-yol .cubuk i{display:block;height:100%;border-radius:5px;background:var(--acc)}
+.ist-yol small{font-size:var(--fs-12-5);color:var(--muted)}
+.ist-yol .en small{color:var(--danger);font-weight:var(--fw-orta)}
+/* öbür istatistik sayfaları */
+.ist-devam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.ist-devam a{display:flex;align-items:center;gap:14px;padding:16px 22px;color:inherit;text-decoration:none}
+.ist-devam a:hover{border-color:var(--line-2)}.ist-devam a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ist-devam .ist-ico{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:rgba(var(--acc-rgb),.1);color:var(--acc-ink)}
+.ist-devam a>span:nth-child(2){flex:1;min-width:0}
+.ist-devam b{display:block;font-size:var(--fs-13-5);color:var(--slate)}.ist-devam small{display:block;margin-top:2px;font-size:var(--fs-12-5);line-height:1.4;color:var(--muted)}
+.ist-devam a>i{font-size:12px;color:var(--acc-ink)}
+@media(max-width:640px){
+  [data-ist] .rp-bas:has(.pc-link,.ist-en) .pc-title{flex:1 1 100%}[data-ist] .rp-bas-sag:has(.pc-link):not(:has(.rp-ara)),[data-ist] .rp-bas-sag:has(>.ist-en){margin-left:0}
+  [data-ist] .pc-link{min-height:44px;margin:-10px 0}[data-ist] .rp-bas-sag:has(.rp-ara) .pc-link{margin:0}.ist-isi-kap .fhint{padding:0 4px}
+  .ist-devam{grid-template-columns:minmax(0,1fr);gap:10px}.ist-devam a{padding:14px 16px}
+  .ist-isi-kap{padding:12px 12px 14px}.ist-isi thead>tr>:first-child{width:30px}.ist-isi td{height:36px}
+  .ist-isi.kohort thead>tr>:first-child{width:46px}.ist-isi.kohort td{font-size:10.5px;padding:0}.ist-isi.kohort td.duz{font-size:11px}.ist-uzun{display:none}.ist-kisa{display:inline}
+  .ist-yol{padding:4px 16px 0}.rp-bas-sag .ist-en{margin-right:auto}
+}

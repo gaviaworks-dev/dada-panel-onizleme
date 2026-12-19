@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Ortak V3 çekirdeğini panellere dağıtır ve sayfalardaki bağlantıları tazeler.
-Kullanım: python3 -I ortak-v3/dagit.py [panel-klasörü …]   (boş: sekiz panelin hepsi)
+Kullanım: python3 -I ortak-v3/dagit.py [panel-klasörü …]   (boş: bütün paneller)
 Tek kaynak ortak-v3/js ve ortak-v3/css. Panellerin cekirdek/ kopyaları elle değiştirilmez."""
 import glob, hashlib, json, os, re, sys
 B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
@@ -8,9 +8,11 @@ GASTRO = dict(ad='DadaGastro', alan='dadagastro.com', tutamac='@dadagastro', orn
 DIET = dict(ad='Dada Diet', alan='dadadiet.com', tutamac='@dadadiet', ornek='beslenme', v2='diet-admin')
 GOURMET = dict(ad='DadaGourmet', alan='dadagourmet.com', tutamac='@dadagourmet', ornek='mekanlar', v2='gourmet-admin')
 FIT = dict(ad='DadaFit', alan='dadafit.com.tr', tutamac='@dadafit', ornek='programlar', v2='fit-admin')
-PANEL = {'gastro-admin-v3': GASTRO, 'diet-admin-v3': DIET, 'diet-diyetisyen-v3': DIET, 'gourmet-admin-v3': GOURMET, 'gourmet-isletme-v3': GOURMET, 'fit-admin-v3': FIT, 'fit-antrenor-v3': FIT, 'fit-isletme-v3': FIT}
+PANEL = {'gastro-admin-v3': GASTRO, 'diet-admin-v3': DIET, 'diet-diyetisyen-v3': DIET, 'gourmet-admin-v3': GOURMET, 'gourmet-isletme-v3': GOURMET, 'fit-admin-v3': FIT, 'fit-antrenor-v3': FIT, 'fit-isletme-v3': FIT,
+  'gastro-reklamveren-v3': GASTRO, 'gourmet-reklamveren-v3': GOURMET, 'fit-reklamveren-v3': FIT, 'diet-reklamveren-v3': DIET}   # sayfalarını ortak-v3/reklamveren/uret.cjs üretir
 JS = ['kabuk', 'bilesen', 'tarih-sec', 'form', 'alan', 'kirp', 'satir', 'medya', 'editor', 'v3', 'il-ilce', 'kayit-doldur']
-YONETIM_JS = ['reklam-marka', 'sektor', 'uye-onay', 'uye-kayit', 'uye-liste','talep-detay']; YONETIM_CSS = ['reklam-marka', 'talep-detay']   # yalnız dört yönetim paneli
+YONETIM_JS = ['reklam-marka', 'sektor', 'uye-onay', 'uye-kayit', 'uye-liste','talep-detay', 'reklam-gb', 'reklam-gb-admin']; YONETIM_CSS = ['reklam-marka', 'talep-detay', 'reklam-gb']   # yalnız dört yönetim paneli
+ISTATISTIK = ('gourmet-isletme-v3', 'fit-isletme-v3')   # İstatistikler sayfası: rapor çekirdeği + isletme-istatistik
 MESAJ = ('fit-antrenor-v3', 'diet-diyetisyen-v3', 'fit-isletme-v3')   # ortak sohbet bileşeni
 CSS = ['bilesen', 'tarih-sec', 'v3']          # fit-ek, revize, kabuk ve tema markaya özeldir
 oku = lambda p: open(p, encoding='utf-8', newline='').read()
@@ -29,10 +31,13 @@ def markala(f, s, m):
     return s
 def dagit(k):
     m = PANEL[k]; K = B + k + '/'; n = 0
+    for d in ('js', 'css'): os.makedirs(K + 'cekirdek/' + d, exist_ok=True)
     js, css = (JS + YONETIM_JS, CSS + YONETIM_CSS) if '-admin-' in k else (JS, CSS)
     if k in MESAJ: js, css = js + ['mesaj'], css + ['mesaj']
     for f in js: n += yaz(K + 'cekirdek/js/' + f + '.js', markala(f, oku(B + 'ortak-v3/js/' + f + '.js'), m))
     for f in css: n += yaz(K + 'cekirdek/css/' + f + '.css', oku(B + 'ortak-v3/css/' + f + '.css'))
+    if k in ISTATISTIK:
+        for f in ('rapor/rapor.js', 'js/isletme-istatistik.js', 'rapor/rapor.css', 'css/isletme-istatistik.css'): n += yaz(K + 'cekirdek/' + f[-3:].strip('.') + '/' + f.split('/')[1], oku(B + 'ortak-v3/' + f))
     if not os.path.isfile(K + 'cekirdek/css/revize.css'): yaz(K + 'cekirdek/css/revize.css', oku(B + 'fit-admin-v3/cekirdek/css/revize.css'))
     if '--cekirdek' in sys.argv: print(k, '· çekirdek', n); return
     oz = {}

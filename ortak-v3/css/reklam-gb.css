@@ -1,0 +1,79 @@
+/* Reklam geri bildirimi (madde 112) · yönetim panelleri ve reklam veren panelleri aynı dosyayı kullanır (js/reklam-gb.js ile) */
+.gb-yazisma{display:grid;gap:12px}
+.gb-yazisma .kb-mesaj{min-width:0;max-width:86%;margin:0;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.gb-yazisma .kb-mesaj.is-ekip{margin-left:auto;background:var(--bg)}
+.gb-yazisma .kb-mesaj header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:6px;font-size:var(--fs-12-5)}
+.gb-yazisma .kb-mesaj time{color:var(--muted);font-size:var(--fs-12);font-variant-numeric:tabular-nums}
+.gb-yazisma .kb-mesaj p,.gb-not p{margin:0;font-size:var(--fs-13-5);line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.gb-ekler,.gb-ek-liste{display:flex;flex-wrap:wrap;gap:8px}
+.gb-ekler{margin-top:10px}
+.gb-ekler button{padding:0;border:1px solid var(--line);border-radius:10px;background:var(--paper);overflow:hidden;cursor:zoom-in}
+.gb-ekler img,.gb-ek-kutu img{display:block;width:96px;height:72px;object-fit:cover}
+.gb-ek{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.gb-ek-liste{flex:1 1 100%}
+.gb-ek-liste[hidden],.gb-ek-sec[hidden]{display:none}
+.gb-ek .ferr{flex:1 1 100%}
+.gb-ek-kutu{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gb-ek-kutu button{position:absolute;top:0;right:0;width:44px;height:44px;display:grid;place-items:start end;padding:6px;border:0;background:none;cursor:pointer}
+.gb-ek-kutu button i{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--paper);color:var(--slate);font-size:var(--fs-12);box-shadow:0 0 0 1px var(--line)}
+.gb-ek-sec{position:relative;cursor:pointer}
+.gb-ek-sec input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:0}
+.gb-ek-sec:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.gb-yanit{display:grid;gap:12px}
+.gb-dugme{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.gb-hata{flex:1 1 100%;margin:0;padding:10px 12px;border-radius:10px;background:var(--danger-tint);color:var(--danger);font-size:var(--fs-13);line-height:1.5}
+.gb-hata[hidden]{display:none}
+.gb-notlar{display:grid;gap:10px}
+.gb-notlar:empty{display:none}
+.gb-not{padding:10px 12px;border:1px dashed var(--line);border-radius:10px;min-width:0}
+.gb-not small{display:block;margin-bottom:2px;color:var(--muted);font-size:var(--fs-12)}
+[data-liste] .ptable .rcp-name.gb-konu{display:flex;align-items:baseline;gap:8px;min-width:0}
+.gb-konu>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.gb-konu>.gb-okunmadi{flex:none;align-self:flex-start;margin-top:.45em;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.gb-reklam{display:flex;align-items:center;gap:14px;min-width:0}
+.gb-reklam-gorsel{flex:none;width:112px;height:84px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--muted);font-size:22px;overflow:hidden}
+.gb-reklam-gorsel img{width:100%;height:100%;object-fit:cover}
+.gb-reklam-yazi{flex:1 1 auto;min-width:0}
+.gb-reklam-yazi b,.gb-reklam-yazi span{display:block;overflow-wrap:anywhere}
+.gb-reklam-yazi b{font-size:var(--fs-14);color:var(--slate)}
+.gb-reklam-yazi span{margin-top:2px;font-size:var(--fs-12-5);color:var(--muted)}
+.gb-gecmis .kb-gecmis{list-style:none;margin:0;padding:0}
+.gb-gecmis .kb-gecmis li{padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--fs-13)}
+.gb-gecmis .kb-gecmis li:last-child{border-bottom:0}
+.gb-gecmis .kb-gecmis span{display:block;color:var(--muted);font-size:var(--fs-12)}
+@media(max-width:640px){
+  .gb-yazisma .kb-mesaj{max-width:100%}
+  .gb-reklam{align-items:flex-start}
+  .gb-reklam-gorsel{width:84px;height:64px}
+}
+@media(pointer:coarse),(max-width:640px){.gb-ek-sec,.gb-dugme .btn{min-height:44px}}
+.kb-degerler.gb-bilgi{grid-template-columns:minmax(0,1fr)}
+.gb-bilgi dd{font-size:var(--fs-13-5)}
+.gb-bilgi dd a{color:var(--acc-ink,var(--acc))}
+.gb-bilgi dd a:hover{text-decoration:underline}
+/* liste telefonda: onay kutusu sütunu yok, kart sola yaslanır; boşken sayfalama ve araç satırı gizli */
+@media(max-width:760px){#gbListe .ptable tr[data-satir]>td:is(.kb-ana,.m-alt){grid-column:1/-1}#gbListe .ptable tr[data-satir]>td.m-durum{grid-column:1/3}}
+#gbListe.gb-bos .pager{display:none}
+
+/* reklam veren paneli: görsel seçimi ve ayrıntı */
+.gb-form{max-width:860px}
+.gb-gorseller{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.gb-gorsel{position:relative;display:flex;flex-direction:column;min-width:0;margin:0;border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden;cursor:pointer}
+.gb-gorsel[hidden]{display:none}
+.gb-gorsel input{position:absolute;top:10px;right:10px;z-index:2;width:20px;height:20px;margin:0;accent-color:var(--acc);cursor:pointer}
+.gb-gorsel:has(input:checked){border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.gb-gorsel:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.gb-gorsel-bos{display:grid;place-items:center;height:150px;background:var(--bg);color:var(--muted);font-size:26px}
+.gb-gorsel-yazi{padding:10px 12px;min-width:0;border-top:1px solid var(--line)}
+.gb-gorsel-yazi b,.gb-gorsel-yazi span{display:block;overflow-wrap:anywhere}
+.gb-gorsel-yazi b{font-size:var(--fs-13-5);color:var(--slate)}
+.gb-gorsel-yazi span{font-size:var(--fs-12);color:var(--muted)}
+.gb-sahne{height:150px;overflow:hidden;background:var(--bg)}
+.gb-sahne .rk-onizleme{padding:0;border:0;background:none;box-shadow:none}
+.gb-sahne :is(.rk-on-bas,.rk-on-alt){display:none}
+.side-card .gb-sahne{height:200px;border:1px solid var(--line);border-radius:10px}
+.gb-anlam{margin:10px 0 0;font-size:var(--fs-13);line-height:1.5;color:var(--slate-2,var(--muted))}
+.gb-orta{justify-content:center;margin-top:16px}
+.form-sec.gb-dugme{margin-top:0}
+.gb-gorsel input{background:#fff;border-radius:50%}
+@media(max-width:760px){.gb-gorseller{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gb-gorsel :is(.gb-sahne,.gb-gorsel-bos){height:120px}}
