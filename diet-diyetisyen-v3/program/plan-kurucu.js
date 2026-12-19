@@ -154,7 +154,8 @@
     if (!sessiz) L.dispatchEvent(new CustomEvent('kb-secim', { bubbles: true, detail: { deger: '' } })); /* sayfa formu: kaydedilmemiş */
     ozetCiz();
   }
-  function gunKalemleri(g){ var a = acikOgunler().map(function(o){ return o.id; }); return satirlar().filter(function(r){ return r.getAttribute('data-deger-gun') === String(g) && a.indexOf(r.getAttribute('data-deger-ogun')) > -1; }); }
+  var GRUP = null; /* özet çizilirken satırlar bir kez güne bölünür; uzun planda her gün için bütün satırlar taranmaz */
+  function gunKalemleri(g){ if (GRUP) return (GRUP[g] || []).slice(); var a = acikOgunler().map(function(o){ return o.id; }); return satirlar().filter(function(r){ return r.getAttribute('data-deger-gun') === String(g) && a.indexOf(r.getAttribute('data-deger-ogun')) > -1; }); }
   function topla(trs){ return trs.reduce(function(t, r){ var d = deger(kalem(r)); Object.keys(t).forEach(function(a){ t[a] += d[a]; }); return t; }, { kcal: 0, protein: 0, karb: 0, yag: 0, lif: 0 }); }
   function sapma(kcal, h){
     if (!kcal || !h) return { durum: '', etiket: '—', sinif: 'off' };
@@ -312,6 +313,50 @@
     yenile();
     bildir(eklenen.length ? 'Kalem ' + eklenen.length + ' güne eklendi' : 'Kalem zaten bütün günlerde var', eklenen.length ? geriAl(eklenen, []) : null, eklenen.length ? undefined : 'uyari');
   }
+  /* ---------- hafta kopyala (madde 102): hafta = planın ardışık günleri; kapalı öğünün kalemleri yerinde kalır ---------- */
+  function haftaGun(){ var a = document.querySelector('[data-plan-akordeon]'); return (a && +a.getAttribute('data-hafta-gun')) || 7; }
+  function haftaSay(){ return Math.ceil(gunSayisi() / haftaGun()); }
+  function gunlereBol(G){ var a = acikOgunler().map(function(o){ return o.id; }); satirlar().forEach(function(r){ var g = r.getAttribute('data-deger-gun'); if (a.indexOf(r.getAttribute('data-deger-ogun')) > -1) (G[g] = G[g] || []).push(r); }); return G; }
+  function haftaKalem(h, G){ var b = haftaGun(), say = 0; G = G || gunlereBol({}); for (var i = 1; i <= b; i++) say += (G[(h - 1) * b + i] || []).length; return say; }
+  function haftaDugme(){ $$('[data-plan="hafta-ac"]').forEach(function(x){ x.hidden = haftaSay() < 2; }); }
+  function haftaAc(h){
+    var n = haftaSay(), l = [], t = '', G = gunlereBol({}); h = Math.min(h || 1, n);
+    for (var i = 1; i <= n; i++) { var k = haftaKalem(i, G); l.push([String(i), 'Hafta ' + i + ' (' + (k ? k + ' kalem' : 'boş') + ')']); t += '<label class="kb-secenek"><input type="checkbox" name="pkHafta" value="' + i + '"><span>Hafta ' + i + (k ? ' · ' + k + ' kalem' : ' · Boş') + '</span></label>'; }
+    sablon('pkHaftaKopya', 'Haftayı kopyala', 'Öğünler seçtiğin haftalara kopyalanır', '<div class="form-grid kb-iki-sutun">' + secim('haftaKaynak', 'Kaynak hafta', l, String(h), true)
+      + '<div class="frow kb-tam"><span class="flabel">Hedef haftalar</span><div class="chips" role="group" aria-label="Hızlı seçim"><button type="button" class="chip" data-pk-hafta-hizli="sonraki">Sonraki hafta</button><button type="button" class="chip" data-pk-hafta-hizli="bos">Boş haftalar</button><button type="button" class="chip" data-pk-hafta-hizli="tumu">Tüm haftalar</button></div><div class="kb-secenek-grup is-kutu" role="group" aria-label="Hedef haftalar">' + t + '</div><span class="fhint">Hedefteki kalemlerin yerine bunlar geçer.</span></div></div>',
+      '<button type="button" class="btn btn-ghost btn-sm" data-kapat>Vazgeç</button><button type="button" class="btn btn-acc btn-sm" data-pk="hafta-kopyala">' + ik('fa-clone') + '<span data-pk-hafta-onay>Kopyala</span></button>');
+    window.kbAc('pkHaftaKopya', 'cekmece', haftaHedefCiz);
+  }
+  function haftaHedefCiz(k){
+    var kay = kapDeger(k, 'haftaKaynak'), kutu = $$('input[name="pkHafta"]', k), o = k.querySelector('[data-pk-hafta-onay]'); if (!o) return;
+    kutu.forEach(function(x){ x.disabled = x.value === kay; if (x.disabled) x.checked = false; }); var n = kutu.filter(function(x){ return x.checked; }).length; o.textContent = n ? n + ' haftaya kopyala' : 'Kopyala';
+  }
+  function haftaHizli(k, d){
+    var kay = sayi(kapDeger(k, 'haftaKaynak')), G = gunlereBol({}); $$('input[name="pkHafta"]', k).forEach(function(x){ var h = sayi(x.value); x.checked = h !== kay && (d === 'tumu' || (d === 'sonraki' ? h === kay + 1 : !haftaKalem(h, G))); x.dispatchEvent(new Event('change', { bubbles: true })); });
+    haftaHedefCiz(k);
+  }
+  function haftaYaz(h, hedefler, mesaj){
+    var b = haftaGun(), n = gunSayisi(), silinen = [], eklenen = [], G = {}; gunlereBol(G);
+    for (var i = 1; i <= b; i++) {
+      var K = (G[(h - 1) * b + i] || []).map(kalem);
+      hedefler.forEach(function(t){ var g = (t - 1) * b + i; if (g > n) return; (G[g] || []).forEach(function(r){ silinen.push([r, r.nextSibling]); r.remove(); }); K.forEach(function(x){ var y = JSON.parse(JSON.stringify(x)); y.gun = String(g); eklenen.push(satirEkle(y)); }); });
+    }
+    yenile(); bildir(mesaj, geriAl(eklenen, silinen));
+  }
+  function haftaKopyala(k){
+    var h = sayi(kapDeger(k, 'haftaKaynak')), T = kapKutular(k, 'pkHafta').map(sayi); if (!T.length) { bildir('En az bir hedef hafta seç', null, 'uyari'); return; }
+    if (!haftaKalem(h)) { bildir('Hafta ' + h + ' boş, kopyalanacak kalem yok', null, 'uyari'); return; }
+    window.kbKapat(); haftaYaz(h, T, 'Hafta ' + h + ', ' + (T.length > 1 ? T.length + ' haftaya' : T[0] + '. haftaya') + ' kopyalandı');
+  }
+  function haftaUygula(h){
+    var T = [], dolu = 0, G = gunlereBol({}); for (var i = h + 1; i <= haftaSay(); i++) { T.push(i); dolu += haftaKalem(i, G); } if (!T.length) return;
+    if (!haftaKalem(h)) { bildir('Hafta ' + h + ' boş, uygulanacak kalem yok', null, 'uyari'); return; }
+    function uygula(){ haftaYaz(h, T, 'Hafta ' + h + ' sonraki ' + T.length + ' haftaya uygulandı'); }
+    if (dolu) window.kbOnay({ ikon: 'fa-arrow-right', baslik: 'Sonraki haftalar değişsin mi?', metin: 'Sonraki ' + T.length + ' haftadaki ' + dolu + ' kalem silinir, yerine Hafta ' + h + ' geçer.', evet: 'Uygula', evetIs: uygula }); else uygula();
+  }
+  /* süre kısalınca dışarıda kalan kalemler: geri alınabilir silme */
+  function disari(n){ return satirlar().filter(function(r){ return sayi(r.getAttribute('data-deger-gun')) > n; }); }
+  function disariSil(n){ var s = []; disari(n).forEach(function(r){ s.push([r, r.nextSibling]); r.remove(); }); return geriAl([], s); }
   function temizleAc(){
     var suz = L.querySelector('[data-suz="suz"]'), v = suz && suz.dataset.deger;
     sablon('pkTemizle', 'Günü temizle', 'Seçilen günün bütün kalemleri kaldırılır', '<div class="form-grid kb-iki-sutun">' + secim('gun', 'Gün', gunOps(true), v || '1', true) + '</div>',
@@ -482,8 +527,9 @@
 
   /* ---------- özet: gün toplamları, katkı, makro, öğün, uyarılar ---------- */
   var analizOge = 'kcal';
-  function ozetCiz(){
-    var n = gunSayisi(), h = hedef(), tb = document.querySelector('[data-plan-toplam]');
+  function ozetCiz(){ GRUP = gunlereBol({}); try { ozetYap(); } finally { GRUP = null; } }
+  function ozetYap(){
+    haftaDugme(); var n = gunSayisi(), h = hedef(), tb = document.querySelector('[data-plan-toplam]');
     var gunT = []; for (var g = 1; g <= n; g++) gunT.push({ g: g, t: topla(gunKalemleri(g)), say: gunKalemleri(g).length });
     var bas = document.querySelector('[data-plan-baslik]'); if (bas) bas.textContent = n === 1 ? 'Günlük Plan' : n === 7 ? 'Haftalık Plan' : n + ' Günlük Plan';
     if (tb) tb.innerHTML = gunT.map(function(x){ var s = sapma(x.t.kcal, h); return '<tr><td class="kb-ana"><div class="rcp-cell"><div class="rcp-id"><div class="rcp-name">' + gunAd(x.g) + '</div><div class="rcp-by">' + x.say + ' kalem</div></div></div></td><td><span class="kb-kisa">' + (x.t.kcal ? bicim(x.t.kcal) : '—') + ' / ' + bicim(h) + '</span></td><td><span class="pstat ' + s.sinif + '">' + (s.durum ? s.durum + ' ' + s.etiket : 'Boş') + '</span></td><td><span class="kb-kisa">' + bicim(x.t.protein) + ' g</span></td><td class="kb-gizle-m"><span class="kb-kisa">' + bicim(x.t.karb) + ' g</span></td><td class="kb-gizle-m"><span class="kb-kisa">' + bicim(x.t.yag) + ' g</span></td><td class="kb-gizle-m"><span class="kb-kisa">' + bicim(x.t.lif, 1) + ' g</span></td></tr>'; }).join('');
@@ -637,7 +683,7 @@
     if (p) {
       var a = p.getAttribute('data-plan');
       var sz = L.querySelector('[data-suz="suz"]');
-      if (a === 'ogun-ac') ogunAc(); else if (a === 'kopyala-ac') kopyaAc(sayi(sz && sz.dataset.deger) || 1); else if (a === 'temizle-ac') temizleAc();
+      if (a === 'ogun-ac') ogunAc(); else if (a === 'kopyala-ac') kopyaAc(sayi(sz && sz.dataset.deger) || 1); else if (a === 'hafta-ac') haftaAc(Math.ceil((sayi(sz && sz.dataset.deger) || 1) / haftaGun())); else if (a === 'temizle-ac') temizleAc();
       else if (a === 'sablon-ac') sablonAc(); else if (a === 'sablon-kaydet') sablonKaydet(); else if (a === 'onizle-ac') onizleAc(); else if (a === 'alisveris-ac') alisverisAc(); else if (a === 'yazdir') window.print();
       else if (a === 'k-kopyala' || a === 'k-tumu') {
         var menu = p.closest('.kb-diger-menu'), tr = (menu && menu._satir) || p.closest('tr[data-satir]');
@@ -650,7 +696,7 @@
     var q = t.closest('[data-pk]'), k = acik();
     if (q) {
       var c = q.getAttribute('data-pk'); e.preventDefault();
-      if (c === 'ogun-uygula') ogunUygula(k); else if (c === 'kopyala') kopyala(k); else if (c === 'temizle') temizle(k); else if (c === 'sablon-uygula') sablonUygula(k);
+      if (c === 'ogun-uygula') ogunUygula(k); else if (c === 'kopyala') kopyala(k); else if (c === 'hafta-kopyala') haftaKopyala(k); else if (c === 'temizle') temizle(k); else if (c === 'sablon-uygula') sablonUygula(k);
       else if (c === 'alis-kopyala') alisKopyala(); else if (c === 'yazdir') { window.kbKapat(); window.print(); }
       else if (c === 'besin-ekle') { var b = BESIN[+q.getAttribute('data-i')], kb = kalemOlustur('besin', b, b.vars), trb = satirEkle(kb); ekleBildir(kb, trb); }
       else if (c === 'tarif-ekle') { var tt = q.getAttribute('data-tur'), x = tt === 'recete' ? receteler()[+q.getAttribute('data-i')] : TARIF[+q.getAttribute('data-i')], kt = kalemOlustur(tt, x, 1), trt = satirEkle(kt); ekleBildir(kt, trt); }
@@ -660,6 +706,7 @@
       else if (c === 'serbest-gec') { var sk = (pano || document).querySelector('.sa-form-tab[data-panel$="-2"]'); if (sk) sk.click(); }
       return;
     }
+    var hh = t.closest('[data-pk-hafta-hizli]'); if (hh && k) { haftaHizli(k, hh.getAttribute('data-pk-hafta-hizli')); return; }
     var hz = t.closest('[data-pk-hizli]'); if (hz && k) { kopyaHizli(k, hz.getAttribute('data-pk-hizli')); return; }
     var og = t.closest('[data-pk-oniz-gun]'); if (og) { onizGun = +og.getAttribute('data-pk-oniz-gun'); var kap = og.closest('[data-pk-oniz]'); if (kap) kap.innerHTML = onizleHtml(); return; }
     var mh = t.closest('[data-plan-makro-hazir] .chip');
@@ -667,8 +714,9 @@
     var og2 = t.closest('[data-plan-oge] .chip');
     if (og2) { analizOge = og2.getAttribute('data-deger'); $$('[data-plan-oge] .chip').forEach(function(c){ c.classList.toggle('is-on', c === og2); c.setAttribute('aria-pressed', c === og2 ? 'true' : 'false'); }); katkiCiz(); }
   });
-  document.addEventListener('change', function(e){ var k = acik(); if (k && e.target.matches('input[name="pkHedef"], input[name="pkTur"], input[name="pkKip"]')) kopyaHedefCiz(k); });
+  document.addEventListener('change', function(e){ var k = acik(); if (k && e.target.matches('input[name="pkHedef"], input[name="pkTur"], input[name="pkKip"]')) kopyaHedefCiz(k); if (k && e.target.matches('input[name="pkHafta"]')) haftaHedefCiz(k); });
   document.addEventListener('kb-secim', function(e){
+    if (e.target.matches('[data-pk-alan="haftaKaynak"]') && acik()) { haftaHedefCiz(acik()); return; }
     var k = acik(); if (k && k.contains(e.target) && document.getElementById('pkKopya') && e.target.matches('[data-pk-alan]')) {
       if (e.target.matches('[data-pk-alan="plan"]')) { /* kaynak plan değişince kaynak gün listesi o planın günleri */
         var dis = kopyaKaynakGunleri(k), sec = k.querySelector('[data-pk-alan="kaynak"]');
@@ -677,8 +725,19 @@
       kopyaHedefCiz(k);
     }
     if (e.target.matches('[data-plan-kapsam]')) katkiCiz();
-    if (sureSecim() && sureSecim() === e.target) { var yn = window.kbDolduruluyor || window.kbKuruluyor ? [] : yinele(gunSayisi()); if (yn.length) { yenile(); bildir('İlk haftanın öğünleri sonraki haftaya da yazıldı', geriAl(yn, [])); } sablonOgunleri(); ozetCiz(); var bh = document.querySelector('[data-plan-bitis]'); if (bh) bh.textContent = 'Plan ' + gunSayisi() + ' gün'; }
+    if (sureSecim() && sureSecim() === e.target) { if (!window.kbDolduruluyor && !window.kbKuruluyor && sureSor()) return; var yn = window.kbDolduruluyor || window.kbKuruluyor ? [] : yinele(gunSayisi()); if (yn.length) { yenile(); bildir('İlk haftanın öğünleri sonraki haftaya da yazıldı', geriAl(yn, [])); } sureYazildi(); }
   });
+  /* plan süresi (1, 7, 14 gün) kısalınca dolu günler silinecekse önce sorulur; vazgeçilirse eski süre kalır */
+  var eskiSure = gunSayisi();
+  function sureYazildi(){ eskiSure = gunSayisi(); sablonOgunleri(); ozetCiz(); var bh = document.querySelector('[data-plan-bitis]'); if (bh) bh.textContent = 'Plan ' + eskiSure + ' gün'; }
+  function sureSec(v){ var s = sureSecim(); $$('button[data-deger]', s.querySelector('.kb-secim-liste') || document.getElementById(s.querySelector('.kb-secim-btn').getAttribute('data-acilir'))).forEach(function(b){ var on = b.getAttribute('data-deger') === String(v); b.classList.toggle('is-sec', on); if (on) s.querySelector('.ks-deger').textContent = b.getAttribute('data-ad') || b.textContent; }); s.setAttribute('data-deger', v); }
+  function sureSor(){
+    var n = gunSayisi(), e = eskiSure, l = disari(n); if (n >= e || !l.length) return false;
+    sureSec(e); window.kbOnay({ tehlike: true, ikon: 'fa-calendar-xmark', baslik: 'Plan ' + n + ' güne insin mi?', metin: n + '. günden sonrasına yazılmış ' + l.length + ' kalem silinir.', evet: 'Süreyi Kısalt', evetIs: function(){
+      sureSec(n); var g = disariSil(n); yenile(); sureYazildi(); bildir('Plan ' + n + ' güne indi, ' + l.length + ' kalem silindi', function(){ sureSec(e); sureYazildi(); g(); });
+    } });
+    return true;
+  }
   [hedefEl, makroEl.p, makroEl.k, makroEl.y].forEach(function(el){ if (el) el.addEventListener('input', ozetCiz); });
   L.addEventListener('kb-liste-yenile', function(){ setTimeout(ozetCiz, 0); });
   window.addEventListener('beforeprint', function(){ ozetCiz(); });
@@ -703,6 +762,6 @@
   function gunYaz(n){ L.setAttribute('data-gun-sayisi', n); sablonOgunleri(); ozetCiz(); }
   window.kbPlanKurucu = { L: L, satirlar: satirlar, gunSayisi: gunSayisi, gunYaz: gunYaz, yinele: yinele, alisveris: alisveris, katalog: { besin: BESIN, tarif: TARIF, recete: receteler }, pano: pano,
     kalem: kalem, satirYaz: satirYaz, satirEkle: satirEkle, yenile: yenile, ozetCiz: ozetCiz, ogunler: OGUN, acikOgunler: acikOgunler, ogun: ogun, gunKalemleri: gunKalemleri, topla: topla, hedef: hedef, gunAd: gunAd,
-    birimler: birimler, birimCoz: birimCoz, hesapla: hesapla, katalogBul: katalogBul, sayi: sayi, bicim: bicim, kopyaAc: kopyaAc, temizle: temizle, tumGunlere: tumGunlere };
+    birimler: birimler, birimCoz: birimCoz, hesapla: hesapla, katalogBul: katalogBul, sayi: sayi, bicim: bicim, kopyaAc: kopyaAc, temizle: temizle, tumGunlere: tumGunlere, haftaAc: haftaAc, haftaUygula: haftaUygula, disari: disari, disariSil: disariSil };
   document.dispatchEvent(new CustomEvent('kb-plan-hazir'));
 })();

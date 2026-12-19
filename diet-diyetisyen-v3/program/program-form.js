@@ -199,7 +199,21 @@
       var dis = P.satirlar().filter(function(r){ return +r.getAttribute('data-deger-gun') > s.n; }).length; if (u) { u.hidden = !dis; u.textContent = dis + ' kalem bu sürenin dışında kaldı; kaydedersen plandan çıkar.'; }
     }
     function sureDegisti(){ var s = sureYaz(), y = JSON.stringify(s); if (y !== onceki) { onceki = y; P.gunYaz(s.n); S.ciz(); } ogunYaz(); }
-    ['hafta', 'gun'].forEach(function(x){ var e = alan(x); if (e) e.addEventListener('input', function(){ if (e.value) sureDegisti(); }); if (e) e.addEventListener('change', function(){ var s = sure(); e.value = x === 'hafta' ? s.h : s.g; sureDegisti(); }); });
+    ['hafta', 'gun'].forEach(function(x){ var e = alan(x); if (e) e.addEventListener('input', function(){ if (e.value) sureDegisti(); }); if (e) e.addEventListener('change', function(){ var s = sure(); if (x === 'hafta' && haftaSor()) return; e.value = x === 'hafta' ? s.h : s.g; sureDegisti(); }); });
+    /* hafta sayısı en çok 52; kısalınca dolu hafta silinecekse önce sorulur, vazgeçilirse eski süre kalır (madde 102) */
+    var ESKI = YENI ? 0 : sure().h, SOR = false;
+    function haftaSor(){ /* true: onay penceresi açıldı */
+      var e = alan('hafta'); if (!e.value.trim()) return false; if (parseInt(e.value, 10) > 52) bildir('Plan en çok 52 hafta olabilir', 'uyari');
+      var s = sure(), y = s.h, l = P.disari(s.n), eski = ESKI; if (!eski || y >= eski || !l.length) { ESKI = y; return false; }
+      function yazSure(h){ e.value = h; ESKI = h; sureDegisti(); }
+      yazSure(eski); SOR = true; setTimeout(function(){ SOR = false; }, 400);
+      window.kbOnay({ tehlike: true, ikon: 'fa-calendar-xmark', baslik: 'Süre ' + y + ' haftaya insin mi?', metin: y + '. haftadan sonrasına yazılmış ' + l.length + ' kalem silinir.', evet: 'Süreyi Kısalt', evetIs: function(){
+        yazSure(y); var g = P.disariSil(sure().n); P.yenile(); window.kbBildir('Süre ' + y + ' haftaya indi, ' + l.length + ' kalem silindi', function(){ yazSure(eski); g(); });
+      } });
+      return true;
+    }
+    /* alandan çıkmadan ya da aynı tıklamayla kaydedilirse önce süre sorulur */
+    window.addEventListener('click', function(e){ if (!e.target.closest || !e.target.closest('[data-kaydet],[data-pf-gonder]')) return; var h = alan('hafta'); if (SOR || (h.value !== String(ESKI || '') && haftaSor())) { e.preventDefault(); e.stopImmediatePropagation(); } else if (h.value.trim()) { h.value = sure().h; sureDegisti(); } }, true);
     P.L.addEventListener('kb-liste-yenile', function(){ setTimeout(ogunYaz, 0); }); AK.addEventListener('kb-blok', function(){ setTimeout(ogunYaz, 0); }, true); ogunYaz();
     /* adres: boşsa addan önerilir; elle yazılırsa dokunulmaz */
     var sl = alan('slug'), ad = alan('ad'), elle = !!(sl && sl.value); if (sl && ad) {
