@@ -394,3 +394,5 @@ Her alanda, alanda bulunan işlemler denendi: yükle, havuzdan seç, odak sürü
 - YAYIN İZNİ (19.12.2026, kullanıcı): "Her biri hazır oldukça ayrı ayrı çıksın. Bekletmesinler birbirlerini." 112, 113, 114, 115 testi temiz geçtikçe tek tek önizlemeye (panel-v3 ve main) çıkar. Sayfası hazır olmayan menü satırı yayın kopyasına alınmaz.
 - 112 eki (kullanıcı): reklam veren panelinde dışa aktarma yok; rapor yalnız "PDF Görüntüle". Admin raporu aynen kalır. "rapor" ajanına iletildi.
 - 116 (Fit sitesi üye tarafında Antrenmanlarım; "Antrenmanı Bitir" oraya kaydeder) SÜRÜYOR: "antrenmanlarim" ajanı. Çıktı docs/v3/bekleyen/116-fit-site/; yayın kopyasındaki fit-site/ üstüne uygulanır (depodaki fit-site/ eski).
+- YAYIN KURALI (19.12.2026, kullanıcı): "Biter bitmez canlıya alsın. Test yapmasın. Direkt canlıya çıkart." Kapsam önizleme deposu (panel-v3 ve main). Yayın notunda test edilmediği söylenir.
+- 114/115 düzeltmesi (kullanıcı): iki işletme paneli birbirinin kopyası olmayacak; kendine özgü bölümler kalır, ortak kısımlar ortak bileşenle tutarlı.
