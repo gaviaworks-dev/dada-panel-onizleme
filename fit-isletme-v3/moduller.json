@@ -306,7 +306,7 @@
     {
      "id": "yayin",
      "baslik": "Yayın Durumu",
-     "ikon": "fa-tower-broadcast",
+     "ikon": "fa-toggle-on",
      "dosya": "salon/yayin.html",
      "hazir": true,
      "menude": false

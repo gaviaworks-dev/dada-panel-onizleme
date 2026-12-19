@@ -749,7 +749,7 @@
     {
      "id": "puf-noktalari",
      "baslik": "Püf Noktaları",
-     "ikon": "fa-mortar-pestle",
+     "ikon": "fa-lightbulb",
      "dosya": "moduller/beslenme/puf-noktalari.html",
      "hazir": true,
      "menude": true
@@ -1092,7 +1092,7 @@
     {
      "id": "program-bul",
      "baslik": "Programını Bul",
-     "ikon": "fa-wand-magic-sparkles",
+     "ikon": "fa-compass",
      "dosya": "moduller/program/program-bul.html",
      "hazir": true,
      "menude": true
@@ -1140,7 +1140,7 @@
     {
      "id": "rozetler",
      "baslik": "Rozetler ve Kademeler",
-     "ikon": "fa-award",
+     "ikon": "fa-medal",
      "dosya": "moduller/program/rozetler.html",
      "hazir": true,
      "menude": true,
@@ -1328,7 +1328,7 @@
     {
      "id": "paketler",
      "baslik": "Paketler ve Özellikler",
-     "ikon": "fa-crown",
+     "ikon": "fa-box-open",
      "dosya": "moduller/diyetisyen/paketler.html",
      "hazir": true,
      "menude": true,
@@ -1666,7 +1666,7 @@
     {
      "id": "bildirim-sablonlari",
      "baslik": "Bildirim Şablonları",
-     "ikon": "fa-envelope-open-text",
+     "ikon": "fa-bell",
      "dosya": "moduller/uye/bildirim-sablonlari.html",
      "hazir": true,
      "menude": true
@@ -1682,7 +1682,7 @@
     {
      "id": "iletisim-kayitlari",
      "baslik": "İletişim Kayıtları",
-     "ikon": "fa-paper-plane",
+     "ikon": "fa-envelope-open-text",
      "dosya": "moduller/uye/iletisim-kayitlari.html",
      "hazir": true,
      "menude": true
@@ -2321,7 +2321,7 @@
     {
      "id": "menu",
      "baslik": "Menü ve Navigasyon",
-     "ikon": "fa-bars",
+     "ikon": "fa-bars-staggered",
      "dosya": "moduller/site/index.html",
      "hazir": true,
      "menude": true
@@ -2395,7 +2395,7 @@
     {
      "id": "reklam-teklifleri",
      "baslik": "Reklam Teklifleri",
-     "ikon": "fa-handshake",
+     "ikon": "fa-envelope-open-text",
      "dosya": "moduller/site/reklam-teklifleri.html",
      "hazir": true,
      "menude": true,
@@ -2681,7 +2681,7 @@
     {
      "id": "yonlendirmeler",
      "baslik": "Yönlendirmeler",
-     "ikon": "fa-shuffle",
+     "ikon": "fa-diamond-turn-right",
      "dosya": "moduller/site/yonlendirmeler.html",
      "hazir": true,
      "menude": true
@@ -2697,7 +2697,7 @@
     {
      "id": "dil-ceviri",
      "baslik": "Dil ve Çeviri",
-     "ikon": "fa-globe",
+     "ikon": "fa-language",
      "dosya": "moduller/site/dil-ceviri.html",
      "hazir": true,
      "menude": true

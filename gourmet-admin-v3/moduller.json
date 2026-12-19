@@ -972,7 +972,7 @@
         {
           "id": "reklam-teklifleri",
           "baslik": "Reklam Teklifleri",
-          "ikon": "fa-bullhorn",
+          "ikon": "fa-envelope-open-text",
           "dosya": "moduller/site/partner-basvurulari.html",
           "roller": [
             "super",
