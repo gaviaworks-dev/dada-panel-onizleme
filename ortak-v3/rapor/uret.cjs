@@ -1,10 +1,11 @@
-/* Rapor üretimi: node ortak-v3/rapor/uret.cjs <gastro|diet|gourmet|fit …> [--pdf] [--rapor=<kimlik,…>] [--sayfa]
+/* Rapor üretimi: node ortak-v3/rapor/uret.cjs <gastro|diet|gourmet|fit …> [--pdf] [--rapor=<kimlik,…>] [--veren-pdf] [--sayfa]
    Seçeneksiz: betik, stil ve veri dosyalarını dağıtır, sayfalardaki ?v= damgalarını tazeler. --pdf: PDF ve CSV'leri yeniden üretir
    (--rapor= yalnız adı verilenler). --sayfa: sayfaları baştan yazar; panelde sonradan elle eklenenler (sekmeler, menü) düşer, bilerek kullanılır.
    veri/<marka>.cjs → panel assets/ornek-raporlar/{veri.js,sablon.js,*.pdf,*.csv}, cekirdek/{js/rapor.js,css/rapor.css} ve rapor sayfaları.
+   --veren-pdf: reklam veren panelinin PDF'leri (yalnız o hesabın verisi, "reklam" diliyle) → ortak-v3/rapor/veren-pdf/<marka>/<rapor>.pdf; ardından reklamveren/uret.cjs dağıtır.
    Sayfanın menüsü ve üst kabuğu o anki dosyadan alınır; yalnız <main> içi ve rapor bağlantıları yazılır. */
 const fs=require('fs'),path=require('path'),cr=require('crypto'),{pathToFileURL}=require('url');
-const B=path.resolve(__dirname,'../..')+'/',ar=process.argv.slice(2),MARKA=ar.filter(x=>!x.startsWith('--')),yalniz=(ar.find(x=>x.startsWith('--rapor='))||'').slice(8).split(',').filter(Boolean),kipP=yalniz.length>0||ar.includes('--pdf'),kipS=ar.includes('--sayfa');
+const B=path.resolve(__dirname,'../..')+'/',ar=process.argv.slice(2),MARKA=ar.filter(x=>!x.startsWith('--')),yalniz=(ar.find(x=>x.startsWith('--rapor='))||'').slice(8).split(',').filter(Boolean),kipP=yalniz.length>0||ar.includes('--pdf'),kipS=ar.includes('--sayfa'),kipW=ar.includes('--veren-pdf');
 const EKJ=['reklam-rapor-ek','rapor-sekme'];
 const oku=p=>fs.readFileSync(p,'utf8'),oz=s=>cr.createHash('md5').update(s).digest('hex').slice(0,8),yaz=(p,s)=>{fs.mkdirSync(path.dirname(p),{recursive:true});if(!fs.existsSync(p)||oku(p)!==s)fs.writeFileSync(p,s)};
 const S=require('./sayfa.cjs');
@@ -25,4 +26,10 @@ const S=require('./sayfa.cjs');
       const s=await p.evaluate(async r=>{const V=RP.hesap.rapor(r.kampanya,r.bas,r.bit),g=r.olusturuldu.slice(0,10).split('.'),A=RP.sponsorAyar(document.baseURI,RP.uzunTarih(RP.gun(g[2]+'-'+g[1]+'-'+g[0])));const st=document.createElement('style');st.textContent=RP.sponsorCss(A);document.head.appendChild(st);await Promise.all(['400 12px G','500 12px G','700 12px G'].map(f=>document.fonts.load(f,'aşğİ')));st.remove();const k=RP.sponsorKur(document,V,A);await Promise.all(['400 12px G','500 12px G','700 12px G'].map(f=>document.fonts.load(f,'aşğİ')));await Promise.all([...document.images].map(i=>i.decode()));return{k,csv:RP.raporCsv(V)}},r);
       await p.pdf({path:A+r.id+'.pdf',preferCSSPageSize:true,printBackground:true});fs.writeFileSync(A+r.id+'.csv',s.csv);fs.unlinkSync(kb);kalan.delete(r.id+'.pdf');kalan.delete(r.id+'.csv');console.log(m,r.id,'sayfa',s.k.sayfa,'doluluk %',s.k.doluluk.join(' '),Math.round(fs.statSync(A+r.id+'.pdf').size/1024)+' KB');await p.close()}
     await b.close();if(kalan.size)console.log('listede olmayan eski dosya:',[...kalan].join(' '))}
+  if(kipW){const {chromium}=require('/Users/gaviaworks/Developer/Projects/cader/node_modules/playwright'),b=await chromium.launch(),W=__dirname+'/veren-pdf/'+m+'/',kb=A+'_kurulum-veren.html';fs.mkdirSync(W,{recursive:true});
+    for(const {r,veri} of require('../reklamveren/sayfa-rapor.cjs').pdfVerisi({id:m})){const p=await b.newPage();p.on('pageerror',e=>{console.error(r.id,e.message);process.exitCode=1});fs.writeFileSync(kb,'<!DOCTYPE html><html data-rp-bekle><head><meta charset="utf-8"></head><body></body></html>');await p.goto(pathToFileURL(kb).href);
+      await p.evaluate(x=>{window.RAPOR=JSON.parse(x)},JSON.stringify({...veri,pdf:V.pdf}));for(const f of ['rapor.js','sablon.js'])await p.addScriptTag({path:__dirname+'/'+f});
+      const k=await p.evaluate(async r=>{const V=RP.hesap.rapor(r.kampanya,r.bas,r.bit),g=r.olusturuldu.slice(0,10).split('.'),A=RP.sponsorAyar(document.baseURI,RP.uzunTarih(RP.gun(g[2]+'-'+g[1]+'-'+g[0]))),yz=()=>Promise.all(['400 12px G','500 12px G','700 12px G'].map(f=>document.fonts.load(f,'aşğİ'))),st=document.createElement('style');st.textContent=RP.sponsorCss(A);document.head.appendChild(st);await yz();st.remove();const k=RP.sponsorKur(document,V,A);await yz();await Promise.all([...document.images].map(i=>i.decode()));return{...k,kalan:(document.body.textContent.match(/.{0,25}(kampanya|kreatif|bütün reklamların).{0,25}/gi)||[]).join(' ## ')}},r);
+      await p.pdf({path:W+r.id+'.pdf',preferCSSPageSize:true,printBackground:true});fs.unlinkSync(kb);console.log(m,'veren',r.id,'sayfa',k.sayfa,'doluluk %',k.doluluk.join(' '),k.kalan);await p.close()}
+    await b.close()}
 }})();

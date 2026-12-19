@@ -24,6 +24,7 @@
     return ad + '’' + (/[aeıioöuü]/.test(son) ? 'n' : '') + e[u] + 'n';
   }
   var EKI = { 'Görünür gösterim':'görünür gösterimi', 'Gösterim':'gösterimi', 'Tıklama':'tıklaması', 'Tıklama oranı':'tıklama oranı', 'CTR':'tıklama oranı', 'Görünürlük oranı':'görünürlük oranı', 'Döngü gösterimi':'döngü gösterimi', 'Ölçülen kampanya':'ölçülen kampanyası', 'Yayındaki reklam':'yayındaki reklamı', 'Dönüşüm':'dönüşümü', 'Etkileşim':'etkileşimi', 'Günlük ortalama':'günlük ortalama gösterimi', 'Gösterim değişimi':'gösterim değişimi', 'Günlük ortalama tekil':'günlük ortalama tekil ziyaretçisi', 'Günlük sıklık':'günlük sıklığı', 'Hedefe ulaşma':'hedefe ulaşma oranı', 'Yeni marka takipçisi':'yeni takipçisi', 'Sunulan gösterim':'sunulan gösterimi', 'Gösterim limiti':'limit kullanımı' };
+  if(KIP) EKI['Yayındaki görsel'] = 'yayındaki görseli';
   var ORAN = /oran|CTR|değişim|ortalama|sıklık/i;
   var IPUCU = {
     'Yayındaki reklam': RKL.toplam ? 'Bugün yayında olan kampanyaların aktif ' + gor + ' sayısı.' : 'Dönemin ölçülen son gününde gösterilen ' + gor + ' sayısı.',
@@ -52,6 +53,10 @@
       if(IPUCU[ad] && !$('.rr-ipucu', l)) l.insertAdjacentHTML('beforeend', ipucuH(ad, IPUCU[ad]));
     });
   }
+
+  if(KIP) IPUCU['Yayındaki görsel'] = 'Bugün yayında olan reklamların aktif görsel sayısı.';
+  /* reklam veren panelinin Performansım sayfası: yalnız formül ipuçları (rakamın kime ait olduğu sayfadan belli) */
+  RP.kartEk = function(kap){ $$('.kpi-card .kpi-lbl', kap).forEach(function(l){ var ad = l.textContent.trim(); if(IPUCU[ad] && !$('.rr-ipucu', l)) l.insertAdjacentHTML('beforeend', ipucuH(ad, IPUCU[ad])); }); };
 
   /* ---------- süzgeç durumu ---------- */
   var F = { veren:'', kreatif:'', sponsor:'' }, KR = [];
@@ -196,6 +201,26 @@
     var a = N.reduce(function(s, n){ return s + n.a; }, 0), t = N.reduce(function(s, n){ return s + n.t; }, 0);
     return kart('Reklam noktaları', RP.tabloH({ ad:'Reklam noktaları', sutun:['Nokta', 'Açılma', 'Kart tıklaması', 'Tıklama oranı'], satir:N.map(function(n){ return [RP.anaH(n.ad, n.alt), sayi(n.a), sayi(n.t), yuzde(n.t / n.a * 100, 2)]; }).concat([top(['Toplam', sayi(a), sayi(t), yuzde(t / a * 100, 2)])]) }) + '<p class="fhint rp-ic">Nokta açılması etkileşimdir, tıklama sayısına girmez. Oran: kart tıklaması ÷ açılma.</p>');
   }
+  /* ---------- reklam veren paneli: toplam sayımdan çıkan karşılaştırma, hedef ve yer tabloları (Performansım ve rapor) ---------- */
+  var KIMYOK = '<section class="pnl-card">' + RP.bos('Cihaz, dil, üyelik ve konum ölçümü yok', 'Bu kırılımlar henüz sayılmıyor.') + '</section>';
+  function kiyasH(y, yAd, e, eAd){
+    var ort = function(x){ return x.gun && x.g ? x.g / x.gun : null; };
+    return kart('Önceki dönemle karşılaştırma', e ? RP.tabloH({ ad:'Önceki dönemle karşılaştırma', sutun:['Metrik', eAd, yAd, 'Değişim'], satir:[['Gösterim', function(x){ return x.g; }], ['Tıklama', function(x){ return x.t; }], ['Günlük ortalama', ort]].map(function(m){ var v = m[1](y), w = m[1](e); return [RP.anaH(m[0]), w == null ? '—' : sayi(Math.round(w)), v == null ? '—' : sayi(Math.round(v)), v == null || w == null ? '—' : RP.degisimHtml(H.degisim(v, w))]; }) }) : RP.bos('Önceki dönem yok', 'Önceki dönemde yayında kampanya yoktu.'));
+  }
+  function hedefH(L, g){
+    var lm = L.filter(function(k){ return k.limit; });
+    return kart('Hedefe göre teslimat', lm.length ? RP.tabloH({ ad:'Hedefe göre teslimat', sutun:['Kampanya', 'Gösterim limiti', 'Verilen', 'Kalan', 'Oran'], satir:lm.map(function(k){ var v = g(k); return [RP.anaH(k.ad, RP.aralik(gun(k.bas), gun(k.bit))), sayi(k.limit), sayi(v), sayi(Math.max(0, k.limit - v)), yuzde(v / k.limit * 100, 0)]; }) }) : RP.bos('Gösterim limiti yok', 'Bu kampanyada üst sınır tanımlı değil.'));
+  }
+  /* sayım kampanya düzeyindedir: tek yerli kampanyada o yerindir, birden çok yerde pay bilinmez ve "—" yazar */
+  function yerH(L, C, say, o){
+    var YR = [], M = {}, A = [], or = function(x){ return x.g == null ? '—' : yuzde(H.ctr(x), 2); }, tp = function(){ return top(['Toplam', '', sayi(o.g), sayi(o.t), yuzde(H.ctr(o), 2)]); };
+    L.forEach(function(k){ var x = ekK(k.id) || { yer:[] }, t1 = x.yer.length === 1, v = say(k); x.yer.forEach(function(yk){ var a = (EK.alan[yk] || yk).split(' · '); YR.push({ ad:a.slice(1).join(' · '), sayfa:a[0], k:k.ad, c:C.filter(function(z){ return z.kampanya === k.id && z.alan === yk; }).map(function(z){ return z.ad; }).join(', '), g:t1 ? v.g : null, t:t1 ? v.t : null }); }); });
+    if(!YR.length) return '<section class="pnl-card">' + RP.bos('Yerleşim yok', 'Kampanyaya yerleşim bağlanmamış.') + '</section>';
+    YR.forEach(function(x){ var m = M[x.sayfa]; if(!m) A.push(m = M[x.sayfa] = { ad:x.sayfa, n:0, g:0, t:0 }); m.n++; if(x.g == null) m.g = null; else if(m.g != null){ m.g += x.g; m.t += x.t; } });
+    var eksik = YR.some(function(x){ return x.g == null; }) ? '<p class="fhint rp-ic">Birden çok yerde yayınlanan kampanyada gösterim yalnız toplam olarak sayılıyor.</p>' : '';
+    return kart('Yerleşime göre', RP.tabloH({ ad:'Yerleşime göre', sutun:['Yerleşim', GOR, 'Gösterim', 'Tıklama', 'CTR'], satir:YR.map(function(x){ return [RP.anaH(x.sayfa + (x.ad ? ' · ' + x.ad : ''), L.length > 1 ? x.k : ''), esc(x.c || '—'), sayi(x.g), sayi(x.t), or(x)]; }).concat([tp()]) }) + eksik)
+      + kart('Sayfa türüne göre', RP.tabloH({ ad:'Sayfa türüne göre', sutun:['Sayfa türü', 'Yerleşim', 'Gösterim', 'Tıklama', 'CTR'], satir:A.map(function(m){ return [RP.anaH(m.ad), sayi(m.n), sayi(m.g), m.g == null ? '—' : sayi(m.t), or(m)]; }).concat([tp()]) }));
+  }
   function toplamPerformans(){
     var gov = $('[data-rp-ozet]', kok), tb = $('[data-rp-liste]', kok), ekk = $('[data-rp-ek]', kok), ara = $('.rp-ara input', kok) || { value:'', addEventListener:function(){} }, olc = 'g', sr = null, bg = RP.bugun();
     var YENI = (EK.kampanya || []).filter(function(k){ return !k.olcum && k.durum === 'Yayında'; }).map(function(k){ return { id:k.id, veren:k.veren, ad:k.ad, kod:k.no, yer:(EK.alan[k.yer[0]] || k.yer[0]) + (k.yer.length > 1 ? ' +' + (k.yer.length - 1) : ''), bas:k.bas, bit:k.bit, limit:null, durum:k.durum, g:0, t:0 }; });
@@ -205,30 +230,33 @@
     function ciz(){
       var c = $('[data-rp-kaynak].is-on', kok), ky = c ? c.dataset.rpKaynak : 'demo', ks = RP.secDeger(kok, 'kampanya').split('|').filter(Boolean), kir = RP.secDeger(kok, 'kirilim', 'kampanya'), dr = RP.secDeger(kok, 'durum').split('|').filter(Boolean), dv = RP.secDeger(kok, 'donem'), di = DN.map(function(d){ return d.id; }).indexOf(dv), q = tr((ara.value || '').trim()), son = di < 0 ? DN.length - 1 : di;
       var L = RKL.kampanyalar.filter(function(k){ return (!dr.length || dr.indexOf(k.durum) > -1) && (!ks.length || ks.indexOf(k.id) > -1); }), kr = F.kreatif && krBul(F.kreatif), tek = !kr || krSay(kr.kampanya).length === 1, dAd = di < 0 ? 'Kampanya başından beri' : DN[di].ad;
-      ozetYaz([dAd].concat(dr)); $('[data-rr-tablo]', kok).textContent = ky === 'demo' ? (KIP ? '' : kimBaslik() + ' · ') + dAd : '';
+      ozetYaz([dAd].concat(dr)); if(!KIP) $('[data-rr-tablo]', kok).textContent = ky === 'demo' ? kimBaslik() + ' · ' + dAd : '';
       if(ky !== 'demo'){ gov.innerHTML = ekk.innerHTML = ''; sr = null; tb.innerHTML = RP.bos(ky === 'gercek' ? 'Gerçek ölçüm henüz yok' : 'Önizleme sayımı yok', ky === 'gercek' ? 'Sunucu sayımı başlayınca gerçek gösterim ve tıklamalar burada toplanır.' : 'Yönetici önizlemeleri sayım üretmedi.', '<button type="button" class="btn btn-ghost btn-sm" data-rp-demo>Örnek sayımı göster</button>'); return; }
       var yok = !L.length || !tek, o = topla(L, di), ya = L.filter(function(k){ return k.durum === 'Yayında'; }), dl = ya.filter(function(k){ return k.limit && k.g / k.limit >= .8; }), yk = kr ? (kr.kayit.durum === 'Aktif' && ya.length ? 1 : 0) : ya.reduce(function(s, k){ return s + krSay(k.id).filter(function(x){ return x.durum === 'Aktif'; }).length; }, 0), dg = yok ? { m:'Ölçüm yok' } : donemDegisim(L, son), nk = kr ? noktalar(kr.id) : [], e = nk.length ? nk.reduce(function(s, n){ return s + n.acilis; }, 0) : yok ? null : o.e, gs = di < 0 ? yayinGunu(L, ILK, bg) : donemTop(L, di).gun, yb = son > 0 ? L.filter(function(k){ return DN[son].v(k.id).g && !DN[son - 1].v(k.id).g; }) : [];
       var K = function(ad, ikon, ton, v, alt, x){ return Object.assign({ ad:ad, ikon:ikon, ton:ton, deger:v, alt:alt, yon:'sade' }, x); }, ol = 'Ölçüm yok';
       gov.innerHTML = RP.kpiler([
-        K('Yayındaki reklam', 'fa-rectangle-ad', 'ok', L.length ? sayi(yk) : '—', !L.length ? ol : ya.length + ' kampanya' + (dl.length ? ', ' + dl.length + ' limit dolmak üzere' : '')),
+        K(KIP ? 'Yayındaki görsel' : 'Yayındaki reklam', 'fa-rectangle-ad', 'ok', L.length ? sayi(yk) : '—', !L.length ? ol : ya.length + ' kampanya' + (dl.length ? ', ' + dl.length + ' limit dolmak üzere' : '')),
         K('Gösterim', 'fa-eye', 'info', yok ? '—' : sayi(o.g), yok ? ol : dAd), K('Tıklama', 'fa-hand-pointer', 'ok', yok ? '—' : sayi(o.t), yok ? ol : dAd), K('Tıklama oranı', 'fa-percent', '', yok ? '—' : yuzde(H.ctr(o), 2), yok ? ol : 'Tıklama ÷ gösterim'),
         K('Gösterim değişimi', dg.d < 0 ? 'fa-arrow-trend-down' : 'fa-arrow-trend-up', dg.d < 0 ? 'warm' : 'ok', dg.d == null ? '—' : esc(dg.m), yok ? ol : dg.d == null ? dg.m : 'Önceki döneme göre' + (yb.length ? ', ' + yb.length + ' yeni kampanyayla' : ''), dg.d ? { yon:dg.d > 0 ? 'up' : 'down', ok:dg.d > 0 ? 'up' : 'down' } : {}),
         K('Günlük ortalama', 'fa-calendar-day', '', yok || !gs || !o.g ? '—' : sayi(Math.round(o.g / gs)), yok ? ol : gs + ' yayın günü'),
         K('Etkileşim', 'fa-hand-sparkles', 'info', di >= 0 || e == null ? '—' : sayi(e), di >= 0 ? 'Dönem sayımı yok' : e == null ? ol : nk.length ? 'Reklam noktası açılması' : 'Kampanya başından beri'),
         K('Dönüşüm', 'fa-bag-shopping', '', '—', ol)].filter(function(x){ return !KIP || x.ad !== 'Dönüşüm'; })) + (kr && !tek && L.length ? '<div class="kb-bant bilgi rr-bant"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Gösterim ve tıklama kampanya düzeyinde sayılıyor. Bu kampanyada ' + krSay(kr.kampanya).length + ' kreatif var, kreatifin payı bilinmiyor.</span><button type="button" class="btn btn-ghost btn-sm" data-rr-kampanya>' + esc(nin(kr.veren)) + ' toplamını göster</button></div>' : '') + '<section class="pnl-card dash-row" data-rp-grafik></section>';
-      kartlariYaz(gov, KIP ? function(ad){ return (L.length === 1 ? L[0].ad + ' kampanyasının ' : 'Kampanyalarınızın ') + (EKI[ad] || tr(ad)); } : kim);
+      if(KIP) RP.kartEk(gov); else kartlariYaz(gov, kim);
       (function grafik(){ var gk = $('[data-rp-grafik]', gov), A = { g:['Günlük ortalama gösterim', null], t:['Günlük ortalama tıklama', null], ctr:['Tıklama oranı', 'yuzde2'] }, v = DN.map(function(d, i){ var x = donemTop(L, i); return !x.gun || !x.g ? null : olc === 'ctr' ? H.ctr(x) : Math.round(x[olc] / x.gun); });
         if(yok || !v.some(function(x){ return x != null; })){ gk.remove(); return; }
         RP.grafikKarti(gk, { tur:'sutun', baslik:'Dönemlere göre ' + A[olc][0].toLocaleLowerCase('tr-TR'), ad:A[olc][0], birim:A[olc][0], tip:A[olc][1], ilkSutun:'Dönem', degerli:1, yuk:200, etiket:DN.map(function(d){ return kisaAralik(d.a, d.b); }), uzun:DN.map(function(d){ return d.ad; }), seri:[{ ad:A[olc][0], v:v }], not:'Dönemler, raporlarda kayıtlı tarihli toplamların farkıdır. Günlük sayım tutulmuyor.' }, '<div class="rp-segment" role="group" aria-label="Ölçü">' + [['g', 'Gösterim'], ['t', 'Tıklama'], ['ctr', 'Oran']].map(function(x){ return '<button type="button" data-olc="' + x[0] + '" aria-pressed="' + (x[0] === olc) + '">' + x[1] + '</button>'; }).join('') + '</div>');
         $('.pc-title', gk).insertAdjacentHTML('beforeend', '<span class="rr-alt">' + esc(KIP ? ks.length ? L.map(function(k){ return k.ad; }).join(', ') : 'Bütün kampanyalar' : kimBaslik()) + '</span>');
         $$('[data-olc]', gk).forEach(function(b){ b.addEventListener('click', function(){ olc = b.dataset.olc; var y = document.createElement('section'); y.className = 'pnl-card dash-row'; y.dataset.rpGrafik = ''; gk.replaceWith(y); grafik(); var n = $('[data-rp-grafik] [data-olc="' + olc + '"]', gov); if(n) n.focus(); }); }); })();
+      if(KIP){ verenBolum(); return; }
+      tabloCiz(kir, tb); ekk.innerHTML = noktaKart(L) + satisH();
       /* tablo */
+      function tabloCiz(kir, tb){
       var S, mk = kir === 'marka', ka = kir === 'kampanya', grupla = function(ad, KL, alt){ var x = topla(KL, di); return { ad:ad, alt:alt, g:x.g, t:x.t, e:x.e, ort:0, dg:donemDegisim(KL, son), KL:KL, yok:!KL.length }; };
       if(ka) S = (kr && !tek ? [] : L).map(function(k){ var x = grupla(k.ad, [k], (KIP ? '' : k.veren + ' · ') + k.yer + ' · ' + RP.aralik(gun(k.bas), gun(k.bit))); x.limit = k.limit; x.durum = k.durum; x.ham = k; return x; });
       else if(mk){ var M = []; L.forEach(function(k){ if(M.indexOf(k.veren) < 0) M.push(k.veren); }); S = (kr && !tek ? [] : M).map(function(m){ var KL = L.filter(function(k){ return k.veren === m; }); return grupla(m, KL, KL.length + ' kampanya'); }); }
       else if(kir === 'sponsor') S = (kr && !tek ? [] : SP).filter(function(s){ var m = marka(); return !m || s.ad === m; }).map(function(s){ return grupla(s.ad, L.filter(function(k){ return k.veren === s.ad; }), s.is.map(function(i){ return i.is; }).join(', ')); });
       else if(kir === 'donem') S = yok ? [] : DN.map(function(d, i){ var x = donemTop(L, i); return { ad:d.ad, alt:x.gun + ' yayın günü', g:x.g, t:x.t, e:null, ort:x.ort, dg:donemDegisim(L, i), sira:-i }; }).concat((function(){ var h = topla(L, -1), p = DN.reduce(function(s, d, i){ var x = donemTop(L, i); s.g += x.g; s.t += x.t; return s; }, { g:0, t:0 }), b = DN[DN.length - 1].b; return bg > b ? [{ ad:RP.tarih(b + 1) + ' ve sonrası', alt:'Dönem kapanmadı', g:h.g - p.g, t:h.t - p.t, e:null, ort:null, dg:null, sira:-99 }] : []; })());
-      else { var kl = L.map(function(k){ return k.id; }); S = (EK.kreatif || []).filter(function(x){ return x.durum !== 'Taslak' && kl.indexOf(x.kampanya) > -1 && (!kr || kr.id === x.id); }).map(function(x){ var K1 = L.filter(function(k){ return k.id === x.kampanya; }), t1 = krSay(x.kampanya).length === 1, r = grupla(x.ad, t1 ? K1 : [], (KIP ? '' : x.marka + ' · ') + x.alan + ' · ' + x.yer), n = noktalar(x.id); r.durum = x.durum; r.e = n.length ? n.reduce(function(s, y){ return s + y.acilis; }, 0) : t1 ? r.e : null; r.ey = n.length; return r; }); }
+      else { var kl = L.map(function(k){ return k.id; }); S = (EK.kreatif || []).filter(function(x){ return x.durum !== 'Taslak' && kl.indexOf(x.kampanya) > -1 && (!kr || kr.id === x.id); }).map(function(x){ var K1 = L.filter(function(k){ return k.id === x.kampanya; }), t1 = krSay(x.kampanya).length === 1, r = grupla(x.ad, t1 ? K1 : [], KIP ? x.yer : x.marka + ' · ' + x.alan + ' · ' + x.yer), n = noktalar(x.id); r.durum = x.durum; r.e = n.length ? n.reduce(function(s, y){ return s + y.acilis; }, 0) : t1 ? r.e : null; r.ey = n.length; return r; }); }
       S = S.filter(function(x){ return !q || tr(x.ad + ' ' + x.alt).indexOf(q) > -1; }); S.sort(function(p, r){ return kir === 'donem' ? r.sira - p.sira : (p.yok ? 1 : 0) - (r.yok ? 1 : 0) || r.g - p.g || p.ad.localeCompare(r.ad, 'tr'); });
       S.forEach(function(x){ if(kir === 'donem') return; var n = x.KL.length ? (di < 0 ? yayinGunu(x.KL, ILK, bg) : donemTop(x.KL, di).gun) : 0; x.ort = n && x.g ? x.g / n : null; });
       var kAd = { kampanya:'Kampanya', marka:'Reklam veren', kreatif:GOR, sponsor:'Sponsor', donem:'Dönem' }[kir], et = di < 0 && kir !== 'donem'; sr = { kir:kAd, L:S, donem:dAd, et:et };
@@ -240,7 +268,19 @@
             .concat(q || kir === 'kreatif' || S.length < 2 ? [] : [top(['Toplam', sayi(tp.g), sayi(tp.t), yuzde(H.ctr(tp), 2)].concat(et ? [sayi(tp.e)] : [], [gs && kir !== 'sponsor' ? sayi(Math.round(tp.g / gs)) : '—', kir === 'sponsor' ? '—' : TD], ka ? ['—', '—'] : mk ? ['%100,0'] : []))]) })
           + (kir === 'kreatif' ? '<p class="fhint rp-ic">' + (KIP ? 'Sayım kampanya düzeyinde tutuluyor. Tek görselli kampanyada kampanyanın rakamı o görselindir; ötekilerde “—” ölçüm olmadığını gösterir.' : 'Sayım kampanya düzeyinde tutuluyor. Tek kreatifli kampanyada kampanyanın rakamı kreatifindir; ötekilerde “—” ölçüm olmadığını gösterir.') + '</p>' : kir === 'sponsor' ? '<p class="fhint rp-ic">Rakamlar sponsor markanın bütün kampanyalarının toplamıdır; iş birliğinin ayrı sayımı yok.</p>' : kir === 'donem' ? '' : '<p class="fhint rp-ic">' + esc('Değişim: ' + DN[son].ad + ' günlük ortalaması, önceki dönemin günlük ortalamasına göre.') + '</p>');
       }
-      ekk.innerHTML = noktaKart(L) + satisH();
+      }
+      /* reklam veren paneli: yönetimdeki rapor bölümleri, seçili dönem ve reklamlarla. Alan, cihaz ve konum sayımı yoktur; uydurulmaz, yok yazar */
+      function verenBolum(){
+        var bl = function(id){ return $('#rp-' + id); }, bosK = function(b, m){ return '<section class="pnl-card">' + RP.bos(b, m) + '</section>'; }, C = (EK.kreatif || []).filter(function(x){ return x.durum !== 'Taslak' && L.some(function(k){ return k.id === x.kampanya; }); });
+        var ky = $('[data-rr-kiyas]', kok);
+        if(yok){ ky.innerHTML = ''; ['nerede', 'kreatif', 'donem', 'kampanya'].forEach(function(z){ bl(z).innerHTML = bosK('Ölçüm yok', 'Bu seçimde sayımı olan kampanya bulunmuyor.'); }); return; }
+        var e = son > 0 ? donemTop(L, son - 1) : null; ky.innerHTML = kiyasH(donemTop(L, son), DN[son].ad, e && e.gun ? e : null, e && e.gun ? DN[son - 1].ad : '') + hedefH(L, function(k){ return k.g; });
+        bl('nerede').innerHTML = yerH(L, C, function(k){ return topla([k], di); }, o)
+          + kart('Hedeflenen kitle', RP.tabloH({ ad:'Hedeflenen kitle', sutun:['Kampanya', 'Cihaz', 'Hedef kitle'], satir:L.map(function(k){ return [RP.anaH(k.ad), esc(k.cihaz || '—'), esc(k.kitle || '—')]; }) })) + KIMYOK;
+        bl('kreatif').innerHTML = kart(GOR + ' karşılaştırması', '<div></div>') + noktaKart(L); tabloCiz('kreatif', $('.pnl-card>div:last-child', bl('kreatif')));
+        bl('donem').innerHTML = kart('Dönemlere göre', '<div></div>'); tabloCiz('donem', $('.pnl-card>div:last-child', bl('donem')));
+        bl('kampanya').innerHTML = kart('Kampanyalar', '<div></div>'); tabloCiz('kampanya', $('.pnl-card>div:last-child', bl('kampanya')));
+      }
     }
     if(ds) ds.innerHTML = '<button type="button" data-deger="" data-ad="Tüm süre">Tüm süre</button>' + DN.slice().reverse().map(function(d){ return '<button type="button" data-deger="' + d.id + '" data-ad="' + d.ad + '">' + d.ad + '</button>'; }).join('');
     if(ds){ var dk = ds.closest('.kb-secim'); dk.removeAttribute('data-kuruldu'); window.kbSecimKur(kok); }
@@ -268,7 +308,7 @@
   function raporEk(){
     var r = RP.raporBul(); if(!r) return; var V = H.rapor(r.kampanya, r.bas, r.bit), K = V.kampanya || H.kampanya(r.kampanya), P = $('#rp-veren-gorunum');
     var kimR = function(ad){ return K.ad + ' kampanyasının ' + (EKI[ad] || tr(ad)); };
-    kartlariYaz($('#rp-ozet'), kimR);
+    if(KIP) RP.kartEk($('#rp-ozet')); else kartlariYaz($('#rp-ozet'), kimR);
     if(P){
       P.innerHTML = kart('Reklam verenin göreceği rapor', '<dl class="rp-kunye">' + [['Alıcı', V.veren + ' · birincil temsilci'], ['Dosyalar', 'PDF ve CSV'], ['Dönem', RP.aralik(V.bas, V.bit)], ['Gönderim', r.durum]].map(function(x){ return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>') + '<div data-rr-belge></div>';
       var ac = false, go = new IntersectionObserver(function(g){ if(!ac && g.some(function(x){ return x.isIntersecting; })){ ac = true; go.disconnect(); belge($('[data-rr-belge]', P), V, hazirGun(r)); } }); go.observe(P);
@@ -281,7 +321,11 @@
     if(dP) dP.innerHTML = D3.length ? kart('Dönemlere göre', RP.tabloH({ ad:'Dönemlere göre', sutun:['Dönem', 'Gösterim', 'Tıklama', 'CTR', 'Günlük ortalama', 'Değişim'], satir:D3.map(function(x){ return [RP.anaH(RP.aralik(x.a, x.b), x.gun + ' yayın günü'), sayi(x.g), sayi(x.t), yuzde(H.ctr(x), 2), x.ort == null ? '—' : sayi(Math.round(x.ort)), x.dg ? RP.degisimHtml(x.dg) : '—']; }).concat(D3.length > 1 ? [top(['Toplam', sayi(tp.g), sayi(tp.t), yuzde(H.ctr(tp), 2), sayi(V.ozet.ort), '—'])] : []) }) + '<p class="fhint rp-ic">Değişim: günlük ortalamanın önceki döneme göre farkı. Dönemler tarihli toplamların farkıdır; gün gün sayım tutulmuyor.</p>') + (D3.filter(function(x){ return x.ort != null; }).length > 1 ? '<section class="pnl-card dash-row" data-rr-dg></section>' : '') : bosK;
     if(dP && $('[data-rr-dg]', dP)){ var dz = D3.filter(function(x){ return x.ort != null; }); RP.grafikKarti($('[data-rr-dg]', dP), { tur:'sutun', baslik:'Dönemlere göre günlük ortalama gösterim', ad:'Günlük ortalama gösterim', birim:'Günlük ortalama gösterim', ilkSutun:'Dönem', degerli:1, yuk:200, etiket:dz.map(function(x){ return kisaAralik(x.a, x.b); }), uzun:dz.map(function(x){ return RP.aralik(x.a, x.b); }), seri:[{ ad:'Günlük ortalama gösterim', v:dz.map(function(x){ return Math.round(x.ort); }) }] }); }
     if(nP) nP.innerHTML = '<div class="rp-izgara"><section class="pnl-card genis"><div class="pc-head"><h2 class="pc-title">Reklam alanları</h2></div>' + RP.tabloH({ ad:'Reklam alanları', sutun:['Reklam alanı', 'Kod', GOR, 'Gösterim'], satir:E.yer.map(function(y){ var a = (EK.alan[y] || y).split(' · '), c = C.filter(function(x){ return x.alan === y; }); return [RP.anaH(a[0], a[1] || ''), esc(y), c.length ? esc(c.map(function(x){ return x.ad; }).join(', ')) : '—', E.yer.length === 1 ? sayi(V.ozet.g) : '—']; }) }) + (E.yer.length > 1 ? '<p class="fhint rp-ic">Alan bazında ölçüm yok; gösterim kampanya toplamında sayılıyor (' + sayi(V.ozet.g) + ').</p>' : '') + '</section><section class="pnl-card genis"><div class="pc-head"><h2 class="pc-title">Hedeflenen kitle</h2></div><dl class="rp-kunye">' + [['Cihaz', K.cihaz], ['Hedef kitle', K.kitle], ['Cihaza göre gösterim', 'Ölçüm yok'], ['Konuma göre gösterim', 'Ölçüm yok']].map(function(x){ return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl></section></div>';
-    if(kP) kP.innerHTML = kart(KIP ? 'Reklam görselleri' : 'Kreatifler', C.length ? RP.tabloH({ ad:KIP ? 'Reklam görselleri' : 'Kreatifler', sutun:[GOR, 'Yayın günleri', 'Gösterim', 'Tıklama', 'CTR', 'Durum'], satir:C.map(function(c){ var t = C.length === 1; return [RP.anaH(c.ad, c.alan + ' · ' + c.yer), RP.aralik(gun(c.bas), gun(c.bit)), t ? sayi(V.ozet.g) : '—', t ? sayi(V.ozet.t) : '—', t ? yuzde(V.ozet.ctr, 2) : '—', esc(c.durum)]; }).concat(C.length > 1 ? [top(['Kampanya toplamı', '', sayi(V.ozet.g), sayi(V.ozet.t), yuzde(V.ozet.ctr, 2), '—'])] : []) }) + (C.length > 1 ? '<p class="fhint rp-ic">' + GOR + ' bazında ölçüm yok; kampanya toplamı gösterilir.</p>' : '') : '<p class="fhint rp-ic">Kampanyada ' + gor + ' yok.</p>') + noktaKart(KL);
+    if(KIP && V.ozet.g){
+      var s1 = D3[D3.length - 1], s0 = D3[D3.length - 2], oP = $('#rp-ozet'); if(oP && s1) oP.insertAdjacentHTML('beforeend', '<div data-rr-kiyas style="margin-top:16px">' + kiyasH(s1, RP.aralik(s1.a, s1.b), s0, s0 ? RP.aralik(s0.a, s0.b) : '') + hedefH(KL, function(){ return V.ozet.g; }) + '</div>');
+      if(nP){ var hk = nP.querySelectorAll('.pnl-card')[1]; nP.innerHTML = yerH(KL, C, function(){ return V.ozet; }, V.ozet) + (hk ? '<div class="dash-row">' + hk.outerHTML + '</div>' : '') + KIMYOK; }
+    }
+    if(kP) kP.innerHTML = kart(KIP ? 'Reklam görselleri' : 'Kreatifler', C.length ? RP.tabloH({ ad:KIP ? 'Reklam görselleri' : 'Kreatifler', sutun:[GOR, 'Yayın günleri', 'Gösterim', 'Tıklama', 'CTR', 'Durum'], satir:C.map(function(c){ var t = C.length === 1; return [RP.anaH(c.ad, (KIP ? '' : c.alan + ' · ') + c.yer), RP.aralik(gun(c.bas), gun(c.bit)), t ? sayi(V.ozet.g) : '—', t ? sayi(V.ozet.t) : '—', t ? yuzde(V.ozet.ctr, 2) : '—', esc(c.durum)]; }).concat(C.length > 1 ? [top(['Kampanya toplamı', '', sayi(V.ozet.g), sayi(V.ozet.t), yuzde(V.ozet.ctr, 2), '—'])] : []) }) + (C.length > 1 ? '<p class="fhint rp-ic">' + GOR + ' bazında ölçüm yok; kampanya toplamı gösterilir.</p>' : '') : '<p class="fhint rp-ic">Kampanyada ' + gor + ' yok.</p>') + noktaKart(KL);
   }
   /* yeni rapor önizlemesi: reklam verenin göreceği belge isteyince açılır */
   function raporlarEk(){
@@ -294,6 +338,6 @@
     }).observe(O, { childList:true });
   }
 
-  function basla(){ var t = kok.dataset.rp; if(t === 'performans'){ if(RKL.toplam) toplamPerformans(); else if(!KIP) gunlukPerformans(); } else if(t === 'rapor') raporEk(); else if(t === 'raporlar') raporlarEk(); }
+  function basla(){ var t = kok.dataset.rp; if(t === 'performans'){ if(RKL.toplam) toplamPerformans(); else if(!KIP) gunlukPerformans(); } else if(t === 'rapor'){ if(!kok.hasAttribute('data-rp-canli')) raporEk(); } else if(t === 'raporlar') raporlarEk(); }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();
