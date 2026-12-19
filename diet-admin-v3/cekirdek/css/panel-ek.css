@@ -242,7 +242,7 @@ header+.dd-izin-satir{border-top:0}
   .sa-form-panel .ptable-wrap:not([data-liste] .ptable-wrap) .ptable td.kb-ana :is(.rcp-name,.rcp-by){white-space:normal}
 }
 
-/* Ana Sayfa Sırası: liste boşken tek satır açıklama */
+/* Ana Sayfa Düzeni: liste boşken tek satır açıklama */
 .dd-sira-bos{display:none;margin:0 0 12px}
 .kb-madde:not(:has(.km-satir)) + .dd-sira-bos{display:block}
 

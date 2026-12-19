@@ -1,7 +1,7 @@
 /* Marka içerikleri · dört yönetim panelinde aynı dosya (madde 126). Kayıt, kurallar ve ortak çizim: marka-icerik.js (window.DadaMI).
    kabuk.js menüsünde satırı olan her sayfada yükler. Sayfalar ortak-v3/arac/marka-icerik-uret.cjs ile yazılır.
    - her sayfa: menü satırında okunmamış karar sayısı, zilde markanın kararı
-   - liste: <section id="miListe" data-liste data-mi-liste>   - oluştur: <main data-mi-yeni> (veri/marka-hesaplari.js ister)   - ayrıntı: <main data-mi-detay> */
+   - liste: <section id="miListe" data-liste data-mi-liste> (veri/marka-hesaplari.js ister)   - oluştur: <main data-mi-yeni> (veri/marka-hesaplari.js ister)   - ayrıntı: <main data-mi-detay> */
 (function(){
   'use strict'; var A = window.DadaMI, G = window.DadaGB, SATIR = document.querySelector('.sa-mlink[data-sayfa$=".marka-icerikleri"]'); if (!A || !SATIR || window.kbMiAdmin) return; window.kbMiAdmin = true;
   var tema = document.querySelector('link[data-tema]'), M = (/dada(gastro|gourmet|fit|diet)\.css/.exec(tema ? tema.getAttribute('href') : '') || [])[1]; if (!M) return;
@@ -36,7 +36,7 @@
   }
   function secenek(v, ad){ return '<button type="button" data-deger="' + esc(v) + '" data-ad="' + esc(ad) + '">' + esc(ad) + '</button>'; }
   function listele(ilk){
-    var L = A.liste(M), V = {}, S = $('[data-suz="marka"] .kb-secim-liste', LS); $('tbody[data-satirlar]', LS).innerHTML = L.map(satir).join(''); L.forEach(function(k){ V[k.veren.id] = k.veren.ad; });
+    var L = A.liste(M), V = {}, S = $('[data-suz="marka"] .kb-secim-liste', LS); $('tbody[data-satirlar]', LS).innerHTML = L.map(satir).join(''); (window.KB_MARKA_HESAP || []).forEach(function(h){ V[h.id] = h.ad; }); L.forEach(function(k){ V[k.veren.id] = k.veren.ad; });
     Object.keys(V).sort(function(a, b){ return V[a].localeCompare(V[b], 'tr'); }).forEach(function(v){ if (!$$('[data-deger]', S).some(function(b){ return b.getAttribute('data-deger') === v; })) S.insertAdjacentHTML('beforeend', secenek(v, V[v])); });
     $('[data-durum-goster="bos"]', LS).hidden = !!L.length; LS.classList.toggle('gb-bos', !L.length); if (!ilk) LS.dispatchEvent(new CustomEvent('kb-liste-yenile'));
   }
@@ -50,7 +50,7 @@
     $('.kb-secim-liste', S).innerHTML = H.map(function(h){ return secenek(h.id, h.ad); }).join('');
     TK.innerHTML = A.turler.map(function(t){ return '<label class="kb-secenek"><input type="checkbox" value="' + t + '"><span>' + esc(A.TUR[t].ad) + '</span></label>'; }).join('');
     function marka(){ return H.filter(function(h){ return h.id === S.getAttribute('data-deger'); })[0]; }
-    S.addEventListener('kb-secim', function(){ var h = marka(); hata(S, false); OK.innerHTML = !h ? '' : A.oneriler(h.id).concat(h.urun, h.ad).filter(function(x, i, L){ return L.map(function(y){ return y.toLocaleLowerCase('tr'); }).indexOf(x.toLocaleLowerCase('tr')) === i; }).slice(0, 6).map(function(x){ return '<button type="button" class="chip" data-mi-urun="' + esc(x) + '">' + esc(x) + '</button>'; }).join(''); U.value = ''; });
+    S.addEventListener('kb-secim', function(){ var h = marka(); hata(S, false); OK.innerHTML = !h ? '' : A.oneriler(h.id).filter(function(x, i, L){ return L.map(function(y){ return y.toLocaleLowerCase('tr'); }).indexOf(x.toLocaleLowerCase('tr')) === i; }).slice(0, 6).map(function(x){ return '<button type="button" class="chip" data-mi-urun="' + esc(x) + '">' + esc(x) + '</button>'; }).join(''); U.value = ''; });
     OK.addEventListener('click', function(e){ var b = e.target.closest('[data-mi-urun]'); if (!b) return; U.value = b.getAttribute('data-mi-urun'); hata(U, false); });
     U.addEventListener('input', function(){ if (tz(U.value)) hata(U, false); }); TK.addEventListener('change', function(){ hata(TK, false); });
     $('[data-mi-is="olustur"]', YN).addEventListener('click', function(){
