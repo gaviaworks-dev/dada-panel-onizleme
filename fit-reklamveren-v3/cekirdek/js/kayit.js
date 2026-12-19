@@ -63,6 +63,16 @@ window.PANEL = {
     "super"
    ]
   },
+  "icerik.liste": {
+   "baslik": "İçerik Onayları",
+   "ikon": "fa-file-circle-check",
+   "modul_ad": "Reklamlar",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super"
+   ]
+  },
   "rapor.performans": {
    "baslik": "Performansım",
    "ikon": "fa-chart-line",
@@ -167,6 +177,16 @@ window.PANEL = {
    "baslik": "Bildirimler",
    "ikon": "fa-file",
    "modul_ad": "Hesap",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super"
+   ]
+  },
+  "icerik.detay": {
+   "baslik": "İçerik Onayı",
+   "ikon": "fa-file",
+   "modul_ad": "Reklamlar",
    "hazir": true,
    "acik": true,
    "roller": [

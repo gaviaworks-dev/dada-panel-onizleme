@@ -3230,6 +3230,45 @@ window.PANEL = {
     "finans"
    ]
   },
+  "reklam-satis.marka-icerikleri": {
+   "baslik": "Marka İçerikleri",
+   "ikon": "fa-file-circle-check",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "satis",
+    "finans"
+   ]
+  },
+  "reklam-satis.marka-icerik-yeni": {
+   "baslik": "İçerik Oluştur",
+   "ikon": "fa-file-circle-check",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "satis",
+    "finans"
+   ]
+  },
+  "reklam-satis.marka-icerik": {
+   "baslik": "Marka İçeriği",
+   "ikon": "fa-file-circle-check",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "satis",
+    "finans"
+   ]
+  },
   "reklam-satis.geri-bildirim": {
    "baslik": "Reklam Geri Bildirimi",
    "ikon": "fa-comment-dots",

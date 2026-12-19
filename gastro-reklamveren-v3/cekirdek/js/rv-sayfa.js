@@ -39,6 +39,8 @@
       yaz('yayinda', yay.length ? yay.slice(0, 5).map(function(k){ return satir(kId(k), 'fa-bullhorn', k.ad, RV.aralik(k), '<span class="rv-sag"><b>' + RV.sayi(k.g) + '</b><span>gösterim</span></span>'); }).join('') : bosSatir('Yayında reklamınız yok.'));
       var bit = yay.filter(function(k){ var n = RV.gunKaldi(k.bit); return n != null && n <= 45; }).sort(function(a, b){ return RV.gunKaldi(a.bit) - RV.gunKaldi(b.bit); });
       yaz('biten', bit.length ? bit.slice(0, 5).map(function(k){ return satir(kId(k), 'fa-hourglass-half', k.ad, 'Son gün ' + k.bit, RV.rozet(RV.kalan(k), RV.gunKaldi(k.bit) <= 14 ? 'warm' : 'info')); }).join('') : bosSatir('45 gün içinde biten reklamınız yok.'));
+      var I = window.DadaMI; function onay(){ var L = I ? I.bekleyen(RV.marka, v.id) : []; $('onay-kap').hidden = !L.length; yaz('onay', L.slice(0, 4).map(function(k){ var s = k.surumler[k.surumler.length - 1]; return satir('icerik/detay.html?id=' + encodeURIComponent(k.id), I.TUR[k.tur].ikon, s.ic.baslik, I.TUR[k.tur].ad + ' · ' + k.urun + (s.no > 1 ? ' · Sürüm ' + s.no : ''), RV.rozet('Onay bekliyor', 'wait')); }).join('')); }
+      onay(); document.addEventListener('rv-tazele', onay);
       gbYaz(null, 4, 'Geri bildiriminiz yok.');
       yaz('rapor', v.raporOzet.length ? v.raporOzet.slice(0, 4).map(raporSatir).join('') : bosSatir('Raporunuz hazır olunca burada görünür.'));
     },
@@ -87,13 +89,13 @@
     'hesap.profil': function(){
       var p = RV.profil(), F = document.getElementById('rvProfil');
       function al(a){ return F.querySelector('[data-alan-id="' + a + '"]'); }
-      ['b-yanit', 'b-rapor', 'b-kampanya'].forEach(function(a){ if (p[a] === false) al(a).checked = false; });
+      ['b-icerik', 'b-yanit', 'b-rapor', 'b-kampanya'].forEach(function(a){ if (p[a] === false) al(a).checked = false; });
       var d = document.querySelector('.kb-kaydet [data-kaydet]');
       d.addEventListener('click', function(x){ /* çekirdekten önce: şifre denetimi */
         var m = al('mevcut').value, y = al('yeni').value, z = al('tekrar').value, h = null;
         if (m || y || z) h = !m ? ['mevcut', 'Mevcut şifrenizi yazın.'] : !(y.length >= 8 && /[a-zçğıöşü]/.test(y) && /[A-ZÇĞİÖŞÜ]/.test(y) && /\d/.test(y)) ? ['yeni', 'En az 8 karakter; büyük harf, küçük harf ve rakam yazın.'] : y !== z ? ['tekrar', 'Yeni şifreyle aynı değil.'] : null;
         if (h) { x.stopImmediatePropagation(); var r = al(h[0]).closest('.frow'); r.classList.add('has-error'); r.querySelector('.ferr span').textContent = h[1]; al(h[0]).focus(); return; }
-        var n = {}; ['b-yanit', 'b-rapor', 'b-kampanya'].forEach(function(a){ n[a] = al(a).checked; });
+        var n = {}; ['b-icerik', 'b-yanit', 'b-rapor', 'b-kampanya'].forEach(function(a){ n[a] = al(a).checked; });
         if (!RV.sakla('Profil', n)) { x.stopImmediatePropagation(); window.kbBildir('Kaydedilemedi: tarayıcının kayıt alanı dolu ya da kapalı', null, 'uyari'); return; }
         ['mevcut', 'yeni', 'tekrar'].forEach(function(a){ al(a).value = ''; });
       });

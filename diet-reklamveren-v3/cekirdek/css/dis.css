@@ -3,6 +3,7 @@
 .sa-menu-head .kb-logo-bag{flex:0 1 auto;min-width:0}
 .sa-menu-head .kb-logo{max-width:100%}
 [data-rv-say][hidden],[data-rv][hidden]{display:none}
+[data-rv="onay-kap"]{margin-bottom:16px}
 .rv-zil-bos{margin:0;padding:22px 18px;color:var(--muted);font-size:var(--fs-13);text-align:center}
 /* ---------- sayfalar ---------- */
 .rv-bos{margin:0;padding:22px;color:var(--muted);font-size:var(--fs-13-5)}
