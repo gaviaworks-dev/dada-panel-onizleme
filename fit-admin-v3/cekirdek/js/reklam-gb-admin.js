@@ -123,3 +123,66 @@
   G.dinle(function(m){ if (m && m !== M) return; sayac(); if (LS) listele(); if (DT && $('[data-gb="yazisma"]', DT)) ciz(); if (VR) verenGb(); });
   if (DT) sayac(); /* açılışta okundu olan kayıt sayaçtan düşer */
 })();
+
+/* Reklam verenin kendi panelinde değiştirdiği marka bilgileri (madde 123): Hesap Ayarları › Marka Bilgileri → aynı tarayıcıdaki yönetim ekranı.
+   Kayıt: dadaReklamVerenMarka:<marka>:<hesap> = { adminId, yalnız değişen alanlar }. Kayıt yoksa hiçbir şey yapmaz.
+   Değerler metin olarak basılır; web adresi yalnız http ya da https. Yönetimde kaydedilirse değişen alanlar aynı kayda yazılır: son kaydeden geçerlidir.
+   Liste satırı ve önizleme penceresi çekirdekten önce, düzenleme formu kayit-doldur.js'ten sonra yenilenir. */
+(function(){
+  'use strict'; var tema = document.querySelector('link[data-tema]'), M = (/dada(gastro|gourmet|fit|diet)\.css/.exec(tema ? tema.getAttribute('href') : '') || [])[1], K = Object.create(null), A = Object.create(null), n = 0; if (!M || window.kbVerenMarka) return; window.kbVerenMarka = true;
+  var ON = 'dadaReklamVerenMarka:' + M + ':', FORM = /veren(?:-form)?\.html\?id=([^&#]+)$/, Q = new URLSearchParams(location.search);
+  try { for (var i = 0; i < localStorage.length; i++) { var a = localStorage.key(i); if (a.indexOf(ON)) continue; var d = JSON.parse(localStorage.getItem(a) || 'null'); d = temiz(d, a.slice(ON.length)); if (d) { K[d.adminId] = d; A[d.adminId] = a; n++; } } } catch (e) {}
+  if (!n) return;
+  function temiz(d, hesap){ /* bozuk ya da yabancı kayıt ekrana geçmez */
+    if (!d || typeof d !== 'object' || typeof d.adminId !== 'string' || !d.adminId || (M !== 'gastro' && d.adminId !== hesap)) return null; var o = { adminId:d.adminId };
+    ['ad', 'kisa', 'kategori', 'tur', 'sektor', 'web', 'renk', 'adres', 'tanitim'].forEach(function(a){ var v = d[a]; if (typeof v !== 'string') return; v = v.slice(0, 4000); if (a === 'ad' ? !v.trim() : a === 'web' ? v && !/^https?:\/\/[^\s]+$/i.test(v) : a === 'renk' ? v && !/^#[0-9a-f]{6}$/i.test(v) : a === 'adres' ? !/^[a-z0-9-]*$/.test(v) : false) return; o[a] = v; });
+    ['logo', 'koyu', 'zemin'].forEach(function(a){ var g = d[a]; if (g === '') o[a] = ''; else if (g && typeof g === 'object' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(g.url)) o[a] = { ad:String(g.ad || '').slice(0, 200), bilgi:String(g.bilgi || '').slice(0, 60), url:g.url }; });
+    return o;
+  }
+  function $$(s, k){ return Array.prototype.slice.call((k || document).querySelectorAll(s)); }
+  function tz(s){ return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function al(d, a){ return a in d && typeof d[a] === 'string' ? tz(d[a]) : null; }
+  function alanAdi(u){ return u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''); }
+  function dl(k, d){ $$('dt', k).forEach(function(t){ var a = { 'Tür':'tur', 'Sektör':'sektor', 'Web adresi':'web' }[tz(t.textContent)], v = a && al(d, a); if (v) t.nextElementSibling.textContent = a === 'web' ? alanAdi(v) : v; }); }
+
+  /* ---------- liste ve önizleme penceresi ---------- */
+  var YAD = {}; /* eski ad → yeni ad: penceredeki kreatif sayısı ada göre bulunur */
+  $$('tr[data-satir][data-href]').forEach(function(r){
+    var m = FORM.exec(r.getAttribute('data-href')), d = m && K[decodeURIComponent(m[1])], L = r.closest('[data-liste]'); if (!d || !L) return;
+    var bas = $$('thead th', L).map(function(t){ return tz(t.textContent); }), ad = al(d, 'ad'), alt = M === 'fit' ? al(d, 'kategori') : M === 'gourmet' ? null : d.web && alanAdi(d.web), x;
+    if (ad) { YAD[r.getAttribute('data-baslik')] = ad; r.setAttribute('data-baslik', ad); if ((x = r.querySelector('.rcp-name'))) x.textContent = ad; } if (alt && (x = r.querySelector('.rcp-by'))) x.textContent = alt;
+    [['Tür', 'tur'], ['Sektör', 'sektor']].forEach(function(s){ var v = al(d, s[1]), h = r.cells[bas.indexOf(s[0])]; if (!v || !h) return; (h.querySelector('.kb-kisa') || h).textContent = v;
+      $$('.kb-secim[data-suz]', L).forEach(function(S){ var b = $$('[data-deger]', S).filter(function(y){ return tz(y.getAttribute('data-ad')) === v; })[0], k = 'data-' + S.getAttribute('data-suz'); if (b && r.hasAttribute(k)) r.setAttribute(k, b.getAttribute('data-deger')); }); });
+    r.setAttribute('data-ara', [r.getAttribute('data-ara'), ad, alt, al(d, 'tur'), al(d, 'sektor')].filter(Boolean).join(' '));
+  });
+  $$('template').forEach(function(t){ var b = t.content.querySelector('a[data-rk-onizle-duzenle]'), m = b && FORM.exec(b.getAttribute('href')), d = m && K[decodeURIComponent(m[1])]; if (!d) return; if (al(d, 'ad')) t.setAttribute('data-baslik', d.ad); if (al(d, 'tur')) t.setAttribute('data-alt', t.getAttribute('data-alt').replace(/^[^·]+/, d.tur + ' ')); dl(t.content, d); });
+  document.addEventListener('DOMContentLoaded', function(){ ((window.KB_REKLAM || {}).markalar || []).forEach(function(m){ if (Object.prototype.hasOwnProperty.call(YAD, m.veren)) m.veren = YAD[m.veren]; }); var O = window.kbRkOnizle || {}; Object.keys(K).forEach(function(id){ var o = O['veren:' + id], d = K[id]; if (!o) return; (o.s || []).forEach(function(s){ var a = { 'Tür':'tur', 'Sektör':'sektor', 'Web adresi':'web' }[s[0]], v = a && al(d, a); if (v) s[1] = a === 'web' ? alanAdi(v) : v; }); if (al(d, 'ad') && typeof o.b === 'string') o.b = d.ad; }); });
+
+  /* ---------- Reklam Veren Düzenle ---------- */
+  var F = document.querySelector('main[data-gb-veren]'); if (!F || Q.get('yeni') === '1') return;
+  var D = K[Q.get('id') || F.getAttribute('data-gb-veren')]; if (!D) return;
+  var ALAN = { ad:['marka-adi'], kisa:['kisa-ad'], kategori:['kategori'], web:['web-adresi'], renk:['renk', 'marka-rengi'], adres:['adres'], tanitim:['tanitim'] }, GORSEL = { logo:'Açık zemin logosu', koyu:'Koyu zemin logosu', zemin:'Banner zemini' };
+  function alan(L){ return L.map(function(a){ return F.querySelector('[data-form] [data-alan-id="' + a + '"]'); }).filter(Boolean)[0]; }
+  function doldur(){
+    if (window.kbKilitle) window.kbKilitle(true); var adEl = alan(['marka-adi']), eski = adEl ? adEl.value : '', alt = F.querySelector('.ph-sub'), t0 = alan(['tur']), k0 = alan(['kategori']), eTur = t0 ? tz(t0.querySelector('.ks-deger').textContent) : '', eKat = k0 ? tz(k0.value) : '';
+    Object.keys(ALAN).forEach(function(a){ var x = alan(ALAN[a]); if (!x || !(a in D) || typeof D[a] !== 'string') return; x.value = D[a]; x.dispatchEvent(new Event('input', { bubbles:true })); });
+    ['tur', 'sektor'].forEach(function(a){ var S = al(D, a) && alan([a]); if (!S) return; var b = $$('.kb-secim-liste [data-deger]', S).filter(function(x){ return tz(x.getAttribute('data-ad')).replace(/ · (Kısıtlı|Yasak)$/, '') === D[a]; })[0]; if (!b) return;
+      $$('.is-sec', S).forEach(function(x){ x.classList.remove('is-sec'); }); b.classList.add('is-sec'); S.classList.add('is-dolu'); S.setAttribute('data-deger', b.getAttribute('data-deger')); S.querySelector('.ks-deger').textContent = b.getAttribute('data-ad'); S.dispatchEvent(new CustomEvent('kb-secim', { bubbles:true, detail:{ deger:b.getAttribute('data-deger') } })); });
+    Object.keys(GORSEL).forEach(function(a){ var x = a in D && F.querySelector('[data-ft-gorsel][data-ad="' + GORSEL[a] + '"]'), g = D[a]; if (x && x._kbKoy) x._kbKoy(g || null); });
+    if (alt) { var p = tz(alt.textContent).split(' · '); if (al(D, 'ad') && p[0] === tz(eski)) p[0] = D.ad; [['tur', eTur], ['web', ''], ['kategori', eKat]].forEach(function(x){ var v = al(D, x[0]); if (v && p.length > 1 && (x[1] ? p[1] === x[1] : x[0] === 'web' && /^[\w.-]+\.[a-z]{2,}$/.test(p[1]))) p[1] = x[0] === 'web' ? alanAdi(v) : v; }); alt.textContent = p.join(' · '); }
+    if (al(D, 'ad') && eski) document.title = document.title.replace(eski, D.ad);
+    if (window.kbSayaclar) window.kbSayaclar(); setTimeout(function(){ if (window.kbKilitle) window.kbKilitle(false); ILK = oku(); }, 60);
+  }
+  /* yönetimde kaydedilince: yalnız yönetimin değiştirdiği alanlar kayda geçer. Yeni yüklenen görsel kayda yazılmaz, reklam verenin eski görseli düşer. */
+  var ILK = null;
+  function gorsel(a){ return F.querySelector('[data-ft-gorsel][data-ad="' + GORSEL[a] + '"]'); }
+  function oku(){ var o = {}; Object.keys(ALAN).forEach(function(a){ var x = alan(ALAN[a]); if (x) o[a] = x.value.trim(); }); ['tur', 'sektor'].forEach(function(a){ var S = alan([a]), b = S && S.querySelector('.kb-secim-liste .is-sec'); if (S) o[a] = b ? tz(b.getAttribute('data-ad')).replace(/ · (Kısıtlı|Yasak)$/, '') : ''; });
+    Object.keys(GORSEL).forEach(function(a){ var x = gorsel(a), g = x && x.kbGorsel, k = x && x.querySelector('[data-kirp-oran]'); if (x) o[a] = g ? (g.url || g.ad) + '|' + (k ? k.style.backgroundSize + k.style.backgroundPosition : '') : ''; }); return o; }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.kb-kaydet [data-kaydet]'), c = b && b.closest('.kb-kaydet'); if (!b || !ILK || b.getAttribute('data-kaydet-tur') === 'taslak' || c.classList.contains('is-kirli')) return; /* is-kirli: kaydedilmedi; taslak kayda geçmez */
+    var id = D.adminId, s = oku(), y = null, n = 0; try { y = JSON.parse(localStorage.getItem(A[id]) || 'null'); } catch (z) {} if (!y || typeof y !== 'object') return;
+    Object.keys(s).forEach(function(a){ if (s[a] === ILK[a]) return; n++; if (!GORSEL[a]) y[a] = a === 'web' ? s[a].replace(/\/$/, '') : s[a]; else if (s[a]) delete y[a]; else y[a] = ''; });
+    if (!n) return; y.zaman = new Date().toISOString(); try { localStorage.setItem(A[id], JSON.stringify(y)); ILK = s; } catch (z) {}
+  });
+  window.addEventListener('load', function(){ setTimeout(doldur, 150); });
+})();

@@ -9,7 +9,7 @@ window.PANEL = {
  },
  "roller": {
   "super": {
-   "ad": "Reklam Veren",
+   "ad": "İş Birliği",
    "izin_gruplari": [
     "*"
    ]

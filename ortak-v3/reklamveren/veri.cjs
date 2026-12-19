@@ -56,7 +56,7 @@ function oku(M, bugun) {
   const V = satirlar(A + Y.veren).filter(r => !/data-durum="arsiv"/.test(r.tr)).map(r => {
     const ad = nit(r.tr, 'data-baslik'), adminId = M.id === 'gastro' ? r.id.replace(/^rv-/, '') : r.id, x = mk.markalar.filter(m => kucuk(m.ad) === kucuk(ad))[0] || {}, alt = (/class="rcp-by">([\s\S]*?)<\/div>/.exec(r.h[0] || '') || [])[1];
     const ds = duz(hucre(r, bV, 'Durum')), arsiv = /arşiv/i.test(ds);
-    return { id: M.id === 'gastro' ? slug(ad) : r.id, adminId, ad, web: /^[\w.-]+\.[a-z]{2,}$/i.test(duz(alt)) ? 'https://www.' + duz(alt).replace(/^www\./, '') : '', tur: duz(hucre(r, bV, 'Tür')) || '', sektor: duz(hucre(r, bV, 'Sektör')), kategori: M.id === 'fit' ? duz(alt) : '', renk: x.renk || '', logo: '', durum: arsiv ? 'Arşivde' : /pasif/i.test(ds) ? 'Pasif' : 'Etkin', tanitim: '', adres: M.alan + '/markalar/' + slug(ad), temsilciler: [], kampanyalar: [], gorseller: [], raporlar: [], raporOzet: [] };
+    return { id: M.id === 'gastro' ? slug(ad) : r.id, adminId, ad, web: /^[\w.-]+\.[a-z]{2,}$/i.test(duz(alt)) ? 'https://www.' + duz(alt).replace(/^www\./, '') : '', tur: duz(hucre(r, bV, 'Tür')) || '', sektor: duz(hucre(r, bV, 'Sektör')), kategori: M.id === 'fit' ? duz(alt) : '', renk: x.renk || '', logo: x.logo ? { ad: x.logo } : '', koyu: '', zemin: x.zemin ? { ad: x.zemin } : '', durum: arsiv ? 'Arşivde' : /pasif/i.test(ds) ? 'Pasif' : 'Etkin', tanitim: '', adres: M.id === 'fit' ? '' : slug(ad), temsilciler: [], kampanyalar: [], gorseller: [], raporlar: [], raporOzet: [] };
   }).filter(v => v.durum !== 'Arşivde');
   const sahip = ad => { const k = kucuk(ad), u = ust[k]; return V.filter(v => kucuk(v.ad) === k || (u && kucuk(v.ad) === kucuk(u)))[0] || null; };
 
@@ -136,5 +136,10 @@ function oku(M, bugun) {
   V.forEach(v => v.raporOzet.sort((a, b) => b.bas.split('.').reverse().join('').localeCompare(a.bas.split('.').reverse().join(''))));
   return V;
 }
-module.exports = { oku, slug, yerDuz, olcuDuz };
+/* sektör listesi: kural işareti üst sektörden de gelir, en katısı geçer (ortak-v3/js/sektor.js ile aynı) */
+function sektorler(M) {
+  const L = pencere(B + M.admin + '/veri/reklam-sektorler.js').KB_SEKTOR.sektorler, SIRA = { serbest: 0, kisitli: 1, yasak: 2 }, AD = { kisitli: 'Kısıtlı', yasak: 'Yasak' };
+  return L.map(s => { let en = s, u = s; for (let i = 0; u && i < 5; i++, u = L.filter(x => x.id === u.ust)[0]) if (SIRA[u.durum] > SIRA[en.durum]) en = u; return { id: s.id, ad: s.ad, kural: AD[en.durum] || '' }; });
+}
+module.exports = { oku, slug, yerDuz, olcuDuz, YOL, sektorler };
 if (require.main === module) { const { MARKA } = require('./kabuk.cjs'); for (const m of process.argv.slice(2)) { const V = oku(MARKA[m], '2026-12-19'); console.log(m, V.length, V.map(v => `${v.id}:${v.kampanyalar.length}k/${v.gorseller.length}g/${v.raporlar.length}r`).join(' ')); console.log(JSON.stringify(V.filter(v => v.id === MARKA[m].varsayilan)[0], null, 1)); } }
