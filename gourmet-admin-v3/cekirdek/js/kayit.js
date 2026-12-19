@@ -251,7 +251,7 @@ window.PANEL = {
   "icerik.taksonomi": {
    "baslik": "Taksonomi",
    "ikon": "fa-tags",
-   "modul_ad": "İçerik",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -277,7 +277,7 @@ window.PANEL = {
   "topluluk.rozetler": {
    "baslik": "Rozetler ve Kademeler",
    "ikon": "fa-medal",
-   "modul_ad": "Topluluk",
+   "modul_ad": "Üyeler ve Etkileşim",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1304,7 +1304,7 @@ window.PANEL = {
   "site.reklam-alanlari": {
    "baslik": "Reklam Alanları",
    "ikon": "fa-table-cells-large",
-   "modul_ad": "Site Yönetimi",
+   "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1315,7 +1315,7 @@ window.PANEL = {
   "site.reklam": {
    "baslik": "Reklam ve Sponsorluk",
    "ikon": "fa-rectangle-ad",
-   "modul_ad": "Site Yönetimi",
+   "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2016,7 +2016,7 @@ window.PANEL = {
    ]
   },
   "raporlar.liste": {
-   "baslik": "Raporlar",
+   "baslik": "Sistem Raporu",
    "ikon": "fa-chart-pie",
    "modul_ad": "Raporlar",
    "hazir": true,
@@ -2562,7 +2562,7 @@ window.PANEL = {
   "uye.reklam-teklifleri": {
    "baslik": "Reklam Teklifleri",
    "ikon": "fa-bullhorn",
-   "modul_ad": "Üyeler ve Etkileşim",
+   "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,
    "roller": [

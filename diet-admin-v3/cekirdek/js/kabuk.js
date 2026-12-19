@@ -101,7 +101,10 @@
         var n = 0; while(n < p[1].length && n < k[1].length && p[1][n] === k[1][n]) n++;
         if(n > enIyi){ enIyi = n; bul = x; } });
     }
-    if(!bul && !/^(kimlik-yetki|yardim)\./.test(etkin)) bul = L.filter(function(x){ return x.getAttribute('data-sayfa').split('.')[0] === etkin.split('.')[0]; })[0];
+    if(!bul && !/^(kimlik-yetki|yardim)\./.test(etkin)){   // modülün kendi grubundaki ilk satır; başka gruba taşınmış satır (reklam, taksonomi) öne geçmez
+      var ayni = L.filter(function(x){ return x.getAttribute('data-sayfa').split('.')[0] === etkin.split('.')[0]; });
+      bul = ayni.filter(function(x){ var g = x.closest('.sa-mgrp'); return g && g.dataset.grup === etkin.split('.')[0]; })[0] || ayni[0];
+    }
     if(bul){ bul.classList.add('is-active'); bul.setAttribute('aria-current', 'true'); var g = bul.closest('.sa-mgrp'); if(g){ etkinGrup = g; g.classList.add('is-etkin'); } }
   })();
 

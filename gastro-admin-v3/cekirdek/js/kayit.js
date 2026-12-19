@@ -388,7 +388,7 @@ window.PANEL = {
   "tarif.taksonomi": {
    "baslik": "Taksonomi",
    "ikon": "fa-tags",
-   "modul_ad": "Tarif Merkezi",
+   "modul_ad": "Sistem",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -681,7 +681,7 @@ window.PANEL = {
   "sef.rozetler": {
    "baslik": "Rozetler ve Kademeler",
    "ikon": "fa-medal",
-   "modul_ad": "Şefler ve Satış",
+   "modul_ad": "Üyeler ve Etkileşim",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2147,7 +2147,7 @@ window.PANEL = {
   "site.reklam-alanlar": {
    "baslik": "Reklam Alanları",
    "ikon": "fa-table-cells-large",
-   "modul_ad": "Site Yönetimi",
+   "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -2158,7 +2158,7 @@ window.PANEL = {
   "site.reklam": {
    "baslik": "Reklam ve Sponsorluk",
    "ikon": "fa-rectangle-ad",
-   "modul_ad": "Site Yönetimi",
+   "modul_ad": "Reklam Satışı",
    "hazir": true,
    "acik": true,
    "roller": [

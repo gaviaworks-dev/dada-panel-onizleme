@@ -600,20 +600,20 @@
      "menude": true
     },
     {
-      "id": "besin-degisikligi",
-      "baslik": "Besin Düzenlemesi",
-      "ikon": "fa-apple-whole",
-      "dosya": "moduller/beslenme/besin-degisikligi.html",
-      "hazir": true,
-      "menude": false
+     "id": "besin-degisikligi",
+     "baslik": "Besin Düzenlemesi",
+     "ikon": "fa-apple-whole",
+     "dosya": "moduller/beslenme/besin-degisikligi.html",
+     "hazir": true,
+     "menude": false
     },
     {
-      "id": "besin-onaylari",
-      "baslik": "Besin Düzenleme Onayları",
-      "ikon": "fa-apple-whole",
-      "dosya": "moduller/beslenme/besin-onaylari.html",
-      "hazir": true,
-      "menude": false
+     "id": "besin-onaylari",
+     "baslik": "Besin Düzenleme Onayları",
+     "ikon": "fa-apple-whole",
+     "dosya": "moduller/beslenme/besin-onaylari.html",
+     "hazir": true,
+     "menude": false
     },
     {
      "id": "besinler-n-duzenle",
@@ -973,7 +973,8 @@
      "ikon": "fa-tags",
      "dosya": "moduller/beslenme/taksonomi.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "sistem"
     },
     {
      "id": "taksonomi-n-duzenle",
@@ -1118,7 +1119,8 @@
      "ikon": "fa-award",
      "dosya": "moduller/program/rozetler.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "uye"
     },
     {
      "id": "rozetler-n-duzenle",
@@ -2350,7 +2352,8 @@
      "ikon": "fa-rectangle-ad",
      "dosya": "moduller/site/reklam.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "reklam-satis"
     },
     {
      "id": "reklam-alanlar",
@@ -2367,7 +2370,8 @@
      "ikon": "fa-handshake",
      "dosya": "moduller/site/reklam-teklifleri.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "reklam-satis"
     },
     {
      "id": "reklam-teklifi",
@@ -2557,7 +2561,8 @@
      "ikon": "fa-industry",
      "dosya": "moduller/site/reklam-sektorler.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "reklam-satis"
     },
     {
      "id": "reklam-komisyon",
@@ -2565,7 +2570,8 @@
      "ikon": "fa-percent",
      "dosya": "moduller/site/reklam-komisyon.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "reklam-satis"
     },
     {
      "id": "reklam-raporlari-n",
@@ -2633,7 +2639,8 @@
      "ikon": "fa-eye",
      "dosya": "moduller/site/reklam-onizleme.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "reklam-satis"
     },
     {
      "id": "medya-kaydi",
@@ -4003,5 +4010,107 @@
     }
    ]
   }
- ]
+ ],
+ "menu_sirasi": {
+  "saglik": [
+   "saglik.hesaplayicilar",
+   "saglik.testler",
+   "saglik.akilli-tabak",
+   "saglik.aralikli-oruc",
+   "saglik.durum-onerileri",
+   "saglik.tahlil-sozlugu",
+   "saglik.menu-planlayici",
+   "saglik.ogun-sablonlari"
+  ],
+  "beslenme": [
+   "beslenme.rehberler",
+   "beslenme.besinler",
+   "beslenme.kac-kalori",
+   "beslenme.ipuclari",
+   "beslenme.gurme",
+   "beslenme.puf-noktalari",
+   "beslenme.besin-karsilastir",
+   "beslenme.disarida-konseptleri",
+   "beslenme.makro",
+   "beslenme.barkod-urunleri",
+   "beslenme.katki-sozlugu",
+   "beslenme.tarifler"
+  ],
+  "program": [
+   "program.programlar",
+   "program.program-bul",
+   "program.meydan-okumalar"
+  ],
+  "diyetisyen": [
+   "diyetisyen.diyetisyenler",
+   "diyetisyen.hizmet-paketleri",
+   "diyetisyen.randevular",
+   "diyetisyen.siparisler",
+   "diyetisyen.odemeler",
+   "diyetisyen.faturalar",
+   "diyetisyen.hakedisler",
+   "diyetisyen.paketler"
+  ],
+  "reklam-satis": [
+   "site.reklam-alanlar",
+   "site.reklam",
+   "site.reklam-verenler",
+   "site.reklam-kreatifler",
+   "site.reklam-noktalar",
+   "site.reklam-konumlar",
+   "site.reklam-paketler",
+   "site.reklam-takvim",
+   "site.reklam-sektorler",
+   "site.reklam-komisyon",
+   "site.reklam-performans",
+   "site.reklam-raporlari",
+   "site.reklam-sponsorlar",
+   "site.reklam-sunum-ayarlari",
+   "site.reklam-onizleme",
+   "site.reklam-teklifleri"
+  ],
+  "uye": [
+   "uye.uyeler",
+   "uye.hos-geldin",
+   "program.rozetler",
+   "uye.destek",
+   "uye.geri-bildirimler",
+   "uye.moderasyon",
+   "uye.icerik-onaylari",
+   "uye.destek-gruplari",
+   "uye.bildirim-sablonlari",
+   "uye.iletisim-kayitlari",
+   "etkilesim.push"
+  ],
+  "sosyal": [
+   "sosyal-medya.gonderi",
+   "sosyal-medya.kuyruk",
+   "sosyal-medya.hesaplar"
+  ],
+  "site": [
+   "site.medya",
+   "site.menu",
+   "site.capraz-kartlar",
+   "site.sss",
+   "site.arama-yonetimi",
+   "site.yonlendirmeler",
+   "site.dil-ceviri",
+   "site.ceviri-eksikleri",
+   "site.ana-sayfa"
+  ],
+  "sistem": [
+   "kullanicilar.liste",
+   "kimlik-yetki.roller",
+   "site-ayarlari.ayarlar",
+   "beslenme.taksonomi",
+   "entegrasyonlar.liste",
+   "entegrasyonlar.diyet-ozellik",
+   "yasal-metinler.liste",
+   "sayfalar.liste",
+   "raporlar.liste",
+   "raporlar.site",
+   "denetim-izi.liste",
+   "sistem-sagligi.ana"
+  ]
+ }
 }
