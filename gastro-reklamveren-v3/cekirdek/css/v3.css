@@ -496,15 +496,15 @@ body .pnl-main .kb-gorsel-kucuk.fm-bos .kg-acts{justify-content:flex-start;align
 [data-liste][data-kart-etiketli][data-gorunum="izgara"] .ptable td.m-alt[data-etk] .kb-alt-not::before{content:none}
 /* galeri: düğmeler son satıra yapışmaz (sınıfı eksik kutuda da) */
 [data-ft-kareler]{display:flex;flex-direction:column;gap:12px;min-width:0}
-/* panel adı: logoyla dikeyde ortalı yazı, arada marka renginde 1px çizgi (127). --logo-orta (temada): logo harflerinin ortası / logo yüksekliği. Yazının büyük harf ortası ve çizginin ortası buraya oturur. */
+/* panel adı: yazının alt çizgisi logodaki harflerin alt çizgisinde, arada marka renginde 1px çizgi (127). --logo-ust ve --logo-taban (temada): "d" harfinin üstü ve altı / logo yüksekliği. Çizgi bu iki yer arasında. */
 .sa-menu-head:has(.dp-marka-ek){flex-wrap:nowrap;gap:10px}
 .sa-menu-head:has(.dp-marka-ek) .kb-logo-bag{flex:none}
 .sa-menu-head:has(.dp-marka-ek) .kb-logo{height:27px;width:calc(27px * var(--logo-oran,4.8))}
-.dp-marka-ek{--ek-logo:27px;--ek-cizgi:20px;--ek-ara:11px;--ek-orta:calc(var(--ek-logo) * var(--logo-orta,.5));position:relative;box-sizing:border-box;display:inline-flex;align-items:baseline;flex:none;height:var(--ek-logo);padding-left:var(--ek-ara);font-size:13px;line-height:1;font-weight:var(--fw-orta,500);color:rgba(255,255,255,.86);white-space:nowrap}
-.dp-marka-ek::before{content:"";position:absolute;left:0;top:calc(var(--ek-orta) - var(--ek-cizgi) / 2);width:1px;height:var(--ek-cizgi);background:var(--marka-200)}
-.dp-marka-ek::after{content:"";flex:none;width:0;height:calc(var(--ek-orta) + .35em)}
+.dp-marka-ek{--ek-logo:27px;--ek-ara:11px;--ek-taban:calc(var(--ek-logo) * var(--logo-taban,.9));position:relative;box-sizing:border-box;display:inline-flex;align-items:baseline;flex:none;height:var(--ek-logo);padding-left:var(--ek-ara);font-size:13px;line-height:1;font-weight:var(--fw-orta,500);color:rgba(255,255,255,.86);white-space:nowrap}
+.dp-marka-ek::before{content:"";position:absolute;left:0;top:calc(var(--ek-logo) * var(--logo-ust,0));width:1px;height:calc(var(--ek-logo) * (var(--logo-taban,.9) - var(--logo-ust,0)));background:var(--marka-200)}
+.dp-marka-ek::after{content:"";flex:none;width:0;height:var(--ek-taban)}
 .dp-marka-satir{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.kb-giris-marka .dp-marka-ek{--ek-logo:40px;--ek-cizgi:28px;--ek-ara:15px;font-size:17px}
+.kb-giris-marka .dp-marka-ek{--ek-logo:40px;--ek-ara:15px;font-size:17px}
 html.kb-dar .dp-marka-ek{display:none}
 @media(max-width:1024px){html.kb-dar .dp-marka-ek{display:inline-flex}}
 /* giriş, çıkış ve şifre ekranlarının sol yanı: fotoğraf (temada) + okunurluk için koyu geçiş (129) */
