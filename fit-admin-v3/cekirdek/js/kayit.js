@@ -667,7 +667,7 @@ window.PANEL = {
   "program.challenge": {
    "baslik": "Challenge'lar",
    "ikon": "fa-trophy",
-   "modul_ad": "Challenge ve Etkinlikler",
+   "modul_ad": "Challenge",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1071,7 +1071,7 @@ window.PANEL = {
   "kesif.etkinlikler": {
    "baslik": "Etkinlikler",
    "ikon": "fa-calendar-days",
-   "modul_ad": "Challenge ve Etkinlikler",
+   "modul_ad": "Etkinlikler",
    "hazir": true,
    "acik": true,
    "roller": [

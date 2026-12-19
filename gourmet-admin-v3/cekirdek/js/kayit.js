@@ -173,7 +173,7 @@ window.PANEL = {
   "icerik.lezzetler": {
    "baslik": "Gurme Lezzetler",
    "ikon": "fa-utensils",
-   "modul_ad": "Keşif",
+   "modul_ad": "Gurme Lezzetler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -648,7 +648,7 @@ window.PANEL = {
   "kesif.mekanlar": {
    "baslik": "Mekânlar",
    "ikon": "fa-building",
-   "modul_ad": "Keşif",
+   "modul_ad": "Mekânlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -661,7 +661,7 @@ window.PANEL = {
   "kesif.mekan": {
    "baslik": "Mekân Düzenle",
    "ikon": "fa-building",
-   "modul_ad": "Keşif",
+   "modul_ad": "Mekânlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -687,7 +687,7 @@ window.PANEL = {
   "kesif.sube": {
    "baslik": "Şube Düzenle",
    "ikon": "fa-code-branch",
-   "modul_ad": "Keşif",
+   "modul_ad": "Mekânlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -700,7 +700,7 @@ window.PANEL = {
   "kesif.mekan-bul": {
    "baslik": "Mekân Bul Sihirbazı",
    "ikon": "fa-wand-magic-sparkles",
-   "modul_ad": "Keşif",
+   "modul_ad": "Mekânlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -713,7 +713,7 @@ window.PANEL = {
   "kesif.mekan-bul-adim": {
    "baslik": "Mekân Bul Adımı",
    "ikon": "fa-wand-magic-sparkles",
-   "modul_ad": "Keşif",
+   "modul_ad": "Mekânlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -726,7 +726,7 @@ window.PANEL = {
   "kesif.etkinlikler": {
    "baslik": "Etkinlikler",
    "ikon": "fa-calendar-days",
-   "modul_ad": "Keşif",
+   "modul_ad": "Etkinlikler",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -739,7 +739,7 @@ window.PANEL = {
   "kesif.etkinlik": {
    "baslik": "Etkinlik Düzenle",
    "ikon": "fa-calendar-days",
-   "modul_ad": "Keşif",
+   "modul_ad": "Mekânlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -752,7 +752,7 @@ window.PANEL = {
   "kesif.etkinlik-takvimi": {
    "baslik": "Etkinlik Takvimi",
    "ikon": "fa-calendar",
-   "modul_ad": "Keşif",
+   "modul_ad": "Mekânlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -765,7 +765,7 @@ window.PANEL = {
   "kesif.dada-route": {
    "baslik": "Dada Route",
    "ikon": "fa-route",
-   "modul_ad": "Keşif",
+   "modul_ad": "Dada Route",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -778,7 +778,7 @@ window.PANEL = {
   "kesif.rota": {
    "baslik": "Rota Düzenle",
    "ikon": "fa-route",
-   "modul_ad": "Keşif",
+   "modul_ad": "Mekânlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -791,7 +791,7 @@ window.PANEL = {
   "kesif.route-editoryal": {
    "baslik": "Editoryal Rotalar",
    "ikon": "fa-route",
-   "modul_ad": "Keşif",
+   "modul_ad": "Mekânlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -804,7 +804,7 @@ window.PANEL = {
   "kesif.route-filtreler": {
    "baslik": "Hızlı Filtreler",
    "ikon": "fa-filter",
-   "modul_ad": "Keşif",
+   "modul_ad": "Mekânlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -817,7 +817,7 @@ window.PANEL = {
   "kesif.route-pilotlar": {
    "baslik": "Pilot Güzergâhlar",
    "ikon": "fa-flag",
-   "modul_ad": "Keşif",
+   "modul_ad": "Mekânlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -830,7 +830,7 @@ window.PANEL = {
   "kesif.route-sarj": {
    "baslik": "Şarj İstasyonları",
    "ikon": "fa-charging-station",
-   "modul_ad": "Keşif",
+   "modul_ad": "Mekânlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -843,7 +843,7 @@ window.PANEL = {
   "kesif.route-yakit": {
    "baslik": "Yakıt İstasyonları",
    "ikon": "fa-gas-pump",
-   "modul_ad": "Keşif",
+   "modul_ad": "Mekânlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -856,7 +856,7 @@ window.PANEL = {
   "kesif.route-ibadethane": {
    "baslik": "İbadethaneler",
    "ikon": "fa-mosque",
-   "modul_ad": "Keşif",
+   "modul_ad": "Mekânlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -869,7 +869,7 @@ window.PANEL = {
   "kesif.route-ayarlar": {
    "baslik": "Dada Route Ayarları",
    "ikon": "fa-sliders",
-   "modul_ad": "Keşif",
+   "modul_ad": "Mekânlar",
    "hazir": true,
    "acik": true,
    "roller": [

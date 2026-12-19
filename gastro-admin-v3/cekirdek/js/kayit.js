@@ -206,7 +206,7 @@ window.PANEL = {
   "tarif.puf-noktalari": {
    "baslik": "Püf Noktaları",
    "ikon": "fa-lightbulb",
-   "modul_ad": "Tarifler",
+   "modul_ad": "Püf Noktaları",
    "hazir": true,
    "acik": true,
    "roller": [
