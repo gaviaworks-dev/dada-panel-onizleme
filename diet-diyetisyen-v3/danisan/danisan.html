@@ -10,13 +10,13 @@
 <link rel="stylesheet" href="../cekirdek/css/kabuk.css?v=54deddc0">
 <link rel="stylesheet" href="../cekirdek/css/bilesen.css?v=442aacee">
 <link rel="stylesheet" href="../cekirdek/css/fit-ek.css?v=49f6182e">
-<link rel="stylesheet" href="../cekirdek/css/dis.css?v=3120dab8">
+<link rel="stylesheet" href="../cekirdek/css/dis.css?v=fba883d6">
 <link rel="stylesheet" href="../cekirdek/css/tarih-sec.css?v=a6ecda4a">
 <link rel="stylesheet" href="../cekirdek/css/revize.css?v=9e3b06c4">
-<link rel="stylesheet" href="../cekirdek/css/v3.css?v=481fc7a1">
-<link rel="stylesheet" href="../cekirdek/css/panel-ek.css?v=4f2089ec">
+<link rel="stylesheet" href="../cekirdek/css/v3.css?v=f5be6944">
+<link rel="stylesheet" href="../cekirdek/css/panel-ek.css?v=e8ff0a90">
 <link rel="stylesheet" href="../cekirdek/css/gorusme-notlari.css?v=3dbbaae1">
-<!--P:bas--><script src="../cekirdek/js/kayit.js?v=7522413e"></script><script src="../cekirdek/js/erken.js?v=1a8b483e"></script><!--/P:bas-->
+<!--P:bas--><script src="../cekirdek/js/kayit.js?v=3c861003"></script><script src="../cekirdek/js/erken.js?v=1a8b483e"></script><!--/P:bas-->
 </head>
 <body data-sayfa="danisan.danisan">
 <div class="sa-app">
@@ -62,19 +62,19 @@
 <template id="gnForm" data-baslik="Görüşme Notu Ekle" data-alt=""><div class="form-grid"><div class="frow"><span class="flabel">Randevu <span class="zorunlu">*</span></span><div class="kb-secim" data-deger="" data-bos="Randevu seç" data-gn-alan="seans" data-zorunlu data-zorunlu-metin="Randevu seçin."><button type="button" class="kb-secim-btn" data-acilir="gnSe" aria-expanded="false" aria-haspopup="listbox" aria-label="Randevu"><span class="ks-deger">Randevu seç</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="pnl-menu kb-secim-menu" id="gnSe"><div class="kb-secim-liste" role="listbox"></div></div></div><div class="ferr"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span>Randevu seçin.</span></div></div><div class="form-grid kb-iki-sutun" data-gn-elden hidden><div class="frow"><span class="flabel">Görüşme tarihi <span class="zorunlu">*</span></span><div class="kb-tarih-sec" id="gnTa" data-saatsiz data-yeni-bos data-bos="Seçin" data-gn-alan="tarih" data-zorunlu data-zorunlu-metin="Görüşme tarihi zorunlu." data-vazgec><button type="button" class="kb-tarih-btn" data-acilir="gnTaM" aria-expanded="false" aria-haspopup="dialog" aria-label="Görüşme tarihi"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span class="kt-deger"></span></button><div class="pnl-menu kb-tarih-menu" id="gnTaM" role="dialog" aria-label="Görüşme tarihi seç"></div></div><div class="ferr"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span>Görüşme tarihi zorunlu.</span></div></div><div class="frow"><span class="flabel">Görüşme türü</span><div class="kb-secim" data-deger="" data-bos="Seçin" data-gn-alan="yer"><button type="button" class="kb-secim-btn" data-acilir="gnYe" aria-expanded="false" aria-haspopup="listbox" aria-label="Görüşme türü"><span class="ks-deger">Seçin</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="pnl-menu kb-secim-menu" id="gnYe"><div class="kb-secim-liste" role="listbox"><button type="button" data-deger="online" data-ad="Online">Online</button><button type="button" data-deger="yuz-yuze" data-ad="Yüz yüze">Yüz yüze</button></div></div></div></div></div><div class="frow"><label for="gnBas">Başlık</label><input class="finput kb-buyuk" id="gnBas" type="text" maxlength="120" data-kayit-adi data-gn-alan="baslik" data-sayac="70|120" placeholder="Örn. İlk kontrol görüşmesi" value=""><div class="char-meter"><span></span><b>0 / 70</b></div></div><div class="frow"><span class="flabel">Ne konuşuldu <span class="zorunlu">*</span></span><div class="kb-editor" data-editor-ad="Not" data-editor-kisa data-editor-mini data-gn-alan="not"><div class="kz-alan ke-alan" data-zorunlu data-zorunlu-metin="Not zorunlu."></div></div><div class="ferr"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span>Not zorunlu.</span></div></div><div class="frow"><label for="gnKarar">Alınan kararlar</label><textarea class="ftext" id="gnKarar" rows="2" maxlength="1000" data-duz data-buyuyen data-gn-alan="karar"></textarea></div><div class="frow"><label for="gnSonraki">Sonraki adım</label><textarea class="ftext" id="gnSonraki" rows="2" maxlength="1000" data-duz data-buyuyen data-gn-alan="sonraki"></textarea></div></div><div class="gn-anahtar"><div class="toggle-row"><span>Danışanla paylaş<small>Danışan notu Diyetisyenim ekranında görür</small></span><label class="toggle"><input type="checkbox" data-yeni-isaret="0" aria-label="Danışanla paylaş" data-gn-alan="paylas"><span class="toggle-track"></span><span class="toggle-thumb"></span></label></div><div class="toggle-row"><span>Sabitle<small>Danışan kartında en üstte kalır</small></span><label class="toggle"><input type="checkbox" data-yeni-isaret="0" aria-label="Sabitle" data-gn-alan="sabit"><span class="toggle-track"></span><span class="toggle-thumb"></span></label></div></div><div class="kb-kap-alt-cubuk"><button type="button" class="btn btn-ghost btn-sm" data-kapat>Vazgeç</button><button type="button" class="btn btn-acc btn-sm" data-gn-kaydet><i class="fa-solid fa-check" aria-hidden="true"></i><span>Notu Kaydet</span></button></div></template>
 <script src="gorusme-notlari-veri.js?v=9369b8ea"></script>
 <script src="gorusme-notlari.js?v=e8c9eddf"></script>
-<script src="../cekirdek/js/kabuk.js?v=1f9da34e"></script>
-<script src="../cekirdek/js/bilesen.js?v=f02adc57"></script>
+<script src="../cekirdek/js/kabuk.js?v=bb00d666"></script>
+<script src="../cekirdek/js/bilesen.js?v=88fada8c"></script>
 <script src="../cekirdek/js/tarih-sec.js?v=38d72125"></script>
-<script src="../cekirdek/js/form.js?v=a9390a95"></script>
-<script src="../cekirdek/js/alan.js?v=8951ac37"></script>
+<script src="../cekirdek/js/form.js?v=8ea1b2ef"></script>
+<script src="../cekirdek/js/alan.js?v=a94f38f0"></script>
 <script src="../cekirdek/js/kirp.js?v=a60f2851"></script>
 <script src="../assets/vendor/tiptap-2.27.3/tiptap.min.js?v=cfbc905d"></script>
 <script src="../cekirdek/js/editor.js?v=9f0fbbdc"></script>
-<script src="../cekirdek/js/satir.js?v=a19ee71b"></script>
-<script src="../cekirdek/js/medya.js?v=6256d4d0"></script>
+<script src="../cekirdek/js/satir.js?v=7374c0f6"></script>
+<script src="../cekirdek/js/medya.js?v=a485fa73"></script>
 <script src="../cekirdek/js/dis.js?v=b206be6e"></script>
-<script src="../cekirdek/js/v3.js?v=1b1092c3"></script>
+<script src="../cekirdek/js/v3.js?v=02145e20"></script>
 <script src="olcum-degisim.js?v=04429e0a"></script>
-<script src="../genel-bakis/canli-eylem.js?v=7ff55010"></script>
+<script src="../genel-bakis/canli-eylem.js?v=50c989c8"></script>
 </body>
 </html>
