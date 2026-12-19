@@ -5,23 +5,63 @@
    kayıt: no, konu, kategori, mesaj, ekler [[ad, boyut]], acilis, durum, yanit · yönetimde ayrıca uye, kanal, guncel, epostalar [{tarih, kim, konu, metin, ekler}], notlar [{tarih, kim, metin}]
    Üye:     [data-ds="talep"] · [data-ds="durum"] · liste: section[data-ds-liste]
    Yönetim: [data-ds-yonet] · liste: section[data-ds-yonet-liste]
+   Reklam geri bildirimleri de aynı yönetim düzenini kullanır: window.DadaDestek (yonetim, dosyalar, ekDe).
    Açılan talep, gönderilen e-posta ve not tarayıcıda dadaDestekEposta:<panel> altında durur; gerçek sistemde sunucudan gelir.
    ===================================================================== */
 (function(){
   'use strict';
   var D = document, $ = function(s, k){ return (k || D).querySelector(s); }, $$ = function(s, k){ return Array.prototype.slice.call((k || D).querySelectorAll(s)); };
-  var J = $('#dsKayit'), V = {}; if (!J) return; try { V = JSON.parse(J.textContent); } catch (x) { return; }
-  var Q = new URLSearchParams(location.search), YENI = Q.get('yeni') === '1', ANAHTAR = 'dadaDestekEposta:' + V.panel;
   function es(x){ return String(x == null ? '' : x).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ik(a){ return '<i class="fa-solid ' + a + '" aria-hidden="true"></i>'; }
-  function oku(){ var d = {}; try { d = JSON.parse(localStorage.getItem(ANAHTAR) || '{}') || {}; } catch (x) {} if (!Array.isArray(d.yeni)) d.yeni = []; if (!d.kayit || typeof d.kayit !== 'object') d.kayit = {}; return d; }
-  function yaz(d){ try { localStorage.setItem(ANAHTAR, JSON.stringify(d)); } catch (x) {} }
-  function simdi(){ var g = {}; new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).forEach(function(x){ g[x.type] = x.value; }); return g.day + '.' + g.month + '.' + g.year + ' ' + ('0' + (+g.hour % 24)).slice(-2) + (V.ikinokta ? ':' : '.') + g.minute; }
   function gun(t){ return String(t || '').split(' ')[0]; }
   function boyut(b){ b = +b; return !b ? '' : b >= 1048576 ? (b / 1048576).toLocaleString('tr', { maximumFractionDigits: 1 }) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
   function ekDe(t){ return gun(t) + "'" + { 0: 'da', 1: 'de', 2: 'de', 3: 'te', 4: 'te', 5: 'te', 6: 'da', 7: 'de', 8: 'de', 9: 'da' }[gun(t).slice(-1)]; }
   function dosyalar(L, dugme){ return !L || !L.length ? '' : '<div class="ds-ekler">' + L.map(function(x){ return '<div class="ds-ek">' + ik(/\.pdf$/i.test(x[0]) ? 'fa-file-pdf' : 'fa-file-image') + '<b>' + es(x[0]) + '</b>' + (x[1] ? '<small>' + es(x[1]) + '</small>' : '') + '</div>'; }).join('') + '</div>'; }
   function secilen(k){ return $$('.kb-dosya-oge:not(.is-yukleniyor)', k).map(function(o){ return [o.getAttribute('data-ad') || 'dosya', boyut(o.getAttribute('data-boyut'))]; }); }
+  /* ---------- yönetimde ortak düzen: üstte talep, altında e-posta yanıtı, gönderilenler, iç not ----------
+     o: ad, ikon, etiket · ust, alt (talebin HTML'i) · kim, eposta · ipucu, kapali (cümle) · konu() · epostalar(), notlar()
+        gonder({konu, metin, ekler}) ve notEkle(metin): olmadıysa ekrana yazılacak cümleyi döndürür */
+  function yonetim(Y, o){
+    Y.className = 'ds-yonet';
+    Y.innerHTML = '<section class="pnl-card" id="bol-talep" aria-label="' + o.ad + '"><div class="form-sec"><div class="form-sec-tt">' + ik(o.ikon) + o.ad + '</div>' + o.ust + '</div>' + (o.alt || '') + '</section>'
+      + '<section class="pnl-card" id="bol-yanit" aria-label="E-posta yanıtı"><div class="form-sec"><div class="form-sec-tt">' + ik('fa-envelope') + 'E-posta Yanıtı</div><div class="form-grid">'
+      + '<div class="frow"><span class="flabel">Alıcı</span><p class="ds-alici">' + es(o.kim) + '<small>' + es(o.eposta || 'Kayıtlı e-posta adresi') + '</small></p></div>'
+      + '<div class="frow"><label for="dsKonu">Konu <span class="zorunlu">*</span></label><input class="finput" id="dsKonu" type="text" maxlength="200"><div class="ferr">' + ik('fa-circle-exclamation') + '<span>Konu zorunlu.</span></div></div>'
+      + '<div class="frow"><label for="dsIleti">İleti <span class="zorunlu">*</span></label><textarea class="ftext" id="dsIleti" rows="7" maxlength="4000" data-duz data-buyuyen></textarea>' + (o.ipucu ? '<span class="fhint">' + o.ipucu + '</span>' : '') + '<div class="ferr">' + ik('fa-circle-exclamation') + '<span>İletiyi yazın.</span></div></div>'
+      + '<div class="frow" data-ds-ek><span class="flabel">Ek</span></div></div>'
+      + '<div class="ds-son"><button type="button" class="btn btn-acc btn-sm" data-ds-gonder>' + ik('fa-paper-plane') + 'E-postayı Gönder</button><span class="fhint" data-ds-kapali hidden>' + o.kapali + '</span></div></div>'
+      + '<div class="form-sec" id="bol-epostalar"><div class="form-sec-tt">' + ik('fa-clock-rotate-left') + 'Gönderilen E-postalar</div><div class="ds-liste" data-ds-epostalar></div></div></section>'
+      + '<section class="pnl-card" id="bol-not" aria-label="İç not"><div class="form-sec"><div class="form-sec-tt">' + ik('fa-note-sticky') + 'İç Not</div><div class="ds-liste" data-ds-notlar></div><div class="frow"><label class="sr-only" for="dsNot">İç not</label><textarea class="ftext" id="dsNot" rows="3" maxlength="2000" data-duz data-buyuyen></textarea><span class="fhint">Yalnız ekip görür.</span><div class="ferr">' + ik('fa-circle-exclamation') + '<span>Notu yazın.</span></div></div><div class="ds-son"><button type="button" class="btn btn-ghost btn-sm" data-ds-not>' + ik('fa-plus') + 'Notu Ekle</button></div></div></section>';
+    var EK = $('[data-ds-ek]', Y), G = $('[data-ds-gonder]', Y), konu = $('#dsKonu', Y), ileti = $('#dsIleti', Y), not = $('#dsNot', Y);
+    function bosalt(){ var x = $('.kb-dosya', EK), n = D.createElement('div'); n.className = 'kb-dosya'; [['data-tur', 'belge'], ['data-coklu', ''], ['data-sinir', '10'], ['data-kabul', '.pdf,.jpg,.jpeg,.png'], ['data-ad', 'Ek']].forEach(function(a){ n.setAttribute(a[0], a[1]); }); if (x) x.remove(); EK.appendChild(n); konu.value = o.konu(); ileti.value = ''; if (x && window.kbKur) window.kbKur(EK); }
+    function ciz(){
+      var E = o.epostalar();
+      $('[data-ds-epostalar]', Y).innerHTML = E.length ? E.map(function(x){ return '<article class="ds-kayit"><header><b>' + es(x.konu || o.konu()) + '</b><time>' + es(x.tarih) + '</time></header><small>Gönderen: ' + es(x.kim) + '</small><p>' + es(x.metin) + '</p>' + dosyalar(x.ekler) + (x.gorseller || '') + '</article>'; }).join('') : '<p class="ds-yok">Henüz e-posta gönderilmedi.</p>';
+      $('[data-ds-notlar]', Y).innerHTML = o.notlar().map(function(x){ return '<article class="ds-kayit ds-ic"><header><b>' + es(x.kim) + '</b><time>' + es(x.tarih) + '</time></header><p>' + es(x.metin) + '</p></article>'; }).join('');
+    }
+    function kapali(v){ G.disabled = v; $('[data-ds-kapali]', Y).hidden = !v; return v; }
+    function hata(el){ var r = el.closest('.frow'), b = !el.value.trim(); r.classList.toggle('has-error', b); if (b) el.focus(); return b; }
+    Y.addEventListener('input', function(e){ var r = e.target.closest('.frow.has-error'); if (r) r.classList.remove('has-error'); });
+    Y.addEventListener('click', function(e){
+      var t = e.target.closest('[data-ds-gonder],[data-ds-not]'), h; if (!t) return;
+      if (t === G) {
+        var b = hata(ileti), c = hata(konu); if (b || c) return;
+        if ($('.kb-dosya-oge.is-yukleniyor', EK)) { window.kbBildir('Ek yükleniyor; bitince gönderin', null, 'uyari'); return; }
+        h = o.gonder({ konu: konu.value.trim(), metin: ileti.value.trim(), ekler: secilen(EK) }); if (h) { window.kbBildir(h, null, 'uyari'); return; }
+        bosalt(); ciz(); window.kbBildir('E-posta gönderildi; ' + o.etiket + ' yanıtlandı'); $('#bol-epostalar', Y).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return;
+      }
+      if (hata(not)) return; h = o.notEkle(not.value.trim()); if (h) { window.kbBildir(h, null, 'uyari'); return; } not.value = ''; ciz(); window.kbBildir('İç not eklendi');
+    });
+    bosalt(); ciz(); return { ciz: ciz, kapali: kapali };
+  }
+  window.DadaDestek = { yonetim: yonetim, dosyalar: dosyalar, ekDe: ekDe };
+
+  /* ---------- destek sayfaları ---------- */
+  var J = $('#dsKayit'), V = {}; if (!J) return; try { V = JSON.parse(J.textContent); } catch (x) { return; }
+  var Q = new URLSearchParams(location.search), YENI = Q.get('yeni') === '1', ANAHTAR = 'dadaDestekEposta:' + V.panel;
+  function oku(){ var d = {}; try { d = JSON.parse(localStorage.getItem(ANAHTAR) || '{}') || {}; } catch (x) {} if (!Array.isArray(d.yeni)) d.yeni = []; if (!d.kayit || typeof d.kayit !== 'object') d.kayit = {}; return d; }
+  function yaz(d){ try { localStorage.setItem(ANAHTAR, JSON.stringify(d)); } catch (x) {} }
+  function simdi(){ var g = {}; new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).forEach(function(x){ g[x.type] = x.value; }); return g.day + '.' + g.month + '.' + g.year + ' ' + ('0' + (+g.hour % 24)).slice(-2) + (V.ikinokta ? ':' : '.') + g.minute; }
   var HAL = { acik: ['info', 'Açık'], yanitlandi: ['ok', 'Yanıtlandı'], cozuldu: ['ok', 'Çözüldü'], kapatildi: ['off', 'Kapatıldı'] };
   var d0 = oku(), KL = V.kayitlar || {};
 
@@ -78,23 +118,14 @@
     function kayitci(){ var d = oku(); d.kayit[id] = ek; yaz(d); }
     function kisi(){ var x = D.getElementById('pmName'); return x && x.textContent.trim() || 'Destek ekibi'; }
     function dakika(t){ var m = /(\d{2})\.(\d{2})\.(\d{4})(?: (\d{2})[.:](\d{2}))?/.exec(t || ''); return m ? Date.UTC(+m[3], m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)) / 60000 : 0; }
-    Y.className = 'ds-yonet';
     if (id !== V.varsayilan) $$('[data-alan-id="etiketler"]').forEach(function(x){ x.setAttribute('data-deger', ''); }); /* örnek kaydın etiketi ve gecikmesi öbür kayıtta görünmez */
-    Y.innerHTML = '<section class="pnl-card" id="bol-talep" aria-label="Talep"><div class="form-sec"><div class="form-sec-tt">' + ik('fa-life-ring') + 'Talep</div><div class="ds-ust"><b>' + es(k.uye) + '</b><time>' + es(k.acilis) + '</time></div><p class="ds-metin">' + es(k.mesaj) + '</p>' + dosyalar(k.ekler) + '</div></section>'
-      + '<section class="pnl-card" id="bol-yanit" aria-label="E-posta yanıtı"><div class="form-sec"><div class="form-sec-tt">' + ik('fa-envelope') + 'E-posta Yanıtı</div><div class="form-grid">'
-      + '<div class="frow"><span class="flabel">Alıcı</span><p class="ds-alici">' + es(k.uye) + '<small>' + es(k.eposta || 'Kayıtlı e-posta adresi') + '</small></p></div>'
-      + '<div class="frow"><label for="dsKonu">Konu <span class="zorunlu">*</span></label><input class="finput" id="dsKonu" type="text" maxlength="160"><div class="ferr">' + ik('fa-circle-exclamation') + '<span>Konu zorunlu.</span></div></div>'
-      + '<div class="frow"><label for="dsIleti">İleti <span class="zorunlu">*</span></label><textarea class="ftext" id="dsIleti" rows="7" maxlength="5000" data-duz data-buyuyen></textarea><span class="fhint">Sağlık sorusunda uzmana yönlendirin.</span><div class="ferr">' + ik('fa-circle-exclamation') + '<span>İletiyi yazın.</span></div></div>'
-      + '<div class="frow" data-ds-ek><span class="flabel">Ek</span></div></div>'
-      + '<div class="ds-son"><button type="button" class="btn btn-acc btn-sm" data-ds-gonder>' + ik('fa-paper-plane') + 'E-postayı Gönder</button><span class="fhint" data-ds-kapali hidden>Kapatılan talebe e-posta gönderilmez; önce durumunu değiştirin.</span></div></div>'
-      + '<div class="form-sec" id="bol-epostalar"><div class="form-sec-tt">' + ik('fa-clock-rotate-left') + 'Gönderilen E-postalar</div><div class="ds-liste" data-ds-epostalar></div></div></section>'
-      + '<section class="pnl-card" id="bol-not" aria-label="İç not"><div class="form-sec"><div class="form-sec-tt">' + ik('fa-note-sticky') + 'İç Not</div><div class="ds-liste" data-ds-notlar></div><div class="frow"><label class="sr-only" for="dsNot">İç not</label><textarea class="ftext" id="dsNot" rows="3" maxlength="2000" data-duz data-buyuyen></textarea><span class="fhint">Yalnız ekip görür.</span><div class="ferr">' + ik('fa-circle-exclamation') + '<span>Notu yazın.</span></div></div><div class="ds-son"><button type="button" class="btn btn-ghost btn-sm" data-ds-not>' + ik('fa-plus') + 'Notu Ekle</button></div></div></section>';
-    var EK = $('[data-ds-ek]', Y), konu = $('#dsKonu'), ileti = $('#dsIleti'), not = $('#dsNot');
-    function bosalt(){ var x = $('.kb-dosya', EK), n = D.createElement('div'); n.className = 'kb-dosya'; [['data-tur', 'belge'], ['data-coklu', ''], ['data-sinir', '10'], ['data-kabul', '.pdf,.jpg,.jpeg,.png'], ['data-ad', 'Ek']].forEach(function(a){ n.setAttribute(a[0], a[1]); }); if (x) x.remove(); EK.appendChild(n); konu.value = 'Yanıt: ' + k.konu + ' · ' + k.no; ileti.value = ''; if (x && window.kbKur) window.kbKur(EK); }
+    var P = yonetim(Y, { ad: 'Talep', ikon: 'fa-life-ring', etiket: 'talep', kim: k.uye, eposta: k.eposta, ipucu: 'Sağlık sorusunda uzmana yönlendirin.', kapali: 'Kapatılan talebe e-posta gönderilmez; önce durumunu değiştirin.',
+      ust: '<div class="ds-ust"><b>' + es(k.uye) + '</b><time>' + es(k.acilis) + '</time></div><p class="ds-metin">' + es(k.mesaj) + '</p>' + dosyalar(k.ekler),
+      konu: function(){ return 'Yanıt: ' + k.konu + ' · ' + k.no; }, epostalar: epostalar, notlar: notlar,
+      gonder: function(x){ ek.epostalar = [{ tarih: simdi(), kim: kisi(), konu: x.konu, metin: x.metin, ekler: x.ekler }].concat(ek.epostalar || []); halKaydet('Yanıtlandı'); },
+      notEkle: function(m){ ek.notlar = [{ tarih: simdi(), kim: kisi(), metin: m }].concat(ek.notlar || []); kayitci(); } });
     function ciz(){
-      var E = epostalar(), N = notlar();
-      $('[data-ds-epostalar]', Y).innerHTML = E.length ? E.map(function(x){ return '<article class="ds-kayit"><header><b>' + es(x.konu || 'Yanıt: ' + k.konu + ' · ' + k.no) + '</b><time>' + es(x.tarih) + '</time></header><small>Gönderen: ' + es(x.kim) + '</small><p>' + es(x.metin) + '</p>' + dosyalar(x.ekler) + '</article>'; }).join('') : '<p class="ds-yok">Henüz e-posta gönderilmedi.</p>';
-      $('[data-ds-notlar]', Y).innerHTML = N.map(function(x){ return '<article class="ds-kayit ds-ic"><header><b>' + es(x.kim) + '</b><time>' + es(x.tarih) + '</time></header><p>' + es(x.metin) + '</p></article>'; }).join('');
+      var E = epostalar(); P.ciz();
       $$('[data-ds-gecikme]').forEach(function(x){ x.hidden = id !== V.varsayilan || (ek.durum || k.durum) !== 'Açık'; });
       var ilk = E[E.length - 1], dk = ilk ? dakika(ilk.tarih) - dakika(k.acilis) : 0, son = ek.guncel || k.guncel;
       var B = { 'Talep numarası': k.no, 'Konu': k.kategori, 'Kanal': k.kanal, 'Geldiği yer': k.kanal, 'Açıldı': k.acilis, 'Son işlem': son, 'Son güncelleme': son, 'E-posta': k.eposta || 'Kayıtlı e-posta adresi', 'Ekler': k.ekler && k.ekler.length ? k.ekler.length + ' dosya' : '—', 'Son yanıtlayan': E.length ? E[0].kim : '—', 'İlk yanıt süresi': (ilk ? (dk >= 2880 ? Math.floor(dk / 1440) + ' gün' : Math.floor(dk / 60) + ' sa ' + dk % 60 + ' dk') : 'Henüz yanıtlanmadı') + (V.hedef ? ' · hedef ' + V.hedef : '') };
@@ -103,23 +134,14 @@
     /* durum seçimi */
     function secim(){ return $('[data-alan-id="talep-durumu"], [data-alan-id="durum"]'); }
     function durumYaz(ad){ var s = secim(); $$('[role=listbox] button', s).forEach(function(b){ var v = b.getAttribute('data-ad') === ad; b.classList.toggle('is-sec', v); if (v) { s.setAttribute('data-deger', b.getAttribute('data-deger')); $('.ks-deger', s).textContent = ad; } }); kapaliMi(); }
-    function kapaliMi(){ var v = $('.ks-deger', secim()).textContent.trim() === 'Kapatıldı'; $('[data-ds-gonder]', Y).disabled = v; $('[data-ds-kapali]', Y).hidden = !v; return v; }
-    function hata(el){ var r = el.closest('.frow'), b = !el.value.trim(); r.classList.toggle('has-error', b); if (b) el.focus(); return b; }
+    function kapaliMi(){ var v = $('.ks-deger', secim()).textContent.trim() === 'Kapatıldı'; return P.kapali(v); }
     function halKaydet(ad){ ek.durum = ad; ek.guncel = simdi(); kayitci(); durumYaz(ad); ciz(); }
-    bosalt(); ciz(); durumYaz(ek.durum || k.durum);
+    ciz(); durumYaz(ek.durum || k.durum);
     function bas(){ var h = $('h1'); if (h && h.textContent.trim() !== 'Destek Talebi') h.textContent = k.konu; $$('.ph-sub').slice(0, 1).forEach(function(x){ x.textContent = (h && h.textContent.trim() === 'Destek Talebi' ? k.konu + ' · ' : '') + k.no + ' · ' + k.uye; }); durumYaz(ek.durum || k.durum); ciz(); }
     D.addEventListener('DOMContentLoaded', bas);
     D.addEventListener('kb-secim', function(e){ if (e.target === secim()) setTimeout(kapaliMi, 0); });
-    Y.addEventListener('input', function(e){ var r = e.target.closest('.frow.has-error'); if (r) r.classList.remove('has-error'); });
     D.addEventListener('click', function(e){
-      var t = e.target.closest && e.target.closest('[data-ds-gonder],[data-ds-not],.kb-kaydet [data-kaydet]'); if (!t) return;
-      if (t.hasAttribute('data-ds-gonder')) {
-        if (kapaliMi()) return; var b = hata(ileti), c = hata(konu); if (b || c) return;
-        if ($('.kb-dosya-oge.is-yukleniyor', EK)) { window.kbBildir('Ek yükleniyor; bitince gönderin', null, 'uyari'); return; }
-        ek.epostalar = [{ tarih: simdi(), kim: kisi(), konu: konu.value.trim(), metin: ileti.value.trim(), ekler: secilen(EK) }].concat(ek.epostalar || []); ek.durum = 'Yanıtlandı'; ek.guncel = simdi(); kayitci();
-        bosalt(); durumYaz('Yanıtlandı'); ciz(); window.kbBildir('E-posta gönderildi; talep yanıtlandı'); $('#bol-epostalar').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return;
-      }
-      if (t.hasAttribute('data-ds-not')) { if (hata(not)) return; ek.notlar = [{ tarih: simdi(), kim: kisi(), metin: not.value.trim() }].concat(ek.notlar || []); kayitci(); not.value = ''; ciz(); window.kbBildir('İç not eklendi'); return; }
+      if (!(e.target.closest && e.target.closest('.kb-kaydet [data-kaydet]'))) return;
       halKaydet($('.ks-deger', secim()).textContent.trim());
     });
     D.addEventListener('kb-onaylandi', function(e){ var b = e.detail && e.detail.dugme; if (b && b.hasAttribute('data-ds-cozuldu')) halKaydet('Çözüldü'); else if (b && b.hasAttribute('data-ds-durum-kaydet')) halKaydet($('.ks-deger', secim()).textContent.trim()); });
