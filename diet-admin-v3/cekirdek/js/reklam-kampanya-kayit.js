@@ -58,7 +58,7 @@
   var alt = $('.ph-sub'); if (alt) alt.textContent = [ad, x.kod, x.firma === ad ? '' : x.firma, demo && !/demo/i.test(ad) ? 'Demo' : ''].filter(Boolean).join(' · ');
   yaz(al('kampanya-adi', 'ad'), ad); yaz(al('kampanya-no'), x.kod);
   var t = String(x.tarih || '').split(' – '); [['baslangic', 'baslangic_at', t[0]], ['bitis', 'bitis_at', t[1]]].forEach(function(g){ var e = al(g[0], g[1]); if (e) e.setAttribute('data-deger', iso(g[2])); });
-  sec(al('paket'), secenek(al('paket'), kun('Paket'))); var ai = al('alan_id'), kk = ortak(x.kreatif.map(function(k){ return k.kod; })); sec(ai, secenek(ai, kun('Yerleşim')) || (ai && kk && $('.kb-secim-liste button[data-deger="' + kk + '"]', ai)) || null);
+  sec(al('paket'), secenek(al('paket'), kun('Paket'))); var ai = al('alan_id'), kk = ortak(x.kreatif.map(function(k){ return k.kod; })); sec(ai, secenek(ai, kun('Reklam alanı')) || (ai && kk && $('.kb-secim-liste button[data-deger="' + kk + '"]', ai)) || null);
   var ds = al('durum'); sec(ds, secenek(ds, x.durum && x.durum[0])); $$('[data-rk-durum-rozet]').forEach(function(r){ r.textContent = x.durum ? x.durum[0] : '—'; r.className = 'pstat ' + (x.durum ? x.durum[1] : 'off'); });
   sec(al('cihaz'), secenek(al('cihaz'), kun('Cihaz').replace(/ \(.*/, '').replace(/^(Masaüstü|Mobil)$/, 'Yalnız $1')) || secenek(al('cihaz'), kun('Cihaz').replace(/ \(.*/, '')));
   sec(al('kitle'), null); sec(al('konum'), secenek(al('konum'), ortak(x.alan.map(function(a){ return a.konum; }))));
