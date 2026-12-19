@@ -11,12 +11,13 @@
 <link rel="stylesheet" href="../../cekirdek/css/kabuk.css?v=ff88b891">
 <link rel="stylesheet" href="../../cekirdek/css/bilesen.css?v=442aacee">
 <link rel="stylesheet" href="../../cekirdek/css/fit-ek.css?v=21e02b67">
-<link rel="stylesheet" href="../../cekirdek/css/tarih-sec.css?v=a6ecda4a">
+<link rel="stylesheet" href="../../cekirdek/css/tarih-sec.css?v=d90cfd60">
 <link rel="stylesheet" href="../../cekirdek/css/revize.css?v=df9a4387">
 <link rel="stylesheet" href="../../cekirdek/css/gourmet-olcu.css?v=4d8bd008">
-<link rel="stylesheet" href="../../cekirdek/css/v3.css?v=f5be6944">
+<link rel="stylesheet" href="../../cekirdek/css/v3.css?v=15871c2d">
 <link rel="stylesheet" href="../../cekirdek/css/reklam.css?v=1e8b0a2c">
 <link rel="stylesheet" href="../../cekirdek/css/reklam-marka.css?v=adf0c3ee">
+<link rel="stylesheet" href="../../cekirdek/css/panel-ek.css?v=f168583d">
 <!--P:bas--><script src="../../cekirdek/js/kayit.js?v=d8650c5e"></script><script src="../../cekirdek/js/erken.js?v=a3cd03f8"></script><!--/P:bas-->
 <style>.rk-i{display:inline-block;vertical-align:middle;margin:-8px 0 -8px 4px}.rk-i>button{display:inline-grid;place-items:center;width:28px;height:28px;border:0;background:none;color:var(--muted);font-size:13px;cursor:pointer;border-radius:var(--radius-sm)}.rk-i>button:hover,.rk-i>button[aria-expanded="true"]{color:var(--acc)}:has(>.rk-b){position:relative}.pnl-menu.rk-b{left:0;right:auto;width:320px;max-width:min(100%,calc(100vw - 32px));min-width:0;padding:12px 14px;font-size:var(--fs-13);font-weight:400;line-height:1.5;white-space:normal;color:var(--slate)}@media(pointer:coarse){.rk-i{margin:-12px 0 -12px 2px}.rk-i>button{width:40px;height:40px}}</style>
 </head>
@@ -28,7 +29,7 @@
 
 <main class="pnl-main" id="icerik">
 <div class="pnl-page-head"><div><h1>Konumlar</h1><div class="ph-sub kb-tek">Rezervasyonların hedeflendiği ülke ve şehirler.</div></div><div class="ph-actions"><button type="button" class="btn btn-ghost btn-sm" data-liste-aktar=".sa-form-panel:not([hidden]) section[data-liste]" data-panel-icin="rkKonSehir rkKonUlke"><i class="fa-solid fa-file-export" aria-hidden="true"></i>Dışa Aktar</button><a class="btn btn-acc btn-sm" href="ulke.html?yeni=1" data-panel-icin="rkKonUlke"><i class="fa-solid fa-plus" aria-hidden="true"></i>Yeni Ülke</a><a class="btn btn-acc btn-sm" href="sehir.html?yeni=1" data-panel-icin="rkKonSehir"><i class="fa-solid fa-plus" aria-hidden="true"></i>Yeni Şehir</a></div></div>
-<div data-sekmeli><div class="sa-form-tabs" role="tablist" aria-label="Konum türü"><button type="button" class="sa-form-tab is-on" role="tab" aria-selected="true" data-panel="rkKonSehir"><i class="fa-solid fa-city" aria-hidden="true"></i>Şehirler</button><button type="button" class="sa-form-tab" role="tab" aria-selected="false" data-panel="rkKonUlke"><i class="fa-solid fa-flag" aria-hidden="true"></i>Ülkeler</button></div><div class="sa-form-panel" id="rkKonSehir" role="tabpanel"><section class="pnl-card" id="rkSehirler" data-liste data-liste-ad="şehir" data-sayfa-boy="10" aria-labelledby="lreklamsehirlerBas" data-v3-liste="sade" data-sirali-liste>
+<section class="pnl-card kb-sekme-kart" data-sekmeli aria-label="Konumlar"><div class="pc-head"><h2 class="pc-title"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Şehirler ve Ülkeler</h2></div><div class="sa-form-tabs" role="tablist" aria-label="Konum türü"><button type="button" class="sa-form-tab is-on" role="tab" aria-selected="true" data-panel="rkKonSehir"><i class="fa-solid fa-city" aria-hidden="true"></i>Şehirler</button><button type="button" class="sa-form-tab" role="tab" aria-selected="false" data-panel="rkKonUlke"><i class="fa-solid fa-flag" aria-hidden="true"></i>Ülkeler</button></div><div class="sa-form-panel" id="rkKonSehir" role="tabpanel"><section class="pnl-card" id="rkSehirler" data-liste data-liste-ad="şehir" data-sayfa-boy="10" aria-labelledby="lreklamsehirlerBas" data-v3-liste="sade" data-sirali-liste>
 <h2 class="sr-only" id="lreklamsehirlerBas">Şehirler</h2>
 <div class="kb-liste-ust"><div class="chips" role="tablist" aria-label="Duruma göre"><button type="button" class="chip is-on" role="tab" aria-selected="true" data-sekme="hepsi">Tümü<span class="ch-cnt">0</span></button><button type="button" class="chip" role="tab" aria-selected="false" data-sekme="etkin">Etkin<span class="ch-cnt">0</span></button><button type="button" class="chip" role="tab" aria-selected="false" data-sekme="pasif">Pasif<span class="ch-cnt">0</span></button></div><button type="button" class="chip kb-cop" role="tab" aria-selected="false" data-sekme="cop"><i class="fa-solid fa-trash" aria-hidden="true"></i>Çöp<span class="ch-cnt">0</span></button></div>
 <div class="filter-bar"><div class="fb-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><label class="sr-only" for="lreklamsehirlerAra">Listede ara</label><input id="lreklamsehirlerAra" type="search" data-liste-ara placeholder="Şehir ara" autocomplete="off"></div><button type="button" class="kb-suz-temizle" data-suz-temizle hidden>Süzgeçleri temizle</button></div>
@@ -66,12 +67,12 @@
 </table></div>
 <div class="pager"><div class="pager-info">—</div><div class="pager-btns"><button type="button" class="pg-btn" disabled aria-label="Önceki sayfa"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button type="button" class="pg-btn is-on" aria-current="page">1</button><button type="button" class="pg-btn" data-bildir-pg aria-label="Sonraki sayfa"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div></div>
 <div class="pnl-menu kb-diger-menu" role="menu"><a data-hedef="denetim-izi.liste" href="../../cekirdek/denetim-izi/index.html"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>Denetim izinde gör</a><div class="pmenu-div" data-durum-icin="cop"></div><button type="button" role="menuitem" data-durum-icin="cop" data-geri-al><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>Çöpten geri al</button><button type="button" role="menuitem" class="danger" data-durum-icin="cop" data-kalici-sil><i class="fa-solid fa-trash-can" aria-hidden="true"></i>Kalıcı Olarak Sil</button></div>
-</section></div></div><p class="fhint">Pasif ülkenin ziyaretçisi global sayılır. Çarpan şu an hiçbir fiyatta kullanılmıyor.</p></main>
+</section></div></section><p class="fhint">Pasif ülkenin ziyaretçisi global sayılır. Çarpan şu an hiçbir fiyatta kullanılmıyor.</p></main>
 </div>
 <script src="../../cekirdek/js/kabuk.js?v=bb00d666"></script>
-<script src="../../cekirdek/js/bilesen.js?v=7b189e6b"></script>
-<script src="../../cekirdek/js/tarih-sec.js?v=3ffd755b"></script>
-<script src="../../cekirdek/js/form.js?v=f85d36a8"></script>
+<script src="../../cekirdek/js/bilesen.js?v=849fa2b1"></script>
+<script src="../../cekirdek/js/tarih-sec.js?v=3e332a92"></script>
+<script src="../../cekirdek/js/form.js?v=32867f5e"></script>
 <script src="../../cekirdek/js/alan.js?v=3aa3f69b"></script>
 <script src="../../cekirdek/js/kirp.js?v=ff5140c4"></script>
 <script src="../../cekirdek/js/satir.js?v=7374c0f6"></script>

@@ -140,3 +140,33 @@
 .rk-alt-bas h2{margin:0;font-size:var(--fs-16);font-weight:var(--fw-kalin)}
 @media(max-width:760px){.pnl-card.rk-takvim.rk-takvim .ptable :is(th,td).rk-tk-eylem{width:56px!important;padding:8px 8px 8px 4px}.pnl-card.rk-takvim.rk-takvim .ptable td.rk-tk-eylem>.row-acts{flex-direction:column;align-items:center}}
 /* rk-takvim son */
+
+/* Sekmeli kart (95): sekme, süzgeç ve içerik tek kartta durur; içteki kart kendi çerçevesini bırakır */
+.pnl-main>.kb-sekme-kart>.sa-form-tabs{margin:0}
+.pnl-main>.kb-sekme-kart:has(>.sa-form-tabs)>.pc-head{border-bottom:0;padding-bottom:4px}
+/* Sayfa ve Cihaz yalnız sayfaya göre görünümde */
+.pnl-main>.kb-sekme-kart:has(>#ra-liste:not([hidden])) .kb-secim[data-alan-id^="hr-"].kb-secim{display:none}
+.pnl-main .kb-sekme-kart .sa-form-panel{padding:0}
+.pnl-main .kb-sekme-kart>.pnl-card,.pnl-main .kb-sekme-kart>.sa-form-panel>.pnl-card,.pnl-main .kb-sekme-kart [data-hr-liste]>.pnl-card{margin:0;border:0;border-radius:0;box-shadow:none;background:none}
+.pnl-main .kb-sekme-kart [data-hr-liste]>.pnl-card{margin-top:16px;border-top:1px solid var(--line)}
+.pnl-main .kb-sekme-kart>.filter-bar.kb-arac.kb-arac,.pnl-main .kb-sekme-kart>.sa-form-panel>.filter-bar.kb-arac.kb-arac{height:auto;min-height:0;margin:0;padding:14px 22px 0;border:0;justify-content:flex-start}
+.pnl-main .kb-sekme-kart .filter-bar.kb-arac:not([data-liste] .filter-bar)>.kb-arac-sol{display:none}
+.pnl-main .kb-sekme-kart .filter-bar.kb-arac:not([data-liste] .filter-bar)>.kb-arac-sag{flex:1 1 auto;flex-wrap:wrap;margin-left:0;justify-content:flex-start}
+.pnl-main .kb-sekme-kart>.sa-form-panel>.fhint{margin:12px 22px}
+.pnl-main .kb-sekme-kart .rk-lejant{margin:0;padding:12px 22px;border-bottom:1px solid var(--line)}
+.pnl-main .kb-sekme-kart>.filter-bar+.sa-form-panel~.sa-form-panel>.pnl-card{margin-top:14px;border-top:1px solid var(--line)}
+.pnl-main .kb-sekme-kart .rk-alt-bas{margin:0;padding:14px 22px;border-bottom:1px solid var(--line)}
+/* yalnız dönem süzgeci olan sayfada süzgeç kendi kartında */
+.pnl-main>.kb-suz-kart{margin-bottom:18px}
+.pnl-main>.kb-suz-kart>.filter-bar.kb-arac.kb-arac{height:auto;min-height:0;margin:0;padding:12px 22px;border:0;justify-content:flex-start}
+.pnl-main>.kb-suz-kart>.filter-bar>.kb-arac-sol{display:none}
+.pnl-main>.kb-suz-kart>.filter-bar>.kb-arac-sag{flex:1 1 auto;flex-wrap:wrap;margin-left:0;justify-content:flex-start}
+.pnl-main>.kb-suz-kart .kb-arac.kb-arac .kb-arac-yazi{display:inline}
+@media(max-width:640px){
+  .pnl-main .kb-sekme-kart>.filter-bar.kb-arac.kb-arac,.pnl-main .kb-sekme-kart>.sa-form-panel>.filter-bar.kb-arac.kb-arac,.pnl-main .kb-sekme-kart .rk-lejant,.pnl-main .kb-sekme-kart .rk-alt-bas,.pnl-main>.kb-suz-kart>.filter-bar.kb-arac.kb-arac{padding-left:16px;padding-right:16px}
+  .pnl-main .kb-sekme-kart>.sa-form-panel>.fhint{margin-left:16px;margin-right:16px}
+}
+/* sekmeli kart son */
+/* bölüm geçişindeki kayıt sayısı uyarı değildir, kırmızı durmaz (95) */
+.kb-gecis .sa-form-tab .ch-cnt{background:rgba(var(--acc-rgb),.12);color:var(--acc-ink)}
+.kb-gecis .sa-form-tab.is-on .ch-cnt{background:rgba(255,255,255,.18);color:inherit}
