@@ -114,3 +114,7 @@
 .td-anlamlar .pstat{flex:0 0 auto;min-width:112px}
 .td-anlam{margin:12px 0 0;font-size:var(--fs-13);line-height:1.5;color:var(--slate-2)}
 @media(max-width:760px){.td-anlamlar{grid-template-columns:minmax(0,1fr)}}
+/* gerçek görsel (işletmenin yüklediği kapak ve logo) */
+.td-mini.is-gercek{max-width:320px;aspect-ratio:16/9;background:var(--white,#fff) center/contain no-repeat}
+.td-mini.is-gercek.is-kare{max-width:160px;aspect-ratio:1}
+.td-buyuk{display:block;max-width:100%;max-height:70vh;margin:0 auto;border-radius:10px}
