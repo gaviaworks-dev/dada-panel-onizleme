@@ -2,7 +2,7 @@
    Seçenekler fit-salon-veri.js'ten; tarih-saat alanlarını fit-tarih-sec.js, ülke kodunu fit-ulke.js sürer. */
 (function () {
   'use strict';
-  var d = document, V = window.FIT_SALON_VERI || {};
+  var d = document, V = window.FIT_SALON_VERI || {}, K = window.FIT_SAHIPLEN;
   function $(s, k) { return (k || d).querySelector(s); }
   function hepsi(s, k) { return [].slice.call((k || d).querySelectorAll(s)); }
 
@@ -63,11 +63,54 @@
   });
 
   /* ---- dosya düğmeleri ---- */
+  function dosyaHata(k) { var m = ''; [].forEach.call($('input', k).files, function (f) { m = m || K.dosyaHata(f); }); return m; }
   hepsi('[data-dosya]').forEach(function (k) {
     var i = $('input[type="file"]', k), y = $('.ie-dosya-ad', k);
     $('button', k).addEventListener('click', function () { i.click(); });
-    i.addEventListener('change', function () { var n = i.files.length; y.textContent = n ? (n === 1 ? i.files[0].name : n + ' dosya seçildi') : ''; if (n) hata(k, ''); });
+    i.addEventListener('change', function () { var n = i.files.length; y.textContent = n ? (n === 1 ? i.files[0].name : n + ' dosya seçildi') : ''; hata(k, dosyaHata(k)); });
   });
+
+  /* ---- gönder: kayıt fit-sahiplen.js üzerinden yönetim paneline düşer ---- */
+  function yaz(s) { var e = $(s); return e ? e.value.trim().replace(/\s+/g, ' ') : ''; }
+  function tel(s) { var i = $(s), k = $('.fk-cc-dial', telKok(i)).textContent.trim(); return (k || '+90') + ' ' + i.value.trim(); }
+  function isaretli(tur) { return hepsi('[data-salon-veri="' + tur + '"] input:checked').map(function (i) { return i.parentNode.textContent.trim(); }); }
+  function genel(D, m) { var h = $('[data-ie-genel]', D); h.classList.toggle('show', !!m); $('span', h).textContent = m || ''; }
+  function gonder(b, D, sahip) {
+    var k, dosya = []; genel(D, '');
+    if (sahip) {
+      var s = $('#isSalon').selectedOptions[0], g = $('#isGorev').selectedOptions[0], t = $('#isBelge').selectedOptions[0];
+      k = { tur: 'sahiplenme', salon: { kimlik: s.value, ad: s.getAttribute('data-ad'), yer: s.getAttribute('data-yer') }, kisi: yaz('#isAd'), gorev: g.value, gorevAd: g.textContent, telefon: tel('#isTel'), eposta: yaz('#isEp').toLowerCase(), aciklama: $('#isNot').value.trim() };
+      if (K.liste().some(function (x) { return x.tur === 'sahiplenme' && K.acikMi(x) && x.salon.kimlik === k.salon.kimlik && x.eposta === k.eposta; })) { genel(D, 'Bu salon için gönderdiğin talep hâlâ inceleniyor. Durumunu başvurularından izleyebilirsin.'); return; }
+      dosya.push([$('[data-dosya] input', D).files[0], t.textContent, t.value]);
+    } else {
+      k = { tur: 'basvuru', salon: { kimlik: '', ad: yaz('#ieAd'), yer: [$('#ieIlce').value, $('#ieIl').value].filter(Boolean).join(', ') }, il: $('#ieIl').value, ilce: $('#ieIlce').value, adres: yaz('#ieKonum'),
+        branslar: hepsi('[data-salon-veri="branslar"] [aria-pressed="true"]').map(function (x) { return x.textContent.trim(); }), kisi: yaz('#ieYet'), telefon: tel('#ieTel'), eposta: yaz('#ieEp').toLowerCase(), web: yaz('#ieWeb'),
+        yediYirmiDort: H724.checked, saatler: G.map(function (g) { var x = gun(g); return { kapali: x.kapali.checked, ac: x.kapali.checked ? '' : x.ac.value, kapa: x.kapali.checked ? '' : x.kapa.value }; }),
+        fiyat: { az: sayi($('[data-fiyat="az"]')), cok: sayi($('[data-fiyat="cok"]')) }, ozellikler: isaretli('ozellikler'), olanaklar: isaretli('olanaklar') };
+      hepsi('[data-belge]', D).forEach(function (x) { var f = $('input', x).files[0]; if (f) dosya.push([f, x.getAttribute('data-belge-ad'), x.getAttribute('data-belge')]); });
+      [].slice.call($('#ieB4 input[multiple]').files).forEach(function (f, n) { dosya.push([f, 'Salon fotoğrafı ' + (n + 1), 'fotograf']); });
+    }
+    b.setAttribute('aria-busy', 'true'); b.disabled = true;
+    K.dosyalariOku(dosya, function (L) {
+      k.belgeler = L; var ok = K.ekle(k); b.removeAttribute('aria-busy'); b.disabled = false;
+      if (!ok) { genel(D, 'Gönderilemedi: tarayıcının kayıt alanı kapalı ya da dolu.'); return; }
+      K.kur(); $('.durum-serit [data-durum="gonderildi"]').click();
+      try { history.replaceState(null, '', location.pathname + '?durum=gonderildi'); } catch (e) {}
+      var y = $('[data-d="gonderildi"]'); y.scrollIntoView({ block: 'center' }); var h = $('h3', y); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    });
+  }
+
+  /* ---- üst başlık açık bölüme göre; ?salon= ile gelen salon seçili ---- */
+  var SS = $('#isSalon'), QS = new URLSearchParams(location.search).get('salon');
+  if (QS && hepsi('option', SS).some(function (o) { return o.value === QS; })) SS.value = QS;
+  var UST = { yeni: ['Salon başvurusu', $('[data-ie-baslik]').textContent, $('[data-ie-spot]').textContent, 'İşletmeni Ekle'], sahiplen: ['Sahiplenme talebi', 'Bu işletme senin mi?', 'Talebin onaylanınca salon panelin açılır. Yeni başvuru açılmaz, talep doğrudan bu salona bağlanır.', 'Sahiplenme Talebi'], gonderildi: ['Başvuruların', 'Başvuru durumu', 'Gönderdiğin sahiplenme taleplerini ve salon başvurularını buradan izle.', 'Başvuru Durumu'] };
+  function ustYaz() {
+    var a = hepsi('[data-durum-kap] > .wrap > [data-d]').filter(function (x) { return !x.hidden; })[0], u = UST[a ? a.getAttribute('data-d') : 'yeni'], s = SS.selectedOptions[0];
+    $('[data-ie-ust]').textContent = u[0]; $('[data-ie-spot]').textContent = u[2]; $('[data-ie-yol]').textContent = u[3];
+    $('[data-ie-baslik]').textContent = u[1] + (u === UST.sahiplen && s && s.value ? ' ' + s.getAttribute('data-ad') : '');
+    d.title = u[3] + ' · DadaFit';
+  }
+  SS.addEventListener('change', ustYaz); new MutationObserver(ustYaz).observe($('[data-durum-kap]'), { subtree: true, attributes: true, attributeFilter: ['hidden'] }); ustYaz();
 
   /* ---- denetim ---- */
   var ILETI = { ieAd: 'Salon adını yaz.', ieIl: 'İl seç.', ieIlce: 'İlçe seç.', ieKonum: 'Açık adresi yaz.', ieYet: 'Yetkilinin adını soyadını yaz.', isSalon: 'Salonu seç.', isAd: 'Adını soyadını yaz.', isGorev: 'Salondaki görevini seç.', isNot: 'Salonla ilgini kısaca yaz.' };
@@ -85,15 +128,16 @@
     hepsi(ALAN, D).forEach(function (i) { ekle(i, alanHata(i)); });
     var b = $('[data-salon-veri="branslar"]', D); if (b) ekle(b, $('[aria-pressed="true"]', b) ? '' : 'En az bir branş seç.');
     if (D.contains(S)) { var g = G.filter(function (x) { return gunHata(x); })[0]; ekle(S, g ? gunHata(g) : ''); ekle($('[data-fiyat="az"]'), fiyatHata()); }
-    hepsi('[data-dosya][data-gerekli]', D).forEach(function (k) { ekle(k, $('input', k).files.length ? '' : 'Belge yükle.'); });
+    hepsi('[data-dosya]', D).forEach(function (k) { var m = k.hasAttribute('data-gerekli') && !$('input', k).files.length ? 'Belge yükle.' : dosyaHata(k); if (m || !l.length || l[l.length - 1].closest('.fk-field') !== k.closest('.fk-field')) ekle(k, m); });
     return l.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });
   }
   d.addEventListener('click', function (e) {
     var b = e.target.closest('[data-ie-gonder]');
     if (b) {
-      var l = bolumHatalari(b.closest('[data-d]'));
-      if (l.length) { e.preventDefault(); e.stopPropagation(); var f = l[0].closest('.fk-field'); f.scrollIntoView({ block: 'center' }); var o = f.querySelector('.fit-il-btn,.fk-input:not([type="hidden"]),.fk-select,.fk-textarea,.karo,button'); if (o) o.focus({ preventScroll: true }); return; }
-      setTimeout(function () { var k = $('[data-d="gonderildi"]'); if (k) k.scrollIntoView({ block: 'center' }); }, 0);
+      e.preventDefault(); e.stopPropagation(); if (b.disabled || b.getAttribute('aria-busy') === 'true') return;
+      var D = b.closest('[data-d]'), l = bolumHatalari(D);
+      if (l.length) { var f = l[0].closest('.fk-field'); f.scrollIntoView({ block: 'center' }); var o = f.querySelector('.fit-il-btn,.fk-input:not([type="hidden"]),.fk-select,.fk-textarea,.karo,button'); if (o) o.focus({ preventScroll: true }); return; }
+      gonder(b, D, D.getAttribute('data-d') === 'sahiplen'); return;
     }
     if (e.target.closest('[data-salon-veri="branslar"] .karo')) setTimeout(function () { var k = $('[data-salon-veri="branslar"]'); if ($('[aria-pressed="true"]', k)) hata(k, ''); }, 0);
   }, true);

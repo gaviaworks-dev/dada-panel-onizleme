@@ -600,6 +600,22 @@
      "menude": true
     },
     {
+      "id": "besin-degisikligi",
+      "baslik": "Besin Düzenlemesi",
+      "ikon": "fa-apple-whole",
+      "dosya": "moduller/beslenme/besin-degisikligi.html",
+      "hazir": true,
+      "menude": false
+    },
+    {
+      "id": "besin-onaylari",
+      "baslik": "Besin Düzenleme Onayları",
+      "ikon": "fa-apple-whole",
+      "dosya": "moduller/beslenme/besin-onaylari.html",
+      "hazir": true,
+      "menude": false
+    },
+    {
      "id": "besinler-n-duzenle",
      "baslik": "Besin Kütüphanesi · Düzenle",
      "ikon": "fa-apple-whole",
@@ -1165,6 +1181,14 @@
      "baslik": "Pro Talepleri",
      "ikon": "fa-user-doctor",
      "dosya": "moduller/diyetisyen/diyetisyenler-pro-talepleri.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
+     "id": "diyetisyenler-pro-talebi",
+     "baslik": "Pro Talebi",
+     "ikon": "fa-user-doctor",
+     "dosya": "moduller/diyetisyen/diyetisyenler-pro-talebi.html",
      "hazir": true,
      "menude": false
     },
@@ -2344,6 +2368,14 @@
      "dosya": "moduller/site/reklam-teklifleri.html",
      "hazir": true,
      "menude": true
+    },
+    {
+     "id": "reklam-teklifi",
+     "baslik": "Reklam Teklifi",
+     "ikon": "fa-handshake",
+     "dosya": "moduller/site/reklam-teklifi.html",
+     "hazir": true,
+     "menude": false
     },
     {
      "id": "arama-yonetimi",

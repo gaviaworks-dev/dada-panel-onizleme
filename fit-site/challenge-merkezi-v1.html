@@ -624,7 +624,7 @@
             '<span>Sırada: <b>' + esc(i.siradaki ? i.siradaki.ad : 'kalmadı') + '</b></span>'
           : '<span><b>' + i.biriken + '</b> / ' + i.hedef + ' gün</span>' +
             '<span><b>' + i.seri + '</b> gün üst üste</span>' +
-            '<span>Telafi hakkı: <b>' + i.telafiKalan + '</b> / ' + C.TELAFI_HAKKI + '</span>') +
+            '<span>Telafi hakkı: <b>' + i.telafiKalan + '</b> / ' + i.telafiHakki + '</span>') +
       (devam.length > 1 ? '<span><b>' + (devam.length - 1) + '</b> challenge daha sürüyor</span>' : '');
     document.getElementById('cmOpen').setAttribute('href','challenge-v1.html?slug=' + k.slug);
     document.getElementById('cmLine').textContent = i.suresiDoldu

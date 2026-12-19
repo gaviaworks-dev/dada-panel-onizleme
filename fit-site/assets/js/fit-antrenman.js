@@ -138,10 +138,13 @@
         });
         islendi = planOlcum.alindi; planOlcum = null;
       }
+      var G = kok.FIT_GUNUM, r = S && G ? G.isle(k) : null;
       if (S && !islendi) {
+        /* V3 · 110: hangi program günü bitti, fit-gunum.js söyler (aynı gün iki kez sayılmaz; tek tek biten hareketler de günü tamamlar) */
         var pr = S.read().program;
-        S.antrenmanTamamla({ ad: k.ad, slug: k.hareketler.length === 1 ? k.hareketler[0].slug : null, metrik: metrik, tarihISO: k.bitis, dk: dk, kcal: null, kaynak: 'olculdu',
-          programa: !!(K.tur === 'program' && pr && pr.slug === K.program && pr.durum === 'devam') });
+        S.antrenmanTamamla({ ad: k.ad, slug: k.hareketler.length === 1 ? k.hareketler[0].slug : null, metrik: metrik, tarihISO: k.bitis, dk: dk, kcal: null, kaynak: s.beyan ? 'beyan' : 'olculdu',
+          programa: G ? !!(r && r.tamam) : !!(K.tur === 'program' && pr && pr.slug === K.program && pr.durum === 'devam') });
+        if (r) { k.program = G.muhurle(r); d = oku(); d.kayit.forEach(function (x) { if (x.id === k.id) x.program = k.program; }); yaz(d); }
       }
       return k;
     },

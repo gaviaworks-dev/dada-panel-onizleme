@@ -1603,6 +1603,13 @@ var KURALLAR = {
     });
   }
 
+  /* Adım değişince sayfa banner'a çıkmaz. Kutunun gerçek yeri ölçülür (offsetTop üst bölüme göreydi, 530 px eksik veriyordu);
+     kutunun başı zaten görünüyorsa sayfa yerinden oynamaz. */
+  function basaGetir(){
+    var y = document.querySelector('.wg-wrap').getBoundingClientRect().top;
+    if(y < 70) window.scrollTo({top: Math.max(0, window.scrollY + y - 130), behavior:'smooth'});
+  }
+
   function goster(kaydir){
     sonucta = adim === ADIMLAR.length;
 
@@ -1649,7 +1656,7 @@ var KURALLAR = {
       warnE.classList.remove('on');
       body.querySelectorAll('.wg-q.eksik').forEach(function(el){ el.classList.remove('eksik'); });  /* R9 */
     }
-    if(kaydir) window.scrollTo({top:document.querySelector('.wg-wrap').offsetTop - 130, behavior:'smooth'});
+    if(kaydir) basaGetir();
   }
 
   /* ---- seçenek tıklaması — "yok" seçenekleri çoklu listede diğerlerini temizler ---- */

@@ -1318,6 +1318,7 @@
 <script src="assets/js/fit-takvim.js"></script>
 <script src="assets/js/fit-program-veri.js"></script>
 <script src="assets/js/fit-antrenor-program.js"></script>
+<script src="assets/js/fit-gunum.js"></script>
 <script>
 /* ===== §13 — Revize 32 · program detayı programın KENDİ kaydından kurulur (assets/js/fit-program-veri.js).
    Önceden yalnız başlık slug'a göre değişiyor, gövde (haftalar, günler, notlar) bütün programlarda 4 haftalık
@@ -1717,10 +1718,10 @@
   el('pgRestart').addEventListener('click', function(){ S.programYenidenBasla(); paint(); });
   el('pgShift').addEventListener('click',   function(){
     S.gunKaydir(); paint();
-    live('Kaçan antrenman ötelendi. Toplam ötelenen: ' + (S.read().program.kacan||0) + '.');
+    live(window.FIT_GUNUM && FIT_GUNUM.mesaj || 'Kaçan antrenman ötelendi.');
   });
   el('pgSkip').addEventListener('click',    function(){
-    S.gunAtla(); paint(); live('Gün atlandı, program devam ediyor.');
+    S.gunAtla(); paint(); live(window.FIT_GUNUM && FIT_GUNUM.mesaj || 'Gün atlandı, program devam ediyor.');
   });
   /* ------------------------------------------------------------------
      ANTRENMAN SÜRESİ — sayfanın kendi verisinden, sabitten değil.

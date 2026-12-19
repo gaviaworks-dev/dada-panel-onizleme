@@ -210,10 +210,10 @@
 .ed-rest-acts button:focus-visible{outline:3px solid var(--fit);outline-offset:2px}
 
 /* tablo başlığı */
-.ed-set-head{display:grid;grid-template-columns:30px 1fr 1fr 58px 40px 34px;gap:6px;align-items:center;padding:12px 4px 9px;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.ed-set-head span:nth-child(2),.ed-set-head span:nth-child(3),.ed-set-head span:nth-child(4),.ed-set-head span:nth-child(5){text-align:center}
+.ed-set-head{display:grid;grid-template-columns:30px 1fr 1fr 40px 34px;gap:6px;align-items:center;padding:12px 4px 9px;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.ed-set-head span:nth-child(2),.ed-set-head span:nth-child(3),.ed-set-head span:nth-child(4){text-align:center}
 /* set satırı */
-.ed-set-row{display:grid;grid-template-columns:30px 1fr 1fr 58px 40px 34px;gap:6px;align-items:center;padding:6px 4px;border-radius:var(--radius-md);transition:background .18s var(--ease)}
+.ed-set-row{display:grid;grid-template-columns:30px 1fr 1fr 40px 34px;gap:6px;align-items:center;padding:6px 4px;border-radius:var(--radius-md);transition:background .18s var(--ease)}
 .ed-set-row.done{background:var(--fit-tint)}
 #edSetList,#edRest{overflow-anchor:none}
 .ed-set-no{display:grid;place-items:center;width:30px;height:32px;border-radius:var(--radius-sm);background:var(--bg);color:var(--slate);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -221,17 +221,6 @@
 .ed-set-row input[type=number]{width:100%;height:40px;text-align:center;font-family:inherit;font-size:15px;font-weight:700;color:var(--slate);background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-md);outline:none;-moz-appearance:textfield;transition:border-color .18s var(--ease),background .18s var(--ease);font-variant-numeric:tabular-nums}
 .ed-set-row input[type=number]::-webkit-outer-spin-button,.ed-set-row input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .ed-set-row input[type=number]:focus{border-color:var(--fit);background:#fff;box-shadow:0 0 0 3px color-mix(in srgb, var(--marka) 12%, transparent)}
-/* RPE — algılanan zorluk (1–10). Renk TEK sinyal değil; sayı da yazılı. */
-.ed-rpe{
-  width:100%;height:40px;font-family:inherit;font-size:13px;font-weight:700;color:var(--slate);
-  background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-md);
-  text-align:center;cursor:pointer;appearance:none;-webkit-appearance:none;
-  padding:0 4px;transition:.18s var(--ease);
-}
-.ed-rpe:focus{border-color:var(--fit);background:#fff;outline:none;box-shadow:0 0 0 3px color-mix(in srgb, var(--marka) 12%, transparent)}
-.ed-rpe[data-lvl="hard"]{border-color:#e6b98a;background:#fff6ea;color:#8a5a1b}
-.ed-rpe[data-lvl="max"]{border-color:#e2a3a3;background:#fdf0f0;color:#9c3535}
-
 /* ✓ tamam toggle */
 .ed-set-check{width:40px;height:40px;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--bg-white);color:var(--muted);font-size:14px;cursor:pointer;display:grid;place-items:center;transition:.18s var(--ease)}
 .ed-set-check:hover{border-color:var(--fit);color:var(--fit-deep)}
@@ -327,6 +316,7 @@
 .ed-plan-gun{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;text-align:left;font-family:inherit;font-size:13px;font-weight:700;color:var(--slate);background:var(--bg-white);border:1px solid var(--fit-line);border-radius:var(--radius-sm);padding:9px 12px;cursor:pointer;transition:.18s var(--ease)}
 .ed-plan-gun:hover{border-color:var(--fit);color:var(--fit-deep)}
 .ed-plan-gun.is-sirada{border-color:var(--fit)}
+.ed-plan-gun[disabled]{opacity:.55;cursor:default;border-color:var(--line);color:var(--muted)}
 .ed-plan-gun small{flex:none;font-size:11.5px;font-weight:600;color:var(--muted)}
 .ed-plan-durum{font-size:12.5px;font-weight:500;line-height:1.55;color:var(--slate-2);background:var(--fit-tint);border:1px solid var(--fit-line);border-radius:var(--radius-md);padding:11px 13px}
 .ed-plan-durum.is-notr{background:var(--bg-cream);border-color:var(--line)}
@@ -532,7 +522,7 @@
 
       <!-- SAĞ: SET-TAKİP PANELİ (çekirdek · sticky)
            Panel yalnız "tekrar + kg gir" kutusuydu; antrenman sırasında gereken
-           şeyler (dinlenme sayacı, süre, zorluk, not, bitirme özeti) yoktu.
+           şeyler (dinlenme sayacı, süre, not, bitirme özeti) yoktu.
            Genişletildi — veriler prototip olduğu için localStorage'da tutulur. -->
       <aside class="ed-track" aria-label="Set takibi" id="edTrack">
         <div class="ed-track-h">
@@ -570,13 +560,12 @@
 
         <div class="ed-track-body">
           <div class="ed-set-head">
-            <span>Set</span><span>Tekrar</span><span>Kg</span><span>Zorluk</span><span>Bitti</span><span></span>
+            <span>Set</span><span>Tekrar</span><span>Kg</span><span>Bitti</span><span></span>
           </div>
           <div id="edSetList">
             <!-- set satırları JS ile render edilir -->
           </div>
           <button type="button" class="ed-set-add" id="edSetAdd"><i class="fa-solid fa-plus"></i> Set ekle</button>
-          <p class="ed-ipucu" id="edZorlukIpucu"><b>Zorluk:</b> set bitince kaç tekrar daha yapabilirdin? 10/10 hiç · 9/10 bir · 8/10 iki · 7/10 üç · 6/10 dört ve üstü.</p>
 
           <!-- dinlenme süresi tercihi -->
           <div class="ed-restset">
@@ -611,8 +600,12 @@
           <!-- gün seçici — "Programa ekle" açar; hangi plan, hangi gün -->
           <div class="ed-plan-pick" id="edPlanPick" hidden>
             <div class="ed-plan-satir" id="edPlanSatir" hidden>
-              <label class="ed-plan-lbl" for="edPlanSel">Hangi plan</label>
+              <label class="ed-plan-lbl" for="edPlanSel">Hangi program</label>
               <select class="ed-plan-sel" id="edPlanSel"></select>
+            </div>
+            <div class="ed-plan-satir" id="edHaftaSatir" hidden>
+              <label class="ed-plan-lbl" for="edHaftaSel">Hangi hafta</label>
+              <select class="ed-plan-sel" id="edHaftaSel"></select>
             </div>
             <span class="ed-plan-lbl" id="edPlanGunLbl">Hangi gün</span>
             <div class="ed-plan-gunler" id="edPlanGunler" role="group" aria-labelledby="edPlanGunLbl"></div>
@@ -813,10 +806,14 @@
 <script src="assets/js/fit-shell.js"></script>
 <script src="assets/js/fit-ortak.js"></script>
 <script src="assets/js/fit-mesaj.js"></script>
+<script src="assets/js/fit-icerik.js"></script>
 <!-- PLAN KAYDI SÖZLEŞMESİ — "Bugünkü antrenmana ekle" ve "Programa ekle"
      bunu KULLANIR. Bu sayfa kendi plan depolama kodunu yazmaz. -->
 <script src="assets/js/fit-plan-kayit.js"></script>
 <!-- Antrenman kaydı: set takibi · antrenman ekranı · özet aynı kaydı kullanır -->
+<script src="assets/js/fit-program-veri.js"></script>
+<script src="assets/js/fit-antrenor-program.js"></script>
+<script src="assets/js/fit-gunum.js"></script>
 <script src="assets/js/fit-antrenman.js"></script>
 <script>
 /* =====================================================================
@@ -1245,6 +1242,7 @@
       benzer:['superman','bant-cekme','ters-sinav','bant-yana-acma']
     }
   };
+  if(window.FIT_ICERIK) FIT_ICERIK.uygula(VERI);   /* onaylanan antrenör düzenlemesi */
   window.ED_VERI = VERI;              /* sınamanın okuduğu tek kaynak */
 
   var param = new URLSearchParams(location.search).get('slug');
@@ -1262,14 +1260,14 @@
   ['ad','kategori','bolge','seviye','ekipman','sure','ozet'].forEach(function(k){
     document.querySelectorAll('[data-ex="'+k+'"]').forEach(function(el){ el.innerHTML = E[k]; });
   });
-  document.title = E.ad + ' — Egzersiz Detayı | DadaFit';
+  document.title = document.querySelector('h1[data-ex="ad"]').textContent + ' — Egzersiz Detayı | DadaFit';
 
   /* demo görseli */
   var demo = document.getElementById('edDemo');
   if(demo){
-    demo.style.backgroundImage = "url('https://images.unsplash.com/" + E.gorsel +
+    demo.style.backgroundImage = E.kapak ? 'url("' + E.kapak + '")' : "url('https://images.unsplash.com/" + E.gorsel +
       "?w=900&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')";
-    demo.setAttribute('aria-label', E.ad + ' hareketinin demo görseli');
+    demo.setAttribute('aria-label', document.querySelector('h1[data-ex="ad"]').textContent + ' hareketinin demo görseli');
   }
 
   function esc(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
@@ -1298,8 +1296,8 @@
   if(alt) alt.innerHTML = E.benzer.map(function(sl){
     var B = VERI[sl]; if(!B) return '';
     return '<a class="ed-altcard" href="egzersiz-detay-v1.html?slug='+sl+'">'
-         + '<div class="ed-altcard-fig" style="background-image:url(\'https://images.unsplash.com/'+B.gorsel
-         + '?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12\')"></div>'
+         + '<div class="ed-altcard-fig" style="background-image:url(\''+(B.kapak || 'https://images.unsplash.com/'+B.gorsel
+         + '?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')+'\')"></div>'
          + '<span class="ed-altcard-lv">'+B.seviye+'</span>'
          + '<div class="ed-altcard-cap"><b>'+B.ad+'</b><span><i class="'+B.ekipmanIkon+'"></i> '+B.ekipman+'</span></div>'
          + '</a>';
@@ -1327,7 +1325,7 @@
  ---------------------------------------------------------------------
  Panel eskiden yalnız "tekrar + kg gir → hacim topla" yapıyordu. Antrenman
  sırasında asıl gereken şeyler yoktu: set arası dinlenme sayacı, geçen süre,
- zorluk (RPE), not ve "bitir → özet" akışı. Hepsi buraya eklendi.
+ not ve "bitir → özet" akışı. Hepsi buraya eklendi.
 
  Durum prototip verisidir: localStorage['dm_fit_ex'][slug] altında son
  antrenman saklanır ve bir sonraki ziyarette KIYAS için okunur. Sunucu yok.
@@ -1365,7 +1363,6 @@
 
   /* başlangıç: önceki antrenmanın setleri; yoksa sayfadaki öneri (3 × 10 ya da 3 × 30 sn).
      Ağırlık tahmin edilmez, boş gelir. */
-  function zorluk(v){ v = Math.round(parseFloat(v)); return v >= 1 && v <= 10 ? String(v) : ''; }
   function ilkSetler(){
     if(prev && prev.sets && prev.sets.length)
       return prev.sets.map(function(s){ return {reps:s.reps, kg:s.kg == null ? '' : s.kg, rpe:'', done:false}; });
@@ -1377,22 +1374,16 @@
   function mmss(s){ var m=Math.floor(s/60), r=s%60; return (m<10?'0':'')+m+':'+(r<10?'0':'')+r; }
 
   /* ---------------- set tablosu ---------------- */
-  var RPE = ['','10','9','8','7','6','5','4','3','2','1'];
-  function rpeLvl(v){ var n=parseFloat(v); if(!n) return ''; if(n>=10) return 'max'; if(n>=8) return 'hard'; return ''; }
   var BIRIM = OLC==='sure' ? 'sn' : 'tekrar', KGAD = OLC==='kg' ? 'kg' : 'ek kg';
   if(OLC==='sure') document.getElementById('edTekrarAd').textContent = 'Toplam süre';
 
   function render(){
     list.innerHTML = sets.map(function(s,i){
-      var opts = RPE.map(function(v){
-        return '<option value="'+v+'"'+(String(s.rpe)===v?' selected':'')+'>'+(v===''?'Zorluk':v+'/10')+'</option>';
-      }).join('');
       return ''
         +'<div class="ed-set-row'+(s.done?' done':'')+'" data-i="'+i+'">'
         +  '<span class="ed-set-no">'+(i+1)+'</span>'
         +  '<label class="ed-alan"><input type="number" min="0" step="1" inputmode="numeric" class="ed-in-reps" value="'+s.reps+'" aria-label="Set '+(i+1)+' '+(OLC==='sure'?'süre (saniye)':'tekrar')+'" /><small>'+BIRIM+'</small></label>'
         +  '<label class="ed-alan"><input type="number" min="0" step="0.5" inputmode="decimal" class="ed-in-kg" value="'+s.kg+'" placeholder="0" aria-label="Set '+(i+1)+(OLC==='kg'?' ağırlık (kg)':' ek ağırlık (kg)')+'" /><small>'+KGAD+'</small></label>'
-        +  '<select class="ed-rpe" data-lvl="'+rpeLvl(s.rpe)+'" aria-label="Set '+(i+1)+' zorluk, 10 üzerinden" aria-describedby="edZorlukIpucu">'+opts+'</select>'
         +  '<button type="button" class="ed-set-check" aria-label="Set '+(i+1)+' tamamlandı" aria-pressed="'+s.done+'"><i class="fa-solid fa-check"></i></button>'
         +  '<button type="button" class="ed-set-del" aria-label="Set '+(i+1)+' sil"'+(sets.length<=1?' disabled':'')+'><i class="fa-solid fa-xmark"></i></button>'
         +'</div>';
@@ -1460,14 +1451,6 @@
     if(e.target.classList.contains('ed-in-kg'))   sets[i].kg   = e.target.value;
     recalc(); taslakYaz(); seritYaz();
   });
-  list.addEventListener('change', function(e){
-    if(!e.target.classList.contains('ed-rpe')) return;
-    var row = e.target.closest('.ed-set-row');
-    var i = +row.getAttribute('data-i');
-    sets[i].rpe = e.target.value;
-    e.target.setAttribute('data-lvl', rpeLvl(e.target.value)); taslakYaz();
-  });
-
   list.addEventListener('click', function(e){
     var row = e.target.closest('.ed-set-row'); if(!row) return;
     var i = +row.getAttribute('data-i');
@@ -1634,6 +1617,8 @@
 
   /* ---------------- antrenmanı bitir → özet ---------------- */
   var sumo=document.getElementById('edSumo'), sumoOv=document.getElementById('edSumOv');
+  /* pencere sayfa bölümünün katmanında kalınca çerez bildirimi ve alt reklam düğmelerin üstüne biniyordu; gövdeye alınır */
+  document.body.appendChild(sumoOv); document.body.appendChild(sumo);
   function closeSumo(){
     sumo.hidden = true; sumoOv.hidden = true;
     if(window.FIT_SHELL && FIT_SHELL.unlockScroll) FIT_SHELL.unlockScroll();
@@ -1671,7 +1656,8 @@
     var noteEl = document.getElementById('edSumoNote');
     if(note){ noteEl.hidden=false; noteEl.innerHTML = '<b>Notun:</b> '+esc(note); }
     else { noteEl.hidden = true; }
-    document.getElementById('edSumoLead').textContent = 'Kaydın bu tarayıcıda duruyor; özet sayfası aynı kaydı gösterir.';
+    var PG = k.program;   /* V3 · 110: süren programın gününe işlendiyse söyle */
+    document.getElementById('edSumoLead').textContent = PG ? (PG.tamam ? PG.ad + ': ' + PG.gunAd + ' günü tamamlandı. Programın %' + PG.yuzde + ' oldu.' : PG.ad + ': bugünkü günün ' + PG.hareket + '/' + PG.hareketTop + ' hareketi bitti.') : 'Kaydın İlerlemem sayfasına işlendi.';
     document.getElementById('edSumoOzet').href = 'antrenman-ozeti-v1.html?kayit=' + k.id;
 
     /* takip yeni antrenmana hazır: aynı kayıt ikinci kez yazılmaz */
@@ -1691,9 +1677,8 @@
 
      İKİ AYRI İŞ, İKİ AYRI DÜĞME — ikisi de aynı şeyi yapsaydı biri
      gereksizdi:
-       Bugünkü antrenmana ekle → aktif planın SIRADAKİ günü
-                                 (FIT_PLAN.ozet().aktifGun), tek dokunuş
-       Programa ekle           → hangi plan / hangi gün, kullanıcı seçer
+       Bugünkü antrenmana ekle → Programlarım'daki "Bugün" listesi (fit-gunum.js), tek dokunuş
+       Programa ekle           → hangi program ya da plan / hafta / gün, kullanıcı seçer
 
      Bu blok kendi depolama kodunu YAZMAZ; yalnız FIT_PLAN'ı okur ve
      `kaydet()` çağırır — Aktivite Günlüğü'nün §7.3 deseniyle aynı
@@ -1805,70 +1790,79 @@
     return true;
   }
 
-  /* ---- Bugünkü antrenmana ekle: seçim yok, sıradaki gün ---- */
+  /* ---- Bugünkü antrenmana ekle (V3 · 110): Programlarım'daki "Bugün" listesine; program ya da plan olmasa da ---- */
+  var GUN = window.FIT_GUNUM;
+  function ekKaydi(){
+    var h = hareketKaydi(), kas = ((window.FIT_PROGRAMLAR && FIT_PROGRAMLAR.EGZ[SLUG]) || [])[1] || ((document.querySelector('[data-ex="bolge"]') || {}).textContent || '').trim();
+    return { slug:SLUG, ad:h.ad, kas:kas, set:h.set, deger:h.tekrar ? h.tekrar + (OLC === 'sure' ? ' sn' : '') : '', dinlenme:h.dinlenme };
+  }
+  var OLMADI = 'Tarayıcın kayda izin vermiyor (gizli pencere ya da dolu depolama). Hiçbir şey eklenmedi.';
   if (btnBugun) btnBugun.addEventListener('click', function(){
     pickKapat();
-    if (!window.FIT_PLAN){ defterYok(); return; }
-    var plan = FIT_PLAN.aktif();
-    if (!plan || !(plan.gunler || []).length){ planYok(); return; }
-    var oz = FIT_PLAN.ozet(plan.id);
-    var no = (oz && oz.aktifGun) || plan.gunler[0].no;
-    var g  = plan.gunler.filter(function(x){ return x.no === no; })[0] || plan.gunler[0];
-    ekle(plan, g);
+    if (!GUN){ defterYok(); return; }
+    var h = ekKaydi(), r = GUN.bugunEkle(h);
+    if (r === 'olmadi'){ durum(OLMADI, true); return; }
+    durum(r === 'var' ? '<b>' + esc(h.ad) + '</b> bugünkü listende zaten var. <a href="fit-programlarim.html#bugun">Bugünkü listene git</a>'
+      : '<b>' + esc(h.ad) + '</b> bugünkü antrenmanına eklendi. <a href="fit-programlarim.html#bugun">Bugünkü listene git</a> ya da <a href="antrenman-ekrani-v1.html">antrenmanı aç</a>.', r === 'var');
   });
 
-  /* ---- Programa ekle: hangi plan, hangi gün ---- */
+  /* ---- Programa ekle (V3 · 110): süren program + kendi planların; program, hafta ve gün seçilir ---- */
+  var haftaSat = document.getElementById('edHaftaSatir'), haftaSel = document.getElementById('edHaftaSel');
+  function surenProgram(){ var o = GUN && GUN.durum(); return o && o.gunler.length && (o.program.durum === 'devam' || o.program.durum === 'duraklatildi') ? o : null; }
+  function gunDugme(no, ad, et, sirada, kapali){
+    return '<button class="ed-plan-gun' + (sirada ? ' is-sirada' : '') + '" type="button" data-gun="' + esc(no) + '"' + (kapali ? ' disabled' : '') + '><span>' + esc(ad) + '</span><small>' + esc(et) + '</small></button>';
+  }
   function gunleriBas(){
-    var p = FIT_PLAN.getir(planSel.value);
+    var o = planSel.value === 'p:' ? surenProgram() : null;
+    haftaSat.hidden = !o;
+    if (o){
+      planGunl.innerHTML = o.gunler.filter(function(g){ return g.hafta === +haftaSel.value; }).map(function(g){
+        var bitti = o.yapilan.indexOf(g.anahtar) > -1, sirada = !!o.sira && o.sira.anahtar === g.anahtar;
+        return gunDugme(g.anahtar, g.gunAd + ' · ' + g.ad, g.hareketler.length + ' hareket' + (bitti ? ' · tamamlandı' : sirada ? ' · sırada' : ''), sirada, bitti);
+      }).join('');
+      return;
+    }
+    var p = window.FIT_PLAN && FIT_PLAN.getir(planSel.value.slice(2));
     if (!p){ planGunl.innerHTML = ''; return; }
-    var oz   = FIT_PLAN.ozet(p.id);
-    var sira = oz && oz.aktifGun;
+    var oz = FIT_PLAN.ozet(p.id), sira = oz && oz.aktifGun;
     planGunl.innerHTML = (p.gunler || []).map(function(g){
-      var n  = (g.hareketler || []).length;
       var gd = FIT_PLAN.gunDurumu(p.id, g.no);
-      var et = n + ' hareket';
-      if (gd && gd.durum === 'tamamlandi') et += ' · tamamlandı';
-      else if (g.no === sira)              et += ' · sırada';
-      return '<button class="ed-plan-gun' + (g.no === sira ? ' is-sirada' : '') +
-             '" type="button" data-gun="' + g.no + '">' +
-             '<span>' + esc(g.ad || ('Gün ' + g.no)) + (g.odak ? ' · ' + esc(g.odak) : '') + '</span>' +
-             '<small>' + esc(et) + '</small></button>';
+      return gunDugme(g.no, (g.ad || ('Gün ' + g.no)) + (g.odak ? ' · ' + g.odak : ''), (g.hareketler || []).length + ' hareket' + (gd && gd.durum === 'tamamlandi' ? ' · tamamlandı' : g.no === sira ? ' · sırada' : ''), g.no === sira, false);
     }).join('');
   }
 
   if (btnPlan) btnPlan.addEventListener('click', function(){
     if (!planPick.hidden){ pickKapat(); return; }
-    if (!window.FIT_PLAN){ defterYok(); return; }
-    var hepsi = FIT_PLAN.listele().filter(function(p){ return (p.gunler || []).length; });
-    if (!hepsi.length){ planYok(); return; }
-
-    planSel.innerHTML = hepsi.map(function(p){
-      return '<option value="' + esc(p.id) + '">' + esc(p.ad || 'Planım') + '</option>';
-    }).join('');
-    var a = FIT_PLAN.aktif();
-    if (a && hepsi.some(function(p){ return p.id === a.id; })) planSel.value = a.id;
-    /* tek plan varken seçici gürültüdür — gizlenir, gün listesi kalır */
-    planSat.hidden = hepsi.length < 2;
-
-    gunleriBas();
-    planPick.hidden = false;
-    btnPlan.setAttribute('aria-expanded', 'true');
-    var ilk = planGunl.querySelector('.ed-plan-gun');
-    if (ilk) ilk.focus();
+    var o = surenProgram(), planlar = window.FIT_PLAN ? FIT_PLAN.listele().filter(function(p){ return (p.gunler || []).length; }) : [];
+    if (!o && !planlar.length){
+      durum('Süren bir programın ya da kendi planın yok, bu yüzden hiçbir şey eklenmedi. <a href="program-liste-v1.html">Program seç</a> ya da <a href="antrenman-olusturucu-v1.html">kendi planını kur</a>. Hareketi bugün yapacaksan “Bugünkü antrenmana ekle”yi kullan.', true);
+      return;
+    }
+    planSel.innerHTML = (o ? '<option value="p:">' + esc(o.program.ad) + ' · süren programın</option>' : '') + planlar.map(function(p){ return '<option value="l:' + esc(p.id) + '">' + esc(p.ad || 'Planım') + ' · kendi planın</option>'; }).join('');
+    planSat.hidden = false;
+    if (o){
+      var son = o.gunler[o.gunler.length - 1].hafta, t = '';
+      for (var w = 1; w <= son; w++) t += '<option value="' + w + '">Hafta ' + w + (o.sira && o.sira.hafta === w ? ' · bu hafta' : '') + '</option>';
+      haftaSel.innerHTML = t; haftaSel.value = o.sira ? o.sira.hafta : son;
+    }
+    gunleriBas(); planDur.hidden = true; planPick.hidden = false; btnPlan.setAttribute('aria-expanded', 'true'); planSel.focus();
   });
-
-  if (planSel)  planSel.addEventListener('change', gunleriBas);
+  if (planSel) planSel.addEventListener('change', gunleriBas);
+  if (haftaSel) haftaSel.addEventListener('change', gunleriBas);
 
   if (planGunl) planGunl.addEventListener('click', function(e){
-    var b = e.target.closest('.ed-plan-gun');
-    if (!b) return;
-    var p = FIT_PLAN.getir(planSel.value);
-    if (!p) return;
-    var no = +b.getAttribute('data-gun');
-    var g  = (p.gunler || []).filter(function(x){ return x.no === no; })[0];
-    if (!g) return;
-    if (ekle(p, g)){ pickKapat(); btnPlan.focus(); }
-    else { gunleriBas(); }        /* eklenmedi: liste açık kalsın, başka gün seçilebilsin */
+    var b = e.target.closest('.ed-plan-gun'); if (!b) return;
+    var no = b.getAttribute('data-gun');
+    if (planSel.value === 'p:'){
+      var o = surenProgram(), g = o && o.gunler.filter(function(x){ return x.anahtar === no; })[0]; if (!g) return;
+      var h = ekKaydi(), r = GUN.programaEkle(o.program.slug, no, h), yer = '<b>' + esc(o.program.ad) + '</b> · Hafta ' + g.hafta + ', ' + esc(g.gunAd) + ' (' + esc(g.ad) + ')';
+      if (r === 'olmadi'){ durum(OLMADI, true); return; }
+      durum(r === 'var' ? '<b>' + esc(h.ad) + '</b> o günde zaten var: ' + yer + '. İkinci kez eklenmedi.' : '<b>' + esc(h.ad) + '</b> eklendi: ' + yer + '. <a href="fit-programlarim.html#gun-' + no + '">Programlarım’da gör</a>', r === 'var');
+      if (r === 'eklendi'){ pickKapat(); btnPlan.focus(); }
+      return;
+    }
+    var p = FIT_PLAN.getir(planSel.value.slice(2)), y = p && (p.gunler || []).filter(function(x){ return x.no === +no; })[0]; if (!y) return;
+    if (ekle(p, y)){ pickKapat(); btnPlan.focus(); } else gunleriBas();
   });
 
   /* önceki antrenman notu varsa alanı doldur — hatırlatma budur */

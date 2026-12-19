@@ -88,13 +88,15 @@
   /* ---------------- dönem seçici: .kb-tarih-sec[data-donem] (ay · çeyrek · yıl) ----------------
      Değer data-deger="2026-10" | "2026-Q3" | "2026"; düğmede "Ekim 2026" | "2026 3. Çeyrek" | "2026".
      data-donem-etiket="#girdi": seçilen dönemin etiketi bu girdiye yazılır; girdi elle düzeltildiyse üstüne yazılmaz.
-     Izgara sütunları bilesen.css'te (.kt-donem-ay/-ceyrek/-yil). */
+     Izgara sütunları bilesen.css'te (.kt-donem-ay/-ceyrek/-yil).
+     data-donem="ay": yalnız ay ve yıl seçilir · data-donem="ay,yil": ay ya da yalnız yıl (belge ve sertifika tarihleri).
+     "02.2027" biçimindeki eski değer de okunur; data-deger ya da el.value dışarıdan değişirse görünüm yenilenir. */
   window.kbKurucu('.kb-tarih-sec[data-donem]', function(kt){
     var btn = kt.querySelector('.kb-tarih-btn'), menu = kt.querySelector('.kb-tarih-menu'), yazi = kt.querySelector('.kt-deger');
     if(!btn || !menu || !yazi) return;
     (window.kbMenuTasi ? window.kbMenuTasi(menu, kt, btn) : document.body.appendChild(menu)); /* EK12 K3/15 */
-    var KIP = { ay: 'Ay', ceyrek: 'Çeyrek', yil: 'Yıl' }, bugunY = (window.kbSimdi ? window.kbSimdi() : (function(){ var n = new Date(); return { y:n.getFullYear(), a:n.getMonth(), g:n.getDate(), h:n.getHours(), m:n.getMinutes() }; })()).y;
-    function coz(v){ var m; v = v || ''; if((m = v.match(/^(\d{4})-Q([1-4])$/))) return { k: 'ceyrek', y: +m[1], v: +m[2] }; if((m = v.match(/^(\d{4})-(\d{2})$/))) return { k: 'ay', y: +m[1], v: +m[2] - 1 }; if((m = v.match(/^(\d{4})$/))) return { k: 'yil', y: +m[1], v: 0 }; return null; }
+    var KIP = { ay: 'Ay', ceyrek: 'Çeyrek', yil: 'Yıl' }, yalniz = (kt.getAttribute('data-donem') || '').split(',').filter(function(x){ return KIP[x]; }), kipler = yalniz.length ? yalniz : Object.keys(KIP), bugunY = (window.kbSimdi ? window.kbSimdi() : (function(){ var n = new Date(); return { y:n.getFullYear(), a:n.getMonth(), g:n.getDate(), h:n.getHours(), m:n.getMinutes() }; })()).y;
+    function coz(v){ var m; v = String(v || '').trim(); if((m = v.match(/^(0[1-9]|1[0-2])\.(\d{4})$/))) return { k: 'ay', y: +m[2], v: +m[1] - 1 }; if((m = v.match(/^(\d{4})-Q([1-4])$/))) return { k: 'ceyrek', y: +m[1], v: +m[2] }; if((m = v.match(/^(\d{4})-(\d{2})$/))) return { k: 'ay', y: +m[1], v: +m[2] - 1 }; if((m = v.match(/^(\d{4})$/))) return { k: 'yil', y: +m[1], v: 0 }; return null; }
     function etiket(s){ return !s ? '' : s.k === 'ay' ? AYLAR[s.v] + ' ' + s.y : s.k === 'ceyrek' ? s.y + ' ' + s.v + '. Çeyrek' : String(s.y); }
     function deger(s){ return s.k === 'ay' ? s.y + '-' + iki(s.v + 1) : s.k === 'ceyrek' ? s.y + '-Q' + s.v : String(s.y); }
     var sec = coz(kt.dataset.deger), tas = null, gorY = bugunY;
@@ -102,7 +104,7 @@
     if(hedef) hedef.addEventListener('input', function(){ hedef.dataset.elle = hedef.value.trim() && hedef.value.trim() !== etiket(sec) ? '1' : ''; });
     function yaz(){ if(!sec){ yazi.innerHTML = '<span class="kt-bos">' + (kt.dataset.bos || 'Ay, çeyrek ya da yıl seçin') + '</span>'; return; } yazi.textContent = etiket(sec); }
     function ciz(){
-      var h = '<div class="kt-hizli-ust" role="group" aria-label="Dönem türü">' + Object.keys(KIP).map(function(k){ return '<button type="button" data-kip="' + k + '" aria-pressed="' + (tas.k === k) + '">' + KIP[k] + '</button>'; }).join('') + '</div><div class="kt-govde">';
+      var h = (kipler.length < 2 ? '' : '<div class="kt-hizli-ust" role="group" aria-label="Dönem türü">' + kipler.map(function(k){ return '<button type="button" data-kip="' + k + '" aria-pressed="' + (tas.k === k) + '">' + KIP[k] + '</button>'; }).join('') + '</div>') + '<div class="kt-govde">';
       if(tas.k === 'yil'){ var bas = gorY - 5;
         h += '<div class="kt-ay"><button type="button" data-kt="geri" aria-label="Önceki yıllar"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><b>' + bas + '–' + (bas + 11) + '</b><button type="button" data-kt="ileri" aria-label="Sonraki yıllar"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div><div class="kt-gunler kt-donem-yil">';
         for(var y = bas; y < bas + 12; y++) h += '<button type="button" data-sec="' + y + '"' + (tas.y === y ? ' class="is-sec"' : y === bugunY ? ' class="is-bugun"' : '') + '>' + y + '</button>';
@@ -111,7 +113,7 @@
         if(tas.k === 'ay'){ h += '<div class="kt-gunler kt-donem-ay">'; AYLAR.forEach(function(ad, i){ h += '<button type="button" data-sec="' + i + '"' + (tas.y === gorY && tas.v === i ? ' class="is-sec"' : '') + '>' + ad + '</button>'; }); }
         else { h += '<div class="kt-gunler kt-donem-ceyrek">'; for(var q = 1; q <= 4; q++) h += '<button type="button" data-sec="' + q + '"' + (tas.y === gorY && tas.v === q ? ' class="is-sec"' : '') + '>' + q + '. Çeyrek</button>'; }
       }
-      h += '</div></div><div class="kt-alt"><span class="kt-ozet">' + etiket(tas) + '<small>Dönem etiketi</small></span><button type="button" class="btn btn-ghost btn-sm" data-kt="vazgec">Vazgeç</button><button type="button" class="btn btn-acc btn-sm" data-kt="tamam">Uygula</button></div>';
+      h += '</div></div><div class="kt-alt"><span class="kt-ozet">' + etiket(tas) + '<small>' + (yalniz.length ? (yalniz.length > 1 ? 'Ay ya da yıl' : 'Ay ve yıl') : 'Dönem etiketi') + '</small></span><button type="button" class="btn btn-ghost btn-sm" data-kt="vazgec">Vazgeç</button><button type="button" class="btn btn-acc btn-sm" data-kt="tamam">Uygula</button></div>';
       menu.innerHTML = h;
     }
     function kapat(){ if(btn.getAttribute('aria-expanded') === 'true') btn.click(); }
@@ -133,7 +135,20 @@
         if(hedef && !hedef.dataset.elle){ hedef.value = etiket(sec); hedef.dispatchEvent(new Event('input', {bubbles:true})); hedef.dataset.elle = ''; }
         kapat(); kt.dispatchEvent(new Event('input', {bubbles:true})); kt.dispatchEvent(new CustomEvent('kb-tarih', { bubbles:true })); }
     });
+    try { Object.defineProperty(kt, 'value', { configurable:true, get: function(){ return sec ? deger(sec) : ''; }, set: function(v){ sec = coz(v); kt.dataset.deger = sec ? deger(sec) : ''; yaz(); } }); } catch(e){}
+    if(window.MutationObserver) new MutationObserver(function(){ if((kt.dataset.deger || '') === (sec ? deger(sec) : '')) return; sec = coz(kt.dataset.deger); yaz(); }).observe(kt, { attributes:true, attributeFilter:['data-deger'] });
     yaz();
+  });
+  /* "Süresiz" kutusu: <input type="checkbox" data-suresiz>, bitiş tarihiyle aynı .frow içinde. İşaretliyken tarih boşalır ve kapanır;
+     kayıttan tarih gelince işaret kalkar. Kayıtta boş bitiş = süresiz (kayıt biçimi değişmez). */
+  window.kbKurucu('input[data-suresiz]', function(c){
+    var kt = c.closest('.frow').querySelector('.kb-tarih-sec'), btn = kt && kt.querySelector('.kb-tarih-btn'); if(!btn) return;
+    var son = '', yeni = /[?&]yeni=1/.test(location.search) || !!c.closest('.kb-blok');
+    function uygula(){ btn.disabled = c.checked; kt.classList.toggle('is-pasif', c.checked); }
+    function oku(){ if(kt.dataset.deger) c.checked = false; else if(!yeni) c.checked = true; uygula(); }
+    c.addEventListener('change', function(){ yeni = true; if(c.checked){ son = kt.dataset.deger || ''; kt.value = ''; } else if(son) kt.value = son; uygula(); });
+    if(window.MutationObserver) new MutationObserver(oku).observe(kt, { attributes:true, attributeFilter:['data-deger'] });
+    oku();
   });
 
   window.kbKurucu('.kb-tarih-sec:not([data-donem])', function(kt){
@@ -366,7 +381,7 @@
         function kaydet(){
           kirli = false; cubuk.classList.remove('is-kirli'); cubuk.querySelector('.kk-durum i').className = 'fa-solid fa-circle-check';
           if(durum) durum.textContent = (b.dataset.kaydetMetin || 'Kaydedildi') + ' · ' + (window.kbSimdiMetin ? window.kbSimdiMetin() : (function(){ /* EK9: sabit saat yerine şimdi (İstanbul, "16.12.2026 16.05") */ var p = new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()), g = {}; p.forEach(function(x){ g[x.type] = x.value; }); return g.day + '.' + g.month + '.' + g.year + ' ' + (+g.hour % 24 < 10 ? '0' : '') + (+g.hour % 24) + '.' + g.minute; })()) + ' · ' + (document.getElementById('pmName') ? document.getElementById('pmName').textContent : '');
-          window.kbBildir(b.dataset.bildir || 'Değişiklikler kaydedildi; önceki hal sürüm geçmişinde');
+          if(b.dataset.bildir !== '') window.kbBildir(b.dataset.bildir || 'Değişiklikler kaydedildi; önceki hal sürüm geçmişinde'); /* data-bildir="": bildirimi sayfa kendisi verir */
         }
         /* hassas kayıt (K15: rol, izin grubu, güvenlik politikası, otomatik yayın ayarı): data-kod → önce e-posta kodu */
         if(b.hasAttribute('data-kod') && window.kbKod) window.kbKod({ baslik: b.dataset.kodBaslik || 'Kaydetmeyi e-posta koduyla doğrulayın', evet: 'Doğrula ve kaydet', evetIs: kaydet });

@@ -135,7 +135,8 @@
 .sd-bilgi-satir>div>span{font-size:11.5px}.sd-bilgi-satir b{font-size:14.5px;font-weight:700}.sd-bilgi-satir small{font-size:11.5px}
 .sd-ara{min-height:50px;border-radius:10px;font-size:14.5px;margin-top:16px}
 .sd-dogru{margin-top:16px;padding:14px 0}.sd-dogru b{font-size:11.5px}.sd-dogru span{font-size:11.5px}
-.sd-sahip{padding-top:16px;gap:11px}.sd-sahip b{font-size:14px}.sd-sahip div span{font-size:12px}.sd-ok{width:26px;height:26px;font-size:10.5px}
+.sd-dogru[hidden],.sd-dogru b[hidden]{display:none}.sd-dogru b[hidden]+span{margin-top:0}
+.sd-sahip{padding-top:16px;gap:9px}.sd-sahip>div{min-width:0}.sd-sahip b{font-size:14px;line-height:1.3}.sd-sahip div span{margin-top:3px;font-size:11.5px;font-weight:600;line-height:1.35}.sd-sahip:hover b{color:var(--tomato)}.sd-ok{width:26px;height:26px;font-size:10.5px}
 .sd-govde{padding-top:26px}
 .sd-sekme{padding:5px;border-radius:12px;margin-bottom:36px;gap:2px}
 .sd-sekme button{min-height:37px;padding:0 15px;border-radius:8px;font-size:13.5px;gap:8px}.sd-sekme button em{font-size:11.5px}
@@ -203,8 +204,8 @@
  </div>
  <aside class="sd-bilgi"><div class="sd-bilgi-satir "><span class="sd-ik"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i></span><div><span>Branş</span><b>Fitness · Pilates · Yoga</b></div></div><div class="sd-bilgi-satir "><span class="sd-ik"><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i></span><div><span>Fiyat Aralığı</span><b>Orta</b></div></div><div class="sd-bilgi-satir "><span class="sd-ik"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><div><span>Semt</span><b>Kadıköy</b><small>İstanbul</small></div></div><div class="sd-bilgi-satir "><span class="sd-ik"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i></span><div><span>Deneme Dersi</span><b>Var · ilk ders ücretsiz</b></div></div><div class="sd-bilgi-satir "><span class="sd-ik"><i class="fa-solid fa-clock" aria-hidden="true"></i></span><div><span>Şu An</span><b>Açık</b></div></div>
   <a class="btn btn-primary sd-ara" href="tel:+900000000000"><i class="fa-solid fa-phone" aria-hidden="true"></i> Salonu Ara</a>
-  <div class="sd-dogru"><b><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Bilgiler yakın zamanda doğrulandı</b><span>Son güncelleme: 28 Kas 2026</span></div>
-  <a class="sd-sahip" href="isletme-ekle-v1.html?durum=sahiplen"><span class="sd-ik"><i class="fa-solid fa-store" aria-hidden="true"></i></span><div><b>Bu işletme senin mi?</b><span>Sahiplenme talebi gönder, salonu panelinden yönet</span></div><span class="sd-ok"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
+  <div class="sd-dogru" data-salon-dogrulama="ornek-spor-merkezi"><b><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Bilgiler yakın zamanda doğrulandı</b><span>Son güncelleme: <time datetime="2026-11-28">28 Kas 2026</time></span></div>
+  <a class="sd-sahip" href="isletme-ekle-v1.html?durum=sahiplen&amp;salon=ornek-spor-merkezi" data-sahip-kart="ornek-spor-merkezi"><span class="sd-ik"><i class="fa-solid fa-store" aria-hidden="true"></i></span><div><b>Bu işletme senin mi?</b><span>Sahiplenme talebi gönder, salonu panelinden yönet</span></div><span class="sd-ok"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
  </aside>
 </div></section>
 <div class="sd-cubuk yuzen-cubuk" role="group" aria-label="Salon eylemleri"><span class="sd-cubuk-ad"><i class="sl-bg" data-isletme-kapak="ornek-spor-merkezi" data-isletme-sus style="background-image:url(&quot;https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=120&q=80&auto=format&fit=crop&quot;)"></i><b>Örnek Spor Merkezi</b></span>
@@ -294,6 +295,7 @@
 <script src="assets/js/fit-shell.js"></script>
 <script src="assets/js/fit-ortak.js"></script>
 <script src="assets/js/fit-mesaj.js"></script>
+<script src="assets/js/fit-sahiplen.js?v=0"></script>
 <script src="assets/js/fit-isletme-gorsel.js"></script>
 <script>
 /* ===== FİLTRE PANELİ DAVRANIŞI (A4) =====

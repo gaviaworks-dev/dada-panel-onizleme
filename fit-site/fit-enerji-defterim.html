@@ -20580,7 +20580,11 @@ body{ background:var(--zemin); font-family:var(--yuz); }
                   tarihISO: d.toISOString(), kaynak: 'olculdu' });
   }
   const bas = new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate() - 26);
-  localStorage.setItem('dm_fit', JSON.stringify({
+  /* V3 · 110: üyenin kendi kaydı örnek veriyle ezilmez */
+  let eski = null, eskiPlan = null;
+  try { eski = JSON.parse(localStorage.getItem('dm_fit')); eskiPlan = JSON.parse(localStorage.getItem('dm_fit_planlar_v1')); } catch (e) {}
+  const kayitVar = !!(eski && (eski.program || (eski.gecmis || []).length || (eski.arsiv || []).length));
+  const ornek = {
     surum: 2,
     program: { slug: '4-hafta-ev-antrenmani', ad: '4 Hafta Ev Antrenmanı', durum: 'devam',
                hafta: 2, gun: 3, toplam: 18, biten: 7, kacan: 1,
@@ -20633,7 +20637,14 @@ body{ background:var(--zemin); font-family:var(--yuz); }
     ],
     bugun: { tarih: ymd(bugun), dk: 24, kcal: 310, tamam: false, su: 3, gunSonu: null },
     gecmis
-  }));
+  };
+  ornek.program.ornek = true; ornek.ornekSlug = ornek.program.slug; ornek.ornekBas = ornek.program.baslangic;
+  ornek.arsiv.concat(gecmis).forEach(x => { x.ornek = true; });
+  if (kayitVar) {
+    const r = eski.randevular || [];
+    eski.randevular = r.concat(ornek.randevular.filter(x => !r.some(y => y.slug === x.slug)));
+  }
+  localStorage.setItem('dm_fit', JSON.stringify(kayitVar ? eski : ornek));
   /* ── SOHBET DEPOSU · TOHUMLU ────────────────────────────────────────
      Neden gerekli: `fit-mesaj.js`in `DEMO` sabiti YALNIZ listedeki İLK
      antrenöre bağlanıyor (`mesajlar()`: `ilk.slug === slug ? DEMO : []`).
@@ -20691,7 +20702,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
   const h = (slug, ad, set, tekrar) => ({ slug, ad, set, tekrar, dinlenme: 60,
     ekipman: ['dambıl'], video: slug, uyari: 'Beli çukurlaştırma.',
     alternatif: 'sinav', alternatifAd: 'Şınav (Push-up)' });
-  localStorage.setItem('dm_fit_planlar_v1', JSON.stringify({
+  if (!kayitVar && !(eskiPlan && (eskiPlan.planlar || []).length)) localStorage.setItem('dm_fit_planlar_v1', JSON.stringify({
     aktifId: 'plan_tohum_1',
     planlar: [{
       id: 'plan_tohum_1', ad: 'Ev · 3 gün · Başlangıç',
@@ -21457,6 +21468,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
        yükseltmek yerine alan bazlı tamamlama: eski kayıt kırılmaz, yeni
        alan her okumada güvenceye alınır. */
     if(!Array.isArray(v.bildirimler)) v.bildirimler = [];
+    ['gecmis','arsiv','randevular'].forEach(function(k){ if(!Array.isArray(v[k])) v[k] = []; });   /* V3 · 110 */
 
     /* ============================================================
        R20 · HER OKUMADA KOŞAN ÜÇ DÜZELTME — surum===2 erken dönüşünün
@@ -21502,6 +21514,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
     if(!Array.isArray(v.arsiv)) v.arsiv = [];
     /* R14-B/#7 — bildirim akışı artık VERİDEN. Eski kayıtlarda alan yok. */
     if(!Array.isArray(v.bildirimler)) v.bildirimler = [];
+    ['gecmis','arsiv','randevular'].forEach(function(k){ if(!Array.isArray(v[k])) v[k] = []; });   /* V3 · 110 */
     if(v.program){
       if(!('baslangic' in v.program)) v.program.baslangic = null;
       if(!Array.isArray(v.program.gunler)) v.program.gunler = [];
@@ -21781,7 +21794,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
       /* R20/K15 · haftalık dizinin son elemanını artıran satır KALKTI:
          diğer beş değeri yazan kod hiç yoktu, hafta kaydırması da yoktu.
          Ritim artık `haftalik()` ile gecmis[].tarihISO'dan türetiliyor. */
-      if(s.program && s.program.durum==='devam'){
+      if(s.program && s.program.durum==='devam' && a && a.programa===true){   /* V3 · 110 */
         s.program.biten++;
         if(s.program.biten>=s.program.toplam){
           s.program.durum='tamamlandi';

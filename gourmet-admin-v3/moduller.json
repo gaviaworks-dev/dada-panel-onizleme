@@ -1071,6 +1071,14 @@
           "dosya": "moduller/uye/veri-talepleri.html",
           "hazir": true,
           "menude": true
+        },
+        {
+          "id": "veri-talebi",
+          "baslik": "Veri Talebi",
+          "ikon": "fa-user-shield",
+          "dosya": "moduller/uye/veri-talebi.html",
+          "hazir": true,
+          "menude": false
         }
       ]
     },
@@ -3115,6 +3123,14 @@
           "baslik": "Kreatif",
           "ikon": "fa-image",
           "dosya": "moduller/reklam/kreatif.html",
+          "hazir": true,
+          "menude": false
+        },
+        {
+          "id": "kreatif-nokta",
+          "baslik": "Kreatif Noktaları",
+          "ikon": "fa-image",
+          "dosya": "moduller/reklam/kreatif-nokta.html",
           "hazir": true,
           "menude": false
         },

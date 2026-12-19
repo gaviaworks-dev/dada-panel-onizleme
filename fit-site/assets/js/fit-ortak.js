@@ -8,7 +8,7 @@
   'use strict';
   var K = 'dm_fit_demo_v1', LS;
   try { LS = window.localStorage; LS.getItem(K); } catch (e) { return; }
-  var q = location.search, SIL = ['dm_fit', 'dm_fit_challenge_v1', 'dm_fit_su_v1', 'dm_fit_kayit_v1', 'dm_fit_test_v1', 'dm_fit_rozet_v1', 'dm_fit_planlar_v1', 'dm_fit_seans_v1'];
+  var q = location.search, SIL = ['dm_fit', 'dm_fit_challenge_v1', 'dm_fit_su_v1', 'dm_fit_kayit_v1', 'dm_fit_test_v1', 'dm_fit_rozet_v1', 'dm_fit_planlar_v1', 'dm_fit_seans_v1', 'dm_fit_ek_v1'];
   if (/[?&]demo=0/.test(q)) { if (LS.getItem(K) === '1') SIL.forEach(function (a) { LS.removeItem(a); }); LS.setItem(K, '0'); return; }
   if (/[?&]demo=1/.test(q)) { SIL.forEach(function (a) { LS.removeItem(a); }); LS.removeItem(K); }
   if (LS.getItem(K)) return;
@@ -29,6 +29,7 @@
     GUNLER.forEach(kayit);
     S.programBasla({ slug: 'yeni-baslayan-4-hafta', ad: 'Yeni Başlayan 4 Hafta', toplam: 12, baslangic: anahtar(gun(5)), gunler: [1, 3, 5], saat: '19:00' });
     SON.forEach(function (n, i) { kayit(n, GUNLER.length + i); });
+    var s1 = S.read(); s1.gecmis.forEach(function (x) { x.ornek = true; }); if (s1.program) { s1.program.ornek = true; s1.ornekSlug = s1.program.slug; s1.ornekBas = s1.program.baslangic; } S.write(s1);   /* V3 · 110 */
     if (S.randevuAl && !s0.randevular.length) { var r = gun(-3); S.randevuAl({ antrenor: 'Derya Yıldız', slug: 'derya-yildiz', hizmet: 'Birebir online seans', fiyat: null, tarih: anahtar(r), saat: '19:00', durum: 'onaylandi' }); }
     LS.setItem('dm_fit_challenge_v1', JSON.stringify({ surum: 1, katilim: {
       'hareket-aliskanligi': { slug: 'hareket-aliskanligi', baslangic: gun(12, 8).toISOString(), durum: 'devam', bitis: null, tur: 1 },
@@ -931,15 +932,16 @@
   /* HESAP EKRANLARI · DEMO: bu ekranlar boş bir hesabın sabit görüntüsüdür (motorları makette yüklü değil). Demo açıkken
      sayaçlar ve "katıldığın challenge" alanı, demo deposundaki kayıtlardan hesaplanıp doldurulur. ÖRNEK VERİ. */
   function hesapDemoKur() {
-    var dm, ch; try { if (kok.localStorage.getItem('dm_fit_demo_v1') !== '1') return; dm = JSON.parse(kok.localStorage.getItem('dm_fit') || '{}'); ch = JSON.parse(kok.localStorage.getItem('dm_fit_challenge_v1') || '{}').katilim || {}; } catch (e) { return; }
-    d.body.classList.add('ornek');   /* ana sayfa: boş durumlar yerine "Örnek veri" etiketli dolu içerik */
-    var g = dm.gecmis || []; if (!g.length) return;
+    var dm, ch, demo; try { demo = kok.localStorage.getItem('dm_fit_demo_v1') === '1'; dm = JSON.parse(kok.localStorage.getItem('dm_fit') || '{}'); ch = JSON.parse(kok.localStorage.getItem('dm_fit_challenge_v1') || '{}').katilim || {}; } catch (e) { return; }
+    if (demo) d.body.classList.add('ornek');   /* ana sayfa: boş durumlar yerine "Örnek veri" etiketli dolu içerik */
+    var g = dm.gecmis || [], ger = g.filter(function (x) { return !x.ornek; }); if (ger.length) g = ger; if (!g.length) return;   /* V3 · 110: üyenin kendi kaydı varsa örnekler sayılmaz */
     function gunAd(t) { return String(t || '').slice(0, 10); }
     var gunler = {}; g.forEach(function (x) { gunler[gunAd(x.tarihISO)] = 1; }); var aktifGun = Object.keys(gunler).length;
     var KAD = [['Yeni Başlayan', 0, 1], ['İlk Adım', 100, 7], ['Düzenli', 300, 20], ['Kararlı', 650, 45]], puan = g.length * 15 + 40, rozet = Math.min(8, 2 + Math.floor(aktifGun / 4));
     var kad = KAD.filter(function (k) { return puan >= k[1] && aktifGun >= k[2]; }).pop(), sonraki = KAD[KAD.indexOf(kad) + 1];
     var SAY = { 'Tamamlanan antrenman': g.length, 'Aktif program': dm.program ? 1 : 0, 'Kazanılan rozet': rozet, 'Challenge': Object.keys(ch).length, 'Toplam puan': puan, 'Aktif gün': aktifGun };
     hepsi('.sayac').forEach(function (s) { var l = s.querySelector('span'), b = s.querySelector('b'); if (l && b && SAY[l.textContent.trim()] != null) b.textContent = SAY[l.textContent.trim()]; });
+    if (!demo) return;
     var DEMO = ' <span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Demo veri</span>';
     var a = d.getElementById('chmAktif');
     if (a && a.querySelector('.bos-durum')) {
@@ -1097,3 +1099,16 @@
   new MutationObserver(function () { if (!bek) { bek = requestAnimationFrame(function () { bek = 0; kur(); }); } }).observe(document.documentElement, { childList: true, subtree: true });
 })();
 
+/* 107 · altlıkta "Salonunu Ekle": kabuk (fit-shell.js FOOTER_COLS) kullanan sayfada zaten vardır; altlığı sayfaya gömülü
+   gelen sayfalarda (giriş, hesabım, hata sayfaları) "Antrenör Ol"un hemen altına buradan konur. Tek kural, bütün sayfalar. */
+(function () {
+  function kur() {
+    [].forEach.call(document.querySelectorAll('footer .foot-col a[href="fit-antrenor-ol.html"]'), function (a) {
+      if (a.closest('.foot-col').querySelector('a[href="isletme-ekle-v1.html"]')) return;
+      var y = a.cloneNode(false); y.setAttribute('href', 'isletme-ekle-v1.html'); y.textContent = 'Salonunu Ekle';
+      a.parentNode.insertBefore(y, a.nextSibling);
+      window.dispatchEvent(new Event('resize')); /* altlık perdesi yüksekliği yeniden ölçer */
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();
+})();

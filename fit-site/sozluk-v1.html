@@ -855,7 +855,7 @@
     durum.harf = ''; durum.kategori = ''; durum.q = ''; elQ.value = '';
     adresYaz(true); ciz();
     var band = document.querySelector('.sz-controls');
-    if(band) window.scrollTo({ top: Math.max(0, band.offsetTop - 130), behavior:'smooth' });
+    if(band) { var y = band.getBoundingClientRect().top; if(y < 70) window.scrollTo({ top: Math.max(0, window.scrollY + y - 130), behavior:'smooth' }); }
   }
   document.getElementById('szReset').addEventListener('click', sifirla);
   document.getElementById('szEmptyReset').addEventListener('click', sifirla);

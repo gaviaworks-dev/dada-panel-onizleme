@@ -212,7 +212,8 @@ var FOOTER_COLS = [
       {label:'Fit Testleri',   href:'fit-testleri-v1.html'},
       {label:'Challenge',      href:'challenge-merkezi-v1.html'},
       {label:'Antrenörler',    href:'antrenorler-v1.html'},
-      {label:'Antrenör Ol',    href:'fit-antrenor-ol.html'}
+      {label:'Antrenör Ol',    href:'fit-antrenor-ol.html'},
+      {label:'Salonunu Ekle',  href:'isletme-ekle-v1.html'}   /* 107 · kabuksuz sayfaların gömülü altlığına fit-ortak.js ekler */
   ]},
   /* ============================================================
      R18 · "ENERJİ VE DENGE" KOLONU ALTIDAN ÜÇE İNDİ — Beyar, 2026-08-30
@@ -3038,6 +3039,7 @@ setTimeout(function(){
        yükseltmek yerine alan bazlı tamamlama: eski kayıt kırılmaz, yeni
        alan her okumada güvenceye alınır. */
     if(!Array.isArray(v.bildirimler)) v.bildirimler = [];
+    ['gecmis','arsiv','randevular'].forEach(function(k){ if(!Array.isArray(v[k])) v[k] = []; });   /* V3 · 110 */
 
     /* ============================================================
        R20 · HER OKUMADA KOŞAN ÜÇ DÜZELTME — surum===2 erken dönüşünün
@@ -3083,6 +3085,7 @@ setTimeout(function(){
     if(!Array.isArray(v.arsiv)) v.arsiv = [];
     /* R14-B/#7 — bildirim akışı artık VERİDEN. Eski kayıtlarda alan yok. */
     if(!Array.isArray(v.bildirimler)) v.bildirimler = [];
+    ['gecmis','arsiv','randevular'].forEach(function(k){ if(!Array.isArray(v[k])) v[k] = []; });   /* V3 · 110 */
     if(v.program){
       if(!('baslangic' in v.program)) v.program.baslangic = null;
       if(!Array.isArray(v.program.gunler)) v.program.gunler = [];
@@ -3545,7 +3548,7 @@ setTimeout(function(){
         dk:     olc ? olc.dk : null,   /* elle işaretlemede BİLİNMİYOR — planda seans süresi yok */
         metrik: olc ? olc.metrik : null,
         kcal:   null,          /* BİLİNMİYOR */
-        programa: olc ? false : undefined,   /* kendi planının günü, süren hazır programın günü sayılmaz */
+        programa: false,   /* kendi planının günü, süren hazır programın günü sayılmaz */
         kaynak: olc ? 'olculdu' : 'beyan'
       });
       FIT_PLAN.gunKayitIsaretle(p.id, d.gunTamamlandi);
@@ -4978,3 +4981,9 @@ window.FIT_PAGI = function(cfg){
 })();
 
 })();
+
+/* Hedefi olmayan bağlantı (href="#") sayfayı en başa atmaz */
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('a[href="#"]');
+  if(a && !e.defaultPrevented) e.preventDefault();
+});

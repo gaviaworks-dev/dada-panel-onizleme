@@ -83,7 +83,7 @@
   function kur(B){
     if (B._psKuruldu) return; B._psKuruldu = true;
     var t = B.getAttribute('data-ps'), k = B.getAttribute('data-ps-kim'), G = B.querySelector(':scope > .kbl-govde'), n = HAFTA_GUN(), h = '';
-    if (t === 'hafta') h = gunListe((k - 1) * n + 1, k * n);
+    if (t === 'hafta') h = gunListe((k - 1) * n + 1, k * n) + '<div class="ps-alt"><button type="button" class="btn btn-ghost btn-sm" data-ps-is="hafta-kopyala">' + ik('fa-clone') + 'Haftayı Kopyala</button>' + (k * n < P.gunSayisi() ? '<button type="button" class="btn btn-ghost btn-sm" data-ps-is="hafta-uygula">' + ik('fa-arrow-right') + 'Sonraki Haftalara Uygula</button>' : '') + '</div>';
     else if (t === 'gun') h = gunGovde(+k);
     else if (t === 'ogun') h = ogunGovde(k.split('|')[0], k.split('|')[1]);
     else { var tr = trBul(k); B._tr = tr; h = tr ? kalemGovde(P.birimCoz(P.kalem(tr))) : ''; }
@@ -168,7 +168,8 @@
   /* ---------- düğmeler ---------- */
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('[data-ps-is]'); if (!b) return; var t = b.getAttribute('data-ps-is'), B = b.closest('.kb-blok'), kim = B ? B.getAttribute('data-ps-kim') : '';
-    if (t === 'kalem-ekle') { var p = kim.split('|'); ACIK.o[kim] = 1; panoAc(p[0] || ilkAcikGun(), p[1] || 'kahvalti'); }
+    if (t === 'hafta-kopyala') P.haftaAc(+kim); else if (t === 'hafta-uygula') P.haftaUygula(+kim);
+    else if (t === 'kalem-ekle') { var p = kim.split('|'); ACIK.o[kim] = 1; panoAc(p[0] || ilkAcikGun(), p[1] || 'kahvalti'); }
     else if (t === 'gun-kopyala') P.kopyaAc(+kim); else if (t === 'gun-temizle') P.temizle(kim);
     else if (t === 'kalem-kopyala') P.kopyaAc(null, B._tr); else if (t === 'kalem-tumu') P.tumGunlere(B._tr);
     else if (t === 'hepsini-kapat') { ACIK.g = {}; ACIK.o = {}; ACIK.k = {}; $$('.kb-blok[data-ps]:not([data-ps="hafta"])', K).forEach(function(x){ ac(x, false); }); }

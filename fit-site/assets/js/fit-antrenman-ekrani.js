@@ -4,14 +4,15 @@
      ?slug=<hareket>                     → tek hareketlik antrenman
      ?program=<slug>&hafta=<n>&gun=<n>   → programın o günü
      ?plan=<id>&gun=<n>                  → kullanıcının kendi planının günü
-     (boş)                               → yarım kalan antrenman; yoksa bugünkü gün
+     (boş)                               → yarım kalan antrenman; yoksa süren programın sıradaki günü, yoksa planın günü, yoksa bugüne eklenen hareketler
+   Bugüne ve program gününe sonradan eklenen hareketler (fit-gunum.js) günün sonuna gelir.
    Kayıt fit-antrenman.js'te: süren antrenman her dokunuşta saklanır, sayfa
    kapansa da kaldığı yerden sürer. Yalnız bu tarayıcıda; sunucu yok.
    ===================================================================== */
 (function () {
   'use strict';
   var kap = document.getElementById('antCanli'), A = window.FIT_ANTRENMAN; if (!kap || !A) return;
-  var SAAT = A.SAAT, KAT = window.FIT_PROGRAMLAR || { EGZ: {}, bul: function () { return null; } }, PLAN = window.FIT_PLAN, ST = window.FIT_SHELL && window.FIT_SHELL.state;
+  var SAAT = A.SAAT, KAT = window.FIT_PROGRAMLAR || { EGZ: {}, bul: function () { return null; } }, PLAN = window.FIT_PLAN, GUN = window.FIT_GUNUM, ST = window.FIT_SHELL && window.FIT_SHELL.state;
   var q = new URLSearchParams(location.search), s = null, aday = null, degis = false, onay = false, tik = null, canli = document.getElementById('antDuyuru');
   function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function ik(a) { return '<i class="fa-solid fa-' + a + '" aria-hidden="true"></i>'; }
@@ -28,17 +29,24 @@
   function programGunu(slug, hafta, gun) {
     var P = KAT.bul(slug); if (!P) return null; var H = P.plan().filter(function (h) { return h.no === +hafta; })[0]; if (!H) return null;
     var G = H.gunler.filter(function (g) { return g.no === +gun && !g.dinlenme; })[0]; if (!G) return null;
-    return A.yeni(G.ad, { tur: 'program', program: P.slug, hafta: H.no, gun: G.no, etiket: P.ad + ' · Hafta ' + H.no + ', Gün ' + G.no }, G.hareketler.map(hareket));
+    var o = GUN && GUN.durum(), x = GUN && GUN.gunler(P.slug).filter(function (g) { return g.hafta === H.no && g.gun === G.no; })[0], l = x ? x.hareketler : G.hareketler;
+    if (x && o && o.program.slug === P.slug && o.sira && o.sira.anahtar === x.anahtar) l = bugunle(l);
+    return A.yeni(G.ad, { tur: 'program', program: P.slug, hafta: H.no, gun: G.no, etiket: P.ad + ' · Hafta ' + H.no + ', Gün ' + G.no }, l.map(hareket));
   }
+  function bugunle(l) {   /* bugüne eklenen, henüz yapılmamış hareketler sona */
+    var ek = GUN ? GUN.bugun().filter(function (b) { return !b.bitti && !l.some(function (x) { return x.slug === b.slug; }); }) : [];
+    return l.concat(ek.map(function (b) { return { slug: b.slug, ad: b.ad, kas: b.kas, set: b.set, deger: b.deger, dinlenme: b.dinlenme }; }));
+  }
+  function bugunEkleri() { var l = bugunle([]); return l.length ? A.yeni('Bugünkü antrenmanın', { tur: 'bugun', etiket: 'Bugüne eklediğin hareketler' }, l.map(hareket)) : null; }
   function planGunu(id, no) {
     var p = PLAN && PLAN.getir(id); if (!p) return null; var g = (p.gunler || []).filter(function (x) { return String(x.no) === String(no); })[0]; if (!g || !(g.hareketler || []).length) return null;
-    return A.yeni(g.ad || 'Gün ' + g.no, { tur: 'plan', plan: p.id, gun: g.no, etiket: (p.ad || 'Planım') + ' · Gün ' + g.no }, g.hareketler.map(function (h, i) { return hareket({ slug: h.slug, ad: h.ad, kas: h.grup, set: h.set, deger: h.sure || h.tekrar, dinlenme: h.dinlenme, planNo: i }); }));
+    return A.yeni(g.ad || 'Gün ' + g.no, { tur: 'plan', plan: p.id, gun: g.no, etiket: (p.ad || 'Planım') + ' · Gün ' + g.no }, (aktif(p, g) ? bugunle : function (l) { return l; })(g.hareketler.map(function (h, i) { return { slug: h.slug, ad: h.ad, kas: h.grup, set: h.set, deger: h.sure || h.tekrar, dinlenme: h.dinlenme, planNo: i }; })).map(hareket));
   }
+  function aktif(p, g) { var a = PLAN.aktif(), o = a && a.id === p.id ? PLAN.ozet(p.id) : null, d = GUN && GUN.durum(); return !!(o && String(o.aktifGun) === String(g.no)) && !(d && d.sira && d.program.durum === 'devam'); }
   function bugunku() {
+    var d = GUN && GUN.durum(); if (d && d.sira && d.program.durum === 'devam') return programGunu(d.program.slug, d.sira.hafta, d.sira.gun);
     var p = PLAN && PLAN.aktif(); if (p) { var o = PLAN.ozet(p.id); if (o && !o.bitti) { var x = planGunu(p.id, o.aktifGun); if (x) return x; } }
-    var pr = ST && ST.read().program;
-    if (pr && pr.durum === 'devam') { var P = KAT.bul(pr.slug); if (P) { var n = pr.biten || 0, hepsi = []; P.plan().forEach(function (h) { h.gunler.forEach(function (g) { if (!g.dinlenme) hepsi.push([h.no, g.no]); }); }); if (hepsi[n]) return programGunu(pr.slug, hepsi[n][0], hepsi[n][1]); } }
-    return null;
+    return bugunEkleri();
   }
   function anahtar(k) { return [k.tur, k.slug || k.program || k.plan, k.hafta || '', k.gun || ''].join('|'); }
 
@@ -69,16 +77,15 @@
     if (s.mola) html += '<div class="kutu koyu ant-mola"><span class="adim-no">Dinlenme</span><div class="sayac" id="antMola" role="timer" aria-live="off">' + SAAT.metin(molaKalan()) + '</div><p>' + (n > -1 ? 'Sıradaki: ' + esc(h.ad) + ' · Set ' + (n + 1) + '/' + h.setler.length : siradakiHareket() > -1 ? 'Sıradaki: ' + esc(s.hareketler[siradakiHareket()].ad) : '') + '</p><div class="sira ust"><button class="btn btn-ghost" type="button" data-is="mola-eksi">−15 sn</button><button class="btn btn-ghost" type="button" data-is="mola-arti">+15 sn</button><button class="btn btn-fit" type="button" data-is="mola-gec">' + ik('forward') + ' Dinlenmeyi Geç</button></div></div>';
     if (n > -1) {
       var x = h.setler[n];
-      html += '<div class="kutu ant-giris"><div class="kutu-bas"><h3>Set ' + (n + 1) + '/' + h.setler.length + '</h3></div><div class="giris-sira ant-alan' + (h.olcum === 'sure' ? ' iki' : '') + '">' +
+      html += '<div class="kutu ant-giris"><div class="kutu-bas"><h3>Set ' + (n + 1) + '/' + h.setler.length + '</h3></div><div class="giris-sira ant-alan' + (h.olcum === 'sure' ? ' tek' : '') + '">' +
         (h.olcum === 'sure' ? '' : '<div class="fk-field"><label class="fk-label" for="antKg">' + (h.olcum === 'kg' ? 'Ağırlık (kg)' : 'Ek ağırlık (kg)') + '</label><input class="fk-input" id="antKg" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0" value="' + esc(x.kg) + '"></div>') +
         '<div class="fk-field"><label class="fk-label" for="antV">' + birim(h) + '</label><input class="fk-input" id="antV" type="number" min="1" step="1" inputmode="numeric" value="' + esc(x.v) + '"></div>' +
-        '<div class="fk-field"><label class="fk-label" for="antZ">Zorluk</label><select class="fk-select" id="antZ"><option value="">Seçme</option>' + [10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map(function (z) { return '<option value="' + z + '"' + (+x.z === z ? ' selected' : '') + '>' + z + '/10</option>'; }).join('') + '</select></div></div>' +
-        '<p class="kucuk">Zorluk: set bitince kaç tekrar daha yapabilirdin? 10/10 hiç · 9/10 bir · 8/10 iki · 7/10 üç.</p>' +
+        '</div>' +
         (s.tut ? '<div class="ant-tut"><b id="antTut" role="timer">' + SAAT.metin(tutKalan()) + '</b><button class="btn btn-ghost" type="button" data-is="tut-dur">' + ik('stop') + ' Durdur ve kaydet</button></div>' : '') +
         '<div class="sira ust">' + (h.olcum === 'sure' && !s.tut ? '<button class="btn btn-fit" type="button" data-is="tut">' + ik('stopwatch') + ' Süreyi Başlat</button>' : '') + (s.tut ? '' : '<button class="btn ' + (h.olcum === 'sure' ? 'btn-ghost' : 'btn-fit') + '" type="button" data-is="set">' + ik('check') + ' Seti Tamamla</button>') + '</div></div>';
     } else html += '<div class="kutu ant-tamam"><div class="kutu-bas"><h3>' + (hepsi ? 'Bütün setler bitti' : 'Bu hareket bitti') + '</h3></div><p>' + (hepsi ? 'Bitirince süren, hacmin ve çalışan kasların özetlenir.' : 'Sıradaki: ' + esc(s.hareketler[siradakiHareket()].ad)) + '</p><div class="sira ust">' + (hepsi ? '<button class="btn btn-fit" type="button" data-is="bitir">' + ik('flag-checkered') + ' Antrenmanı Bitir</button>' : '<button class="btn btn-fit" type="button" data-is="siradaki">Sıradaki Harekete Geç ' + ik('arrow-right') + '</button>') + '</div></div>';
     html += '<div class="kutu"><div class="kutu-bas"><h3>Bu hareketin setleri</h3><button class="btn btn-ghost" type="button" data-is="set-ekle">' + ik('plus') + ' Set ekle</button></div><ul class="satirlar">' + h.setler.map(function (x, i) {
-      return '<li class="satir"><span class="no">' + (i + 1) + '</span><div><b>' + (x.bitti ? esc(A.setMetni(h, x)) : 'Set ' + (i + 1)) + '</b><span>' + (x.bitti ? (x.z ? 'Zorluk ' + x.z + '/10' : 'Zorluk seçilmedi') : i === n ? 'Sırada' : 'Bekliyor') + '</span></div><span class="son">' + (x.bitti ? '<button class="btn btn-ghost" type="button" data-geri-al="' + i + '" aria-label="Set ' + (i + 1) + ' geri al">' + ik('rotate-left') + ' Geri al</button>' : h.setler.length > 1 ? '<button class="btn btn-ghost" type="button" data-set-sil="' + i + '" aria-label="Set ' + (i + 1) + ' sil">' + ik('xmark') + '</button>' : '') + '</span></li>'; }).join('') + '</ul></div>' +
+      return '<li class="satir"><span class="no">' + (i + 1) + '</span><div><b>' + (x.bitti ? esc(A.setMetni(h, x)) : 'Set ' + (i + 1)) + '</b><span>' + (x.bitti ? 'Bitti' : i === n ? 'Sırada' : 'Bekliyor') + '</span></div><span class="son">' + (x.bitti ? '<button class="btn btn-ghost" type="button" data-geri-al="' + i + '" aria-label="Set ' + (i + 1) + ' geri al">' + ik('rotate-left') + ' Geri al</button>' : h.setler.length > 1 ? '<button class="btn btn-ghost" type="button" data-set-sil="' + i + '" aria-label="Set ' + (i + 1) + ' sil">' + ik('xmark') + '</button>' : '') + '</span></li>'; }).join('') + '</ul></div>' +
       (hepsi ? '' : '<div class="sira"><button class="btn btn-ghost" type="button" data-is="bitir-sor">' + ik('flag-checkered') + ' Antrenmanı Bitir</button></div>') + '</div></div>';
     kap.innerHTML = html; tikKur();
   }
@@ -123,8 +130,8 @@
 
   /* ---------- işlemler ---------- */
   function alanlar() {   /* ekrandaki alanları sıradaki sete yaz */
-    var h = s && H(), n = h ? siradakiSet(h) : -1; if (n < 0) return; var x = h.setler[n], k = el('antKg'), v = el('antV'), z = el('antZ');
-    if (k) x.kg = k.value; if (v) x.v = v.value; if (z) x.z = +z.value || null;
+    var h = s && H(), n = h ? siradakiSet(h) : -1; if (n < 0) return; var x = h.setler[n], k = el('antKg'), v = el('antV');
+    if (k) x.kg = k.value; if (v) x.v = v.value;
   }
   function setBitir(sure) {
     alanlar(); var h = H(), n = siradakiSet(h), x = h.setler[n]; s.tut = null;

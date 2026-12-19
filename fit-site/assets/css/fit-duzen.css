@@ -243,7 +243,7 @@ main .ft-col .ft-acc-h h2{font-size:17px !important}
 .esp-bar i{flex:1;height:6px;border-radius:99px;background:var(--line)}
 .esp-bar i.on{background:var(--fit,var(--tomato))}
 .ed-set-head{display:none !important}
-.ed-set-row{grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) 70px 44px 34px !important;padding:8px !important;margin:0 0 8px;border:1px solid var(--line);background:var(--paper);border-radius:14px !important}
+.ed-set-row{grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) 44px 34px !important;padding:8px !important;margin:0 0 8px;border:1px solid var(--line);background:var(--paper);border-radius:14px !important}
 .ed-set-row.done{background:var(--paper) !important;border-color:var(--fit,var(--tomato));box-shadow:inset 3px 0 0 var(--fit,var(--tomato))}
 .ed-set-no{width:30px !important;height:30px !important;border-radius:50% !important;font-size:12.5px !important}
 .ed-alan{position:relative;display:block;min-width:0}
@@ -253,15 +253,14 @@ main .ft-col .ft-acc-h h2{font-size:17px !important}
 .ed-set-check{width:44px;height:44px;border-radius:12px}
 .ed-set-del{opacity:.55}
 .ed-set-del:hover{opacity:1}
-@media(max-width:400px){.ed-set-row{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 58px 44px !important}.ed-set-del{grid-column:auto}.ed-alan input{padding-right:30px !important}.ed-alan small{right:6px}}
+@media(max-width:400px){.ed-set-row{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 44px 28px !important}.ed-set-del{grid-column:auto}.ed-alan input{padding-right:30px !important}.ed-alan small{right:6px}}
 /* 22 düzeltme: dar sütunda sayı kesilmesin — birim sayının altında, kutunun içinde */
 .ed-alan input{padding:0 4px 13px !important;text-align:center !important;min-height:48px;font-variant-numeric:tabular-nums}
 .ed-alan small{left:0;right:0 !important;top:auto;bottom:5px;transform:none;text-align:center;font-size:10px;letter-spacing:.04em;text-transform:uppercase}
-.ed-set-row .ed-rpe{min-height:48px}
 /* 22 düzeltme: telefonda sil düğmesi alta düşmesin — altı sütun tek satır */
-@media(max-width:400px){.ed-set-row{grid-template-columns:26px minmax(0,1fr) minmax(0,1fr) 54px 44px 26px !important;gap:6px !important;padding:8px 6px !important}.ed-set-row .ed-rpe{padding:0 4px !important;font-size:12.5px}.ed-set-del{grid-column:auto !important;grid-row:auto !important;width:26px !important}}
-@media(max-width:400px){.ed-set-row{grid-template-columns:24px minmax(44px,1fr) minmax(44px,1fr) 46px 44px 22px !important;gap:5px !important;padding:8px 5px !important}.ed-set-no{width:24px !important;height:24px !important;font-size:11.5px !important}.ed-set-del{width:22px !important}.ed-set-row .ed-rpe{background-position:right 3px center !important;padding-right:12px !important}}
-@media(max-width:360px){.ed-set-row{grid-template-columns:22px minmax(40px,1fr) minmax(40px,1fr) 42px 44px 22px !important;gap:4px !important;padding:8px 4px !important}.ed-set-no{width:22px !important;height:22px !important}}
+@media(max-width:400px){.ed-set-row{grid-template-columns:26px minmax(0,1fr) minmax(0,1fr) 44px 26px !important;gap:6px !important;padding:8px 6px !important}.ed-set-del{grid-column:auto !important;grid-row:auto !important;width:26px !important}}
+@media(max-width:400px){.ed-set-row{grid-template-columns:24px minmax(44px,1fr) minmax(44px,1fr) 44px 22px !important;gap:5px !important;padding:8px 5px !important}.ed-set-no{width:24px !important;height:24px !important;font-size:11.5px !important}.ed-set-del{width:22px !important}}
+@media(max-width:360px){.ed-set-row{grid-template-columns:22px minmax(40px,1fr) minmax(40px,1fr) 44px 22px !important;gap:4px !important;padding:8px 4px !important}.ed-set-no{width:22px !important;height:22px !important}}
 
 /* ---- 7b. Program durumu kartı: üstte halka + durum bilgisi, altta ayrı eylem satırı.
    Düğmeler metin sütununu sıkıştırmasın (Revize 33b) ---- */
@@ -291,8 +290,8 @@ main .ft-col .ft-acc-h h2{font-size:17px !important}
 .ed-set-row.done{background:transparent !important;box-shadow:none !important}
 .ed-set-no{background:transparent !important;border:1.5px solid var(--line) !important;color:var(--slate-2) !important}
 .ed-set-row.done .ed-set-no{background:var(--fit,var(--tomato)) !important;border-color:transparent !important;color:#fff !important}
-.ed-alan input,.ed-set-row .ed-rpe{background:var(--bg) !important;border:1px solid transparent !important;border-radius:10px !important;box-shadow:none !important}
-.ed-alan input:focus,.ed-set-row .ed-rpe:focus{border-color:var(--fit,var(--tomato)) !important;background:var(--paper) !important}
+.ed-alan input{background:var(--bg) !important;border:1px solid transparent !important;border-radius:10px !important;box-shadow:none !important}
+.ed-alan input:focus{border-color:var(--fit,var(--tomato)) !important;background:var(--paper) !important}
 .ed-set-row:not(.done) .ed-set-check{border:1.5px solid var(--line) !important;border-style:solid !important}
 .ed-set-row.done .ed-set-check{box-shadow:none !important;outline:0}
 .ed-set-del{background:transparent !important;border:0 !important}
@@ -733,7 +732,6 @@ body.ornek .hb-ozet-kap .hb-ek{display:contents !important}
 .ed-set-row{padding:8px 2px !important;align-items:center !important}
 .ed-alan input{min-height:42px !important;font-size:15px !important;padding:0 4px 12px !important}
 .ed-alan small{font-size:9.5px !important;bottom:4px}
-.ed-set-row .ed-rpe{min-height:42px !important;font-size:14px !important;text-align:center !important;text-align-last:center;padding:0 18px 0 8px !important}
 .ed-set-check{width:44px !important;height:42px !important}
 .ed-set-no{width:26px !important;height:26px !important;font-size:12px !important}
 @media(max-width:400px){.ed-set-check{height:44px !important}}
@@ -803,9 +801,8 @@ body:not(.is-auth) .sl-katki{display:none !important}
 @media(max-width:640px){.sl-kart.s1{order:-1}.sl-ad small{display:none}.sl-g-liste li.ben .sl-ad{color:#e8833a}.sl-g-bas{flex-direction:column;gap:2px}}
 .ed-alan input::placeholder{text-align:center;color:var(--muted);opacity:.8}
 @media(max-width:400px){
-  .ed-set-row{grid-template-columns:22px minmax(0,1fr) minmax(0,1fr) 62px 44px 22px !important;gap:5px !important}
+  .ed-set-row{grid-template-columns:22px minmax(0,1fr) minmax(0,1fr) 44px 22px !important;gap:5px !important}
   .ed-set-no{width:22px !important;height:22px !important}
-  .ed-set-row .ed-rpe{width:100% !important;min-width:0 !important;padding:0 2px !important;font-size:12.5px !important;background-image:none !important}
 }
 
 /* ---- 60. Challenge davet kartı: iki düğme alt alta, tam genişlik (Revizyon 36) ---- */
@@ -826,8 +823,8 @@ body.ed-calisiyor .mentor-fab{display:none}
 @media(min-width:1025px){.iki-kolon.ant-govde{display:grid !important;grid-template-columns:minmax(0,5fr) minmax(0,6fr) !important;gap:20px !important}}
 .ant-hareket .sira{flex-wrap:wrap !important}
 .ant-hareket p a{color:var(--fit-deep);font-weight:700}
-.ant-alan{grid-template-columns:repeat(3,minmax(0,1fr))}
-.ant-alan.iki{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ant-alan{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ant-alan.tek{grid-template-columns:minmax(0,1fr)}
 .ant-alan .fk-field{margin:0;min-width:0}
 .ant-alan .fk-input,.ant-alan .fk-select{width:100%;min-width:0;font-size:16px;font-weight:700}
 .ant-mola{text-align:center}

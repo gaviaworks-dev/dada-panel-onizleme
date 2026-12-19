@@ -314,7 +314,7 @@
       Object.keys(alanlar).forEach(function(id){ var e = document.querySelector('[data-alan-id="' + id + '"]'), v = alanlar[id][k]; if (e && v != null) dpAlanYaz(e, v); });
       her('[data-dp-sube-ad]', function(x){ x.textContent = d.getAttribute('data-ad'); });
       try { localStorage.setItem('dp_sube', k); } catch (e) {}
-      if (!sessiz) bildir(d.getAttribute('data-ad') + ' şubesi düzenleniyor');
+      if (!sessiz) bildir(d.getAttribute('data-ad') + (B.hasAttribute('data-izle') ? ' gösteriliyor' : ' şubesi düzenleniyor'));
     }
     her('[data-sube]', function(c){ c.addEventListener('click', function(){ uygula(c.getAttribute('data-sube')); }); }, B);
     var kayitli = null; try { kayitli = localStorage.getItem('dp_sube'); } catch (e) {}

@@ -58,6 +58,7 @@
       d = v.match(/(?:^|[T\s])(\d{1,2})[.:](\d{2})$/);
       return d ? { y:BUGUN.y, a:BUGUN.a, g:BUGUN.g, h:Math.min(23, +d[1]), m:Math.min(59, +d[2]) } : null;
     }
+    if((d = v.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/))) return { y:+d[3], a:+d[2] - 1, g:+d[1], h:0, m:0 };
     d = v.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T\s]+(\d{1,2})[.:](\d{2}))?/);
     return d ? { y:+d[1], a:+d[2] - 1, g:+d[3], h:+(d[4] || 0), m:+(d[5] || 0) } : null;
   }
@@ -70,7 +71,7 @@
     var saatli = kip !== 'tarih', takvimli = kip !== 'saat';
     var adim = Math.max(1, Math.min(30, parseInt(kt.dataset.dakikaAdim, 10) || 5));
     var enAz = kt.dataset.enaz === 'bugun';
-    var sec = coz(kt.dataset.deger, kip), tas = null, gor = null;
+    var sec = coz(kt.dataset.deger, kip), tas = null, gor = null, gorunum = 'gun';
     menu.classList.add('kt-kip-' + kip);
 
     function saatMetni(s){ return iki(s.h) + '.' + iki(s.m); }
@@ -129,9 +130,17 @@
         return '<button type="button" data-hizli="' + x[0] + ':' + esc(x[1]) + '">' + esc(x[2]) + '</button>';
       }).join('') + '</div>';
     }
+    /* başlıktaki ay ve yıla basınca: önce yıl, sonra ay seçilir; uzak tarihe ay ay gidilmez */
+    function yilAyHtml(){
+      var yil = gorunum === 'yil', bas = gor.y - 5, h = '<div class="kt-govde"><div class="kt-ay"><button type="button" data-kt="geri" aria-label="' + (yil ? 'Önceki yıllar' : 'Önceki yıl') + '"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><b>' + (yil ? bas + '–' + (bas + 11) : gor.y) + '</b><button type="button" data-kt="ileri" aria-label="' + (yil ? 'Sonraki yıllar' : 'Sonraki yıl') + '"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>';
+      if(yil){ h += '<div class="kt-gunler kt-donem-yil">'; for(var y = bas; y < bas + 12; y++) h += '<button type="button" data-yil="' + y + '"' + (tas.y === y ? ' class="is-sec"' : y === BUGUN.y ? ' class="is-bugun"' : '') + '>' + y + '</button>'; }
+      else { h += '<div class="kt-gunler kt-donem-ay">'; AYLAR.forEach(function(ad, i){ h += '<button type="button" data-ay="' + i + '"' + (tas.y === gor.y && tas.a === i ? ' class="is-sec"' : '') + '>' + ad + '</button>'; }); }
+      return h + '</div></div>';
+    }
     function takvimHtml(){
+      if(gorunum !== 'gun') return yilAyHtml();
       var ilk = new Date(gor.y, gor.a, 1), bas = (ilk.getDay() + 6) % 7, gun = new Date(gor.y, gor.a + 1, 0).getDate();
-      var h = '<div class="kt-govde"><div class="kt-ay"><button type="button" data-kt="geri" aria-label="Önceki ay"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><b>' + AYLAR[gor.a] + ' ' + gor.y + '</b><button type="button" data-kt="ileri" aria-label="Sonraki ay"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div><div class="kt-gunler">';
+      var h = '<div class="kt-govde"><div class="kt-ay"><button type="button" data-kt="geri" aria-label="Önceki ay"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button type="button" class="kt-baslik" data-kt="yil" aria-label="Ay ve yıl seç"><b>' + AYLAR[gor.a] + ' ' + gor.y + '</b><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><button type="button" data-kt="ileri" aria-label="Sonraki ay"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div><div class="kt-gunler">';
       ['Pt','Sa','Ça','Pe','Cu','Ct','Pz'].forEach(function(x){ h += '<span class="kt-bas">' + x + '</span>'; });
       for(var i = 0; i < bas; i++) h += '<span></span>';
       for(var g = 1; g <= gun; g++){
@@ -161,7 +170,7 @@
       if(!menu.classList.contains('open')) return;
       if(window.kbSimdi) BUGUN = window.kbSimdi(); /* açılışta tazele: sayfa uzun açık kaldıysa "bugün" ve "Şimdi" doğru kalsın */
       tas = sec ? { y:sec.y, a:sec.a, g:sec.g, h:sec.h, m:sec.m } : { y:BUGUN.y, a:BUGUN.a, g:BUGUN.g, h:BUGUN.h, m:(kip === 'saat' ? yuvarla(BUGUN.m) : BUGUN.m) };
-      gor = { y:tas.y, a:tas.a }; ciz();
+      gor = { y:tas.y, a:tas.a }; gorunum = 'gun'; ciz();
       /* her zaman ekranın içinde: önce düğmenin altı, sığmazsa üstü, o da sığmazsa ekrana sığacak en yakın yer */
       var b0 = btn.getBoundingClientRect();
       menu.style.position = 'fixed'; menu.style.top = (b0.bottom + 8) + 'px'; menu.style.left = b0.left + 'px'; menu.style.bottom = 'auto'; menu.style.right = 'auto';
@@ -176,7 +185,11 @@
     menu.addEventListener('click', function(e){
       e.stopPropagation();
       var b = e.target.closest('button'); if(!b) return;
-      if(b.dataset.kt === 'geri'){ gor.a--; if(gor.a < 0){ gor.a = 11; gor.y--; } ciz(); }
+      if(b.dataset.kt === 'yil'){ gorunum = 'yil'; ciz(); }
+      else if(b.dataset.yil){ gor.y = +b.dataset.yil; gorunum = 'ay'; ciz(); }
+      else if(b.dataset.ay){ gor.a = +b.dataset.ay; gorunum = 'gun'; ciz(); }
+      else if(gorunum !== 'gun' && (b.dataset.kt === 'geri' || b.dataset.kt === 'ileri')){ gor.y += (b.dataset.kt === 'geri' ? -1 : 1) * (gorunum === 'yil' ? 12 : 1); ciz(); }
+      else if(b.dataset.kt === 'geri'){ gor.a--; if(gor.a < 0){ gor.a = 11; gor.y--; } ciz(); }
       else if(b.dataset.kt === 'ileri'){ gor.a++; if(gor.a > 11){ gor.a = 0; gor.y++; } ciz(); }
       else if(b.dataset.gun){ tas.y = gor.y; tas.a = gor.a; tas.g = +b.dataset.gun; ciz(); }
       else if(b.dataset.adim){
@@ -190,7 +203,7 @@
         else if(tur === 't'){ dt = new Date(BUGUN.y, BUGUN.a, BUGUN.g + (+q)); tas = { y:dt.getFullYear(), a:dt.getMonth(), g:dt.getDate(), h:0, m:0 }; }
         else if(tur === 'a'){ dt = new Date(BUGUN.y, BUGUN.a + (+q), BUGUN.g); tas = { y:dt.getFullYear(), a:dt.getMonth(), g:dt.getDate(), h:0, m:0 }; }
         else { var sm = coz(q, 'saat'); if(sm){ tas.h = sm.h; tas.m = sm.m; } }
-        gor = { y:tas.y, a:tas.a }; ciz();
+        gor = { y:tas.y, a:tas.a }; gorunum = 'gun'; ciz();
         var hb = menu.querySelector('[data-hizli="' + b.dataset.hizli + '"]'); if(hb) hb.setAttribute('aria-pressed', 'true');
       }
       else if(b.dataset.kt === 'vazgec'){ kapat(); }

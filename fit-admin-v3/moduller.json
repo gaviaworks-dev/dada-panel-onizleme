@@ -353,6 +353,22 @@
      "menude": true
     },
     {
+      "id": "egzersiz-degisikligi",
+      "baslik": "Egzersiz Düzenlemesi",
+      "ikon": "fa-dumbbell",
+      "dosya": "moduller/hareket/egzersiz-degisikligi.html",
+      "hazir": true,
+      "menude": false
+    },
+    {
+      "id": "egzersiz-onaylari",
+      "baslik": "Egzersiz Düzenleme Onayları",
+      "ikon": "fa-dumbbell",
+      "dosya": "moduller/hareket/egzersiz-onaylari.html",
+      "hazir": true,
+      "menude": false
+    },
+    {
      "id": "egzersiz",
      "baslik": "Egzersiz Düzenle",
      "ikon": "fa-dumbbell",
@@ -618,6 +634,22 @@
      "menude": true
     },
     {
+      "id": "challenge-degisikligi",
+      "baslik": "Antrenör Challenge’ı",
+      "ikon": "fa-trophy",
+      "dosya": "moduller/program/challenge-degisikligi.html",
+      "hazir": true,
+      "menude": false
+    },
+    {
+      "id": "challenge-onaylari",
+      "baslik": "Challenge Onayları",
+      "ikon": "fa-trophy",
+      "dosya": "moduller/program/challenge-onaylari.html",
+      "hazir": true,
+      "menude": false
+    },
+    {
      "id": "challenge-duzenle",
      "baslik": "Challenge Düzenle",
      "ikon": "fa-trophy",
@@ -747,6 +779,14 @@
      "menude": true
     },
     {
+     "id": "iade-talebi",
+     "baslik": "İade Talebi",
+     "ikon": "fa-handshake",
+     "dosya": "moduller/antrenor/iade-talebi.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
      "id": "hizmet",
      "baslik": "Hizmet Paketi",
      "ikon": "fa-handshake",
@@ -873,6 +913,14 @@
      "dosya": "moduller/antrenor/profil-onaylari.html",
      "hazir": true,
      "menude": true
+    },
+    {
+     "id": "profil-degisikligi",
+     "baslik": "Profil Değişikliği",
+     "ikon": "fa-user-pen",
+     "dosya": "moduller/antrenor/profil-degisikligi.html",
+     "hazir": true,
+     "menude": false
     },
     {
      "id": "seanslar",
@@ -1029,6 +1077,14 @@
      "menude": true
     },
     {
+     "id": "sahiplenme-talebi",
+     "baslik": "Sahiplenme Talebi",
+     "ikon": "fa-hand",
+     "dosya": "moduller/kesif/sahiplenme-talebi.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
      "id": "salon-onaylari",
      "baslik": "Salon Değişiklik Onayları",
      "ikon": "fa-pen-ruler",
@@ -1037,12 +1093,28 @@
      "menude": true
     },
     {
+     "id": "salon-degisikligi",
+     "baslik": "Salon Değişikliği",
+     "ikon": "fa-pen-ruler",
+     "dosya": "moduller/kesif/salon-degisikligi.html",
+     "hazir": true,
+     "menude": false
+    },
+    {
      "id": "deneme-dersleri",
      "baslik": "Deneme Dersi Talepleri",
      "ikon": "fa-ticket",
      "dosya": "moduller/kesif/deneme-dersleri.html",
      "hazir": true,
      "menude": true
+    },
+    {
+     "id": "deneme-dersi",
+     "baslik": "Deneme Dersi Talebi",
+     "ikon": "fa-ticket",
+     "dosya": "moduller/kesif/deneme-dersi.html",
+     "hazir": true,
+     "menude": false
     },
     {
      "id": "isletme-paketleri",
@@ -1214,12 +1286,29 @@
      "rozet": "onay_bekleyen"
     },
     {
+     "id": "icerik-onayi",
+     "baslik": "İçerik Onayı",
+     "ikon": "fa-clipboard-check",
+     "dosya": "moduller/uye/icerik-onayi.html",
+     "hazir": true,
+     "menude": false,
+     "rozet": "onay_bekleyen"
+    },
+    {
      "id": "formlar",
      "baslik": "Formlar ve Başvurular",
      "ikon": "fa-file-signature",
      "dosya": "moduller/uye/formlar.html",
      "hazir": true,
      "menude": true
+    },
+    {
+     "id": "form-basvurusu",
+     "baslik": "Form Başvurusu",
+     "ikon": "fa-file-signature",
+     "dosya": "moduller/uye/form-basvurusu.html",
+     "hazir": true,
+     "menude": false
     },
     {
      "id": "form-tasarim",
@@ -1320,6 +1409,14 @@
      "dosya": "moduller/uye/veri-talepleri.html",
      "hazir": true,
      "menude": true
+    },
+    {
+     "id": "veri-talebi",
+     "baslik": "Veri Talebi",
+     "ikon": "fa-user-shield",
+     "dosya": "moduller/uye/veri-talebi.html",
+     "hazir": true,
+     "menude": false
     }
    ],
    "ayarlar": {
@@ -2128,6 +2225,14 @@
      "dosya": "moduller/site/partner-basvurulari.html",
      "hazir": true,
      "menude": true
+    },
+    {
+     "id": "partner-basvurusu",
+     "baslik": "Partner Başvurusu",
+     "ikon": "fa-handshake-angle",
+     "dosya": "moduller/site/partner-basvurusu.html",
+     "hazir": true,
+     "menude": false
     },
     {
      "id": "kapsam",

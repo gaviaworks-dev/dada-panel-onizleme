@@ -32,3 +32,13 @@
   .pnl-menu .kt-gunler button{height:40px}
   .pnl-menu .kt-hizli-ust button{height:36px}
 }
+
+/* başlıktaki ay ve yıl düğmesi: yıl ve ay seçimini açar */
+.pnl-menu .kt-ay .kt-baslik{width:auto;gap:6px;padding:0 10px;border-color:transparent;background:none}
+.pnl-menu .kt-ay .kt-baslik:hover{border-color:var(--line)}
+.pnl-menu .kt-ay .kt-baslik i{font-size:var(--fs-10-5);color:var(--muted)}
+/* süresiz: tarih kapalı */
+.kb-tarih-sec.is-pasif .kb-tarih-btn{opacity:.55;cursor:not-allowed}
+.kb-suresiz{display:flex;align-items:center;gap:8px;min-height:32px;margin-top:6px;font-size:var(--fs-13);color:var(--slate-2);cursor:pointer}
+.kb-suresiz input{width:18px;height:18px;margin:0;accent-color:var(--acc)}
+@media(max-width:640px){.kb-suresiz{min-height:44px}}

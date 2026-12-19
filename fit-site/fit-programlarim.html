@@ -18683,6 +18683,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
 <link rel="stylesheet" href="assets/css/fit-ortak.css">
 <link rel="stylesheet" href="assets/css/fit-duzen.css" />
 <link rel="stylesheet" href="assets/css/fit-antrenor-program.css" />
+<link rel="stylesheet" href="assets/css/fit-gunum.css" />
 </head>
 <body data-brand="fit" data-fit-page="programlarim-v1" data-fit-hero-kind="liste" class="is-auth" data-roles="kullanici">
 <a id="fitSkip" class="skip-link atlama-baglantisi" href="#pageMain">İçeriğe atla</a>
@@ -20217,7 +20218,11 @@ body{ background:var(--zemin); font-family:var(--yuz); }
                   tarihISO: d.toISOString(), kaynak: 'olculdu' });
   }
   const bas = new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate() - 26);
-  localStorage.setItem('dm_fit', JSON.stringify({
+  /* V3 · 110: üyenin kendi kaydı örnek veriyle ezilmez */
+  let eski = null, eskiPlan = null;
+  try { eski = JSON.parse(localStorage.getItem('dm_fit')); eskiPlan = JSON.parse(localStorage.getItem('dm_fit_planlar_v1')); } catch (e) {}
+  const kayitVar = !!(eski && (eski.program || (eski.gecmis || []).length || (eski.arsiv || []).length));
+  const ornek = {
     surum: 2,
     program: { slug: '4-hafta-ev-antrenmani', ad: '4 Hafta Ev Antrenmanı', durum: 'devam',
                hafta: 2, gun: 3, toplam: 18, biten: 7, kacan: 1,
@@ -20270,7 +20275,14 @@ body{ background:var(--zemin); font-family:var(--yuz); }
     ],
     bugun: { tarih: ymd(bugun), dk: 24, kcal: 310, tamam: false, su: 3, gunSonu: null },
     gecmis
-  }));
+  };
+  ornek.program.ornek = true; ornek.ornekSlug = ornek.program.slug; ornek.ornekBas = ornek.program.baslangic;
+  ornek.arsiv.concat(gecmis).forEach(x => { x.ornek = true; });
+  if (kayitVar) {
+    const r = eski.randevular || [];
+    eski.randevular = r.concat(ornek.randevular.filter(x => !r.some(y => y.slug === x.slug)));
+  }
+  localStorage.setItem('dm_fit', JSON.stringify(kayitVar ? eski : ornek));
   /* ── SOHBET DEPOSU · TOHUMLU ────────────────────────────────────────
      Neden gerekli: `fit-mesaj.js`in `DEMO` sabiti YALNIZ listedeki İLK
      antrenöre bağlanıyor (`mesajlar()`: `ilk.slug === slug ? DEMO : []`).
@@ -20328,7 +20340,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
   const h = (slug, ad, set, tekrar) => ({ slug, ad, set, tekrar, dinlenme: 60,
     ekipman: ['dambıl'], video: slug, uyari: 'Beli çukurlaştırma.',
     alternatif: 'sinav', alternatifAd: 'Şınav (Push-up)' });
-  localStorage.setItem('dm_fit_planlar_v1', JSON.stringify({
+  if (!kayitVar && !(eskiPlan && (eskiPlan.planlar || []).length)) localStorage.setItem('dm_fit_planlar_v1', JSON.stringify({
     aktifId: 'plan_tohum_1',
     planlar: [{
       id: 'plan_tohum_1', ad: 'Ev · 3 gün · Başlangıç',
@@ -21094,6 +21106,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
        yükseltmek yerine alan bazlı tamamlama: eski kayıt kırılmaz, yeni
        alan her okumada güvenceye alınır. */
     if(!Array.isArray(v.bildirimler)) v.bildirimler = [];
+    ['gecmis','arsiv','randevular'].forEach(function(k){ if(!Array.isArray(v[k])) v[k] = []; });   /* V3 · 110 */
 
     /* ============================================================
        R20 · HER OKUMADA KOŞAN ÜÇ DÜZELTME — surum===2 erken dönüşünün
@@ -21139,6 +21152,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
     if(!Array.isArray(v.arsiv)) v.arsiv = [];
     /* R14-B/#7 — bildirim akışı artık VERİDEN. Eski kayıtlarda alan yok. */
     if(!Array.isArray(v.bildirimler)) v.bildirimler = [];
+    ['gecmis','arsiv','randevular'].forEach(function(k){ if(!Array.isArray(v[k])) v[k] = []; });   /* V3 · 110 */
     if(v.program){
       if(!('baslangic' in v.program)) v.program.baslangic = null;
       if(!Array.isArray(v.program.gunler)) v.program.gunler = [];
@@ -21418,7 +21432,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
       /* R20/K15 · haftalık dizinin son elemanını artıran satır KALKTI:
          diğer beş değeri yazan kod hiç yoktu, hafta kaydırması da yoktu.
          Ritim artık `haftalik()` ile gecmis[].tarihISO'dan türetiliyor. */
-      if(s.program && s.program.durum==='devam'){
+      if(s.program && s.program.durum==='devam' && a && a.programa===true){   /* V3 · 110 */
         s.program.biten++;
         if(s.program.biten>=s.program.toplam){
           s.program.durum='tamamlandi';
@@ -23246,19 +23260,19 @@ window.FIT_SHELL = window.FIT_SHELL || {};
       if(ss && ss.length){
         var x = ss[0];
         sinif.push('is-'+(x.durum==='yapildi'?'yapildi':x.durum==='bugun'?'bugun':
-                          x.durum==='otelendi'?'otelendi':'gelecek'));
+                          x.durum==='otelendi'?'otelendi':x.durum==='atlandi'?'atlandi':'gelecek'));
         /* Taşınmış seans kalıbın dışındadır: kesikli çerçeve + ok ikonu bunu
            SÖYLER. Yoksa "G9 neden cumarteside?" sorusunun ekranda cevabı
            olmuyor, yalnız aria-label'da kalıyordu. */
         if(x.tasindi) sinif.push('is-tasindi');
         var ico = x.tasindi ? 'fa-arrow-right-arrow-left'
                 : x.durum==='yapildi'?'fa-check':x.durum==='otelendi'?'fa-rotate':
-                  x.durum==='bugun'?'fa-play':'fa-dumbbell';
+                  x.durum==='bugun'?'fa-play':x.durum==='atlandi'?'fa-forward':'fa-dumbbell';
         pil = '<span class="p"><i class="fa-solid '+ico+'" aria-hidden="true"></i>'+
               '<span>G'+x.no+'</span></span>';
         etiket += ' · Gün '+x.no+' · '+
           (x.durum==='yapildi'?'tamamlandı':x.durum==='bugun'?'bugünkü antrenman':
-           x.durum==='otelendi'?'ötelendi':'planlı')+
+           x.durum==='otelendi'?'ötelendi':x.durum==='atlandi'?'atlandı':'planlı')+
           (x.tasindi?' · başka günden taşındı':'')+'. Seç ve taşı ya da dinlenmeye çevir.';
         tikla = true;
       }else if(din){
@@ -23653,8 +23667,8 @@ window.FIT_SHELL = window.FIT_SHELL || {};
 
     /* ötelenen gün */
     if(t.closest('#ptkOtele')){ S.gunKaydir();
-      duy('Antrenman ötelendi. Şimdiye kadar ötelenen: '+(prog().kacan||0)+'.'); return; }
-    if(t.closest('#ptkAtla')){ S.gunAtla(); duy('Gün atlandı, program devam ediyor.'); return; }
+      duy(window.FIT_GUNUM && FIT_GUNUM.mesaj || 'Antrenman ötelendi.'); return; }
+    if(t.closest('#ptkAtla')){ S.gunAtla(); duy(window.FIT_GUNUM && FIT_GUNUM.mesaj || 'Gün atlandı, program devam ediyor.'); return; }
   });
 
   /* serbest alanlar */
@@ -23678,5 +23692,8 @@ window.FIT_SHELL = window.FIT_SHELL || {};
 <script src="assets/js/fit-ortak.js"></script>
 <script src="assets/js/fit-program-veri.js"></script>
 <script src="assets/js/fit-antrenor-program.js"></script>
+<script src="assets/js/fit-gunum.js"></script>
+<script src="assets/js/fit-antrenman.js"></script>
+<script src="assets/js/fit-programlarim-kayit.js"></script>
 </body>
 </html>

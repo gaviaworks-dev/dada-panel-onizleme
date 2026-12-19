@@ -1522,7 +1522,7 @@ main .fc-head p{font-size:13px;color:var(--muted);font-weight:500;margin-top:5px
     showSuccess();
   });
   if(params.get('ok')==='1'){showSuccess();window.addEventListener('load',function(){
-    var sec=document.getElementById('basvuru');if(sec)window.scrollTo({top:sec.offsetTop-120});});}
+    var sec=document.getElementById('basvuru');if(sec)window.scrollTo({top:sec.getBoundingClientRect().top+window.scrollY-120});});}
 })();
 </script>
 </body>

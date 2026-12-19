@@ -106,6 +106,7 @@
       donem: 'Alışkanlık challenge’ı',
       uzunOzet: 'Büyük hedef değil, küçük süreklilik. Her gün 10–15 dakika ufak bir hareket; ayın sonunda bir alışkanlık. Kaçırdığın gün suçluluk yok — kaldığın yerden devam et.',
       ozet: 'Her gün 10–15 dakika. Kaçırdığın gün seriyi sıfırlamaz; ayda iki telafi hakkın var.',
+      antrenor: { slug: 'selin-aksoy', ad: 'Selin Aksoy' },
       odul: { rozet: 'challenge-aliskanlik', puan: 250 },
       gorsel: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12'
     },
@@ -152,6 +153,55 @@
       gorsel: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-14'
     }
   ];
+
+  /* ==================================================================
+     PANELDEN GELENLER (madde 92) — antrenörün gönderdiği, yönetimin
+     onayladığı challenge'lar katalogdaki yerini alır ya da sona eklenir.
+     Kaynak: localStorage "dadaIcerik:fit" (önizleme; yazılımda sunucu).
+     Onay bekleyen, reddedilen ya da danışana özel kayıt buraya girmez;
+     değişiklik onaydayken `onayli` içindeki eski hâl görünür.
+     Her metin düz yazıdır; görsel yalnız data:image/(jpeg|png|webp).
+     ================================================================== */
+  (function () {
+    var D, KAT = { 'aliskanlik': 'Alışkanlık', 'temel-kuvvet': 'Temel kuvvet', kondisyon: 'Kondisyon' }, KAT_SITE = { 'temel-kuvvet': 'kuvvet' };
+    var BIRIM = { tekrar: 'tekrar', set: 'set', dk: 'dakika', km: 'kilometre', adim: 'adım' }, KANIT = { hepsi: 'Beyan, kayıt ya da medya', beyan: 'Beyan', kayit: 'Kayıtlı antrenman', medya: 'Fotoğraf ya da video' };
+    try { D = JSON.parse(kok.localStorage.getItem('dadaIcerik:fit') || '{}'); } catch (e) { return; }
+    if (!D || typeof D !== 'object') return;
+    function nesne(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+    function mt(x, n) { return typeof x === 'string' || typeof x === 'number' ? String(x).replace(/\s+/g, ' ').trim().slice(0, n || 300) : ''; }
+    function duz(x) { return mt(new DOMParser().parseFromString(String(x || '').replace(/<\/(p|li|h\d)>/g, ' </$1>'), 'text/html').body.textContent, 1500); }
+    function kac(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function anahtar(x) { return typeof x === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(x); }
+    function sayi(x, en) { var v = parseInt(x, 10); return v > 0 ? Math.min(v, en) : 0; }
+    Object.keys(D).forEach(function (a) {
+      var k = D[a]; if (a.indexOf('challenge:') || !nesne(k) || !nesne(k.alan)) return;
+      var slug = k.site || k.id; if (!anahtar(slug)) return;
+      var eski = KATALOG.filter(function (x) { return x.slug === slug; })[0], yer = KATALOG.indexOf(eski);
+      var h = k.ozel ? null : k.durum === 'onaylandi' ? k : nesne(k.onayli) && nesne(k.onayli.alan) ? k.onayli : null;
+      if (!h) { if (eski && k.durum === 'kaldirildi') KATALOG.splice(yer, 1); return; }
+      var A = h.alan, ad = mt(h.ad, 200), gun = sayi(A['sure-gun'], 365); if (!ad || !gun) return;
+      if (A.durum === 'bitti') { if (eski) KATALOG.splice(yer, 1); return; }
+      var ad1 = (Array.isArray(A['seri-adimlari']) ? A['seri-adimlari'] : []).filter(function (x) { return nesne(x) && anahtar(x['egzersiz-adresi']); }).map(function (x) { return { slug: x['egzersiz-adresi'], ad: mt(x['adim-adi'], 120) || x['egzersiz-adresi'] }; });
+      var deger = sayi(A['hedef-degeri'], 1e7), birim = BIRIM[A['hedef-birimi']] ? A['hedef-birimi'] : '';
+      var tip = A.tip === 'seri' && ad1.length ? 'seri' : A.tip === 'sureli' && deger && birim ? 'sureli' : 'aliskanlik';
+      var bas = mt(A['detay-sayfasi-basligi'], 200) || ad, bt = /^(\d{4})-(\d{2})-(\d{2})/.exec(A.baslangic || ''), n = {
+        slug: slug, tip: tip, ad: ad, gun: gun, kategori: KAT_SITE[A.kategori] || A.kategori, kategoriAd: KAT[A.kategori] || '',
+        durum: bt && new Date(+bt[1], bt[2] - 1, +bt[3]) > new Date() ? 'yaklasan' : 'aktif',
+        baslik: eski && String(eski.baslik).replace(/<[^>]+>/g, '') === bas ? eski.baslik : kac(bas),
+        gunlukSure: mt(A['gunluk-sure'], 64), donem: mt(A['donem-etiketi'], 120), ozet: mt(A['kisa-hedef'], 500), uzunOzet: duz(A['uzun-ozet']),
+        antrenor: nesne(k.uzman) && anahtar(k.uzman.slug) ? { slug: k.uzman.slug, ad: mt(k.uzman.ad, 80) } : null,
+        odul: { rozet: 'challenge-' + tip, puan: sayi(A.puan, 10000) }, gorsel: eski ? eski.gorsel : '',
+        kural: { gorev: mt(A['gunluk-gorev'], 120), kanit: KANIT[A['kanit-tipi']] || '' },
+        taslar: (Array.isArray(A['kilometre-taslari']) ? A['kilometre-taslari'] : []).filter(nesne).map(function (x) { return { ad: mt(x['rozet-adi'], 80), ikon: anahtar(x['rozet-ikonu']) ? x['rozet-ikonu'] : 'medal', esik: sayi(x.esik, 365), olcu: x['esik-olcusu'] === 'seri' ? 'seri' : 'toplam', metin: mt(x.aciklama, 300) }; }).filter(function (x) { return x.ad && x.esik; })
+      };
+      if (A['telafi-hakki'] !== '' && A['telafi-hakki'] != null && !isNaN(A['telafi-hakki'])) n.telafi = Math.max(0, Math.min(31, parseInt(A['telafi-hakki'], 10)));
+      if (tip === 'seri') n.adimlar = ad1;
+      if (tip === 'sureli') n.hedef = { birim: birim, deger: deger, ad: mt(A['gorunen-ad'], 60) || BIRIM[birim] };
+      if (nesne(h.kapak) && typeof h.kapak.veri === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/]+=*$/.test(h.kapak.veri)) { n.gorsel = h.kapak.veri; n.gorselAlt = mt(h.kapak.alt, 160); }
+      if (eski) KATALOG[yer] = n; else KATALOG.push(n);
+    });
+  })();
+  function telafi(k) { return k && typeof k.telafi === 'number' ? k.telafi : TELAFI_HAKKI; } /* challenge kendi hakkını verebilir */
 
   /* ---------------- depolama ---------------- */
   function bos() { return { surum: SURUM, katilim: {} }; }
@@ -224,7 +274,8 @@
   /* Aktif günler → güncel seri (telafi haklı) ve en uzun seri (haksız).
      İkisi AYRI sayıdır ve ayrı gösterilir: telafi bir kolaylıktır, "beş gün
      üst üste yaptım" cümlesini değiştirmemeli. */
-  function seriHesapla(gunler, bas, son) {
+  function seriHesapla(gunler, bas, son, hak) {
+    if (typeof hak !== 'number') hak = TELAFI_HAKKI;
     var set = {}; gunler.forEach(function (g) { set[g] = 1; });
     var bugun = bugunAnahtar();
     var uc = (bugun < son) ? bugun : son;             /* seri bugüne kadar bakar */
@@ -233,7 +284,7 @@
     for (var g = uc; g >= bas; g = gunEkle(g, -1)) {
       if (set[g]) { guncel++; continue; }
       if (g === bugun) continue;                      /* bugün henüz bitmedi */
-      if (telafiKullanilan < TELAFI_HAKKI) { telafiKullanilan++; continue; }
+      if (telafiKullanilan < hak) { telafiKullanilan++; continue; }
       break;
     }
 
@@ -255,7 +306,7 @@
       return { slug: slug, tip: k.tip, katildi: false, durum: null, oran: 0,
                tamam: false, gecenGun: 0, toplamGun: k.gun, kalanGun: k.gun,
                tarihsiz: 0, kanit: {}, adimlar: [], seri: 0, enUzunSeri: 0,
-               telafiKalan: TELAFI_HAKKI, biriken: 0,
+               telafiKalan: telafi(k), telafiHakki: telafi(k), biriken: 0,
                hedef: k.hedef ? k.hedef.deger : k.gun,
                birim: k.hedef ? k.hedef.birim : 'gün' };
     }
@@ -285,7 +336,7 @@
       baslangic: kat.baslangic, bitis: kat.bitis || null, tur: kat.tur || 1,
       toplamGun: k.gun, gecenGun: gecen, kalanGun: Math.max(0, k.gun - gecen),
       tarihsiz: p.tarihsiz, kanit: kanit, kayitSayisi: p.kayitlar.length,
-      gunler: gunler, adimlar: [], seri: 0, enUzunSeri: 0, telafiKalan: TELAFI_HAKKI
+      gunler: gunler, adimlar: [], seri: 0, enUzunSeri: 0, telafiKalan: telafi(k), telafiHakki: telafi(k)
     };
 
     if (k.tip === 'sureli') {
@@ -332,7 +383,7 @@
       out.tamam = out.hedef > 0 && i >= out.hedef;
 
     } else {                                            /* aliskanlik */
-      var seri = seriHesapla(gunler, p.bas, p.son);
+      var seri = seriHesapla(gunler, p.bas, p.son, telafi(k));
       out.biriken = gunler.length;
       out.hedef = k.gun;
       out.birim = 'gün';
@@ -340,7 +391,7 @@
       out.bugunIsaretli = !!gunSet[bugun];
       out.seri = seri.guncel;
       out.enUzunSeri = seri.enUzun;
-      out.telafiKalan = Math.max(0, TELAFI_HAKKI - seri.telafi);
+      out.telafiKalan = Math.max(0, telafi(k) - seri.telafi);
       out.oran = Math.round(gunler.length / k.gun * 100);
       out.tamam = gunler.length >= k.gun;
     }
@@ -435,7 +486,7 @@
       gun: Math.max(1, Math.min(k.gun, i.gecenGun)),
       toplam: k.gun,
       seri: (k.tip === 'aliskanlik') ? i.seri : i.biriken,
-      telafi: TELAFI_HAKKI - (i.telafiKalan === undefined ? TELAFI_HAKKI : i.telafiKalan)
+      telafi: telafi(bul(i.slug)) - (i.telafiKalan === undefined ? telafi(bul(i.slug)) : i.telafiKalan)
     };
     var onceki = JSON.stringify(s.challenge || null);
     if (onceki === JSON.stringify(yeni)) return;      /* döngü kırıcı */

@@ -1636,6 +1636,33 @@ body[data-fit-over="1"] section.cp-top{height:auto !important;min-height:var(--b
 
 
 
+<!-- CHALLENGE'LAR (madde 92) — antrenörün sitede yayında olan challenge'ları; yoksa boş durum kalır -->
+<script src="assets/js/fit-challenge.js"></script>
+<script>
+/* Antrenörün program fiyatı: onaylı şablondaki fiyat karttaki fiyatın yerini alır; boşsa karttaki durur. */
+(function () {
+  var d; try { d = JSON.parse(localStorage.getItem('dadaProgram:fit')) || {}; } catch (e) { d = {}; }
+  Array.prototype.forEach.call(document.querySelectorAll('.prog-card[href*="slug="]'), function (k) {
+    var id = new URL(k.href, location.href).searchParams.get('slug'), r = Object.prototype.hasOwnProperty.call(d, id) ? d[id] : null, y = k.querySelector('.prog-foot .price'); if (!r || !y) return;
+    var v = r.durum === 'yayinda' ? r : r.durum !== 'yayindan-kaldirildi' && r.onayli ? r.onayli : null, a = v && v.alan || {}, f = String(a.fiyat || '').trim();
+    if (!/^[0-9.]{1,12}(,[0-9]{1,2})?$/.test(f)) return;
+    y.textContent = (a['fiyat-donemi'] === 'aylik' ? 'Aylık' : 'Paket') + ' '; var b = document.createElement('b'); b.textContent = '₺' + f.replace(/,00?$/, ''); y.appendChild(b);
+  });
+})();
+</script>
+<script>
+(function(){
+  var C = window.FIT_CHALLENGE, kap = document.querySelector('[data-yer-tutucu="antrenor-challenge-eslesmesi"]'); if(!C || !kap) return;
+  var sl = new URLSearchParams(location.search).get('slug') || 'selin-aksoy';
+  function esc(t){ return String(t==null?'':t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var L = C.KATALOG.filter(function(k){ return k.antrenor && k.antrenor.slug === sl; });
+  if(!L.length){ if(sl !== 'selin-aksoy'){ var h = kap.querySelector('h2'); if(h) h.textContent = 'Yayında challenge’ı yok'; } return; }
+  kap.innerHTML = '<div class="sec-head"><div><span class="eyebrow"><i class="fa-solid fa-trophy"></i> Challenge’lar</span><h2>Birlikte tamamlanan kısa hedefler</h2><div class="sec-tools"><a class="see-all" href="challenge-merkezi-v1.html">Tüm Challenge’lar <i class="fa-solid fa-arrow-right"></i></a></div></div></div><div class="prog-grid">' + L.map(function(k){
+    var T = C.TIP[k.tip];
+    return '<a class="prog-card" href="challenge-v1.html?slug='+esc(k.slug)+'"><div class="prog-media" style="background-image:url(\''+esc(k.gorsel)+'\')"'+(k.gorselAlt ? ' role="img" aria-label="'+esc(k.gorselAlt)+'"' : '')+'><span class="prog-level"><i class="'+T.ikon+'"></i> '+esc(T.etiket)+'</span><span class="prog-dur"><i class="fa-solid fa-calendar-day"></i> '+k.gun+' gün</span><h3 class="prog-title">'+esc(k.ad)+'</h3></div><div class="prog-body"><p>'+esc(k.ozet)+'</p><div class="prog-feats">'+[k.gunlukSure, k.kategoriAd, k.durum === 'yaklasan' ? 'Yakında' : ''].filter(Boolean).map(function(x){ return '<span>'+esc(x)+'</span>'; }).join('')+'</div><div class="prog-foot"><span class="price">'+(k.odul.puan ? 'Bitişte <b>+'+k.odul.puan+' puan</b>' : '')+'</span><span class="go">Challenge’ı Gör <i class="fa-solid fa-arrow-right"></i></span></div></div></a>';
+  }).join('') + '</div>';
+})();
+</script>
 <!-- YORUM SÖZLEŞMESİ — modül + bu sayfanın slug'ı -->
 <script src="assets/js/fit-yorum-veri.js"></script>
 <script>

@@ -303,7 +303,7 @@
           "ikon": "fa-video",
           "dosya": "danisan/form-videolari.html",
           "hazir": true,
-          "menude": true,
+          "menude": false,
           "rozet": "video"
         },
         {
@@ -477,6 +477,14 @@
           "dosya": "program/challengelar.html",
           "hazir": true,
           "menude": true
+        },
+        {
+          "id": "egzersiz",
+          "baslik": "Egzersiz Düzenle",
+          "ikon": "fa-dumbbell",
+          "dosya": "program/egzersiz.html",
+          "hazir": true,
+          "menude": false
         },
         {
           "id": "challenge",

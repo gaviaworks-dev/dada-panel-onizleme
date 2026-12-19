@@ -1,0 +1,13 @@
+/* Gün kopyalama menüsü (madde 96) · dört panelde birebir aynı dosya; biri değişince öbürlerine kopyalanır (bkz. gun-kopya.js) */
+.gk-dugme{flex:none;width:44px;height:44px;border:1px solid transparent;border-radius:10px;background:none;color:var(--muted);font-size:var(--fs-14);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.gk-dugme:hover,.gk-dugme:focus-visible,.gk-dugme[aria-expanded="true"]{border-color:var(--acc);color:var(--acc-ink);background:rgba(var(--acc-rgb),.08)}
+.gk-menu{position:absolute;z-index:calc(var(--z-modal) - 2);width:min(292px,calc(100vw - 16px));padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:0 14px 40px rgba(0,0,0,.16)}
+.gk-bas{margin:0;padding:6px 10px 8px;font-size:var(--fs-12);font-weight:var(--fw-kalin);color:var(--muted)}
+.gk-hazir button{display:flex;align-items:center;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:10px;background:none;font:inherit;font-size:var(--fs-13-5);font-weight:var(--fw-yari);color:var(--slate);text-align:left;cursor:pointer}
+.gk-hazir button:hover,.gk-hazir button:focus-visible{background:rgba(var(--acc-rgb),.1);color:var(--acc-ink)}
+.gk-gunler{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:6px;padding:10px 4px 4px;border-top:1px solid var(--line)}
+.gk-gunler label{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:10px;font-size:var(--fs-12);font-weight:var(--fw-kalin);color:var(--slate-2);cursor:pointer}
+.gk-gunler input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.gk-gunler label:hover{border-color:var(--acc)}
+.gk-gunler label:has(:checked){border-color:var(--acc);background:var(--acc);color:var(--on-acc,#fff)}
+.gk-gunler label:has(:focus-visible){outline:2px solid var(--acc);outline-offset:2px}

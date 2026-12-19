@@ -319,7 +319,7 @@
      "ikon": "fa-camera",
      "dosya": "danisan/ogun-fotograflari.html",
      "hazir": true,
-     "menude": true,
+     "menude": false,
      "rozet": "video"
     },
     {
@@ -533,6 +533,14 @@
      "dosya": "program/besinler.html",
      "hazir": true,
      "menude": true
+    },
+    {
+      "id": "besin",
+      "baslik": "Besin Düzenle",
+      "ikon": "fa-carrot",
+      "dosya": "program/besin.html",
+      "hazir": true,
+      "menude": false
     },
     {
      "id": "canli-planlar",

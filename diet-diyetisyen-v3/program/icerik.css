@@ -1,0 +1,12 @@
+/* İçerik onayı yan kartı ve satırdaki küçük not · antrenör ve diyetisyen panelinde birebir aynı dosya */
+.sy-site{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:var(--r-dg);background:var(--bg)}
+.sy-ust{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sy-ust .flabel{font-size:var(--fs-13);font-weight:var(--fw-kalin);color:var(--slate)}
+.sy-ust .flabel,.sy-site .fhint{margin:0}
+.sy-site .btn{justify-content:center}
+.ic-site{display:block}
+.rcp-thumb.ic-kapak{flex:none;border-radius:var(--r-dg);background-size:cover;background-position:center;overflow:hidden}
+.rcp-thumb.ic-kapak.is-bos{display:grid;place-items:center;border-color:transparent;background-color:rgba(var(--acc-rgb),.1);color:var(--acc);font-size:18px}
+#blIpucu .kb-sat-ust{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
+#blIpucu .kb-sat-ust>*{grid-column:auto;grid-row:auto;width:auto}
+#blIpucu .kb-sbt .finput{width:100%}

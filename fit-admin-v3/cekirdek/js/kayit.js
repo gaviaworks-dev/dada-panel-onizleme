@@ -352,6 +352,32 @@ window.PANEL = {
     "kat-ed"
    ]
   },
+  "hareket.egzersiz-degisikligi": {
+   "baslik": "Egzersiz Düzenlemesi",
+   "ikon": "fa-dumbbell",
+   "modul_ad": "Hareket Merkezi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
+  "hareket.egzersiz-onaylari": {
+   "baslik": "Egzersiz Düzenleme Onayları",
+   "ikon": "fa-dumbbell",
+   "modul_ad": "Hareket Merkezi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
   "hareket.egzersiz": {
    "baslik": "Egzersiz Düzenle",
    "ikon": "fa-dumbbell",
@@ -651,6 +677,32 @@ window.PANEL = {
     "kat-ed"
    ]
   },
+  "program.challenge-degisikligi": {
+   "baslik": "Antrenör Challenge’ı",
+   "ikon": "fa-trophy",
+   "modul_ad": "Programlar ve Testler",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
+  "program.challenge-onaylari": {
+   "baslik": "Challenge Onayları",
+   "ikon": "fa-trophy",
+   "modul_ad": "Programlar ve Testler",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
   "program.challenge-duzenle": {
    "baslik": "Challenge Düzenle",
    "ikon": "fa-trophy",
@@ -728,18 +780,6 @@ window.PANEL = {
     "finans"
    ]
   },
-  "antrenor.iade-talebi": {
-   "baslik": "İade Talebi",
-   "ikon": "fa-user-tie",
-   "modul_ad": "Antrenör ve Satış",
-   "hazir": true,
-   "acik": true,
-   "roller": [
-    "super",
-    "satis",
-    "finans"
-   ]
-  },
   "antrenor.antrenor": {
    "baslik": "Antrenör Profili",
    "ikon": "fa-user-tie",
@@ -766,6 +806,18 @@ window.PANEL = {
   },
   "antrenor.hizmetler": {
    "baslik": "Hizmetler ve Satışlar",
+   "ikon": "fa-handshake",
+   "modul_ad": "Antrenör ve Satış",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "satis",
+    "finans"
+   ]
+  },
+  "antrenor.iade-talebi": {
+   "baslik": "İade Talebi",
    "ikon": "fa-handshake",
    "modul_ad": "Antrenör ve Satış",
    "hazir": true,
@@ -1107,19 +1159,6 @@ window.PANEL = {
     "kat-ed"
    ]
   },
-  "kesif.salon-degisikligi": {
-   "baslik": "Salon Değişikliği",
-   "ikon": "fa-building-circle-check",
-   "modul_ad": "Keşif",
-   "hazir": true,
-   "acik": true,
-   "roller": [
-    "super",
-    "gyy",
-    "editor",
-    "kat-ed"
-   ]
-  },
   "kesif.salon-basvuru": {
    "baslik": "Salon Başvurusu",
    "ikon": "fa-building-circle-check",
@@ -1161,6 +1200,19 @@ window.PANEL = {
   },
   "kesif.salon-onaylari": {
    "baslik": "Salon Değişiklik Onayları",
+   "ikon": "fa-pen-ruler",
+   "modul_ad": "Keşif",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
+  "kesif.salon-degisikligi": {
+   "baslik": "Salon Değişikliği",
    "ikon": "fa-pen-ruler",
    "modul_ad": "Keşif",
    "hazir": true,
@@ -1367,8 +1419,8 @@ window.PANEL = {
     "sosyal"
    ]
   },
-  "uye.form-tasarim": {
-   "baslik": "Form Tasarımı",
+  "uye.form-basvurusu": {
+   "baslik": "Form Başvurusu",
    "ikon": "fa-file-signature",
    "modul_ad": "Üyeler ve Etkileşim",
    "hazir": true,
@@ -1380,8 +1432,8 @@ window.PANEL = {
     "sosyal"
    ]
   },
-  "uye.form-basvurusu": {
-   "baslik": "Form Başvurusu",
+  "uye.form-tasarim": {
+   "baslik": "Form Tasarımı",
    "ikon": "fa-file-signature",
    "modul_ad": "Üyeler ve Etkileşim",
    "hazir": true,
@@ -2758,8 +2810,8 @@ window.PANEL = {
     "gyy"
    ]
   },
-  "reklam.onizleme": {
-   "baslik": "Önizleme",
+  "reklam.ulke": {
+   "baslik": "Ülke Düzenle",
    "ikon": "fa-table-cells-large",
    "modul_ad": "Reklam Satışı",
    "hazir": true,
@@ -2769,8 +2821,8 @@ window.PANEL = {
     "gyy"
    ]
   },
-  "reklam.ulke": {
-   "baslik": "Ülke Düzenle",
+  "reklam.onizleme": {
+   "baslik": "Önizleme",
    "ikon": "fa-table-cells-large",
    "modul_ad": "Reklam Satışı",
    "hazir": true,
@@ -2813,6 +2865,17 @@ window.PANEL = {
     "gyy"
    ]
   },
+  "reklam.nokta": {
+   "baslik": "Nokta Düzenle",
+   "ikon": "fa-location-crosshairs",
+   "modul_ad": "Reklam Satışı",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
   "reklam.kreatif": {
    "baslik": "Reklam Kreatifi",
    "ikon": "fa-image",
@@ -2837,17 +2900,6 @@ window.PANEL = {
   },
   "reklam.noktalar": {
    "baslik": "Reklam Noktaları",
-   "ikon": "fa-location-crosshairs",
-   "modul_ad": "Reklam Satışı",
-   "hazir": true,
-   "acik": true,
-   "roller": [
-    "super",
-    "gyy"
-   ]
-  },
-  "reklam.nokta": {
-   "baslik": "Nokta Düzenle",
    "ikon": "fa-location-crosshairs",
    "modul_ad": "Reklam Satışı",
    "hazir": true,

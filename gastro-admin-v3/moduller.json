@@ -1772,6 +1772,14 @@
           "dosya": "moduller/uye/veri-talepleri.html",
           "hazir": true,
           "menude": true
+        },
+        {
+          "id": "veri-talebi",
+          "baslik": "Veri Talebi",
+          "ikon": "fa-user-shield",
+          "dosya": "moduller/uye/veri-talebi.html",
+          "hazir": true,
+          "menude": false
         }
       ]
     },

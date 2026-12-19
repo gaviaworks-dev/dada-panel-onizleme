@@ -608,10 +608,17 @@
     warnE.classList.remove('on');
   });
 
-  backE.addEventListener('click', function(){ if(adim > 0){ adim--; goster(); window.scrollTo({top:document.querySelector('.pb-wrap').offsetTop - 130, behavior:'smooth'}); } });
+  /* Adım değişince sayfa banner'a çıkmaz. Kutunun gerçek yeri ölçülür (offsetTop üst bölüme göreydi, 530 px eksik veriyordu);
+     kutunun başı zaten görünüyorsa sayfa yerinden oynamaz. */
+  function basaGetir(){
+    var y = document.querySelector('.pb-wrap').getBoundingClientRect().top;
+    if(y < 70) window.scrollTo({top: Math.max(0, window.scrollY + y - 130), behavior:'smooth'});
+  }
+
+  backE.addEventListener('click', function(){ if(adim > 0){ adim--; goster(); basaGetir(); } });
   nextE.addEventListener('click', function(){
     if(adim < ADIMLAR.length && !adimTam(adim)){ warnE.classList.add('on'); return; }
-    if(adim < ADIMLAR.length){ adim++; goster(); window.scrollTo({top:document.querySelector('.pb-wrap').offsetTop - 130, behavior:'smooth'}); }
+    if(adim < ADIMLAR.length){ adim++; goster(); basaGetir(); }
   });
 
   /* "Baştan başla" — yanıtlar silinir, adım 1'e dönülür */
@@ -620,7 +627,7 @@
     cevap = {}; adim = 0;
     body.querySelectorAll('.pb-opt').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
     goster();
-    window.scrollTo({top:document.querySelector('.pb-wrap').offsetTop - 130, behavior:'smooth'});
+    basaGetir();
   });
 
   goster();
