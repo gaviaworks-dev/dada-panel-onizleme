@@ -152,18 +152,18 @@
    "sira": 2
   },
   {
-   "id": "uyelik",
-   "ad": "Üyelik ve Dersler",
+   "id": "talep",
+   "ad": "Talepler ve Yorumlar",
    "sira": 3
   },
   {
-   "id": "talep",
-   "ad": "Talepler ve Yorumlar",
+   "id": "uyelik",
+   "ad": "Üyelik ve Dersler",
    "sira": 4
   },
   {
    "id": "ekip",
-   "ad": "Ekip ve Şubeler",
+   "ad": "Ekip",
    "sira": 5
   },
   {
@@ -391,11 +391,12 @@
     },
     {
      "id": "etkinlikler",
-     "baslik": "Salon Etkinlikleri",
+     "baslik": "Etkinlikler",
      "ikon": "fa-calendar-days",
      "dosya": "uyelik/etkinlikler.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "salon"
     },
     {
      "id": "etkinlik",
@@ -463,7 +464,7 @@
     },
     {
      "id": "yorumlar",
-     "baslik": "Yorumlar",
+     "baslik": "Değerlendirmeler",
      "ikon": "fa-star",
      "dosya": "talep/yorumlar.html",
      "hazir": true,
@@ -482,7 +483,7 @@
   },
   {
    "id": "ekip",
-   "ad": "Ekip ve Şubeler",
+   "ad": "Ekip",
    "cekirdek": false,
    "acik": true,
    "grup": "ekip",
@@ -538,7 +539,8 @@
      "ikon": "fa-code-branch",
      "dosya": "ekip/subeler.html",
      "hazir": true,
-     "menude": true
+     "menude": true,
+     "grup": "salon"
     },
     {
      "id": "sube",
@@ -846,25 +848,25 @@
    "kontrol-paneli.ana"
   ],
   "salon": [
-   "salon.bilgiler"
+   "salon.bilgiler",
+   "ekip.subeler",
+   "uyelik.etkinlikler"
+  ],
+  "talep": [
+   "talep.deneme-talepleri",
+   "talep.yorumlar",
+   "talep.uyelik-talepleri",
+   "talep.mesajlar"
   ],
   "uyelik": [
    "uyelik.paketler",
    "uyelik.dersler",
    "uyelik.deneme",
-   "uyelik.kampanyalar",
-   "uyelik.etkinlikler"
-  ],
-  "talep": [
-   "talep.deneme-talepleri",
-   "talep.uyelik-talepleri",
-   "talep.mesajlar",
-   "talep.yorumlar"
+   "uyelik.kampanyalar"
   ],
   "ekip": [
    "ekip.antrenorler",
-   "ekip.kullanicilar",
-   "ekip.subeler"
+   "ekip.kullanicilar"
   ],
   "isletme": [
    "isletme.istatistik",

@@ -10,18 +10,18 @@ KONTROL = '--kontrol' in sys.argv
 P = ['gourmet', 'fit']
 # Her panelin kendi menüsü: (grup kimliği, grup adı, [sayfalar, sırayla]). Satır adı moduller.json'daki başlıktır.
 DESTEK = ('hesap', 'Hesap ve Destek', ['destek.liste', 'destek.sss', 'kimlik-yetki.profil', 'kimlik-yetki.bildirim-tercihleri', 'kimlik-yetki.hareketler'])
-DUZEN = {
+DUZEN = {   # iki panelin iskeleti aynı: Genel Bakış · Mekân / Salon Sayfası · Talepler ve Yorumlar · (markaya özel gruplar) · İşletme · Hesap ve Destek; ortak satırlar aynı sırada, markaya özel satır grubun sonunda
  'gourmet': [
   ('panel', None, ['kontrol-paneli.ana']),
   ('mekan', 'Mekân Sayfası', ['mekan.bilgiler', 'mekan.subeler', 'menu.etkinlikler', 'mekan.degisiklik-talepleri']),
-  ('talep', 'Rezervasyon ve Yorumlar', ['talep.rezervasyonlar', 'talep.yorumlar']),
-  ('isletme', 'İşletme', ['isletme.basvurular', 'isletme.istatistik', 'isletme.belgeler', 'isletme.sirket', 'isletme.abonelik', 'isletme.faturalar']), DESTEK],
+  ('talep', 'Talepler ve Yorumlar', ['talep.rezervasyonlar', 'talep.yorumlar']),
+  ('isletme', 'İşletme', ['isletme.istatistik', 'isletme.belgeler', 'isletme.sirket', 'isletme.abonelik', 'isletme.faturalar', 'isletme.basvurular']), DESTEK],
  'fit': [
   ('panel', None, ['kontrol-paneli.ana']),
-  ('salon', 'Salon Sayfası', ['salon.bilgiler']),
-  ('uyelik', 'Üyelik ve Dersler', ['uyelik.paketler', 'uyelik.dersler', 'uyelik.deneme', 'uyelik.kampanyalar', 'uyelik.etkinlikler']),
-  ('talep', 'Talepler ve Yorumlar', ['talep.deneme-talepleri', 'talep.uyelik-talepleri', 'talep.mesajlar', 'talep.yorumlar']),
-  ('ekip', 'Ekip ve Şubeler', ['ekip.antrenorler', 'ekip.kullanicilar', 'ekip.subeler']),
+  ('salon', 'Salon Sayfası', ['salon.bilgiler', 'ekip.subeler', 'uyelik.etkinlikler']),
+  ('talep', 'Talepler ve Yorumlar', ['talep.deneme-talepleri', 'talep.yorumlar', 'talep.uyelik-talepleri', 'talep.mesajlar']),
+  ('uyelik', 'Üyelik ve Dersler', ['uyelik.paketler', 'uyelik.dersler', 'uyelik.deneme', 'uyelik.kampanyalar']),
+  ('ekip', 'Ekip', ['ekip.antrenorler', 'ekip.kullanicilar']),
   ('isletme', 'İşletme', ['isletme.istatistik', 'isletme.belgeler', 'isletme.sirket', 'isletme.abonelik', 'isletme.faturalar']), DESTEK],
 }
 # ilk sekmenin sayfası menüdeki satırdır; öbür sekmelerde de o satır seçili görünür
