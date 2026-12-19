@@ -1,4 +1,4 @@
-window.RV_AYAR = {"marka":"fit","ad":"DadaFit","alan":"dadafit.com.tr","varsayilan":"nike","bugun":"2026-12-19","surum":"daf93690"};
+window.RV_AYAR = {"marka":"fit","ad":"DadaFit","alan":"dadafit.com.tr","varsayilan":"nike","bugun":"2026-12-19","surum":"69935132"};
 /* Reklam veren paneli · ortak betik (madde 112). <head> içinde, kayit.js'ten sonra yüklenir; dört panelde aynıdır.
    window.RV
      marka        'gastro' | 'gourmet' | 'fit' | 'diet'          markaAd  'DadaGastro'
@@ -9,7 +9,6 @@ window.RV_AYAR = {"marka":"fit","ad":"DadaFit","alan":"dadafit.com.tr","varsayil
      kampanya(id) · gorsel(id) · rapor(id)   yalnız bu hesabın kaydı; başkasınınsa null
      yok(geri, geriAd)   sayfanın yerine "Bu kayıt hesabınıza ait değil" boş durumu
      e(s) düz metin · ik(ad) · sayi(n) · oran(t, g) · rozet(ad, sınıf) · bos(ikon, başlık, metin, [adres, ad, ikon]) · tarih(d) · gunKaldi('31.12.2026')
-     markaYaz(d)  Hesap Ayarları'ndaki marka bilgileri: yalnız yönetim kaydından farklı alanlar saklanır (dadaReklamVerenMarka:<marka>:<kimlik>), RV.ben ve üst çubuk yenilenir
      hazir(fn)    sayfa ağacı kurulunca (çekirdekten önce) çalışır
    Seçili hesap: ?marka=<kimlik> > localStorage dadaReklamVeren:<marka> > varsayılan. Gerçek panelde hesap kendi markasına bağlıdır.
    Başka reklam verenin veri dosyası sayfaya hiç yüklenmez. Sunucu yok: gerçek sistemde her okuma bir API çağrısıdır. */
@@ -30,31 +29,14 @@ window.RV_AYAR = {"marka":"fit","ad":"DadaFit","alan":"dadafit.com.tr","varsayil
       return;
     }
     try { localStorage.setItem(ANAHTAR, v.id); } catch (e) {}
-    RV.ben = v; RV.ham = {}; MARKA_ALAN.forEach(function(a){ RV.ham[a] = v[a] || ''; }); markaBindir();
-    var t = v.temsilciler[0] || { ad: v.ad, eposta: '' }, pr = RV.profil(), P = window.PANEL.personalar.super;
-    P.ad = pr.ad || t.ad; P.eposta = pr.eposta || t.eposta; P.unvan = v.ad; P.bas_harf = bas(v.ad);
+    RV.ben = v; var t = v.temsilciler[0] || { ad: v.ad, eposta: '' }, P = window.PANEL.personalar.super;
+    P.ad = t.ad; P.eposta = t.eposta; P.unvan = v.ad; P.bas_harf = bas(v.ad);
   };
   function bas(s){ var k = String(s).replace(/[^\p{L}\p{N} ]/gu, '').trim().split(/\s+/); return (k.length > 1 ? k[0].charAt(0) + k[1].charAt(0) : k[0].slice(0, 2)).toLocaleUpperCase('tr'); }
   RV.basHarf = bas;
   RV.saklaAd = function(ad){ return 'dadaReklamVeren' + ad + ':' + A.marka + ':' + (RV.ben ? RV.ben.id : id); };
   RV.sakla = function(ad, d){ try { localStorage.setItem(RV.saklaAd(ad), JSON.stringify(d)); return true; } catch (e) { return false; } };
   RV.oku = function(ad){ try { return JSON.parse(localStorage.getItem(RV.saklaAd(ad)) || 'null'); } catch (e) { return null; } };
-  /* marka bilgileri: yönetim kaydının üstüne hesabın kendi değişiklikleri; kimlik ve adminId değişmez */
-  var MARKA_ALAN = ['logo', 'koyu', 'zemin', 'ad', 'kisa', 'kategori', 'tur', 'sektor', 'web', 'renk', 'adres', 'tanitim'], GORSEL = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/;
-  function metin(x){ return typeof x === 'string' ? x.slice(0, 4000) : ''; }
-  function markaOku(){
-    var d = RV.oku('Marka'), o = {}; if (!d || typeof d !== 'object') return o;
-    MARKA_ALAN.forEach(function(a, i){ if (!(a in d)) return; var x = d[a];
-      if (i < 3) o[a] = x && typeof x === 'object' ? { ad: metin(x.ad), bilgi: metin(x.bilgi), url: GORSEL.test(x.url) ? x.url : '' } : '';
-      else if (a === 'renk' ? /^#[0-9a-f]{6}$/i.test(x) : a === 'web' ? /^https?:\/\//i.test(x) : a === 'ad' ? metin(x).trim() : true) o[a] = metin(x); });
-    return o;
-  }
-  function markaBindir(){ var o = markaOku(); MARKA_ALAN.forEach(function(a){ RV.ben[a] = a in o ? o[a] : RV.ham[a]; }); }
-  RV.markaYaz = function(d){
-    var o = {}, n = 0; MARKA_ALAN.forEach(function(a){ if (a in d && JSON.stringify(d[a]) !== JSON.stringify(RV.ham[a])) { o[a] = d[a]; n++; } });
-    if (n) { o.adminId = RV.ben.adminId; o.zaman = new Date().toISOString(); if (!RV.sakla('Marka', o)) return false; } else try { localStorage.removeItem(RV.saklaAd('Marka')); } catch (e) { return false; }
-    markaBindir(); var P = window.PANEL.personalar.super; P.unvan = RV.ben.ad; P.bas_harf = bas(RV.ben.ad); return true;
-  };
   RV.profil = function(){ var p = RV.oku('Profil'); return p && typeof p === 'object' && !Array.isArray(p) ? p : {}; };
 
   RV.yol = function(p){ return KOK + p; };
