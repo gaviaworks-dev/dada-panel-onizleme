@@ -506,3 +506,9 @@ body .pnl-main .kb-gorsel-kucuk.fm-bos .kg-acts{justify-content:flex-start;align
 .kb-giris-marka .dp-marka-ek{--ek-logo:40px;--ek-cizgi:28px;gap:16px;font-size:21px}
 html.kb-dar .dp-marka-ek{display:none}
 @media(max-width:1024px){html.kb-dar .dp-marka-ek{display:inline-flex}}
+/* giriş, çıkış ve şifre ekranlarının sol yanı: fotoğraf (temada) + okunurluk için koyu geçiş (129) */
+.kb-giris-marka{isolation:isolate}
+.kb-giris-marka::before{content:"";position:absolute;inset:0;z-index:-2;background-size:cover;background-repeat:no-repeat}
+.kb-giris-marka::after{inset:0;z-index:-1;width:auto;height:auto;border-radius:0;background:linear-gradient(90deg,rgba(12,12,12,.5) 0,rgba(12,12,12,0) 75%),linear-gradient(180deg,rgba(12,12,12,.78) 0,rgba(12,12,12,.52) 30%,rgba(12,12,12,.62) 60%,rgba(12,12,12,.88) 100%)}
+.kb-giris-marka p{color:rgba(255,255,255,.86)}
+.kb-giris-marka h2+p{margin-top:12px}
