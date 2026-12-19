@@ -2414,7 +2414,7 @@ window.PANEL = {
    ]
   },
   "site.ana-sayfa": {
-   "baslik": "Ana Sayfa Sırası",
+   "baslik": "Ana Sayfa Düzeni",
    "ikon": "fa-magnifying-glass",
    "modul_ad": "Site Yönetimi",
    "hazir": true,
