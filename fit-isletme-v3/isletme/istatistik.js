@@ -8,7 +8,7 @@
     bahcelievler: { gor: [244, 229, 231, 208], ziy: [178, 167, 166, 151], tik: [27, 24, 26, 21], den: [3, 2, 2, 1], uye: [1, 0, 0, 1], alan: [0, 0, 0, 1], once: 861 }
   };
   var ALAN = ['gor', 'ziy', 'tik', 'den', 'uye', 'alan'], SERI = ['gor', 'ziy', 'tik', 'den', 'uye'], gun = 30;
-  var M = document.getElementById('icerik'), B = M && M.querySelector('[data-dp-sube]'); if (!B) return;
+  var M = document.getElementById('icerik'), B = document.querySelector('[data-dp-sube]'); if (!M || !B) return; /* üst çubuktaki şube seçici */
   function her(q, f, k){ [].forEach.call((k || M).querySelectorAll(q), f); }
   function say(n){ return n.toLocaleString('tr-TR'); }
   function topla(l){ return l.reduce(function(t, x){ return t + x; }, 0); }

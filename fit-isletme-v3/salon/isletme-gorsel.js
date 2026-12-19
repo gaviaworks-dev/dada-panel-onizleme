@@ -6,6 +6,7 @@
    Form: [data-ft-gorsel][data-alan-id="kapak|logo"] ve [data-alan-id="kapak-aciklamasi|logo-aciklamasi"]; sayfanın kendi Güncelle'siyle yazılır.
    Galeri: [data-ig-galeri] listesinde "kapak" işareti değişirse sayfa kaydedilince aynı kapak kaydına yazılır.
    İşletme seçici (.kb-secim[data-mekan-sec]) olan panelde kayıt ve gösterim seçili mekânındır; [data-ig-mekan] onun adını yazar. data-isletme sayfadaki sabit bilgilerin mekânıdır.
+   Şube (madde 98): sayfa window.dadaSubeKimlik verirse kayıt o kimliğe yazılır; şubenin kendi görseli yoksa işletmeninki görünür. Verilmezse davranış aynıdır.
    Gösterim: [data-ig="kapak|logo"] kutusu · [data-ig-ico] ikon yerine logo (yoksa kapak) · [data-ig-onizle] önizleme şablonundaki kapak. */
 (function(){
   'use strict';
@@ -18,6 +19,7 @@
   function mekanAdi(id){ var o = secenek(id); return o ? o.getAttribute('data-ad') || o.textContent.trim() : ''; }
   var SECIM = (function(){ var m = /([^\/]+)\/[^\/]+\/isletme-gorsel\.js/.exec(S.src || ''); return 'kbMekan:' + (m ? decodeURIComponent(m[1]) : ''); })();
   (function(){ var sc = $('.kb-secim[data-mekan-sec]'), v = null; if (!sc) return; try { v = localStorage.getItem(SECIM); } catch (e) {} ID = (v && secenek(v) ? v : sc.getAttribute('data-deger')) || SAYFA; })();
+  var SUBE = typeof window.dadaSubeKimlik === 'string' ? window.dadaSubeKimlik : ''; if (SUBE) ID = SUBE;
   /* üst çubuk "<mekân> · <unvan>" yazar: ad seçili mekânın olur. Yazıyı kabuk.js PANEL'den aldığı için orada da değişir */
   function unvanYaz(){
     var L = $$('.kb-secim[data-mekan-sec] button[data-deger]').map(function(b){ return mekanAdi(b.getAttribute('data-deger')); }), ad = mekanAdi(ID); if (!ad) return;
@@ -28,7 +30,9 @@
   unvanYaz();
   function bildir(m, t){ if (window.kbBildir) window.kbBildir(m, null, t); }
   function hepsi(){ try { var d = JSON.parse(localStorage.getItem(ANAHTAR) || '{}'); return d && typeof d === 'object' && !Array.isArray(d) ? d : {}; } catch (e) { return {}; } }
-  function oku(t, id){ id = id || ID; var d = hepsi(), k = Object.prototype.hasOwnProperty.call(d, id) && d[id] ? d[id][t] : null; return k && GECERLI.test(k.veri || '') ? k : null; }
+  function oku(t, id){ id = id || ID; return kendi(t, id) || (SUBE && id === SUBE ? kendi(t, SAYFA) : null); }
+  function miras(t){ return !!SUBE && !kendi(t, SUBE) && !!kendi(t, SAYFA); }
+  function kendi(t, id){ var d = hepsi(), k = Object.prototype.hasOwnProperty.call(d, id) && d[id] ? d[id][t] : null; return k && GECERLI.test(k.veri || '') ? k : null; }
   /* Y = { kapak: kayıt|null, logo: kayıt|null }; verilmeyen tür olduğu gibi kalır. Önceki ham metin döner, yazılamazsa false */
   function yaz(Y){
     try {
@@ -74,15 +78,15 @@
   }
   var AD = { kapak: MARKA === 'gourmet' ? 'Kapak fotoğrafı' : 'Kapak görseli', logo: 'Logo' };
   function goster(){
-    var K = oku('kapak'), L = oku('logo'), M = L || K, n = (K ? 1 : 0) + (L ? 1 : 0), SL = oku('logo', SAYFA), SM = SL || oku('kapak', SAYFA), on = ID !== SAYFA ? mekanAdi(ID) + ' · ' : '';
+    var K = oku('kapak'), L = oku('logo'), M = L || K, n = (K ? 1 : 0) + (L ? 1 : 0), SL = oku('logo', SUBE || SAYFA), SM = SL || oku('kapak', SUBE || SAYFA), on = ID !== SAYFA && !SUBE ? mekanAdi(ID) + ' · ' : '';
     $$('[data-ig-mekan]').forEach(function(e){ e.textContent = mekanAdi(ID); });
     $$('[data-ig]').forEach(function(e){ var t = e.getAttribute('data-ig'); boya(e, t === 'logo' ? L : K, AD[t]); });
-    $$('[data-ig-durum]').forEach(function(e){ var t = e.getAttribute('data-ig-durum'), k = t === 'logo' ? L : K, g = t === 'kapak' && !k && ID === SAYFA && $('[data-ig-galeri] tr[data-deger-kapak="1"]'); var dr = k && hal(k); e.textContent = k ? dr[0] + ' · ' + tarih(k.zaman) + (dr[1] === 'warm' ? ' · ' + dr[2] : '') : g ? 'Galeriden: ' + g.getAttribute('data-baslik') : 'Yüklenmedi'; });
+    $$('[data-ig-durum]').forEach(function(e){ var t = e.getAttribute('data-ig-durum'), k = t === 'logo' ? L : K, g = t === 'kapak' && !k && ID === SAYFA && $('[data-ig-galeri] tr[data-deger-kapak="1"]'); var dr = k && hal(k); e.textContent = k && miras(t) ? 'Ana salondan geliyor' : k ? dr[0] + ' · ' + tarih(k.zaman) + (dr[1] === 'warm' ? ' · ' + dr[2] : '') : g ? 'Galeriden: ' + g.getAttribute('data-baslik') : 'Yüklenmedi'; });
     /* formda görselin altında: onay durumu ve varsa gerekçe */
     Object.keys(FORM).forEach(function(t){
       var f = FORM[t], k = t === 'logo' ? L : K, n = f.not; if (!k) { if (n) n.hidden = true; return; }
       if (!n) { n = f.not = document.createElement('div'); n.className = 'ig-hal'; n.setAttribute('role', 'status'); n.appendChild(document.createElement('span')); n.appendChild(document.createElement('span')); f.K.parentNode.insertBefore(n, f.K.nextSibling); }
-      var dr = hal(k); n.hidden = false; n.firstChild.className = 'pstat ' + dr[1]; n.firstChild.textContent = dr[0]; n.lastChild.textContent = dr[2];
+      var dr = miras(t) ? ['Ana salondan', 'info', 'Değiştirirsen yalnız bu şubede değişir.'] : hal(k); n.hidden = false; n.firstChild.className = 'pstat ' + dr[1]; n.firstChild.textContent = dr[0]; n.lastChild.textContent = dr[2];
     });
     /* sayfa başlığında işletme adının yanında; ad sabit olduğundan logo da o mekânın */
     $$('.pnl-page-head .ph-sub').forEach(function(p){ var i = $('.ig-mini', p); if (!SM) { if (i) i.remove(); return; } if (!i) { i = document.createElement('span'); i.className = 'ig-mini'; p.insertBefore(i, p.firstChild); } i.classList.toggle('is-kapak', !SL); boya(i, SM, ''); i.removeAttribute('role'); i.removeAttribute('aria-label'); i.setAttribute('aria-hidden', 'true'); });
@@ -94,14 +98,14 @@
     $$('.kb-secim[data-mekan-sec] .kb-secim-btn').forEach(function(b){ var k = oku('logo', b.parentNode.getAttribute('data-deger')) || oku('kapak', b.parentNode.getAttribute('data-deger')), i = $('.ig-mini', b); b.classList.toggle('ig-var', !!k); if (!k) { if (i) i.remove(); return; } if (!i) { i = document.createElement('span'); i.className = 'ig-mini'; b.insertBefore(i, b.firstChild); } i.style.backgroundImage = 'url("' + k.veri + '")'; i.setAttribute('aria-hidden', 'true'); });
     /* yayın durumu: doluluk satırı ve onay bekleyenler */
     $$('[data-ig-satir]').forEach(function(r){ $('[data-ig-satir-alt]', r).textContent = on + (n === 2 ? 'İkisi de yüklendi' : K ? 'Logo yüklenmedi' : L ? AD.kapak + ' yüklenmedi' : 'Yüklenmedi'); var p = $('.pstat', r); p.className = 'pstat ' + (n === 2 ? 'ok' : 'wait'); p.textContent = n === 2 ? 'Tamam' : 'Eksik'; });
-    $$('[data-ig-bekleyen]').forEach(function(l){ $$('.ig-bekleyen', l).forEach(function(x){ x.remove(); }); var ilk = l.firstChild; [['kapak', K], ['logo', L]].forEach(function(x){ if (!x[1] || x[1].durum === 'onaylandi') return; var dr = hal(x[1]); var a = document.createElement('a'); a.className = 'act-row ig-bekleyen'; a.href = 'index.html#bol-gorsel'; a.innerHTML = '<span class="act-ico"><i class="fa-solid fa-image" aria-hidden="true"></i></span><span class="act-info"><b></b><span></span></span><span class="pstat wait"></span>'; $('b', a).textContent = AD[x[0]]; $('.act-info span', a).textContent = on + (dr[1] === 'warm' ? dr[2] : 'Yeni görsel · ' + tarih(x[1].zaman)); $('.pstat', a).className = 'pstat ' + dr[1]; $('.pstat', a).textContent = dr[1] === 'warm' || dr[0] === 'İncelemede' ? dr[0] : l.getAttribute('data-ig-bekleyen'); l.insertBefore(a, ilk); }); });
+    $$('[data-ig-bekleyen]').forEach(function(l){ $$('.ig-bekleyen', l).forEach(function(x){ x.remove(); }); var ilk = l.firstChild; [['kapak', K], ['logo', L]].forEach(function(x){ if (!x[1] || x[1].durum === 'onaylandi' || miras(x[0])) return; var dr = hal(x[1]); var a = document.createElement('a'); a.className = 'act-row ig-bekleyen'; a.href = l.getAttribute('data-ig-adres') || 'index.html#bol-gorsel'; a.innerHTML = '<span class="act-ico"><i class="fa-solid fa-image" aria-hidden="true"></i></span><span class="act-info"><b></b><span></span></span><span class="pstat wait"></span>'; $('b', a).textContent = AD[x[0]]; $('.act-info span', a).textContent = on + (dr[1] === 'warm' ? dr[2] : 'Yeni görsel · ' + tarih(x[1].zaman)); $('.pstat', a).className = 'pstat ' + dr[1]; $('.pstat', a).textContent = dr[1] === 'warm' || dr[0] === 'İncelemede' ? dr[0] : l.getAttribute('data-ig-bekleyen'); l.insertBefore(a, ilk); }); });
     $$('[data-ig-say="bekleyen"]').forEach(function(e){ e.textContent = $$('[data-ig-bekleyen] .pstat.wait').length; });
     $$('[data-ig-say="doluluk"]').forEach(function(e){ var r = $$('[data-ig-doluluk] .act-row'); e.textContent = r.filter(function(x){ return $('.pstat.ok', x); }).length + ' / ' + r.length + ' bölüm'; });
     onizle();
   }
   /* önizleme penceresi şablonu: formdaki son hâl, yoksa kayıt. Şablondaki ad ve yazılar sayfanın mekânının; başka mekân seçiliyken kapak da onunki kalır */
   function onizle(){
-    var f = ID === SAYFA && FORM.kapak, k = f ? (f.hazir ? { veri: f.hazir } : null) : oku('kapak', SAYFA);
+    var f = (ID === SAYFA || SUBE) && FORM.kapak, k = f ? (f.hazir ? { veri: f.hazir } : null) : oku('kapak', SUBE || SAYFA);
     $$('template').forEach(function(t){ $$('[data-ig-onizle]', t.content).forEach(function(e){ if (e._ilk == null) e._ilk = e.style.backgroundImage || ''; e.style.backgroundImage = k ? 'url("' + k.veri + '")' : e._ilk; }); });
   }
 
@@ -168,7 +172,7 @@
     /* form.js doğrulamadan geçirmediyse (boş zorunlu alan) yazılan geri alınır */
     setTimeout(function(){
       if (b.closest('.kb-kaydet').classList.contains('is-kirli')) { geri(o); return; }
-      degisen.forEach(function(t){ FORM[t].bitti(); }); if (g) gal.ilk = imza(); goster();
+      degisen.forEach(function(t){ FORM[t].bitti(); if (SUBE && !Y[t]) FORM[t].doldur(); /* şubenin görseli kalkınca işletmeninki */ }); if (g) gal.ilk = imza(); goster();
     }, 0);
   }, true);
 
