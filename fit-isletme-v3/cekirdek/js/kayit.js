@@ -214,9 +214,9 @@ window.PANEL = {
    ]
   },
   "uyelik.etkinlikler": {
-   "baslik": "Salon Etkinlikleri",
+   "baslik": "Etkinlikler",
    "ikon": "fa-calendar-days",
-   "modul_ad": "Üyelik ve Dersler",
+   "modul_ad": "Salon Sayfası",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -274,7 +274,7 @@ window.PANEL = {
    ]
   },
   "talep.yorumlar": {
-   "baslik": "Yorumlar",
+   "baslik": "Değerlendirmeler",
    "ikon": "fa-star",
    "modul_ad": "Talepler ve Yorumlar",
    "hazir": true,
@@ -296,7 +296,7 @@ window.PANEL = {
   "ekip.antrenorler": {
    "baslik": "Salon Antrenörleri",
    "ikon": "fa-user-tie",
-   "modul_ad": "Ekip ve Şubeler",
+   "modul_ad": "Ekip",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -306,7 +306,7 @@ window.PANEL = {
   "ekip.antrenor": {
    "baslik": "Salon Antrenörü",
    "ikon": "fa-user-tie",
-   "modul_ad": "Ekip ve Şubeler",
+   "modul_ad": "Ekip",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -316,7 +316,7 @@ window.PANEL = {
   "ekip.kullanicilar": {
    "baslik": "Panel Kullanıcıları",
    "ikon": "fa-users-gear",
-   "modul_ad": "Ekip ve Şubeler",
+   "modul_ad": "Ekip",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -326,7 +326,7 @@ window.PANEL = {
   "ekip.kullanici": {
    "baslik": "Panel Kullanıcısı",
    "ikon": "fa-user",
-   "modul_ad": "Ekip ve Şubeler",
+   "modul_ad": "Ekip",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -336,7 +336,7 @@ window.PANEL = {
   "ekip.subeler": {
    "baslik": "Şubeler",
    "ikon": "fa-sitemap",
-   "modul_ad": "Ekip ve Şubeler",
+   "modul_ad": "Salon Sayfası",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -346,7 +346,7 @@ window.PANEL = {
   "ekip.sube": {
    "baslik": "Şube",
    "ikon": "fa-sitemap",
-   "modul_ad": "Ekip ve Şubeler",
+   "modul_ad": "Ekip",
    "hazir": true,
    "acik": true,
    "roller": [

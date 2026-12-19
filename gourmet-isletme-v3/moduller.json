@@ -153,7 +153,7 @@
   },
   {
    "id": "talep",
-   "ad": "Rezervasyon ve Yorumlar",
+   "ad": "Talepler ve Yorumlar",
    "sira": 3
   },
   {
@@ -798,12 +798,12 @@
    "talep.yorumlar"
   ],
   "isletme": [
-   "isletme.basvurular",
    "isletme.istatistik",
    "isletme.belgeler",
    "isletme.sirket",
    "isletme.abonelik",
-   "isletme.faturalar"
+   "isletme.faturalar",
+   "isletme.basvurular"
   ],
   "hesap": [
    "destek.liste",

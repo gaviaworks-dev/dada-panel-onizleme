@@ -216,7 +216,7 @@ window.PANEL = {
   "talep.rezervasyonlar": {
    "baslik": "Rezervasyonlar",
    "ikon": "fa-calendar-check",
-   "modul_ad": "Rezervasyon ve Yorumlar",
+   "modul_ad": "Talepler ve Yorumlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -226,7 +226,7 @@ window.PANEL = {
   "talep.rezervasyon": {
    "baslik": "Rezervasyon Detayı",
    "ikon": "fa-calendar-check",
-   "modul_ad": "Rezervasyon ve Yorumlar",
+   "modul_ad": "Talepler ve Yorumlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -236,7 +236,7 @@ window.PANEL = {
   "talep.yorumlar": {
    "baslik": "Değerlendirmeler",
    "ikon": "fa-star",
-   "modul_ad": "Rezervasyon ve Yorumlar",
+   "modul_ad": "Talepler ve Yorumlar",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -246,7 +246,7 @@ window.PANEL = {
   "talep.yorum": {
    "baslik": "Değerlendirme",
    "ikon": "fa-star",
-   "modul_ad": "Rezervasyon ve Yorumlar",
+   "modul_ad": "Talepler ve Yorumlar",
    "hazir": true,
    "acik": true,
    "roller": [
