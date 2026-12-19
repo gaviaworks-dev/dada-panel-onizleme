@@ -196,10 +196,7 @@
 @media(max-width:640px){.dp-yaz [data-dp-gonder] span{display:none}.dp-yaz [data-dp-gonder]{width:44px;padding:0;justify-content:center}.dp-huni{padding-left:16px;padding-right:16px}.dp-huni div{width:auto}}
 
 /* panel başlığı: logo yanında "Antrenör" / "Spor Salonu" */
-.dp-marka-ek{display:inline-flex;align-items:center;margin-left:8px;padding:3px 9px;border-radius:6px;font-size:var(--fs-11-5);font-weight:var(--fw-kalin);letter-spacing:.05em;text-transform:uppercase;color:var(--on-menu);border:1px solid var(--menu-hair);white-space:nowrap;flex:none}
 .sa-menu-head{display:flex;align-items:center;flex-wrap:nowrap;min-width:0}
-.dp-marka-satir{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-.kb-giris-marka .dp-marka-ek{color:inherit;border-color:currentColor;opacity:.85}
 .ft-sol>.dp-bant,.ft-sol>.ph-actions{margin:0}\n.ft-sol>.ph-actions{display:flex;gap:8px;flex-wrap:wrap}\n
 /* çok şubeli işletme: şube seçici */
 .dp-sube{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}

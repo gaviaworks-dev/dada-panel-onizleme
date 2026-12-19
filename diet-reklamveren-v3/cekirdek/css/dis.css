@@ -2,11 +2,6 @@
 .sa-menu-head{display:flex;align-items:center;flex-wrap:nowrap;min-width:0}
 .sa-menu-head .kb-logo-bag{flex:0 1 auto;min-width:0}
 .sa-menu-head .kb-logo{max-width:100%}
-.dp-marka-ek{display:inline-flex;align-items:center;margin-left:8px;padding:3px 7px;border-radius:var(--r-etk,6px);font-size:10.5px;font-weight:var(--fw-kalin);letter-spacing:.04em;text-transform:uppercase;color:var(--on-menu);border:1px solid var(--menu-hair);white-space:nowrap;flex:none}
-.dp-marka-satir{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-.kb-giris-marka .dp-marka-ek{color:inherit;border-color:currentColor;opacity:.85;font-size:var(--fs-11-5);padding:3px 9px}
-html.kb-dar .dp-marka-ek{display:none}
-@media(max-width:1024px){html.kb-dar .dp-marka-ek{display:inline-flex}}
 [data-rv-say][hidden],[data-rv][hidden]{display:none}
 .rv-zil-bos{margin:0;padding:22px 18px;color:var(--muted);font-size:var(--fs-13);text-align:center}
 /* ---------- sayfalar ---------- */

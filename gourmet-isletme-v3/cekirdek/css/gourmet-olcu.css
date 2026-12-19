@@ -53,9 +53,6 @@
    bu yüzden etiket logonun ALTINA küçük bir satır olarak iner (menü genişliği 264 px, Fit ile aynı kalır).
    Daraltılmış (ikon) menüde etiket gizlenir; orada yalnız marka işareti kalır.
    --------------------------------------------------------------------- */
-.sa-menu-head:has(.dp-marka-ek){ flex-wrap:wrap; align-content:center; row-gap:4px; }
-.sa-menu-head .dp-marka-ek{ margin-left:0; padding:1px 6px; font-size:10px; line-height:16px; letter-spacing:.08em; }
-html[data-daraltma="ikon"].kb-dar .sa-menu-head .dp-marka-ek{ display:none; }
 
 /* Daraltılmış menüde marka işareti: Gourmet kelime logosu geniş (5,68), 48 px kutuda okunmuyordu; 76 px rayda 62 px. */
 html[data-daraltma="ikon"].kb-dar .sa-menu-head .kb-logo-isaret{ width:62px; height:36px; }

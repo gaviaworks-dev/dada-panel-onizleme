@@ -459,7 +459,7 @@ textarea.ftext[data-buyuyen]{min-height:92px;max-height:50vh;resize:vertical;ove
 
 /* ---------- 71 · düğme, çip, sekme pili ve hızlı yanıtlar tek köşe (10px); küçük etiketler 6px. Anahtar, ilerleme çubuğu, avatar ve telefon önizlemesi yuvarlak kalır ---------- */
 body :is(.btn,.chip,.ia-btn),body .pnl-menu .kt-hizli-ust button,body :is(.dp-hazir button,.dp-yaz-btn,.dp-ek-indir,.dp-ses-oynat),body .dp-yaz textarea{border-radius:var(--r-dg)}
-body :is(.dp-gun,.dp-marka-ek,.pe-tag,.dk-say,.kb-platform-diger .kb-say){border-radius:var(--r-etk)}
+body :is(.dp-gun,.pe-tag,.dk-say,.kb-platform-diger .kb-say){border-radius:var(--r-etk)}
 
 /* ---------- 72 · sohbet: yükseklik sabit; başlık üstte, hızlı yanıt ve mesaj kutusu altta durur, yalnız mesajlar (ve kişi listesi) kendi içinde kayar ---------- */
 body .dp-sohbet{height:clamp(480px,calc(100vh - 204px),900px);height:clamp(480px,calc(100dvh - 204px),900px);min-height:0;grid-template-rows:minmax(0,1fr)}
@@ -496,3 +496,13 @@ body .pnl-main .kb-gorsel-kucuk.fm-bos .kg-acts{justify-content:flex-start;align
 [data-liste][data-kart-etiketli][data-gorunum="izgara"] .ptable td.m-alt[data-etk] .kb-alt-not::before{content:none}
 /* galeri: düğmeler son satıra yapışmaz (sınıfı eksik kutuda da) */
 [data-ft-kareler]{display:flex;flex-direction:column;gap:12px;min-width:0}
+/* panel adı: logonun yanında marka renginde ince çizgi ve sade yazı (127) */
+.sa-menu-head:has(.dp-marka-ek){flex-wrap:nowrap;gap:10px}
+.sa-menu-head:has(.dp-marka-ek) .kb-logo{height:27px;width:calc(27px * var(--logo-oran,4.8))}
+.dp-marka-ek{display:inline-flex;align-items:center;flex:none;font-size:13px;line-height:20px;font-weight:var(--fw-orta,500);color:rgba(255,255,255,.86);white-space:nowrap}
+.dp-marka-ek::before{content:"";flex:none;width:2px;height:20px;margin-right:10px;border-radius:2px;background:var(--marka-200)}
+.dp-marka-satir{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.kb-giris-marka .dp-marka-ek{font-size:17px;line-height:28px}
+.kb-giris-marka .dp-marka-ek::before{height:28px;margin-right:14px}
+html.kb-dar .dp-marka-ek{display:none}
+@media(max-width:1024px){html.kb-dar .dp-marka-ek{display:inline-flex}}
