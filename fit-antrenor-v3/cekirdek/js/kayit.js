@@ -293,6 +293,16 @@ window.PANEL = {
     "super"
    ]
   },
+  "program.egzersiz": {
+   "baslik": "Egzersiz Düzenle",
+   "ikon": "fa-dumbbell",
+   "modul_ad": "Programlar",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super"
+   ]
+  },
   "program.challenge": {
    "baslik": "Challenge",
    "ikon": "fa-flag-checkered",
