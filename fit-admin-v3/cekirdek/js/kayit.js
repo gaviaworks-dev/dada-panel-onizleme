@@ -352,6 +352,32 @@ window.PANEL = {
     "kat-ed"
    ]
   },
+  "hareket.egzersiz-degisikligi": {
+   "baslik": "Egzersiz Düzenlemesi",
+   "ikon": "fa-dumbbell",
+   "modul_ad": "Hareket Merkezi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
+  "hareket.egzersiz-onaylari": {
+   "baslik": "Egzersiz Düzenleme Onayları",
+   "ikon": "fa-dumbbell",
+   "modul_ad": "Hareket Merkezi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
   "hareket.egzersiz": {
    "baslik": "Egzersiz Düzenle",
    "ikon": "fa-dumbbell",
@@ -640,6 +666,32 @@ window.PANEL = {
   },
   "program.challenge": {
    "baslik": "Challenge'lar",
+   "ikon": "fa-trophy",
+   "modul_ad": "Programlar ve Testler",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
+  "program.challenge-degisikligi": {
+   "baslik": "Antrenör Challenge’ı",
+   "ikon": "fa-trophy",
+   "modul_ad": "Programlar ve Testler",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "editor",
+    "kat-ed"
+   ]
+  },
+  "program.challenge-onaylari": {
+   "baslik": "Challenge Onayları",
    "ikon": "fa-trophy",
    "modul_ad": "Programlar ve Testler",
    "hazir": true,

@@ -353,6 +353,22 @@
      "menude": true
     },
     {
+      "id": "egzersiz-degisikligi",
+      "baslik": "Egzersiz Düzenlemesi",
+      "ikon": "fa-dumbbell",
+      "dosya": "moduller/hareket/egzersiz-degisikligi.html",
+      "hazir": true,
+      "menude": false
+    },
+    {
+      "id": "egzersiz-onaylari",
+      "baslik": "Egzersiz Düzenleme Onayları",
+      "ikon": "fa-dumbbell",
+      "dosya": "moduller/hareket/egzersiz-onaylari.html",
+      "hazir": true,
+      "menude": false
+    },
+    {
      "id": "egzersiz",
      "baslik": "Egzersiz Düzenle",
      "ikon": "fa-dumbbell",
@@ -616,6 +632,22 @@
      "dosya": "moduller/program/challenge.html",
      "hazir": true,
      "menude": true
+    },
+    {
+      "id": "challenge-degisikligi",
+      "baslik": "Antrenör Challenge’ı",
+      "ikon": "fa-trophy",
+      "dosya": "moduller/program/challenge-degisikligi.html",
+      "hazir": true,
+      "menude": false
+    },
+    {
+      "id": "challenge-onaylari",
+      "baslik": "Challenge Onayları",
+      "ikon": "fa-trophy",
+      "dosya": "moduller/program/challenge-onaylari.html",
+      "hazir": true,
+      "menude": false
     },
     {
      "id": "challenge-duzenle",

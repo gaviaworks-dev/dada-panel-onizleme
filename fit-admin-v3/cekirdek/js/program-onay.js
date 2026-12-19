@@ -227,7 +227,7 @@
     return { 'Gün başlığı': tz(g['gun-basligi']), 'Haftanın günü': HGUN[g.gun] || '', 'Gün tipi': g['gun-tipi'] === 'dinlenme' ? 'Dinlenme' : 'Antrenman', 'Hangi haftalar': g.hafta ? sayi(g.hafta) + '. hafta' : 'Her hafta', 'Çalışan bölge': tz(g['calisan-bolge']), 'Tahmini süre': g['tahmini-sure-dk'] ? sayi(g['tahmini-sure-dk']) + ' dk' : '', 'Gün açıklaması': tz(g['gun-aciklamasi']), ic: dizi(g.egzersizler).map(egzersizOku) };
   }
   var KAT = DIET ? ['Gün', 'Öğün', 'Kalem'] : ['Gün', 'Egzersiz'];
-  var BIRIM = { 'sure-hafta': 'hafta', hafta: 'hafta', 'haftada-kac-gun': 'gün', gun: 'gün', 'seans-suresi-dk': 'dk', 'varsayilan-dinlenme-sn': 'sn', gunde_ogun: 'öğün' };
+  var BIRIM = { 'sure-hafta': 'hafta', hafta: 'hafta', 'haftada-kac-gun': 'gün', gun: 'gün', 'seans-suresi-dk': 'dk', 'varsayilan-dinlenme-sn': 'sn', fiyat: '₺', gunde_ogun: 'öğün' };
   function ozetle(o){ return Object.keys(o).filter(function(k){ return k !== 'ic' && o[k] && o[k] !== 'Programın varsayılanı'; }).map(function(k){ return k === 'Set' ? o[k] + ' set' : k === 'Tekrar' ? o[k] + ' tekrar' : k === 'Dinlenme' ? 'Dinlenme: ' + o[k] : o[k]; }).join(' · ') || 'Boş'; }
   function farkPlan(yol, kat, e, y, F){
     for (var i = 0; i < Math.max(e.length, y.length); i++) { if (esit(e[i], y[i])) continue; var s = (yol ? yol + ' · ' : '') + KAT[kat] + ' ' + (i + 1);
