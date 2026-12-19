@@ -364,3 +364,5 @@ Her alanda, alanda bulunan işlemler denendi: yükle, havuzdan seç, odak sürü
 - Gourmet Kreatif Noktaları sayfası kaynağın moduller.json ve kayit.js dosyalarında yoktu (yayında vardı), eklendi.
 - 89 kaynağı v2ye döndü (7 dosya aynı). Son koşular: Fit ekran 325/325 + iPhone 162/162; Diet ekran 212/212 x3, akış 14/14 x3. 86, 87, 88, 89 yalnız kullanıcı onayını bekliyor.
 - 86nın yayın onayı bekleyen altı Fit sitesi dosyası: docs/v3/bekleyen/86-fit-site/ (onay gelince fit-site/ içine kopyalanır). Kaynak 18.12.2026 akşamı panel-v3 dalına yerel olarak commitlendi; GitHuba gönderilmedi.
+- 19.12.2026: 86, 87, 88, 89 YAYINDA (327c827). 86 admin onay adımı YAYINDA (c085022): Fit Salon Değişiklik Onayları, Gourmet Mekân Değişiklik Onayları. Fit satılmış paket çöp engeli zaten yayındaydı (750cc57), yeniden denendi. Test: docs/v3/test-isletme-gorsel-onay-86.cjs, üç ekranda 72/72. panel-v3 GitHub'a gönderildi (58393c5); bu satırdan sonraki kaynak değişiklikleri henüz commitlenmedi.
+- talepler/akis.cjs 78deki sekmelerden önce yazılmış; kapalı sekmeyi açan sürümü docs/v3/test-talep-akis.cjs (202/203, kalan satır kıyas ölçüsünü kapalı sekmede okuyor; sekme açılınca doğru).
