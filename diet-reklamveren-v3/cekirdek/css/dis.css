@@ -51,6 +51,9 @@ html.kb-dar .dp-marka-ek{display:none}
 .rv-kimlik h2,.rv-kisi h2{margin:0;font-size:var(--fs-18,18px);color:var(--slate)}
 .rv-kimlik p,.rv-kisi p{margin:2px 0 0;font-size:var(--fs-13);color:var(--muted)}
 .rv-logo{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:var(--r-kart);background:var(--bg);color:var(--slate);border:1px solid var(--line);font-size:22px;font-weight:var(--fw-kalin)}
+.rv-logo img{width:100%;height:100%;object-fit:contain;border-radius:inherit}
+.rv-kg{display:block;max-width:min(100%,360px);max-height:120px;border-radius:var(--r-etk,6px);border:1px solid var(--line)}
+.rv-kg.is-koyu{background:var(--slate)}
 .rv-kunye.kb-degerler{grid-template-columns:repeat(2,minmax(0,1fr))}
 .rv-kunye .dp-genis{grid-column:1/-1}
 .rv-kunye .dp-genis dd{font-size:var(--fs-14);font-weight:var(--fw-orta);line-height:1.55}
