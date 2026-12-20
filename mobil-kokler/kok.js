@@ -67,37 +67,52 @@ K['menu-uye']=m=>tel(m,cekmeceZemin(m)+cekmece(m,true),{acik:1});
 K['menu-misafir']=m=>tel(m,cekmeceZemin(m)+cekmece(m,false),{acik:1});
 
 /* ═════════ LİSTE ═════════ */
+/* Liste ekranları telefonun içinde kayar; kayınca marka renkli kısa üst çubuk, arama ve çipler üstte kalır (Gourmet Mekânlar). */
+const lsUst=l=>`<div class="ust-dugmeler ls-ust"><span class="kare koyu">${fa('fa-arrow-left')}</span><b class="ls-ad">${l.baslik}</b><span class="bosluk"></span><span class="kare koyu">${fa('fa-bars')}</span></div>`;
+const ikK=i=>`<span class="ik-k">${fa(i)}</span>`;
+/* Kart · GmMekanKart kompakt: 4:5 foto, kategori etiketi, kaydet; altında ad ve tek bilgi satırı (puan · yer · fiyat · durum) */
+function lsKart(k){const x=k[2],p=[];
+  if(x.puan)p.push(`<span>${fa('fa-star')}${x.puan}</span>`);
+  if(x.yer)p.push(`<span class="yer">${x.yer}</span>`);
+  if(x.ek)p.push(`<span>${x.ek}</span>`);
+  if(x.son)p.push(`<span>${x.son}</span>`);
+  if(x.acik!==undefined)p.push(`<b class="${x.acik?'acik':'kapali'}">${x.acik?'Açık':'Kapalı'}</b>`);
+  return `<div class="mk-kart"><div class="mk" style="${bg(k[0])}"><span class="et">${k[1]}</span><span class="kalp ${x.kayitli?'on':''}">${fa('fa-heart')}</span></div><b class="mk-ad">${x.ad}</b><div class="mk-alt">${p.join('<i class="nk">·</i>')}</div></div>`;}
 /* L1 · Gourmet "Mekânlar" kökü (Fit Spor Salonları bundan) */
-K['liste1']=m=>{const l=m.liste1;return tel(m,`
-  <div class="ust-dugmeler"><span class="kare koyu">${fa('fa-arrow-left')}</span><span class="bosluk"></span><span class="kare koyu">${fa('fa-bars')}</span></div>
+K['liste1']=m=>{const l=m.liste1;return tel(m,`${lsUst(l)}
+  <div class="kay">
   <div class="ls-hero"><div class="foto" style="${bg(l.img)}"></div><div class="kaplama"></div><div class="ls-yazi"><span class="eyebrow">${l.eyebrow}</span><h2>${l.baslik}</h2>
     ${l.sponsor?`<div class="sponsor-k"><span class="marka-rozet"><i>M</i>Markanız</span><div style="font-size:15px;line-height:1.25"><b style="font-size:11.5px;letter-spacing:.06em">SPONSORLU</b><br>Markanız sponsorluğunda</div></div>`:''}
     <div class="ls-sayac">${l.sayac.map(s=>`<span><b>${s[0]}</b> ${s[1]}</span>`).join('')}</div></div></div>
   <div class="sayfa-kagit ls-kagit">
-    <div class="ara">${fa('fa-magnifying-glass')} ${l.araYer} ${fa('fa-sliders')}</div>
-    <div class="serit">${l.cip.map((c,i)=>`<span class="cip ${i===0?'etkin':''}">${c[0]?`<span class="kucuk" style="${bg(c[0])}"></span>`:fa('fa-utensils')}${c[1]}${c[2]?` <span class="say">${c[2]}</span>`:''}</span>`).join('')}</div>
+    <div class="ls-sabit"><div class="ara">${fa('fa-magnifying-glass')} ${l.araYer} ${fa('fa-sliders')}</div>
+    <div class="serit">${l.cip.map((c,i)=>`<span class="cip ${i===0?'etkin':''}">${c[0]?`<span class="kucuk" style="${bg(c[0])}"></span>`:ikK(l.tumuIk||'fa-utensils')}${c[1]}${c[2]?` <span class="say">${c[2]}</span>`:''}</span>`).join('')}</div></div>
     <div class="bulucu"><span class="ik">${fa(l.bulucu[0])}</span><div><b>${l.bulucu[1]}</b><small>${l.bulucu[2]}</small></div>${fa('fa-chevron-right')}</div>
     <h3>${l.amacBaslik}</h3>
-    <div class="serit">${l.amac.map(c=>`<span class="cip">${fa(c[0])}${c[1]} <span class="say">${c[2]}</span></span>`).join('')}</div>
+    <div class="serit">${l.amac.map(c=>`<span class="cip">${ikK(c[0])}${c[1]} <span class="say">${c[2]}</span></span>`).join('')}</div>
     <div class="arac"><span class="konum-hap">${fa('fa-location-dot')} <b>${l.konum}</b> ${l.konumSay} ${fa('fa-chevron-down')}</span><span class="bosluk"></span><span class="kare">${fa('fa-arrow-down-wide-short')}</span><span class="seg2"><span class="on">${fa('fa-table-cells-large')}</span><span>${fa('fa-list')}</span></span></div>
-    <div class="ls-kart">${l.kart.map(k=>`<div class="mk" style="${bg(k[0])}"><span class="et">${k[1]}</span><span class="kalp">${fa('fa-heart')}</span></div>`).join('')}</div>
-  </div>`,{acik:1});};
+    <div class="ls-kart">${l.kart.map(lsKart).join('')}</div>
+  </div></div>`,{acik:1});};
 /* L2 · Diyet "Diyetisyenler" kökü (Fit Antrenörler bundan) */
 function yok(m,ne){return tel(m,`<div class="gm-yok"><span class="ik">${fa('fa-ban')}</span><b>${m.ad}’te karşılığı yok</b><p>${ne}</p></div>`);}
+/* Kişi kartı · DdDietitianCard: avatar 56, fiyat sağda, müsaitlik konum satırında, iki eşit düğme */
+const kisiBas=(k,f)=>`<div class="uz-ust"><span class="avatar">${k.harf}</span><div class="uz-ad"><b><span>${k.ad}</span> ${fa('fa-circle-check')}</b><small>${k.unvan}</small></div>${f?`<div class="fiyat"><b>${k.fiyat}</b><small>${k.fiyatAlt}</small></div>`:''}</div>
+      <div class="uz-etiket">${k.etiket.map(e=>`<span class="etiket">${e}</span>`).join('')}</div>`;
+const kisiKart=k=>`<div class="uz-kart">${kisiBas(k,1)}
+      <div class="uz-meta"><span>${fa('fa-location-dot')}${k.konum}</span><span class="esner">${fa('fa-video')}${k.gorusme}</span><span class="musait">${fa('fa-calendar')} ${k.musait}</span></div>
+      <div class="uz-dugme"><div class="btn sm">Profil</div>${k.secili?`<div class="btn sm secili">${fa('fa-check')} ${k.secili}</div>`:`<div class="btn sm ana">${fa(k.ana[0])} ${k.ana[1]}</div>`}</div></div>`;
 K['liste2']=m=>{const l=m.liste2;if(l.yok)return yok(m,'Gourmet’te kişi/uzman listesi yok. Önceki turdaki “Lezzet Rehberleri” uygulamada olmadığı için kaldırıldı (karar: yeni özellik eklenmez).');
-  const k=l.kisi;return tel(m,`
-  <div class="ust-dugmeler"><span class="kare koyu">${fa('fa-arrow-left')}</span><span class="bosluk"></span><span class="kare koyu">${fa('fa-bars')}</span></div>
+  return tel(m,`${lsUst(l)}
+  <div class="kay">
   <div class="ls-hero tint"><div class="foto" style="${bg(l.img)}"></div><div class="kaplama"></div><div class="ls-yazi"><h2>${l.baslik}</h2><div class="ls-sayac sola">${l.sayac.map((s,i)=>`<span><b>${s[0]}</b> ${s[1]}</span>`).join('')}</div></div></div>
   <div class="sayfa-kagit ls-kagit">
-    <div class="ara">${fa('fa-magnifying-glass')} ${l.araYer} ${fa('fa-sliders')}</div>
+    <div class="ls-sabit"><div class="ara">${fa('fa-magnifying-glass')} ${l.araYer} ${fa('fa-sliders')}</div></div>
     <div class="seg">${l.seg.map((s,i)=>`<span class="${i===0?'on':''}">${s}</span>`).join('')}</div>
-    <div class="serit">${l.cip.map((c,i)=>`<span class="cip ${i===0?'etkin':''}">${fa(c[0])}${c[1]}${c[2]?` <span class="say">${c[2]}</span>`:''}</span>`).join('')}</div>
+    <div class="serit">${l.cip.map((c,i)=>`<span class="cip ${i===0?'etkin':''}">${ikK(c[0])}${c[1]}${c[2]?` <span class="say">${c[2]}</span>`:''}</span>`).join('')}</div>
     <div class="bulucu"><span class="ik">${fa(l.bulucu[0])}</span><div><b>${l.bulucu[1]}</b><small>${l.bulucu[2]}</small></div>${fa('fa-chevron-right')}</div>
-    <div class="arac"><span class="say"><b>${l.sayi.split(' ')[0]} ${l.sayi.split(' ').slice(1).join(' ')}</b> bulundu</span><span class="bosluk"></span><span class="kare">${fa('fa-arrow-down-wide-short')}</span><span class="seg2"><span>${fa('fa-table-cells-large')}</span><span class="on">${fa('fa-list')}</span></span></div>
-    <div class="uz-kart"><div class="uz-ust"><span class="avatar">${k.harf}</span><div><b>${k.ad} ${fa('fa-circle-check')}</b><small>${k.unvan}</small></div></div>
-      <div class="uz-etiket">${k.etiket.map(e=>`<span class="etiket">${e}</span>`).join('')}</div>
-      <div class="uz-meta"><span>${fa('fa-location-dot')}${k.konum}</span><span>${fa('fa-video')}${k.gorusme}</span></div><div class="uz-musait"><span class="musait">${fa('fa-calendar')} ${k.musait}</span></div></div>
-  </div>`,{acik:1});};
+    <div class="arac"><span class="say"><b>${l.sayi}</b> bulundu</span><span class="bosluk"></span><span class="kare">${fa('fa-arrow-down-wide-short')}</span><span class="seg2"><span>${fa('fa-table-cells-large')}</span><span class="on">${fa('fa-list')}</span></span></div>
+    ${[l.kisi].concat(l.diger||[]).map(kisiKart).join('')}
+  </div></div>`,{acik:1});};
 
 /* ═════════ DETAY ═════════ */
 /* D1 · Gourmet mekân detayı kökü (Fit salon detayı bundan) */
@@ -118,11 +133,10 @@ K['detay2']=m=>{const d=m.detay2;if(d.yok)return yok(m,'Kişi/uzman profili Gour
   <div class="uzp-hero"><div class="foto" style="${bg(d.img)}"></div><div class="tint"></div></div>
   <div class="ust-dugmeler"><span class="kare koyu">${fa('fa-arrow-left')}</span><span class="bosluk"></span><span class="kare koyu">${fa('fa-bars')}</span></div>
   <div class="uzp-yazi"><span class="eyebrow">${d.eyebrow}</span><h2>${d.baslik}</h2><small>${d.alt}</small></div>
-  <div class="uzp-kart"><div class="uz-ust"><span class="avatar">${k.harf}</span><div><b>${k.ad} ${fa('fa-circle-check')}</b><small>${k.unvan}</small></div></div>
-    <div class="uz-etiket">${k.etiket.map(e=>`<span class="etiket">${e}</span>`).join('')}</div>
+  <div class="uzp-govde"><div class="uzp-bant"><div class="uzp-kart">${kisiBas(k)}
     <div class="uz-meta"><span>${fa('fa-location-dot')}${k.konum}</span><span>${fa('fa-video')}${k.gorusme}</span></div>
-    <div class="uz-dugme">${d.dugme.map(x=>`<div class="btn sm">${x}</div>`).join('')}</div></div>
-  <div class="uzp-hak"><h3>Hakkında</h3><p>${d.hakkinda}</p><div class="dny">${fa('fa-award')} Deneyim <b>${d.deneyim}</b></div></div>
+    <div class="uz-dugme">${d.dugme.map(x=>`<div class="btn sm">${x}</div>`).join('')}</div></div></div>
+  <div class="uzp-hak"><h3>Hakkında</h3><p>${d.hakkinda}</p><div class="dny">${fa('fa-award')} Deneyim <b>${d.deneyim}</b></div></div></div>
   <div class="alt-cubuk"><div class="kalan">${d.kalanEt}<b>${d.kalan}</b></div><div class="btn ana">${fa(d.eylem[0])} ${d.eylem[1]}</div></div>`,{acik:1});};
 
 /* ═════════ ANA SAYFA · Fit "Bugün" (onaylı) — Diyet Bugün iskeleti + hazırlık skoru ═════════ */
@@ -284,10 +298,15 @@ function bas(el){
   el.innerHTML=sira.map(k=>{const m=M[k];let a='';
     if(alt){a=alt.split('.').reduce((o,p)=>o&&o[p],m)||'';}
     if(el.dataset.etiket){a=el.dataset.etiket;}
+    /* Gerçek görüntü satırında marka adı zaten başlıkta: etiket, öbür görüntülerdeki gibi telefonun altında */
+    if(el.closest('.gercek-ciftler'))return `<div class="tel-kutu">${K[kok](m)}<div class="etk"><b class="tasarim">Tasarım</b>${a}</div></div>`;
     return `<div class="tel-kutu"><div class="tel-ad"><i class="nokta" style="background:${m.renk}"></i>${ADLAR[k]}${a?` <span>· ${a}</span>`:''}</div>${K[kok](m)}</div>`;}).join('');
   if(kok==='splash'){el.querySelectorAll('.sp').forEach(s=>s.classList.add('oynat'));}
 }
-function hepsi(){document.querySelectorAll('[data-kok]').forEach(bas);}
+/* Kayan listeler: kayınca üst çubuk kısalır. data-kaydir="430" ekranı kaydırılmış hâliyle açar. */
+function kaydirma(el){el.querySelectorAll('.kay').forEach(k=>{const e=k.closest('.ekran');k.addEventListener('scroll',()=>e.classList.toggle('kaydi',k.scrollTop>188),{passive:true});
+  if(el.dataset.kaydir)requestAnimationFrame(()=>{k.scrollTop=+el.dataset.kaydir;});});}
+function hepsi(){document.querySelectorAll('[data-kok]').forEach(el=>{bas(el);kaydirma(el);});}
 document.addEventListener('click',e=>{const k=e.target.closest('[data-anatomi]');if(!k)return;const tl=k.closest('.ekran');
   const b=e.target.closest('.an-bolge');const sah=k.querySelector('.ah-sahne');
   if(b){const kas=b.dataset.kas;k.querySelectorAll('.an-bolge.secili').forEach(x=>x.classList.remove('secili'));b.classList.add('secili');const sh=tl.querySelector('.ah-sheet');if(sh&&anPanel(kas))sh.innerHTML=anPanel(kas);return;}
