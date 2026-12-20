@@ -80,7 +80,7 @@ function git(e,k){const kay=document.querySelector(`#aaDepo [data-kok="${k}"] .e
   kapat(e);const y=kay.cloneNode(true);y.classList.add('aa-kopya');y.dataset.kopya=k;y.querySelectorAll('.sponsor-k').forEach(x=>x.remove());y.querySelectorAll('.mz-liste .sp').forEach(x=>x.closest('.mz-liste').remove());t.appendChild(y);y.classList.remove('kaydi');const ky=y.querySelector('.kay');if(ky)ky.addEventListener('scroll',()=>y.classList.toggle('kaydi',ky.scrollTop>188),{passive:true});
   y.querySelectorAll('.fa-arrow-left,.fa-xmark,.fa-chevron-down,.ck-satir,.ck-kisa>div,.ls-kart>*,.uz-kart,.alt-cubuk .btn.ana').forEach(n=>(n.closest('.kare,.kapat')||n).classList.add('tikla'));}
 const PLAN_MENU={'Programlarım':'programlarim','Programlar':'programlar','Etkinlikler':'etkinlik','Challengelarım':'challenge','Challenge':'challenge','İlerlemem':'ilerleme','Enerji Defterim':'enerji','Hareket':'hareketler'};
-function kopyaTik(y,h){const e=y.parentNode.querySelector('.aa'),k=y.dataset.kopya;
+function kopyaTik(y,h){const e=[...y.parentNode.querySelectorAll('.aa')].pop(),k=y.dataset.kopya;
   if(h.closest('.fa-arrow-left,.fa-xmark,.ck-perde')||(h.closest('.kare,.kapat')&&h.closest('.kare,.kapat').querySelector('.fa-arrow-left,.fa-xmark,.fa-chevron-down'))){y.remove();return;}
   const s=h.closest('.ck-satir,.ck-kisa>div');
   if(s){const t=s.textContent.trim();if(t==='Spor Salonları')git(e,'liste1');else if(t==='Antrenörler')git(e,'liste2');else if(t==='Ana Sayfa'){}else if(PLAN_MENU[t])panel(e,PLAN_MENU[t]);else return;y.remove();return;}
@@ -189,6 +189,7 @@ const A1={ciz:()=>({koyu:1,ic:`<div class="aa-hero hp-hero"><div data-hf>${hpFot
   ${bas('Bugün nasılsın?','','','nasil')}<div class="aa-uc">${[['Yorgunum',R.yorgun],['İyiyim',R.mekik],['Çok iyiyim',R.kettlebell]].map((x,i)=>d('hhis:'+i,'aa-fk sec'+(i===1?' on':''),yz(x[0]),`style="${bg(x[1])};height:128px"`)).join('')}</div><p class="aa-alt" data-hh style="margin-top:10px;font-size:15px">Plan olduğu gibi: 18 kg ile 4 set.</p>
   ${bas('Sıradaki üç antrenman','panel:programlarim','Programlarım')}${yat(SONRA.slice(0,3).map((x,i)=>fk('panel:sonra:'+i,x[4],x[2],`${x[0]} ${x[1]} · ${x[3]}`,'width:232px;height:292px')).join(''))}
   ${bas(PROGRAM,'panel:ayar','Düzenle','takvim')}<div class="aa-foto-kart" style="${bg(R.plaka)}"><div class="satir"><b>12. gün</b><span>7 / 48 antrenman</span></div>${hpTakvim()}<small>Mavi: bitti · çerçeveli: planlı · sarı: bugün</small></div>
+  ${bas('Dönüşümün')}${dnKart(300)}
   ${bas('Seninle birlikte')}${cift(fk('panel:arkadas',R.ikili,'Ece Arslan','Bugün 19.30 · bacak günü','height:200px','arkadasplan')+fk('panel:challenge',R.merdiven,'30 Günde Hareket Alışkanlığı','Challenge · 12 / 30 gün','height:200px','challenge'))}${fk('git:liste1',R.gym,'Spor Salonları','312 salon · en yakını 1,2 km','width:100%;height:168px;margin-top:8px','salon')}</div>`}),
   ey:{hgun:(e,b,a)=>{tek(b);q(e,'[data-hf]').innerHTML=hpFoto(+a);q(e,'[data-hk]').innerHTML=hpKart(+a,e._k);},
     hkisa:(e)=>{e._k=e._k||{};if(e._k.dk){delete e._k.dk;delete e._k.h;}else{e._k.dk=20;e._k.h=4;}q(e,'[data-hk]').innerHTML=hpKart(4,e._k);},
@@ -209,6 +210,7 @@ const A2={ciz:()=>({koyu:1,ic:`<div class="aa-hero vh-hero"><div class="foto" st
   <div class="vh-har"><div class="aa-yatay" data-vc>${vhHar(null,'gogus')}</div></div></div><div class="aa-ic"><div data-vk style="margin-top:16px">${vhKur({})}</div>
   ${bas('Ne zaman hazır olur?','','','toparlanma')}${yat([['Arka bacak','Yarın 20.00',44,R.yerde],['Kalça','Yarın 18.00',46,R.core],['Sırt altı','Yarın 10.00',66,R.sirtUzan],['Baldır','Yarın 07.00',72,R.kosu],['Üst vücut','Şimdi hazır',94,R.omuz]].map(x=>`<div class="aa-fk" style="${bg(x[3])};width:150px;height:204px"><span class="yz"><b>${x[0]}</b><small>${x[1]}</small><span class="dol"><i style="width:${x[2]}%"></i></span></span><span class="aa-rz">%${x[2]}</span></div>`).join(''))}
   ${bas('Bu hafta çalışan kaslar','panel:ilerleme','İlerlemem','kashafta')}<div class="aa-uc">${[['Bacak','64 dk',100,R.halter],['Core','24 dk',60,R.plank],['Üst vücut','Bugün',8,R.sirt]].map(x=>`<div class="aa-fk" style="${bg(x[3])};height:176px"><span class="yz"><b>${x[0]}</b><small>${x[1]}</small><span class="dol"><i style="width:${x[2]}%"></i></span></span></div>`).join('')}</div>
+  ${bas('Bedenin nasıl değişti?')}${dnUc()}
   ${bas('Ekipmanına göre')}<div class="serit">${[['Dambıl','fa-dumbbell'],['Direnç bandı','fa-grip-lines'],['Ekipmansız','fa-person']].map((x,i)=>d('vekip:'+x[0],'cip '+(i?'':'on'),fa(x[1])+x[0])).join('')}</div><div class="aa-cift" data-ve style="margin-top:10px">${vhEkip('Dambıl')}</div>
   ${bas('Daha derine in')}${fk('git:fit-anatomi',R.sirtErkek,'Anatomi','Kaslar, görevleri ve hareketleri','width:100%;height:210px')}${fk('git:liste2',R.antrenor,'Antrenörler','184 antrenör · 14 şehir','width:100%;height:168px;margin-top:8px')}</div>`}),
   kur:e=>{e._s={};e._kas='gogus';},
@@ -234,6 +236,7 @@ const A3={ciz:()=>({koyu:1,ek:`<div class="yl-ust">${d('panel:ilerleme','',fa('f
   ${yol([...SONRA.slice(0,2).map((x,i)=>({e:'panel:sonra:'+i,i:'fa-dumbbell',c:'',r:x[4],ad:x[2],alt:`${x[0]} ${x[1].split(' ')[0]} · ${x[3].split(' ·')[0]}`})),{e:'panel:gun:5',i:'fa-moon',c:'dinlen',ad:'Dinlenme',alt:'Çar 11 · seri sürer'},{e:'panel:sonra:2',i:'fa-dumbbell',c:'',r:SONRA[2][4],ad:SONRA[2][2],alt:'Per 12 · 32 dk'},{e:'panel:sonra:3',i:'fa-dumbbell',c:'',r:SONRA[3][4],ad:SONRA[3][2],alt:'Cum 13 · 34 dk'}])}</section>
   <div class="aa-ic">${bas('Ece ile haftalık görev','','','gorev')}<div class="aa-foto-kart" style="${bg(R.ikili)};min-height:300px;justify-content:flex-end"><b class="iri">Birlikte 6 antrenman</b><small>Sen 3, Ece 2 · 1 kaldı</small><div style="margin:14px 0">${cubuk(83)}</div>${d('ekle:Ece’ye hatırlat','btn cam',ac(fa('fa-bell')+' Ece’ye hatırlat',fa('fa-check')+' Hatırlatma gönderildi'),'style="flex:0 0 52px;width:100%"')}</div>
   ${bas('Yolun sonu','','','olcum')}<div class="aa-foto-kart" style="${bg(R.cikis)};min-height:280px;justify-content:flex-end"><b class="iri">17 Ocak</b><small style="margin-bottom:14px">12 hafta, 48 antrenman. Her dört haftada bir ağırlıkların yeniden ölçülür.</small>${cubuk(14.6)}</div>
+  ${bas('Yolun sonundaki sen')}${dnKart(340)}
   ${bas('Yoldan çıkmadan')}${cift(fk('panel:hareketler',R.kettlebell,'Egzersizler','Tek hareket çalış','height:196px')+fk('git:liste1',R.gym,'Spor Salonları','312 salon · 18 şehir','height:196px','salon'))}</div>`}),
   kaydi:(e,k)=>{const s=k.scrollTop>=[...k.querySelectorAll('[data-koyu]')].reduce((t,x)=>t+x.offsetHeight,0)-120;e.classList.toggle('yl-acik',s);return s;},ey:{}};
 
@@ -254,6 +257,7 @@ function gkCiz(e){q(e,'[data-gd]').innerHTML=gkKart(e._i);q(e,'[data-gi]').inner
 const A4={ciz:()=>({koyu:1,ic:`<div class="aa-hero gk-hero"><div class="gk-bulut" style="${bg(KART[0].r)}"></div><div class="gk-ilerle" data-gi>${gkIl(0)}</div><div class="gk-deste" data-gd>${gkKart(0)}</div></div><div class="aa-ic">
   ${bas('Bugün için seçtiklerin')}<div data-gl>${gkListe([])}</div>
   ${bas('Bu hafta','panel:ilerleme','İlerlemem')}<div class="aa-hafta">${gunTas('panel:gun',0,4)}</div><p class="aa-alt" style="font-size:15px;margin-top:10px">4 antrenmanın 3’ü bitti · 88 / 120 dk</p>
+  ${bas('Dönüşümün')}${dnKart(320)}
   ${bas('Dünkü kartlarından')}${cift(fk('panel:gun:3',R.halter,'Kalça ve Arka Bacak','Dün bitirdin · 30 dk','height:210px')+fk('panel:hareket:kopru',R.core,'Köprüde kalçanı sık','Kaydettiğin ipucu','height:210px'))}
   ${bas('Yarın hangi kartlar gelsin?','','','kart')}<div class="aa-uc">${[['Antrenman',1,R.mekik],['Toparlanma',1,R.yerde],['Uyku',1,R.nefes],['Beslenme',0,R.tabak],['Etkinlikler',0,R.kosucular],['Spor Salonları',1,R.gym]].map(x=>d('cipac','aa-fk sec'+(x[1]?' on':''),yz(x[0]),`style="${bg(x[2])};height:118px"`)).join('')}</div></div>`}),
   kur:e=>{e._i=0;e._l=[];},
@@ -274,6 +278,7 @@ const A5={ciz:()=>({koyu:1,ic:`<div class="aa-hero ga-hero" data-gh>${gaHero(2)}
   <div class="aa-ikili">${d('panel:seans','btn','Hareketleri gör')}${d('git:fit-egzersiz','btn ana',fa('fa-play')+' Şimdi başla')}</div>
   ${bas('Yarın')}${cift(fk('panel:gun:5',R.mat,'Dinlenme günü','Cmt 7 Kasım · serin sürer','height:196px')+fk('panel:sonra:0',R.squat,'Alt Vücut Kuvvet','Pzt 9 Kasım · 36 dk','height:196px'))}
   ${bas('Günün özeti','panel:enerji','Enerji Defterim')}<div class="aa-foto-kart" style="${bg(R.tabak)}"><div class="aa-uclu">${[['20 dk','hareket'],['1.120','kcal alındı'],['78','hazırlık']].map(x=>`<span><b>${x[0]}</b><small>${x[1]}</small></span>`).join('')}</div></div>
+  ${bas('Bugün hedefine ne kadar yakınsın?')}${dnKart(300)}
   ${bas('Bu akşam yakınında')}${fk('git:detay1',R.gym,'Kuvvet Atölyesi','1,2 km · 23.00’e kadar açık','width:100%;height:190px','salon')}${antGenis(ANT[0],0,'antrenorsaat')}</div>`}),
   ey:{vakit:(e,b,a)=>{q(e,'[data-gh]').innerHTML=gaHero(+a);e.querySelectorAll('.ga-it').forEach(x=>x.style.opacity=x.dataset.v===a?1:.62);},
     gtik2:(e,b)=>b.classList.toggle('on'),
@@ -288,6 +293,7 @@ const A6={ciz:()=>({koyu:1,ic:`<div class="aa-hero ak-hero"${oz('birlikte')}><di
   <div style="height:20px"></div>${gon('arkadas','E','Ece Arslan','Dün 19.40','Sırt ve Kol',[['Süre','41 dk'],['Hareket','8'],['Toplam','3.240 kg']],R.sirt,14,'akis')}
   ${bas('Bugünün ortak karesi','','','hikaye')}<div class="ak-birlik" data-ab><div style="${bg(R.yol)}">Mert 07.10</div><div style="${bg(R.mat)}">Selin 12.30</div><div style="${bg(R.sinav)}">Can 15.45</div>${d('kare','',fa('fa-camera','style="font-size:22px"')+'Kareni ekle')}</div><span class="aa-alt" style="margin:10px 0 24px">Dört arkadaş, dört kare. Gece yarısı kapanır.</span>
   ${gon('mert','M','Mert','Bu sabah 07.10','Caddebostan sahil koşusu',[['Mesafe','5,5 km'],['Süre','31 dk'],['Tempo','5:38']],R.yol,9,'kosu')}
+  ${bas('Senin dönüşümün')}${dnKart(320,'Yalnız sen görürsün. İstersen paylaşırsın.')}<div style="height:24px"></div>
   ${bas('Haftanın sıralaması','','','siralama')}<div class="ak-kur">${[['Can',4,R.sinav],['Sen',3,R.dambil],['Mert',3,R.kosucu],['Ece',2,R.barfiks]].map((x,i)=>`<div><div class="aa-fk" style="${bg(x[2])};height:${70+x[1]*34}px"><span class="aa-rz">${i+1}</span><span class="yz"><b>${x[0]}</b><small>${x[1]} gün</small></span></div></div>`).join('')}</div><div class="seg" style="margin-top:12px">${d('siraS:0','on','Arkadaşlar')}${d('siraS:1','','Salonum')}</div><p class="aa-alt" data-as style="margin-top:10px">Bu akşamki antrenmanla Can’a yetişirsin.</p>
   ${bas('Toplulukta bugün')}${fk('git:fx-muzik',R.portre,'Demir Ritim','Kuzey Hattı · 4.812 kişi bununla çalıştı','width:100%;height:180px','muzik')}<div style="height:8px"></div>${cift(fk('panel:challenge',R.merdiven,'30 Günde Hareket Alışkanlığı','Challenge · 12. gün','height:180px')+fk('git:liste1',R.gym,'Spor Salonları','Arkadaşların Kadıköy, Moda ve Kartal’da','height:180px','takip'))}</div>`}),
   ey:{hik:(e,b,a)=>{b.classList.add('gorul');const x=HIK.find(h=>h[0]===a);pen(e,{bas:HIKM[a][0],alt:HIKM[a][1],ic:`<div class="ak-res" style="${bg(x[2])};height:430px"></div>${a==='sen'?d('panel:seans','btn ana','Antrenmanı aç','style="width:100%"'):d('ekle:'+x[1]+' için alkış','btn',ac(fa('fa-hands-clapping')+' Alkışla',fa('fa-check')+' Alkışladın'),'style="width:100%"')}`});},
@@ -300,7 +306,7 @@ const TS=[['Programın','Üst Vücut Kuvvet','Bugünkü seansın. Bacakların di
 const teDis=dk=>`<small>Süre</small><div class="deger">${d('sure:-5','',fa('fa-minus'),'aria-label="5 dakika azalt"')}<b>${dk}</b>${d('sure:5','',fa('fa-plus'),'aria-label="5 dakika artır"')}</div><div class="cent">${Array.from({length:12},(_,i)=>`<i class="${i<Math.round(dk/5)?'on':''}"></i>`).join('')}</div>`;
 const teSay=(t,i)=>`<section class="te-say" data-dk="${t[4]}"><div class="foto" style="${bg(t[3])};background-position:${t[6]||'50%'} center"></div><div class="kaplama"></div><div class="te-yan">${d('tkay','',`<span class="kare koyu">${fa('fa-bookmark')}</span>${ac('Kaydet','Kayıtlı')}`,oz('kaydet'))}${d(i?'panel:hareketler':'panel:seans','',`<span class="kare koyu">${fa('fa-list-ul')}</span>Hareketler`)}${d('git:fx-muzik','',`<span class="kare koyu">${fa('fa-music')}</span>Müzik`,oz('muzik'))}</div>
   <div class="te-yz"><span class="eyebrow">${t[0]}</span><h2>${t[1]}</h2><p>${t[2]}</p></div><div class="te-kon"><div class="te-dis"${oz('sure')}>${teDis(t[4])}</div>${d('git:fit-egzersiz','te-bas',fa('fa-play')+'Başla')}</div></section>`;
-const teListe=f=>TS.map((t,i)=>[t,i]).filter(x=>!f||x[0][5].includes(f)).map(x=>teSay(...x)).join('')+`<section class="te-say te-son"><h2>Bugünün önerileri bitti</h2><p class="aa-alt" style="font-size:16px;margin-bottom:12px">Yenileri pazartesi sabahı gelir.</p><div class="aa-liste">${satir('panel:ilerleme',ik('fa-fire-flame-curved'),'12 gün seri','Bu hafta 3 / 4 antrenman')}${satir('panel:programlarim',ik('fa-clipboard-list'),PROGRAM,'2. hafta · 7 / 48 antrenman')}${satir('panel:challenge',ik('fa-trophy'),'30 Günde Hareket Alışkanlığı','12 / 30 gün')}${satir('git:liste2',ik('fa-user-tie'),'Antrenörler','184 antrenör · 14 şehir')}${satir('git:liste1',ik('fa-location-dot'),'Spor Salonları','312 salon · 18 şehir')}</div>${kesfet(7)}${d('tbas','btn',fa('fa-arrow-up')+' Baştan izle','style="width:100%;margin-top:16px"')}</section>`;
+const teListe=f=>TS.map((t,i)=>[t,i]).filter(x=>!f||x[0][5].includes(f)).map((x,i)=>teSay(...x)+(!f&&!i?dnSay():'')).join('')+`<section class="te-say te-son"><h2>Bugünün önerileri bitti</h2><p class="aa-alt" style="font-size:16px;margin-bottom:12px">Yenileri pazartesi sabahı gelir.</p><div class="aa-liste">${satir('panel:ilerleme',ik('fa-fire-flame-curved'),'12 gün seri','Bu hafta 3 / 4 antrenman')}${satir('panel:programlarim',ik('fa-clipboard-list'),PROGRAM,'2. hafta · 7 / 48 antrenman')}${satir('panel:challenge',ik('fa-trophy'),'30 Günde Hareket Alışkanlığı','12 / 30 gün')}${satir('git:liste2',ik('fa-user-tie'),'Antrenörler','184 antrenör · 14 şehir')}${satir('git:liste1',ik('fa-location-dot'),'Spor Salonları','312 salon · 18 şehir')}</div>${kesfet(7)}${d('tbas','btn',fa('fa-arrow-up')+' Baştan izle','style="width:100%;margin-top:16px"')}</section>`;
 const A7={ciz:()=>({koyu:1,evAcik:0,ic:`<div data-tl>${teListe('')}</div>`,ek:`<div class="te-sek">${d('tsuz:','on','Sana göre')}${d('tsuz:k','','Kısa')}${d('tsuz:e','','Ekipmansız')}</div>`}),
   ey:{sure:(e,b,a)=>{const s=b.closest('.te-say');const o=+s.dataset.dk,n=Math.min(60,Math.max(5,+a>0?Math.floor(o/5)*5+5:Math.ceil(o/5)*5-5));if(n===+s.dataset.dk){bildir(e,n===60?'En fazla 60 dakika.':'En az 5 dakika.');return;}s.dataset.dk=n;s.querySelector('.te-dis').innerHTML=teDis(n);},
     tkay:(e,b)=>b.classList.toggle('on'), tsuz:(e,b,a)=>{tek(b);q(e,'[data-tl]').innerHTML=teListe(a);q(e,'.aa-kay').scrollTop=0;}, tbas:e=>q(e,'.aa-kay').scrollTo({top:0,behavior:'smooth'})},
@@ -311,6 +317,7 @@ const kadran=(o,r)=>{const c=2*Math.PI*37;return `<svg viewBox="0 0 84 84"><g tr
 const MOD={
   seans:{g:1,ad:'Bugünkü antrenman',i:'fa-dumbbell',e:'panel:seans',r:R.dambil,y:232,ic:`<span class="bk">${B.siradaki}</span><span class="alt2">19.30 · 32 dk · 6 hareket</span>`},
   hafta:{g:1,ad:'Bu hafta',i:'fa-calendar-days',e:'panel:ilerleme',r:R.plaka,y:176,ic:`<span class="bk">88 <small>/ 120 dk</small></span><span class="mp-gun">${GUN.map(g=>`<i class="${g.ok?'d':g.bugun?'b':''}">${g.g}</i>`).join('')}</span>`},
+  donusum:{g:1,ad:'Dönüşüm',i:'fa-left-right',e:'don:1',r:R.gece,y:250,id:'donusum',get ic(){return `<span class="dnk-iki" data-dnk>${dnIki()}</span><span class="bk">${dnBas()}</span><span class="alt2">${dnKal()}</span>`;}},
   seri:{ad:'Seri',i:'fa-fire-flame-curved',e:'panel:challenge',r:R.merdiven,id:'seri',ic:`<span class="bk">12 <small>gün</small></span><span class="alt2">Challenge’da 18 gün kaldı</span>`},
   su:{ad:'Su',i:'fa-glass-water',e:'su',r:R.havuz,id:'su',ic:`<span class="bk"><span data-su>5</span> <small>/ 8 bardak</small></span><span class="mp-su">${Array.from({length:8},(_,i)=>`<i class="${i<5?'d':''}"></i>`).join('')}</span><span class="alt2">Dokun, bir bardak ekle</span>`},
   enerji:{ad:'Enerji Defterim',i:'fa-fire-flame-simple',e:'panel:enerji',r:R.kase,id:'ogun',ic:`<span class="bk">1.120 <small>kcal</small></span><span class="alt2">210 kcal harcadın</span>`},
@@ -321,7 +328,7 @@ const modK=k=>{const m=MOD[k];return `<div class="mp-k ${m.g?'gen':''}" data-mod
 const modEk=e=>{const v=[...e.querySelectorAll('[data-mod]')].map(x=>x.dataset.mod);const l=Object.keys(MOD).filter(k=>!v.includes(k));return l.length?yat(l.map(k=>d('modekle:'+k,'aa-fk',`<span class="aa-rz">${fa('fa-plus')}</span>${yz(MOD[k].ad)}`,`style="${bg(MOD[k].r)};width:136px;height:132px"`)).join('')):'<p class="aa-alt" style="font-size:15px">Bütün kartlar panonda.</p>';};
 const A8={ciz:()=>({koyu:1,ic:`<div class="aa-hero mp-hero"><div class="foto" style="${bg(R.kettlebell)}"></div><div class="kaplama"></div><div class="mp-yz"><small>${B.tarih}</small><h2>Üst vücudun bugün hazır</h2></div><div class="mp-kadran"${oz('hazirlik')}>${[['Hazırlık','78',.78,'#26B4EE','panel:hazirlik'],['Uyku','86',.86,'#fff','panel:hazirlik'],['Haftalık','3/4',.75,'#FAC045','panel:ilerleme']].map(x=>d(x[4],'',`<span class="kd">${kadran(x[2],x[3])}<span style="position:relative">${x[1]}</span></span>${x[0]}`)).join('')}</div></div><div class="aa-ic">
   <div class="aa-uc" style="margin-top:8px">${[['panel:hareketler','Egzersizler',R.mekik],['git:fit-anatomi','Anatomi',R.sirtErkek],['panel:challenge','Challenge',R.merdiven],['git:liste2','Antrenörler',R.antrenor],['git:liste1','Spor Salonları',R.gym],['panel:rotalar','Rotalar',R.yol]].map(x=>fk(x[0],x[2],x[1],'','height:112px')).join('')}</div>
-  <div class="aa-bas"><h3 class="bas"${oz('pano')}>Panon</h3>${d('duzenle','',ac(fa('fa-pen')+' Düzenle',fa('fa-check')+' Bitti'))}</div><div class="mp-izgara" data-mi>${['seans','hafta','seri','su','enerji','salon'].map(modK).join('')}</div>
+  <div class="aa-bas"><h3 class="bas"${oz('pano')}>Panon</h3>${d('duzenle','',ac(fa('fa-pen')+' Düzenle',fa('fa-check')+' Bitti'))}</div><div class="mp-izgara" data-mi>${['seans','hafta','donusum','seri','su','enerji','salon'].map(modK).join('')}</div>
   ${bas('Panona ekle')}<div data-me></div>${d('sifirla','btn',fa('fa-rotate-left')+' İlk düzene dön','style="width:100%;margin-top:20px"')}</div>`}),
   kur:e=>{q(e,'[data-me]').innerHTML=modEk(e);},
   ey:{duzenle:(e,b)=>{b.classList.toggle('on');q(e,'[data-mi]').classList.toggle('duzenle');},
@@ -329,7 +336,7 @@ const A8={ciz:()=>({koyu:1,ic:`<div class="aa-hero mp-hero"><div class="foto" st
     asagi:(e,b)=>{const m=b.closest('.mp-k');const o=m.nextElementSibling;if(o)m.parentNode.insertBefore(o,m);else bildir(e,'Bu kart zaten en altta.');},
     cikar:(e,b)=>{const m=b.closest('.mp-k'),s=m.nextElementSibling,p=m.parentNode,k=m.dataset.mod;m.remove();q(e,'[data-me]').innerHTML=modEk(e);bildir(e,`${MOD[k].ad} kaldırıldı.`,()=>{if(!p.querySelector(`[data-mod="${k}"]`)){p.insertBefore(m,s);q(e,'[data-me]').innerHTML=modEk(e);}});},
     modekle:(e,b,k)=>{q(e,'[data-mi]').insertAdjacentHTML('beforeend',modK(k));q(e,'[data-me]').innerHTML=modEk(e);bildir(e,`${MOD[k].ad} panona eklendi.`);},
-    sifirla:e=>{q(e,'[data-mi]').innerHTML=['seans','hafta','seri','su','enerji','salon'].map(modK).join('');q(e,'[data-me]').innerHTML=modEk(e);bildir(e,'Pano ilk düzenine döndü.');},
+    sifirla:e=>{q(e,'[data-mi]').innerHTML=['seans','hafta','donusum','seri','su','enerji','salon'].map(modK).join('');q(e,'[data-me]').innerHTML=modEk(e);bildir(e,'Pano ilk düzenine döndü.');},
     su:(e,b)=>{const s=b.querySelector('[data-su]');const n=+s.textContent>=8?0:+s.textContent+1;s.textContent=n;b.querySelectorAll('.mp-su i').forEach((x,i)=>x.classList.toggle('d',i<n));if(n===8)bildir(e,'Bugünkü su hedefin tamam.');}}};
 
 /* ═════════ 9 · ENERJİ EĞRİSİ ═════════ */
@@ -351,6 +358,7 @@ const A9={ciz:()=>({koyu:1,ic:`<div class="aa-hero ee-hero" style="--g1:#003A57;
   <div class="aa-ic">${bas('Antrenmanı ne zaman yapsan?','','','enerjisaat')}<div class="aa-yatay">${[[18,R.kurek],[18.5,R.halat],[19,R.plank],[19.5,R.dambil],[20,R.mat],[20.5,R.yerde]].map(([s,r])=>d('esaat:'+s,'aa-fk sec'+(s===19.5?' on':''),yz(eSa(s),'Enerji '+Math.round(eg(s))),`style="${bg(r)};width:120px;height:156px"`)).join('')}</div><p class="aa-alt" data-ep style="font-size:15px;margin-top:12px">19.30 bugünün en iyi saati. Planın zaten burada.</p>
   ${bas('Enerjini ne belirledi?','panel:hazirlik','Ayrıntı','hazirlik')}<div class="aa-uc">${[['Uyku','7 sa 10 dk','+14',R.nefes],['Antrenman','Dün, bacak','−6',R.halter],['Son öğün','320 kcal','+4',R.tabak]].map(x=>`<div class="aa-fk" style="${bg(x[3])};height:176px"><span class="aa-rz">${x[2]}</span>${yz(x[0],x[1])}</div>`).join('')}</div>
   ${bas('Son 7 gün')}<div class="aa-foto-kart" style="${bg(R.kosucular)}"><span>Ortalama <b>76</b> · bugün <b>78</b></span><div class="ee-gr">${EH.map((x,i)=>`<div class="${i===6?'b':''}"><b>${x[1]}</b><i style="height:${(x[1]-40)*1.9}px"></i>${x[0]}</div>`).join('')}</div></div>
+  ${bas('Enerjin nereye gidiyor?')}${dnKart(300)}
   ${bas('Düşük enerjiye göre')}${cift(fk('panel:hareket:dead-bug',HR['dead-bug'],'Dead Bug','5 dk · core','height:190px')+fk('panel:hareket:kopru',HR.kopru,'Köprü','5 dk · kalça','height:190px'))}
   ${bas('Yarın','panel:programlarim','Programlarım')}<div class="aa-foto-kart" style="${bg(R.patika)};min-height:190px;justify-content:flex-end"><b class="iri">Dinlenme günü</b><small>Beklenen enerji 81. 11.00 civarı yürüyüş için iyi.</small></div></div>`}),
   kur:e=>{eeKur(e,17.1667);q(e,'.ee-hero input').addEventListener('input',ev=>eeKur(e,+ev.target.value));},
@@ -366,6 +374,7 @@ const yil=n=>`<span class="yk-yil">${fa('fa-star').repeat(n)}</span>`;
 const A10={ciz:()=>({koyu:1,ic:`<div class="aa-hero yk-hero"><div class="yk-gal" data-yl>${ykL('Salon')}</div>${d('panel:ara','yk-ara',`${fa('fa-magnifying-glass')}<span>Nerede çalışmak istersin?</span>`,oz('arama'))}
   <div class="yk-tur">${[['Salon','fa-dumbbell'],['Pilates','fa-child-reaching'],['Yüzme','fa-person-swimming'],['Boks','fa-hand-fist']].map((x,i)=>d('yktur:'+x[0],i?'':'on',fa(x[1])+x[0])).join('')}</div></div><div class="aa-ic">${d('git:liste1','btn','Tüm Spor Salonları','style="width:100%;margin-top:16px"')}
   ${bas('Bugünkü planın')}${fk('panel:seans',R.dambil,B.siradaki,'19.30 · dambıl ve bench gerekir','width:100%;height:190px')}
+  ${bas('Neden gidiyorsun?')}${dnKart(300)}
   ${bas('Bu hafta sevilenler','','','sevilen')}${yat([[0,'Bu hafta 64 kişi'],[1,'Bu hafta 41 kişi'],[2,'Bu hafta 38 kişi']].map(x=>fk(x[0]?'panel:salon:'+x[0]:'git:detay1',SALON[x[0]].r,SALON[x[0]].ad,x[1],'width:212px;height:270px')).join(''))}
   ${bas('Arkadaşların ne dedi?','','','yorum')}${yat([['Ece Arslan',5,0,'Akşam 8’den sonra rahatlıyor, bench için sıra beklemedim.'],['Mert',4,2,'Kulvarlar geniş. Soyunma odası hafta sonu kalabalık.']].map(x=>`<div class="aa-fk yk-yor" style="${bg(SALON[x[2]].r)}"><span class="yz">${yil(x[1])}<b>${x[3]}</b><small>${x[0]} · ${SALON[x[2]].ad}</small></span></div>`).join(''))}
   ${bas('Antrenörler','git:liste2','Tümü','antrenorsaat')}${yat(ANT.map(antKart).join(''))}
@@ -405,6 +414,7 @@ const OZ={1:['hafta','seans','program','takvim','duzenle','saat','kisalt','nasil
  8:['hazirlik','uyku','pano','su','ogun','seri','salon','muzik','arkadasplan'],
  9:['enerjisaat','hazirlik','uyku','ogun','saat','hareket'],
  10:['salon','arama','favori','yer','salonders','sevilen','yorum','antrenorsaat','rota']};
+Object.keys(OZ).forEach(n=>OZ[n].push(n==='2'?'donusum3':'donusum'));
 const SON={var:'Var',kismi:'Kısmen var',yok:'Yok'};
 const ozRozet=k=>`<span class="ozr ${k.sonuc}">${SON[k.sonuc]}</span>`;
 const ozIster=k=>k.sonuc==='var'?'':`<span class="ozr ister">${ISTER[k.ister]||'Eksik'}</span>`;
@@ -484,7 +494,7 @@ const fTel=()=>[...document.querySelectorAll('.ekran.df')];
 const fOneri=f=>f===FB?FO:'';
 const fSon=f=>fSak.al('ulas')||fOneri(f);
 const fUlasYay=u=>{fSak.koy('ulas',u);fTel().forEach(e=>{e._uf=u;if(e._s==='ulastin')fCiz(e);});};
-const fYay=f=>{fSak.koy('bugun',f);fTel().forEach(e=>{e._f=f;e._hf=fOneri(f);e._uf=fSon(f);if(e._s!=='ciziliyor')fCiz(e);});};
+const fYay=f=>{fSak.koy('bugun',f);DNF=f;document.querySelectorAll('[data-dnk]').forEach(x=>x.innerHTML=dnIki());fTel().forEach(e=>{e._f=f;e._hf=fOneri(f);e._uf=fSon(f);if(e._s!=='ciziliyor')fCiz(e);});};
 /* Dosyayı küçültüp iki telefona birden koyar. */
 function fAl(e,dosya,ad){if(!dosya||!dosya.type.startsWith('image/')){bildir(e,'Bir fotoğraf seç.');return;}
   const u=URL.createObjectURL(dosya),g=new Image();g.onerror=()=>{URL.revokeObjectURL(u);bildir(e,'Bu dosya açılamadı. JPG ya da PNG dene.');};
@@ -606,7 +616,7 @@ const mMus={ciz:()=>({ic:mHero(R.portre,520,`<div class="ms-yz"><div data-mc></d
   ey:{mcal:e=>{e._c=!e._c;mMuz(e);},mgit:(e,b,a)=>{e._p=(e._p+ +a+3)%3;e._c=true;mMuz(e);},mparca:(e,b,a)=>{if(e._p===+a)e._c=!e._c;else{e._p=+a;e._c=true;}mMuz(e);},mtempo:(e,b,a)=>{tek(b);e._t=a;e._p=0;e._c=true;mMuz(e);},mkis:(e,b)=>b.classList.toggle('on')}};
 
 /* 9 Kendi panosu: 8. ana sayfanın kartları ve düzenleme düğmeleri */
-const mPan={s:'mp',ciz:()=>({ic:mHero(R.kettlebell,320,mYz('Kartları öne al, sona al ya da kaldır','Ana sayfanı kendin diz'))+`<div class="aa-ic"><div class="aa-bas"><h3 class="bas">Panon</h3>${d('duzenle','',ac(fa('fa-check')+' Bitti',fa('fa-pen')+' Düzenle'))}</div><div class="mp-izgara duzenle" data-mi>${['seans','hafta','seri','su','enerji','salon'].map(modK).join('')}</div>${bas('Panona ekle')}<div data-me></div>${d('sifirla','btn',fa('fa-rotate-left')+' İlk düzene dön','style="width:100%;margin-top:20px"')}</div>`}),kur:A8.kur,ey:A8.ey};
+const mPan={s:'mp',ciz:()=>({ic:mHero(R.kettlebell,320,mYz('Kartları öne al, sona al ya da kaldır','Ana sayfanı kendin diz'))+`<div class="aa-ic"><div class="aa-bas"><h3 class="bas">Panon</h3>${d('duzenle','',ac(fa('fa-check')+' Bitti',fa('fa-pen')+' Düzenle'))}</div><div class="mp-izgara duzenle" data-mi>${['seans','hafta','donusum','seri','su','enerji','salon'].map(modK).join('')}</div>${bas('Panona ekle')}<div data-me></div>${d('sifirla','btn',fa('fa-rotate-left')+' İlk düzene dön','style="width:100%;margin-top:20px"')}</div>`}),kur:A8.kur,ey:A8.ey};
 
 /* 10 Enerji eğrisi: 9. ana sayfanın eğrisi, altında haftanın en güçlü saatleri */
 const mEgr={s:'ee',ciz:()=>({ic:A9.ciz().ic.split('<div class="aa-ic">')[0]+`<div class="aa-ic">${bas('Bugünün en iyi üç saati')}<div class="aa-uc">${[[19.5,R.dambil],[18.5,R.halat],[10,R.kosu]].map(([s,r],i)=>d('esaat:'+s,'aa-fk sec'+(i?'':' on'),yz(eSa(s),'Enerji '+Math.round(eg(s))),`style="${bg(r)};height:156px"`)).join('')}</div><p class="aa-alt" data-ep style="font-size:15px;margin-top:12px">19.30 bugünün en iyi saati. Planın zaten burada.</p>
@@ -614,21 +624,48 @@ const mEgr={s:'ee',ciz:()=>({ic:A9.ciz().ic.split('<div class="aa-ic">')[0]+`<di
   ${bas('Eğriyi ne değiştirir?')}<div class="aa-uc">${[['Uyku','7 sa 10 dk',R.nefes],['Son antrenman','Dün, bacak',R.halter],['Son öğün','16.15',R.tabak]].map(x=>foto(x[2],x[0],x[1],'height:150px')).join('')}</div></div>`}),kur:A9.kur,ey:A9.ey};
 
 const MODU=[mFot,mDon,mArk,mHaz,mKas,mKrt,mCiz,mSur,mMus,mPan,mEgr];
-const YAKIN=['İlerlemem’deki İlerleme Fotoğraflarım iki kareyi yan yana koyar. Yağ oranı, kas kütlesi ve hedef görseli yok.','İlerlemem kilo ve bel ölçüsünü, hedefleri ve ilerleme fotoğraflarını, Enerji Defterim proteini tutar. Yağ oranı, kas kütlesi ve hedef görseli yok.','Challenge’da davetli yarış var. Arkadaş listesi yok.','Haftalık Check-in uykuyu haftada bir sorar. Günlük puan yok.','Anatomi kasları tanıtır, İlerlemem haftalık çalışan kası gösterir. Toparlanma yok.','Programını Bul program önerir. Günlük öneri yok.','Programlarım yalnız antrenman gününü ve saatini tutar.','Antrenman Oluşturucu baştan plan kurar. Hazır antrenman kısalmaz.','Yakın bir modül yok.','Ana sayfa herkeste aynı sırada.','Enerji Defterim kaloriyi tutar. Saatlik enerji yok.'];
+/* Beslendiği modüller ve eklenecekler: ana-karsilik.js, AA_BES (FIKIR ile aynı sıra) */
+const besD=z=>`<em class="bes-d ${z}">${z==='h'?'Hazır':'Bağlanacak'}</em>`;
+const besL=b=>`<ul class="bes">${b.besle.map(([a,n,z])=>`<li><span><b>${a}</b> ${n}</span>${besD(z)}</li>`).join('')}</ul>`;
+const ekL=b=>`<ul class="ekl">${b.ekle.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const zorE=b=>`<em class="zor z${b.zor[0]}">${b.zor}</em>`;
+function besTablo(){const B=window.AA_BES||[],F=window.AA_FIKIR||[],el=document.getElementById('aaBesle');if(!el)return;const ba=n=>`<a href="#modul-${n}">${F[n-1].ad}</a>`;
+  el.innerHTML=`<div class="tablo-sar"><table class="tablo aa-tablo bes-t"><thead><tr><th>Modül</th><th>Beslendiği modüller</th><th>Eklenmesi gerekenler</th><th>Zorluk</th></tr></thead><tbody>${B.map((b,i)=>`<tr><td class="kok">${ba(i+1)}</td><td>${besL(b)}</td><td>${ekL(b)}</td><td>${zorE(b)}<small>${b.neden}</small></td></tr>`).join('')}</tbody></table></div>`;
+  document.getElementById('aaOrtak').innerHTML=`<div class="tablo-sar"><table class="tablo aa-tablo"><thead><tr><th>Parça</th><th>Bekleyen modüller</th></tr></thead><tbody>${[...(window.AA_ORT||[])].sort((a,b)=>b[1].length-a[1].length).map(([p,l])=>`<tr><td class="kok">${p}</td><td>${l.map(ba).join(', ')}</td></tr>`).join('')}</tbody></table></div>`;}
 const fikirAlt=f=>Object.keys(OZ).filter(n=>f.oz.some(i=>OZ[n].includes(i)));
 const bulA=e=>e.dataset.aa[0]==='m'?MODU[parseInt(e.dataset.aa.slice(1))-1]:ALT[e.dataset.aa-1];
 function mEkran(a,i,ad,bas){const c=a.ciz();return `<div class="tel aa-tel"><div class="ekran aa ms ${a.s||''}" data-aa="m${i+1}${bas==='ulastin'?'c':bas?'b':''}" ${bas?`data-bas="${bas}"`:''} style="${vars}">
   <div class="durum acik">17:10<span class="sag">${fa('fa-signal')}${fa('fa-wifi')}${fa('fa-battery-full')}</span></div><div class="aa-kay">${c.ic}</div>${mUst(ad)}${nav().replace('data-e="tepe"','data-e="mgeri"').replace('class="sec"','class=""')}<div class="ev"></div></div></div>`;}
-EY.mgeri=e=>{const f=window.AA_FIKIR[parseInt(e.dataset.aa.slice(1))-1];goster('tasarimlar','alt-'+(fikirAlt(f)[0]||f.oneri));};
+EY.mgeri=e=>{if(e.classList.contains('dn-ac')){e.remove();return;}const f=window.AA_FIKIR[parseInt(e.dataset.aa.slice(1))-1];goster('tasarimlar','alt-'+(fikirAlt(f)[0]||f.oneri));};
+/* ───────── Ana sayfalardaki Dönüşüm kartı ─────────
+   Dokununca modülün kendi ekranı aynı telefonda açılır; fotoğraf değişince kartlar da değişir. */
+let DNF=fSak.al('bugun')||FB;
+const dnE={_h:'dengeli',_g:3};
+const dnBas=()=>{const y=dYuz(dnE);return `Hedefinin %${y}’${dEk(y)}`;}, dnKal=()=>{const k=dOl(dnE)[0];return `${sy(k[2]-k[3])} kg kaldı`;}, dnGun=()=>dGun(DH.dengeli.hf[3]*7);
+function dnIki(){const o=DNF&&fOneri(DNF),y=(u,c,ad,ik)=>`<i class="${c}"${u?` style="${bg(u)}"`:''}>${u?'':fa(ik)}</i>`;
+  return y(DNF,'sol','','fa-camera')+y(o,'sag','','fa-wand-magic-sparkles')+`<em class="sol">Bugün</em><em class="sag">Önerilen hâlin</em>`;}
+const dnKart=(h,alt,ek)=>d('don:1','aa-fk dnk',`<span class="dnk-iki" data-dnk>${dnIki()}</span><span class="yz"><b>${dnBas()}</b><small>${alt||`${dnKal()}. ${dnGun()}’ta hedefindesin.`}</small><span class="dol"><i style="width:${dYuz(dnE)}%"></i></span></span>`,`style="height:${h}px;width:100%;${ek||''}"${oz('donusum')}`);
+const dnUc=()=>d('don:2','aa-fk dnk dnk3',`<span class="dnk-uc">${[['Başlangıç',0],['Bugün',5],['Hedefin',DH.dengeli.kr+5]].map(x=>`<span>${bd(x[1])}<em>${x[0]}</em></span>`).join('')}</span><span class="yz"><b>${dnBas()}</b><small>12 haftada 5,5 kg verdin. ${dnKal()}.</small><span class="dol"><i style="width:${dYuz(dnE)}%"></i></span></span>`,`style="height:372px;width:100%"${oz('donusum3')}`);
+const dnSay=()=>`<section class="te-say te-don"${oz('donusum')}><span class="dnk-iki" data-dnk>${dnIki()}</span><div class="te-yz"><span class="eyebrow">Dönüşümün</span><h2>${dnBas()}</h2><p>${dnKal()}. Bugünkü antrenman seni ${dnGun()} hedefine yaklaştırır.</p></div><div class="te-kon">${d('don:1','btn ana',fa('fa-left-right')+' Dönüşümümü aç')}</div></section>`;
+EY.don=(e,b,a)=>{const i=a-1,t=e.closest('.aa-tel'),s=document.createElement('template');kapat(e);t.querySelectorAll('.dn-ac').forEach(x=>x.remove());s.innerHTML=mEkran(MODU[i],i,AA_FIKIR[i].ad);
+  const y=s.content.querySelector('.ekran');y.classList.add('dn-ac');y.dataset.aa=`m${a}k`;t.appendChild(y);kurE(y);if(a==='1'&&y._f!==DNF){y._f=DNF;y._hf=fOneri(DNF);fCiz(y);}};
 /* Yapıştırma (Cmd+V) ve sürükleyip bırakma */
 document.addEventListener('paste',ev=>{const p=document.getElementById('moduller'),x=[...(ev.clipboardData?.items||[])].find(y=>y.type.startsWith('image/'));if(!x||p.hidden)return;ev.preventDefault();const e=fTel()[1];fAl(e,x.getAsFile());e.closest('.mod').scrollIntoView({block:'start',behavior:'smooth'});});
 ['dragover','drop'].forEach(t=>document.addEventListener(t,ev=>{const e=ev.target.closest?.('.mod')?.querySelector('.ekran.df');if(!e)return;ev.preventDefault();if(t==='drop'&&ev.dataTransfer.files[0])fAl(ev.target.closest('.ekran.df')||e,ev.dataTransfer.files[0]);}));
 function modulSayfa(){const el=document.getElementById('aaModuller');if(!el)return;
-  el.innerHTML=(window.AA_FIKIR||[]).map((f,i)=>`<article class="mod${f.adim?' genis':''}${f.adim&&f.adim.length>2?' uc':''}" id="modul-${i+1}">${f.adim?f.adim.map(([bas,ad])=>`<figure><figcaption>${ad}</figcaption>${mEkran(MODU[i],i,f.ad,bas)}</figure>`).join(''):mEkran(MODU[i],i,f.ad)}<div class="mod-yazi"><h2>${f.ad}</h2><p>${f.ne}.</p><dl>${f.kullanim?`<dt>Telefonda nasıl kullanılır</dt><dd><ol class="mod-adim">${f.kullanim.map(x=>`<li>${x}</li>`).join('')}</ol></dd>`:''}<dt>Hangi ana sayfada</dt><dd>${fikirAlt(f).map(n=>`<a href="#alt-${n}">${n}. ${ALT[n-1].ad}</a>`).join('<br>')||`Henüz hiçbirinde. Önerim: <a href="#alt-${f.oneri}">${f.oneri}. ${ALT[f.oneri-1].ad}</a>`}</dd><dt>Sitede en yakını</dt><dd>${YAKIN[i]}</dd><dt>Ne gerekir</dt><dd>${f.ister?ISTER[f.ister]:[...new Set(f.oz.map(x=>ISTER[KR[x].ister]))].join(', ')}: ${f.gerek[0].toLocaleLowerCase('tr')+f.gerek.slice(1)}.</dd></dl>${f.not?`<small class="mod-not">${f.not}</small>`:''}</div></article>`).join('');}
+  el.innerHTML=(window.AA_FIKIR||[]).map((f,i)=>`<article class="mod${f.adim?' genis':''}${f.adim&&f.adim.length>2?' uc':''}" id="modul-${i+1}">${f.adim?f.adim.map(([bas,ad])=>`<figure><figcaption>${ad}</figcaption>${mEkran(MODU[i],i,f.ad,bas)}</figure>`).join(''):mEkran(MODU[i],i,f.ad)}<div class="mod-yazi"><h2>${f.ad}</h2><p>${f.ne}.</p><dl>${f.kullanim?`<div><dt>Telefonda nasıl kullanılır</dt><dd><ol class="mod-adim">${f.kullanim.map(x=>`<li>${x}</li>`).join('')}</ol></dd></div>`:''}<div><dt>Hangi ana sayfada</dt><dd>${fikirAlt(f).map(n=>`<a href="#alt-${n}">${n}. ${ALT[n-1].ad}</a>`).join(fikirAlt(f).length>4?', ':'<br>')||`Henüz hiçbirinde. Önerim: <a href="#alt-${f.oneri}">${f.oneri}. ${ALT[f.oneri-1].ad}</a>`}</dd></div><div><dt>Beslendiği modüller</dt><dd>${besL(AA_BES[i])}</dd></div><div><dt>Eklenmesi gerekenler</dt><dd>${ekL(AA_BES[i])}</dd></div><div><dt>Zorluk</dt><dd>${zorE(AA_BES[i])} ${AA_BES[i].neden}.</dd></div></dl>${f.not?`<small class="mod-not">${f.not}</small>`:''}</div></article>`).join('');}
 
-/* ───────── Sekmeler: Tasarımlar, Kıyas, Modüller. Bağlantılar doğru sekmeyi açar. ───────── */
-const SEK_AD=['tasarimlar','kiyas','moduller'];
-function goster(ad,hedef){SEK_AD.forEach(x=>{const s=x===ad;document.getElementById(x).hidden=!s;const b=document.getElementById('sek-'+x);b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1;});
+/* ───────── Sekmeler: Modüller, Tasarımlar, Kıyas. Bağlantılar doğru sekmeyi açar. ───────── */
+const SEK_AD=['moduller','tasarimlar','kiyas'];
+/* Modüller sekmesinin kendi ölçeği var; telefonlar burada daha büyük başlar. Dar ekranda karta sığar. */
+let mOlc='.8';try{mOlc=localStorage.getItem('aaModOlcek')||mOlc;}catch(e){}
+function modOlcek(){const s=document.getElementById('moduller'),ac=!s.hidden,k=s.querySelector('.mod');let v=+mOlc;
+  if(ac&&k&&innerWidth<=640)v=Math.min(v,(k.clientWidth-32)/412);s.style.setProperty('--olcek',v);
+  const g=ac?mOlc:document.documentElement.style.getPropertyValue('--olcek').trim();document.querySelectorAll('.olcek button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===g));}
+document.addEventListener('click',ev=>{const b=ev.target.closest('.olcek button');if(!b||document.getElementById('moduller').hidden)return;ev.stopPropagation();mOlc=b.dataset.o;try{localStorage.setItem('aaModOlcek',mOlc);}catch(e){}modOlcek();},true);
+window.addEventListener('resize',modOlcek);window.addEventListener('load',modOlcek);
+function goster(ad,hedef){SEK_AD.forEach(x=>{const s=x===ad;document.getElementById(x).hidden=!s;const b=document.getElementById('sek-'+x);b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1;});modOlcek();
+  if(ad==='tasarimlar')document.querySelectorAll('#tasarimlar .hp-video').forEach(v=>v.paused&&v.play().catch(()=>{}));
   const h=hedef&&document.getElementById(hedef);if(h)h.scrollIntoView({block:'start'});}
 function adres(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;if(SEK_AD.includes(id)){goster(id);return;}const h=document.getElementById(id),s=h&&h.closest('[role="tabpanel"]');if(s)goster(s.id,id);}
 function sekmeler(){document.querySelectorAll('[role="tab"]').forEach((b,i,l)=>{b.addEventListener('click',()=>{goster(SEK_AD[i]);history.replaceState(null,'','#'+SEK_AD[i]);});
@@ -645,14 +682,15 @@ function sayfa(){
   document.getElementById('aaListe').innerHTML=ALT.map(a=>`<section class="sira" id="kiyas-${a.no}"><div class="sira-bas"><h2>${a.no}. ${a.ad}</h2><a class="oz-dg" href="#alt-${a.no}">Tasarımı gör</a></div><p class="aciklama">${a.fikir}</p>
    <div class="tablo-sar"><table class="tablo"><thead><tr><th>Uygulama</th><th>Halka</th><th>Alınan parça</th></tr></thead><tbody>${a.kim.map(k=>`<tr><td class="kok">${kay(k)}</td><td>${hl(k[1])}</td><td>${k[2]}</td></tr>`).join('')}</tbody></table></div>${ozTablo(a.no)}</section>`).join('');
   modulSayfa();
-  document.querySelectorAll('.ekran.aa').forEach(e=>{const a=bulA(e);if(a.kur)a.kur(e);const k=e.querySelector('.aa-kay'),u=e.querySelector('.aa-ust'),dr=e.querySelector('.durum'),koyu=dr.classList.contains('acik');
-    k.addEventListener('scroll',()=>{const son=k.querySelector('.te-son');if(son)e.classList.toggle('te-sonda',k.scrollTop>=son.offsetTop-2);const s=a.kaydi?a.kaydi(e,k):k.scrollTop>(koyu?60:4);u.classList.toggle('kaydi',s);if(koyu)dr.classList.toggle('acik',!s);},{passive:true});});
+  document.querySelectorAll('.ekran.aa').forEach(kurE);
 }
+function kurE(e){const a=bulA(e);if(a.kur)a.kur(e);const k=e.querySelector('.aa-kay'),u=e.querySelector('.aa-ust'),dr=e.querySelector('.durum'),koyu=dr.classList.contains('acik');
+    k.addEventListener('scroll',()=>{const son=k.querySelector('.te-son');if(son)e.classList.toggle('te-sonda',k.scrollTop>=son.offsetTop-2);const s=a.kaydi?a.kaydi(e,k):k.scrollTop>(koyu?60:4);u.classList.toggle('kaydi',s);if(koyu)dr.classList.toggle('acik',!s);},{passive:true});}
 document.addEventListener('click',ev=>{const y=ev.target.closest('.aa-kopya');if(y){kopyaTik(y,ev.target);return;}
   const e=ev.target.closest('.ekran.aa');if(!e)return;const a=bulA(e);if(a.tik&&a.tik(e,ev.target))return;
   const b=ev.target.closest('[data-e]');if(!b)return;const [k,...r]=b.dataset.e.split(':');const f=a.ey[k]||EY[k];if(f)f(e,b,r.join(':'));});
 document.addEventListener('input',ev=>{if(!ev.target.matches('[data-ara]'))return;ev.target.parentNode.querySelector('[data-al]').innerHTML=aListe(ev.target.value.trim());});
-document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;document.querySelectorAll('.aa-kopya').forEach(x=>x.remove());document.querySelectorAll('.ekran.aa').forEach(kapat);});
+document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;document.querySelectorAll('.aa-kopya,.dn-ac').forEach(x=>x.remove());document.querySelectorAll('.ekran.aa').forEach(kapat);});
 /* Eksik özellik işaretleri: düğme Kıyas'ta, işaretler Tasarımlar'daki telefonda. */
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-oz-ac],[data-oz-kapat]');if(!b)return;const n=b.dataset.ozAc||b.dataset.ozKapat,on=!!b.dataset.ozAc;document.getElementById('alt-'+n).classList.toggle('oz-acik',on);if(on){goster('tasarimlar','alt-'+n);history.pushState(null,'','#alt-'+n);}});
 /* Video: baştaki ve sondaki boş kareler atlanır, sporcu kadrajın ortasında tutulur. Video oynamazsa altındaki fotoğraf görünür. */
@@ -673,5 +711,5 @@ function modTablo(){const el=document.getElementById('aaModul');if(!el||!MD.leng
 
 function fikirTablo(){const el=document.getElementById('aaFikir');if(!el)return;
   el.innerHTML=`<div class="tablo-sar"><table class="tablo aa-tablo"><thead><tr><th>Fikir</th><th>Ne yapar</th><th>Ne gerekir</th><th>Alternatif</th></tr></thead><tbody>${(window.AA_FIKIR||[]).map(f=>`<tr><td class="kok">${f.ad}</td><td>${f.ne}</td><td>${f.gerek}</td><td>${Object.keys(OZ).filter(n=>f.oz.some(i=>OZ[n].includes(i))).map(n=>`<a href="#alt-${n}">${n}</a>`).join(', ')||'Henüz yok'}</td></tr>`).join('')}</tbody></table></div>`;}
-sayfa();ozGenel();modTablo();fikirTablo();sekmeler();
+sayfa();ozGenel();modTablo();besTablo();sekmeler();
 })();
