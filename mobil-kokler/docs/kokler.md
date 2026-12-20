@@ -19,6 +19,15 @@ Kurallar:
 | Avatar | 10 px köşeli kare |
 | Fit ana sayfa | "Bugün" paneli onaylı. Diyet'in Bugün iskeleti kullanıldı; halkada antrenman hazırlık skoru var. |
 
+## Liste ve detay kuralları (20 Aralık 2026)
+
+Kullanıcı isteği: Fit, Gourmet ve Diyet ile tutarlı olacak. Ortak kök gerçek uygulama ekranlarına göre düzeltildi; dört markada aynı.
+- **Mekân/salon kartı:** 4:5 fotoğraf, kategori etiketi, kaydet (kayıtlı ve kayıtsız hâli ayrı); altında ad ve tek bilgi satırı (puan · yer · fiyat · açık/kapalı).
+- **Kişi kartı:** avatar 56, fiyat sağda, müsaitlik konum satırında, iki düğme (Profil ve seçili/Paket seç).
+- **Detay:** alt çubuktaki yorum sayısı üstteki sayıyla aynı; ilk ikon "ziyaret ettim".
+- **Ölçüler:** yan boşluk 20, bulucu ikonu 44, konum düğmesi 32. Liste telefonun içinde kayar (`data-kaydir` kaymış hâli açar).
+- Fit liste ve detayında reklam alanı yok.
+
 ## Kökler
 
 | Kök | Kaynak (gerçek ekran) | Fit | Gastro | Gourmet | Diyet |
@@ -30,7 +39,7 @@ Kurallar:
 | L1 liste | Gourmet Mekânlar | Spor Salonları | Tarifler | Mekânlar | Programlar |
 | L2 liste | Diyet Diyetisyenler | Antrenörler | Şefler | — | Diyetisyenler |
 | D1 detay | Gourmet mekân detayı | Salon | Tarif | Mekân | Program |
-| D2 detay | Diyet uzman profili | Antrenör (Mesaj yok) | Şef | — | Diyetisyen |
+| D2 detay | Diyet uzman profili | Antrenör (Mesaj yerine Paylaş) | Şef | — | Diyetisyen |
 
 ## Side menü blok sırası (dört markada aynı)
 
