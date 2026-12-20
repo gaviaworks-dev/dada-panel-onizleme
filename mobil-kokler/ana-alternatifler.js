@@ -446,7 +446,7 @@ function dCiz(e){const h=DH[e._h],y=dYuz(e),[kl,yg]=dOl(e),v=e._v,hf=h.hf[e._g]*
   e.querySelectorAll('[data-e^="dmod:"]').forEach(x=>x.classList.toggle('on',x.dataset.e==='dmod:'+e._m));
   s.className='dn-sahne dn-'+(e._m==='uc'?'uc3':e._m);
   s.innerHTML=e._m==='uc'?[['Başlangıç',0,-84,1],['Bugün',5,0,2],['Hedefin',son,hf,3]].map((x,i)=>d('dgit:'+[0,y,100][i],'dn-kisi'+(i===2?' hedef':''),`${bd(x[1],e._a)}<b>${x[0]}</b><small>${dGun(x[2])}</small><small>${dIki(kl[x[3]],yg[x[3]])}</small>`)).join('')
-   :e._m==='zaman'?`<div class="dn-kisi tek${ileri?' hedef':''}">${bd(kr,e._a)}<b>${v===y?'Bugün':dGun(gun)}</b><small>${ileri?'Tahmini ':''}${dIki(ara(kl),ara(yg))}</small></div>`
+   :e._m==='zaman'?`<div class="dn-kisi tek${ileri?' hedef':''}">${bd(kr,e._a)}<b>${v===y?'Bugün':dGun(gun)}</b><small>${ileri?'Önerilen ':''}${dIki(ara(kl),ara(yg))}</small></div>`
    :`<div class="dn-kisi tek dn-kes">${bd(5,e._a,'alt')}${bd(son,e._a,'on')}<span class="dn-tut"><i>${fa('fa-left-right')}</i></span><input type="range" min="12" max="88" value="50" aria-label="Bugün ile hedefin arasında kaydır"><span class="dn-et"><b>Bugün</b><b>Hedefin</b></span></div>`;
   if(e._m==='ust'){const r=s.querySelector('input'),k=s.querySelector('.dn-kes'),f=()=>k.style.setProperty('--kes',r.value+'%');r.addEventListener('input',f);f();}
   q(e,'[data-dt]').innerHTML=e._m!=='zaman'||v===y?`<small>12 haftada bu kadar değiştin</small><h2>Hedefinin %${y}’${dEk(y)}</h2>`:ileri?`<small>Haftada ${e._g} antrenmanla</small><h2>${o===1?'Hedefin burası':'Buraya gidiyorsun'}</h2>`:`<small>12 hafta önceki sen ve sonrası</small><h2>${v===0?'Buradan başladın':'Böyle ilerledin'}</h2>`;
@@ -456,11 +456,11 @@ function dCiz(e){const h=DH[e._h],y=dYuz(e),[kl,yg]=dOl(e),v=e._v,hf=h.hf[e._g]*
 const dEk=n=>n%10?['','inde','sinde','ünde','ünde','inde','sında','sinde','inde','unda'][n%10]+(/a$/.test(['','e','e','e','e','e','a','e','e','a'][n%10])?'sın':'sin'):'ındasın';
 function dAlt(e){const h=DH[e._h],hf=h.hf[e._g];
   const l=dOl(e);q(e,'[data-do]').innerHTML=`<div class="do-bas"><span></span><span>Başlangıç</span><b>Bugün</b><span>Hedef</span></div>`+l.map(o=>{const kal=Math.abs(o[3]-o[2]),var_=dOran(o)<1;return `<div class="do-satir"><div class="do-deg"><b>${o[0]}</b><span>${birim(o[1],o[4])}</span><b>${birim(o[2],o[4])}</b><span>${birim(o[3],o[4])}</span></div>${cubuk(Math.round(dOran(o)*100))}<div class="do-kay"><span>${o[5]}</span><span>${var_?(o[4]==='%'?`${sy(kal)} puan`:o[4]==='g'?`günde ${sy(kal)} g`:`${sy(kal)} kg`)+' kaldı':'Tamam'}</span></div></div>`;}).join('')+`<p class="do-not">%${dYuz(e)}, bu dört ölçünün ortalaması.</p><div class="do-tart"><span><b>Evde tartıldın mı?</b><small>Bugünkü kilonu kendin gir</small></span>${d('dkilo:-0.5','',fa('fa-minus'),'aria-label="Yarım kilo azalt"')}<b>${sy(l[0][2])}</b>${d('dkilo:0.5','',fa('fa-plus'),'aria-label="Yarım kilo artır"')}</div>`;
-  q(e,'[data-dz]').innerHTML=`<small>${h.ad} hedefine</small><b>${dGun(hf*7)}</b><small>${hf} hafta sonra</small>`;}
+  q(e,'[data-dz]').innerHTML=`<small>${h.ad} hedefine</small><b>${dGun(hf*7)}</b><small>Önerilen plana göre ${hf} hafta sonra</small>`;}
 const mDon={s:'dn',ciz:()=>({ic:`<div class="aa-hero dn-hero"><div class="foto" style="${bg(R.salonSb)}"></div><div class="dn-renk"></div><div class="dn-bas" data-dt></div>${d('daci','dn-aci',fa('fa-rotate'),'aria-label="Figürü döndür, şimdi önden"')}<div data-ds></div>
   <div class="dn-yol"><input type="range" min="0" max="100" data-dr aria-label="Başlangıçtan hedefe zamanda gez"><div data-dk></div></div><div class="seg dn-mod">${[['uc','Yan yana'],['zaman','Zamanda gez'],['ust','Üst üste']].map(x=>d('dmod:'+x[0],'',x[1])).join('')}</div></div><div class="aa-ic">
   ${bas('Ölçülerin')}<div data-do></div>
-  ${bas('Nasıl görünmek istiyorsun?')}<div class="aa-uc">${Object.keys(DH).map((k,i)=>d('dhedef:'+k,'dn-hd'+(i?'':' on'),`${bd(DH[k].kr+5)}<b>${DH[k].ad}</b>`)).join('')}</div><p class="aa-alt dn-not">${fa('fa-wand-magic-sparkles')} Hedef hâlini yapay zekâ çizer. Tahmindir, sonuç kişiye göre değişir.</p>
+  ${bas('Nasıl görünmek istiyorsun?')}<div class="aa-uc">${Object.keys(DH).map((k,i)=>d('dhedef:'+k,'dn-hd'+(i?'':' on'),`${bd(DH[k].kr+5)}<b>${DH[k].ad}</b>`)).join('')}</div><p class="aa-alt dn-not">${fa('fa-wand-magic-sparkles')} Hedef hâlini, seçtiğin amaca ve ölçülerine göre yapay zekâ önerir.</p>
   ${bas('Ne zaman ulaşırsın?')}<div class="aa-foto-kart dn-tarih" style="${bg(R.yol)}"><div data-dz></div></div><div class="seg" style="margin-top:10px">${[2,3,4].map(x=>d('dgun:'+x,x===3?'on':'',`Haftada ${x}`)).join('')}</div>
   ${bas('Bugün bir adım daha')}${fk('panel:seans',R.dambil,B.siradaki,'19.30 · 32 dk · 6 hareket','width:100%;height:190px')}
   ${bas('12 haftan kare kare')}${yat([0,1,2,3,4,5].map(i=>d('dkare:'+i,'dn-kr',`${bd(i)}<small>${i===5?'Bugün':dGun((i-5)*16.8)}</small>`)).join(''))}
@@ -468,55 +468,77 @@ const mDon={s:'dn',ciz:()=>({ic:`<div class="aa-hero dn-hero"><div class="foto" 
   kur:e=>{e._h='dengeli';e._m=e.dataset.bas||'uc';e._a='on';e._g=3;e._v=dYuz(e);q(e,'[data-dr]').addEventListener('input',x=>{e._v=+x.target.value;if(Math.abs(e._v-dYuz(e))<3)e._v=dYuz(e);e._m='zaman';dCiz(e);});dCiz(e);dAlt(e);},
   ey:{dmod:(e,b,a)=>{e._m=a;if(a!=='zaman')e._v=dYuz(e);dCiz(e);},dgit:(e,b,a)=>{e._m='zaman';e._v=+a;dCiz(e);},
     daci:e=>{const l=['on','capraz','yan'];e._a=l[(l.indexOf(e._a)+1)%3];q(e,'.dn-aci').setAttribute('aria-label',`Figürü döndür, şimdi ${{on:'önden',capraz:'çaprazdan',yan:'yandan'}[e._a]}`);dCiz(e);},
-    dhedef:(e,b,a)=>{tek(b);e._h=a;e._m='uc';e._v=dYuz(e);dCiz(e);dAlt(e);q(e,'.dn-kisi.hedef').classList.add('cizim');q(e,'.aa-kay').scrollTo({top:0,behavior:'smooth'});bildir(e,`${DH[a].ad} hedefin çizildi.`);},
+    dhedef:(e,b,a)=>{tek(b);e._h=a;e._m='uc';e._v=dYuz(e);dCiz(e);dAlt(e);q(e,'.dn-kisi.hedef').classList.add('cizim');q(e,'.aa-kay').scrollTo({top:0,behavior:'smooth'});bildir(e,`${DH[a].ad} amacına göre yeni hedef önerildi.`);},
     dkilo:(e,b,a)=>{const n=Math.round((dOl(e)[0][2]+ +a)*10)/10;if(n<60||n>110){bildir(e,'Kilonu kontrol et.');return;}e._kg=n;const k=q(e,'.aa-kay'),t=k.scrollTop;e._v=dYuz(e);dCiz(e);dAlt(e); k.scrollTop=t;},
     dgun:(e,b,a)=>{tek(b);e._g=+a;dCiz(e);dAlt(e);},
     dkare:(e,b,i)=>{e._m='zaman';e._v=Math.round(dYuz(e)*i/5);dCiz(e);q(e,'.aa-kay').scrollTo({top:0,behavior:'smooth'});},
     dfoto:(e,b)=>bildir(e,b.classList.toggle('on')?'Bu haftanın fotoğrafı eklendi.':'Fotoğraf kaldırıldı.')}};
 
-/* Dönüşüm, fotoğraflı: üye kendi fotoğrafını yükler, hedef hâlini yapay zekâ çizer.
+/* Dönüşüm, fotoğraflı: üye kendi fotoğrafını yükler, hedef hâlini amacına ve ölçülerine göre yapay zekâ önerir.
    Fotoğraf seçilir, yapıştırılır ya da telefonun üstüne bırakılır; küçültülüp yalnız bu tarayıcıda saklanır, hiçbir yere gönderilmez.
-   Hedef silinirse yeri, yapay zekâ bağlanana dek boş durur. */
-/* Açılışta iki taraf da kullanıcının kendi fotoğrafları: bugün beyaz tişörtlü, hedef siyah tişörtlü. */
+   Üye hedef fotoğrafı yüklemez. Örnek fotoğrafın önerisi hazırdır; başka fotoğrafta yeri, yapay zekâ bağlanana dek boş durur. */
+/* Örnek: bugün beyaz tişörtlü. Siyah tişörtlü gerçek fotoğraf 3. ekranda, hedefe ulaşılan gün; 2. ekranda aynı karenin mavi hâli önerinin yerini tutar. */
 const FB='img/donusum-ben-bugun.webp?v=3', FO='img/donusum-ben.webp';
 const fSak={al:k=>{try{return localStorage.getItem('dadaDonusum-'+k)||'';}catch(x){return '';}},koy:(k,u)=>{try{u.startsWith('data:')?localStorage.setItem('dadaDonusum-'+k,u):localStorage.removeItem('dadaDonusum-'+k);}catch(x){}}};
 const fTel=()=>[...document.querySelectorAll('.ekran.df')];
-const fYay=(f,hf)=>{fSak.koy('bugun',f);fSak.koy('hedef',hf);fTel().forEach(e=>{e._f=f;e._hf=hf;if(e._s!=='ciziliyor')fCiz(e);});};
+const fOneri=f=>f===FB?FO:'';
+const fSon=f=>fSak.al('ulas')||fOneri(f);
+const fUlasYay=u=>{fSak.koy('ulas',u);fTel().forEach(e=>{e._uf=u;if(e._s==='ulastin')fCiz(e);});};
+const fYay=f=>{fSak.koy('bugun',f);fTel().forEach(e=>{e._f=f;e._hf=fOneri(f);e._uf=fSon(f);if(e._s!=='ciziliyor')fCiz(e);});};
 /* Dosyayı küçültüp iki telefona birden koyar. */
 function fAl(e,dosya,ad){if(!dosya||!dosya.type.startsWith('image/')){bildir(e,'Bir fotoğraf seç.');return;}
   const u=URL.createObjectURL(dosya),g=new Image();g.onerror=()=>{URL.revokeObjectURL(u);bildir(e,'Bu dosya açılamadı. JPG ya da PNG dene.');};
   g.onload=()=>{const o=Math.min(1,1500/Math.max(g.naturalWidth,g.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(g.naturalWidth*o);c.height=Math.round(g.naturalHeight*o);c.getContext('2d').drawImage(g,0,0,c.width,c.height);URL.revokeObjectURL(u);const v=c.toDataURL('image/jpeg',.86);
-    if(ad==='hedef')fYay(e._f,v);else fYay(v,e._hf);bildir(e,ad==='hedef'?'Hedef görselin eklendi.':'Fotoğrafın eklendi.');};g.src=u;}
+    if(ad==='ulas'){fUlasYay(v);fGit(e,'ulastin');bildir(e,'Tebrikler, hedefine ulaştın.');}else{fYay(v);bildir(e,'Fotoğrafın eklendi.');}};g.src=u;}
 const fSec=(ad,ik,yazi,sinif,ek)=>`<label class="btn ${sinif}">${fa(ik)} ${yazi}<input type="file" accept="image/*" ${ek||''} data-fs="${ad}"></label>`;
 /* Üyenin fotoğrafında üst boşluk olmayabilir: net hâli başlığın altından başlar, üstü aynı fotoğrafın bulanığıyla dolar. */
 const fFoto=u=>u?`<div class="df-f df-bos" style="${bg(u)}"></div><div class="df-f df-net${u===FO?' ben':u===FB?' benb':''}" style="${bg(u)}"></div>`:'';
 const fBugun=e=>e._f?fFoto(e._f):`<div class="df-bekle">${fa('fa-person')}<b>Sen burada olacaksın</b>${fSec('bugun','fa-image','Fotoğraf ekle','cam sm')}</div>`;
-const fHedef=e=>e._hf?fFoto(e._hf):`${e._f?`<div class="df-f df-bos" style="${bg(e._f)}"></div>`:''}<div class="df-bekle">${fa('fa-wand-magic-sparkles')}<b>Hedef hâlin burada çizilecek</b>${fSec('hedef','fa-image','Görsel ekle','cam sm')}</div>`;
+const fUlas=e=>e._uf?fFoto(e._uf):`<div class="df-bekle">${fa('fa-trophy')}<b>Ulaştığın günkü fotoğrafın burada olacak</b>${fSec('ulas','fa-image','Fotoğraf ekle','cam sm')}</div>`;
+/* Kutlama: [sol %, üst px, renk, açı] */
+const KUT=[[4,184,0,20],[13,206,1,-30],[23,180,2,48],[33,212,0,-14],[43,186,1,32],[54,206,2,-42],[64,178,0,12],[73,210,1,56],[83,184,2,-22],[94,202,0,38],[66,118,1,24],[74,142,0,-50]];
+const fHedef=e=>e._hf?`<div class="df-oner">${fFoto(e._hf)}</div><span class="df-etiket"><b>${fa('fa-wand-magic-sparkles')} Yapay zekâ önerisi</b><small>Amacın: ${DH[e._h].ad}</small></span>`:`${e._f?`<div class="df-f df-bos" style="${bg(e._f)}"></div>`:''}<div class="df-bekle">${fa('fa-wand-magic-sparkles')}<b>Önerilen hâlin burada görünecek</b></div>`;
+const fEt=(a,t,k,y,w)=>`<div class="df-et ${w}"><b>${a} <i>${t}</i></b><small>${dIki(k,y)}</small></div>`;
+const fKip=m=>[['yan','Yan yana'],['kay','Kaydırarak']].map(x=>d('fmod:'+x[0],x[0]===m?'on':'',x[1])).join('');
+const fTut=e=>{const r=q(e,'.df-kay>input');if(r){const f=()=>q(e,'.df-kay').style.setProperty('--kes',r.value+'%');r.addEventListener('input',f);f();}};
 function fCiz(e){const k=q(e,'.aa-kay'),h=DH[e._h],y=dYuz(e),[kl,yg]=dOl(e),hf=h.hf[e._g]*7;
   if(e._s==='yukle')k.innerHTML=`<div class="aa-hero df-hero df-yuk">${e._f?fFoto(e._f):''}<div class="kaplama"></div><div class="dn-bas"><small>1. adım</small><h2>${e._f?'Fotoğrafın hazır':'Bugünkü hâlini ekle'}</h2></div><div class="df-kose">${e._f?'':fa('fa-person')}</div>
    <div class="df-alt"><div class="aa-ikili">${fSec('bugun','fa-image',e._f?'Değiştir':'Galeriden seç','cam')}${fSec('bugun','fa-camera','Fotoğraf çek','cam','capture="user"')}</div></div></div><div class="aa-ic">
-   ${bas('Nasıl görünmek istiyorsun?')}<div class="seg">${Object.keys(DH).map(x=>d('fhedef:'+x,x===e._h?'on':'',DH[x].ad)).join('')}</div>
-   ${bas('İyi sonuç için')}<div class="aa-liste">${[['fa-person','Baştan dize kadar görün'],['fa-sun','Işık önünden gelsin'],['fa-shirt','Üstüne oturan bir şey giy']].map(x=>`<div class="aa-satir"><span class="aa-ik">${fa(x[0])}</span><span class="yazi"><b>${x[1]}</b></span></div>`).join('')}</div>
+   ${bas('Amacını seç')}<div class="seg">${Object.keys(DH).map(x=>d('fhedef:'+x,x===e._h?'on':'',DH[x].ad)).join('')}</div>
+   <p class="aa-alt dn-not">${fa('fa-wand-magic-sparkles')} Hedef fotoğrafı gerekmez. Yapay zekâ, bugünkü fotoğrafından önerir.</p>
    ${d('fizin','aa-satir df-izin'+(e._iz?' on':''),`<span class="yazi"><b>Fotoğrafımı yapay zekâ işlesin</b><small>Yalnız sen görürsün, istediğinde silersin</small></span><span class="aa-kutu">${fa('fa-check')}</span>`)}
-   ${d('fyap','btn ana',fa('fa-wand-magic-sparkles')+' Hedef hâlimi çiz','style="width:100%;margin-top:14px"')}</div>`;
-  else if(e._s==='ciziliyor')k.innerHTML=`<div class="aa-hero df-hero df-tam">${fFoto(e._f)}<div class="kaplama"></div><i class="df-tara"></i><div class="dn-bas"><small>2. adım</small><h2>Hedef hâlin çiziliyor</h2></div><div class="df-alt"><b data-fy>Duruşun okunuyor</b><div class="aa-cubuk df-ilerle"><i></i></div>${d('fiptal','btn cam','Vazgeç','style="width:100%;margin-top:16px"')}</div></div>`;
-  else{const et=(a,t,c,w)=>`<div class="df-et ${w}"><b>${a} <i>${t}</i></b><small>${dIki(kl[c],yg[c])}</small></div>`;
-   k.innerHTML=`<div class="aa-hero df-hero df-tam"><div class="df-${e._m}${e._hf?'':' bekler'}"><div class="df-y bugun">${fBugun(e)}</div><div class="df-y hedef">${fHedef(e)}</div>${e._m==='kay'?`<span class="dn-tut"><i>${fa('fa-left-right')}</i></span><input type="range" min="0" max="100" value="50" aria-label="Bugün ile hedefin arasında kaydır">`:''}</div><div class="kaplama"></div>
+   ${d('fyap','btn ana',fa('fa-wand-magic-sparkles')+' Hedef hâlimi öner','style="width:100%;margin-top:14px"')}
+   ${bas('İyi sonuç için')}<div class="aa-liste">${[['fa-person','Baştan dize kadar görün'],['fa-sun','Işık önünden gelsin'],['fa-shirt','Üstüne oturan bir şey giy']].map(x=>`<div class="aa-satir"><span class="aa-ik">${fa(x[0])}</span><span class="yazi"><b>${x[1]}</b></span></div>`).join('')}</div></div>`;
+  else if(e._s==='ciziliyor')k.innerHTML=`<div class="aa-hero df-hero df-tam">${fFoto(e._f)}<div class="kaplama"></div><i class="df-tara"></i><div class="dn-bas"><small>2. adım</small><h2>Önerin hazırlanıyor</h2></div><div class="df-alt"><b data-fy>Duruşun okunuyor</b><div class="aa-cubuk df-ilerle"><i></i></div>${d('fiptal','btn cam','Vazgeç','style="width:100%;margin-top:16px"')}</div></div>`;
+  else if(e._s==='ulastin'){const m=e._f?e._m:'yan',gun=dGun(hf),sure=12+h.hf[e._g],r=h.ol;
+   k.innerHTML=`<div class="aa-hero df-hero df-tam"><div class="df-${m}${e._uf?'':' bekler'}"><div class="df-y bugun">${fBugun(e)}</div><div class="df-y hedef">${fUlas(e)}</div>${m==='kay'?`<span class="dn-tut"><i>${fa('fa-left-right')}</i></span><input type="range" min="0" max="100" value="32" aria-label="İlk fotoğrafın ile şimdiki hâlin arasında kaydır">`:''}</div><div class="kaplama"></div>
+   <div class="df-kutla${e._kut?' dus':''}" aria-hidden="true">${KUT.map((x,i)=>`<i class="r${x[2]}" style="left:${x[0]}%;top:${x[1]}px;--a:${x[3]}deg;animation-delay:${i*45}ms"></i>`).join('')}</div>
+   <div class="dn-bas"><small>${gun} · ${sure} haftada</small><h2>Hedefine ulaştın</h2></div>${d('fpay','dn-aci',fa('fa-share-nodes'),'aria-label="Paylaş"')}
+   <div class="df-alt"><div class="df-etler">${fEt('İlk fotoğrafın','6 Kasım',r[0][2],r[1][2],'')}${fEt('Şimdi',gun,r[0][3],r[1][3],'hedef')}</div><div class="df-yol" style="--b:100%"><i></i></div><div class="df-kalan"><span>Verdiğin <b>${sy(r[0][1]-r[0][3])} kg</b></span><span><b>${fa('fa-check')} ${h.ad} hedefin tamam</b></span></div><div class="seg">${fKip(m)}</div></div></div><div class="aa-ic">
+   <div class="aa-ikili">${d('fpay','btn ana',fa('fa-share-nodes')+' Paylaş')}${d('fyeni','btn','Yeni hedef seç')}</div>
+   ${bas('Başladığın günden bugüne')}<div class="do-bas do-fark"><span></span><span>Başlangıç</span><b>Şimdi</b><span>Fark</span></div>${r.map(o=>{const f=o[3]-o[1];return `<div class="do-satir"><div class="do-deg do-fark"><b>${o[0]}</b><span>${birim(o[1],o[4])}</span><b>${birim(o[3],o[4])}</b><span>${f<0?'−':'+'}${sy(Math.abs(f))} ${o[4]==='%'?'puan':o[4]}</span></div><div class="do-kay"><span>${o[4]==='g'?EDF:'Salon ölçümü (InBody), '+gun}</span></div></div>`;}).join('')}
+   ${bas('Ulaştığın günkü fotoğrafın')}<div class="aa-ikili">${fSec('ulas','fa-camera',e._uf?'Değiştir':'Fotoğraf ekle','')}${d('fusil','btn',fa('fa-trash-can')+' Sil')}</div></div>`;e._kut=false;fTut(e);}
+  else{const et=(a,t,c,w)=>fEt(a,t,kl[c],yg[c],w);
+   k.innerHTML=`<div class="aa-hero df-hero df-tam"><div class="df-${e._m}${e._hf?'':' bekler'}"><div class="df-y bugun">${fBugun(e)}</div><div class="df-y hedef">${fHedef(e)}</div>${e._m==='kay'?`<span class="dn-tut"><i>${fa('fa-left-right')}</i></span><input type="range" min="0" max="100" value="50" aria-label="Bugün ile önerilen hâlin arasında kaydır">`:''}</div><div class="kaplama"></div>
    <div class="dn-bas"><small>12 haftada bu kadar değiştin</small><h2>Hedefinin %${y}’${dEk(y)}</h2></div>${d('fyukle','dn-aci',fa('fa-camera'),'aria-label="Fotoğrafı değiştir"')}
-   <div class="df-alt"><div class="df-etler">${et('Bugün','6 Kasım',2,'')}${et('Hedefin',dGun(hf),3,'hedef')}</div><div class="df-yol" style="--b:${y}%"><i></i></div><div class="df-kalan">${dKalan(e)}</div><div class="seg">${[['yan','Yan yana'],['kay','Kaydırarak']].map(x=>d('fmod:'+x[0],x[0]===e._m?'on':'',x[1])).join('')}</div></div></div><div class="aa-ic">
-   <p class="aa-alt dn-not" style="margin-top:2px!important">${fa('fa-wand-magic-sparkles')} Hedef hâlini yapay zekâ çizer. Tahmindir, sonuç kişiye göre değişir.</p>
+   <div class="df-alt"><div class="df-etler">${et('Bugün','6 Kasım',2,'')}${et('Önerilen hâlin',dGun(hf),3,'hedef')}</div><div class="df-yol" style="--b:${y}%"><i></i></div><div class="df-kalan">${dKalan(e)}</div><div class="seg">${fKip(e._m)}</div></div></div><div class="aa-ic">
+   <p class="aa-alt dn-not" style="margin-top:2px!important">${fa('fa-wand-magic-sparkles')} Hedef hâlini, seçtiğin amaca ve ölçülerine göre yapay zekâ önerir.</p>
    ${bas('Ölçülerin')}<div data-do></div>${bas('Ne zaman ulaşırsın?')}<div class="aa-foto-kart dn-tarih" style="${bg(R.yol)}"><div data-dz></div></div><div class="seg" style="margin-top:10px">${[2,3,4].map(x=>d('dgun:'+x,x===e._g?'on':'',`Haftada ${x}`)).join('')}</div>
+   <div class="df-vardin">${fa('fa-trophy')}<b>Hedefine ulaştın mı?</b><small>O günkü fotoğrafını yükle, ilk fotoğrafınla karşılaştır.</small>${fSec('ulas','fa-image','Fotoğrafını yükle','ana')}</div>
    ${bas('Bugün bir adım daha')}${fk('panel:seans',R.dambil,B.siradaki,'19.30 · 32 dk · 6 hareket','width:100%;height:190px')}
    ${bas('Fotoğrafın')}<div class="aa-ikili">${d('fyukle','btn',fa('fa-camera')+' Yenisini ekle')}${d('fsil','btn',fa('fa-trash-can')+' Sil')}</div></div>`;
-   dAlt(e);const r=q(e,'.df-kay>input');if(r){const f=()=>q(e,'.df-kay').style.setProperty('--kes',r.value+'%');r.addEventListener('input',f);f();}}
+   dAlt(e);fTut(e);}
   k.querySelectorAll('[data-fs]').forEach(i=>i.addEventListener('change',()=>{if(i.files[0])fAl(e,i.files[0],i.dataset.fs);}));}
-const fGit=(e,s)=>{clearTimeout(e._t1);clearTimeout(e._t2);e._s=s;fCiz(e);const k=q(e,'.aa-kay');k.style.scrollBehavior='auto';k.scrollTop=0;k.style.scrollBehavior='';};
-const mFot={s:'dn df',ciz:()=>({ic:''}),kur:e=>{e._h='dengeli';e._g=3;e._m='yan';e._f=fSak.al('bugun')||FB;e._hf=fSak.al('hedef')||FO;e._iz=false;e._s=e.dataset.bas||'sonuc';fCiz(e);},
-  ey:{fmod:(e,b,a)=>{e._m=a;fCiz(e);},fyukle:e=>fGit(e,'yukle'),fiptal:e=>fGit(e,'yukle'),fhedef:(e,b,a)=>{tek(b);e._h=a;},fizin:(e,b)=>{e._iz=b.classList.toggle('on');},
-    fyap:e=>{if(!e._f){bildir(e,'Önce fotoğrafını ekle.');return;}if(!e._iz){bildir(e,'Devam etmek için izin kutusunu işaretle.');return;}fGit(e,'ciziliyor');e._t1=setTimeout(()=>{const y=q(e,'[data-fy]');if(y)y.textContent=`${DH[e._h].ad} hedefin çiziliyor`;},1200);e._t2=setTimeout(()=>fGit(e,'sonuc'),2600);},
+/* 2. ekran kaydırarak, 3. ekran yan yana açılır. */
+const fAcik=s=>s==='ulastin'?'yan':'kay';
+const fGit=(e,s)=>{clearTimeout(e._t1);clearTimeout(e._t2);e._s=s;e._m=fAcik(s);e._kut=s==='ulastin';fCiz(e);const k=q(e,'.aa-kay');k.style.scrollBehavior='auto';k.scrollTop=0;k.style.scrollBehavior='';};
+const mFot={s:'dn df',ciz:()=>({ic:''}),kur:e=>{e._h='dengeli';e._g=3;e._m=fAcik(e.dataset.bas);e._f=fSak.al('bugun')||FB;e._hf=fOneri(e._f);e._uf=fSon(e._f);e._iz=false;e._s=e.dataset.bas||'sonuc';fCiz(e);},
+  ey:{fmod:(e,b,a)=>{e._m=a;fCiz(e);},fpay:e=>bildir(e,e._uf?'Karşılaştırman paylaşıma hazır.':'Önce ulaştığın günkü fotoğrafını ekle.'),fyeni:e=>{fGit(e,'yukle');bildir(e,'Yeni hedefin için amacını seç.');},
+    fusil:e=>{if(!e._uf){bildir(e,'Silinecek fotoğraf yok.');return;}const o=e._uf;fUlasYay('');bildir(e,'Fotoğrafın silindi.',()=>fUlasYay(o));},fyukle:e=>fGit(e,'yukle'),fiptal:e=>fGit(e,'yukle'),fhedef:(e,b,a)=>{tek(b);e._h=a;},fizin:(e,b)=>{e._iz=b.classList.toggle('on');},
+    fyap:e=>{if(!e._f){bildir(e,'Önce fotoğrafını ekle.');return;}if(!e._iz){bildir(e,'Devam etmek için izin kutusunu işaretle.');return;}fGit(e,'ciziliyor');e._t1=setTimeout(()=>{const y=q(e,'[data-fy]');if(y)y.textContent=`${DH[e._h].ad} amacına göre hazırlanıyor`;},1200);e._t2=setTimeout(()=>fGit(e,'sonuc'),2600);},
     dkilo:(e,b,a)=>{const n=Math.round((dOl(e)[0][2]+ +a)*10)/10;if(n<60||n>110){bildir(e,'Kilonu kontrol et.');return;}e._kg=n;const k=q(e,'.aa-kay'),t=k.scrollTop;fCiz(e); k.scrollTop=t;},
     dgun:(e,b,a)=>{e._g=+a;const k=q(e,'.aa-kay'),t=k.scrollTop;fCiz(e);k.scrollTop=t;},
-    fsil:e=>{if(!e._f){bildir(e,'Silinecek fotoğraf yok.');return;}const o=[e._f,e._hf];e._iz=false;fYay('','');fGit(e,'yukle');bildir(e,'Fotoğrafın silindi.',()=>{fYay(...o);fGit(e,'sonuc');});}}};
+    fsil:e=>{if(!e._f){bildir(e,'Silinecek fotoğraf yok.');return;}const o=e._f;e._iz=false;fYay('');fGit(e,'yukle');bildir(e,'Fotoğrafın silindi.',()=>{fYay(o);fGit(e,'sonuc');});}}};
 
 /* 3 Arkadaşlar */
 const MB=[['E','Ece Arslan','19.30 · Bacak günü','19.30'],['S','Selin','18.00 · Mobilite','18.00'],['C','Can','20.30 · Üst vücut','20.30']];
@@ -595,14 +617,14 @@ const MODU=[mFot,mDon,mArk,mHaz,mKas,mKrt,mCiz,mSur,mMus,mPan,mEgr];
 const YAKIN=['İlerlemem’deki İlerleme Fotoğraflarım iki kareyi yan yana koyar. Yağ oranı, kas kütlesi ve hedef görseli yok.','İlerlemem kilo ve bel ölçüsünü, hedefleri ve ilerleme fotoğraflarını, Enerji Defterim proteini tutar. Yağ oranı, kas kütlesi ve hedef görseli yok.','Challenge’da davetli yarış var. Arkadaş listesi yok.','Haftalık Check-in uykuyu haftada bir sorar. Günlük puan yok.','Anatomi kasları tanıtır, İlerlemem haftalık çalışan kası gösterir. Toparlanma yok.','Programını Bul program önerir. Günlük öneri yok.','Programlarım yalnız antrenman gününü ve saatini tutar.','Antrenman Oluşturucu baştan plan kurar. Hazır antrenman kısalmaz.','Yakın bir modül yok.','Ana sayfa herkeste aynı sırada.','Enerji Defterim kaloriyi tutar. Saatlik enerji yok.'];
 const fikirAlt=f=>Object.keys(OZ).filter(n=>f.oz.some(i=>OZ[n].includes(i)));
 const bulA=e=>e.dataset.aa[0]==='m'?MODU[parseInt(e.dataset.aa.slice(1))-1]:ALT[e.dataset.aa-1];
-function mEkran(a,i,ad,bas){const c=a.ciz();return `<div class="tel aa-tel"><div class="ekran aa ms ${a.s||''}" data-aa="m${i+1}${bas?'b':''}" ${bas?`data-bas="${bas}"`:''} style="${vars}">
+function mEkran(a,i,ad,bas){const c=a.ciz();return `<div class="tel aa-tel"><div class="ekran aa ms ${a.s||''}" data-aa="m${i+1}${bas==='ulastin'?'c':bas?'b':''}" ${bas?`data-bas="${bas}"`:''} style="${vars}">
   <div class="durum acik">17:10<span class="sag">${fa('fa-signal')}${fa('fa-wifi')}${fa('fa-battery-full')}</span></div><div class="aa-kay">${c.ic}</div>${mUst(ad)}${nav().replace('data-e="tepe"','data-e="mgeri"').replace('class="sec"','class=""')}<div class="ev"></div></div></div>`;}
 EY.mgeri=e=>{const f=window.AA_FIKIR[parseInt(e.dataset.aa.slice(1))-1];goster('tasarimlar','alt-'+(fikirAlt(f)[0]||f.oneri));};
 /* Yapıştırma (Cmd+V) ve sürükleyip bırakma */
-document.addEventListener('paste',ev=>{const p=document.getElementById('moduller'),x=[...(ev.clipboardData?.items||[])].find(y=>y.type.startsWith('image/'));if(!x||p.hidden)return;ev.preventDefault();const e=fTel()[1];fAl(e,x.getAsFile(),'bugun');e.closest('.mod').scrollIntoView({block:'start',behavior:'smooth'});});
-['dragover','drop'].forEach(t=>document.addEventListener(t,ev=>{const e=ev.target.closest?.('.mod')?.querySelector('.ekran.df');if(!e)return;ev.preventDefault();if(t==='drop'&&ev.dataTransfer.files[0])fAl(ev.target.closest('.ekran.df')||e,ev.dataTransfer.files[0],ev.target.closest('.df-y.hedef')?'hedef':'bugun');}));
+document.addEventListener('paste',ev=>{const p=document.getElementById('moduller'),x=[...(ev.clipboardData?.items||[])].find(y=>y.type.startsWith('image/'));if(!x||p.hidden)return;ev.preventDefault();const e=fTel()[1];fAl(e,x.getAsFile());e.closest('.mod').scrollIntoView({block:'start',behavior:'smooth'});});
+['dragover','drop'].forEach(t=>document.addEventListener(t,ev=>{const e=ev.target.closest?.('.mod')?.querySelector('.ekran.df');if(!e)return;ev.preventDefault();if(t==='drop'&&ev.dataTransfer.files[0])fAl(ev.target.closest('.ekran.df')||e,ev.dataTransfer.files[0]);}));
 function modulSayfa(){const el=document.getElementById('aaModuller');if(!el)return;
-  el.innerHTML=(window.AA_FIKIR||[]).map((f,i)=>`<article class="mod${f.adim?' genis':''}" id="modul-${i+1}">${f.adim?f.adim.map(([bas,ad])=>`<figure><figcaption>${ad}</figcaption>${mEkran(MODU[i],i,f.ad,bas)}</figure>`).join(''):mEkran(MODU[i],i,f.ad)}<div class="mod-yazi"><h2>${f.ad}</h2><p>${f.ne}.</p><dl><dt>Hangi ana sayfada</dt><dd>${fikirAlt(f).map(n=>`<a href="#alt-${n}">${n}. ${ALT[n-1].ad}</a>`).join('<br>')||`Henüz hiçbirinde. Önerim: <a href="#alt-${f.oneri}">${f.oneri}. ${ALT[f.oneri-1].ad}</a>`}</dd><dt>Sitede en yakını</dt><dd>${YAKIN[i]}</dd><dt>Ne gerekir</dt><dd>${f.ister?ISTER[f.ister]:[...new Set(f.oz.map(x=>ISTER[KR[x].ister]))].join(', ')}: ${f.gerek[0].toLocaleLowerCase('tr')+f.gerek.slice(1)}.</dd>${f.not?`<dt>Fotoğraf</dt><dd>${f.not}</dd>`:''}</dl></div></article>`).join('');}
+  el.innerHTML=(window.AA_FIKIR||[]).map((f,i)=>`<article class="mod${f.adim?' genis':''}${f.adim&&f.adim.length>2?' uc':''}" id="modul-${i+1}">${f.adim?f.adim.map(([bas,ad])=>`<figure><figcaption>${ad}</figcaption>${mEkran(MODU[i],i,f.ad,bas)}</figure>`).join(''):mEkran(MODU[i],i,f.ad)}<div class="mod-yazi"><h2>${f.ad}</h2><p>${f.ne}.</p><dl>${f.kullanim?`<dt>Telefonda nasıl kullanılır</dt><dd><ol class="mod-adim">${f.kullanim.map(x=>`<li>${x}</li>`).join('')}</ol></dd>`:''}<dt>Hangi ana sayfada</dt><dd>${fikirAlt(f).map(n=>`<a href="#alt-${n}">${n}. ${ALT[n-1].ad}</a>`).join('<br>')||`Henüz hiçbirinde. Önerim: <a href="#alt-${f.oneri}">${f.oneri}. ${ALT[f.oneri-1].ad}</a>`}</dd><dt>Sitede en yakını</dt><dd>${YAKIN[i]}</dd><dt>Ne gerekir</dt><dd>${f.ister?ISTER[f.ister]:[...new Set(f.oz.map(x=>ISTER[KR[x].ister]))].join(', ')}: ${f.gerek[0].toLocaleLowerCase('tr')+f.gerek.slice(1)}.</dd></dl>${f.not?`<small class="mod-not">${f.not}</small>`:''}</div></article>`).join('');}
 
 /* ───────── Sekmeler: Tasarımlar, Kıyas, Modüller. Bağlantılar doğru sekmeyi açar. ───────── */
 const SEK_AD=['tasarimlar','kiyas','moduller'];
