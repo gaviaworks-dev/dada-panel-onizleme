@@ -113,8 +113,8 @@ Silinmedi; hangisinin kalacağına kullanıcı karar verecek.
 
 | Fikir | Ne yapar | Ne gerekir |
 |---|---|---|
-| Dönüşüm | Başlangıcını, bugününü ve yapay zekânın çizdiği hedef hâlini yan yana gösterir; ne kadar yol aldığını, ne kadar kaldığını ve ne zaman ulaşacağını söyler | Haftalık fotoğraf, ölçü ve hedef kaydı; görsel üreten yapay zekâ; açık izin ve sağlıklı hedef sınırı |
-| Dönüşüm, fotoğraflı | Üye kendi fotoğrafını yükler, yapay zekâ onun hedef hâlini çizer; ikisini yan yana ya da kaydırarak görür | Üyenin fotoğrafı ve açık izni, görsel üreten yapay zekâ, silme hakkı ve sağlıklı hedef sınırı |
+| Dönüşüm, fotoğraflı | Üye kendi fotoğrafını yükler, yapay zekâ onun hedef hâlini çizer; ikisini yan yana ya da kaydırarak görür | Salon ya da antrenör panelinden kilo, yağ ve kas ölçümü girişi; Enerji Defterim’den protein; üyenin fotoğrafı ve açık izni; görsel üreten yapay zekâ; silme hakkı ve sağlıklı hedef sınırı |
+| Dönüşüm | Başlangıcını, bugününü ve yapay zekânın çizdiği hedef hâlini yan yana gösterir; ne kadar yol aldığını, ne kadar kaldığını ve ne zaman ulaşacağını söyler | Salon ya da antrenör panelinden kilo, yağ ve kas ölçümü girişi; Enerji Defterim’den protein; hedef kaydı; görsel üreten yapay zekâ; açık izin ve sağlıklı hedef sınırı |
 | Arkadaşlar | Arkadaşını takip edersin, bugünkü antrenmanını ve bitirdiklerini görürsün, ortak kare çekersiniz | Arkadaş listesi, izin, paylaşım kaydı |
 | Hazırlık puanı | Uyku, yük ve nabızdan 100 üzerinden bugünün puanını verir | Uyku ve nabız verisi, hesap kuralı |
 | Kas toparlanma | Her kasın yüzde kaç dinlendiğini ve ne zaman hazır olacağını söyler | Set kaydından hesap kuralı |
