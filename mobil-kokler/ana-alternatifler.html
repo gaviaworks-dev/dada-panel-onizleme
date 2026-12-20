@@ -7,24 +7,42 @@
 <title>Ana sayfa alternatifleri · Dada mobil kökler</title>
 <link rel="stylesheet" href="../fit-admin/assets/vendor/fontawesome-6.5.2/css/all.min.css">
 <link rel="stylesheet" href="kok.css?v=20261220">
-<link rel="stylesheet" href="ana-alternatifler.css?v=20261220">
+<link rel="stylesheet" href="ana-alternatifler.css?v=20261220s">
 <script src="../fit-site/assets/js/anatomi-govde.js"></script><script src="../fit-site/assets/js/anatomi-veri.js"></script><script src="kok-veri.js?v=20261220"></script><script src="kok.js?v=20261220"></script>
 </head>
 <body>
 <header class="ust"><div class="ust-ic"><a class="marka-baslik" href="index.html">Dada mobil kökler</a><nav><a href="index.html">Özet</a><a href="splash.html">Splash</a><a href="onboarding.html">Onboarding</a><a href="side-menu.html">Side menü</a><a href="ana-sayfa.html">Ana sayfa</a><a href="ana-alternatifler.html" aria-current="page">Ana sayfa alternatifleri</a><a href="liste.html">Liste</a><a href="detay.html">Detay</a><a href="fit.html">Fit ekranları</a><a href="fit-ozgun.html">Fit özgün ekranlar</a><a href="fit-ozellikler.html">Fit yeni özellikler</a><a href="turetme.html">Türetme tablosu</a></nav><div class="olcek">Ölçek <button data-o=".5">%50</button><button data-o=".62">%62</button><button data-o=".8">%80</button><button data-o="1">%100</button></div></div></header>
 <main class="sayfa">
 <h1>Fit ana sayfa alternatifleri</h1>
-<p class="ozet">On ayrı ana sayfa. Her biri fitness uygulamalarını, çok tutan uygulamaları ve son dönemde ödül alanları birleştirir. Telefonlar çalışır: içinde kaydır, düğmelere dokun. Yanlarındaki liste ve detay ekranları şu anki hâliyle durur.</p>
+<div class="sekmeler" role="tablist" aria-label="Sayfa bölümleri"><button type="button" role="tab" id="sek-tasarimlar" aria-controls="tasarimlar" aria-selected="true">Tasarımlar <span>10</span></button><button type="button" role="tab" id="sek-kiyas" aria-controls="kiyas" aria-selected="false" tabindex="-1">Kıyas</button><button type="button" role="tab" id="sek-moduller" aria-controls="moduller" aria-selected="false" tabindex="-1">Modüller <span>11</span></button></div>
+<section id="tasarimlar" role="tabpanel" aria-labelledby="sek-tasarimlar">
+<div class="galeri" id="aaGaleri"></div>
+</section>
+<section id="kiyas" role="tabpanel" aria-labelledby="sek-kiyas" hidden>
 <h2 class="bolum">Kıyas</h2>
 <div class="tablo-sar"><table class="tablo aa-tablo" id="aaKiyas"></table></div>
 <p class="aa-ipucu">* Kaynak sayfa açılamadı; bilgi arama sonucu özetinden alındı. 2027 ödülleri 20 Aralık 2026’da henüz açıklanmadı. Bir uygulama birden çok halkaya girebilir; tabloda alınan parçaya göre yazıldı. Ayrıntı: <a href="docs/ana-sayfa-arastirma.md">araştırma notu</a>.</p>
 <h2 class="bolum">Önerilen sıralama</h2>
 <div class="tablo-sar"><table class="tablo aa-tablo" id="aaSira"></table></div>
+<h2 class="bolum" id="modul-tablo">Hangi ana sayfada hangi modül var?</h2>
+<p class="aciklama">Ad, sıra ve ikonlar Fit web sitesinin menüsünden. İşaret: modülün o ana sayfada kendi bölümü var. “Keşfet”: en alttaki Keşfet bölümünden açılır. Programlarım alt çubukta, İlerlemem Profil’de her ekranda var.</p>
+<div id="aaModul"></div>
+<h2 class="bolum" id="karsilik">Özelliklerin Fit’te karşılığı var mı?</h2>
+<p class="aciklama">“Var” için üye tarafında ekran ve verinin tutulduğu yer arandı. Yalnız mobilde çizilmiş olması karşılık sayılmadı.</p>
+<div id="aaKarsilik"></div>
+<div id="aaListe"></div>
 <section class="sira secilen"><div class="sira-bas"><h2>Şu anki ekran: Bugün</h2><span class="rozet secilen">Onaylı</span></div><p class="aciklama">Kıyas için, değişmeden.</p>
 <div class="telefonlar"><div style="display:contents" data-kok="ana-fit" data-yalniz="fit" data-etiket="Bugün"></div><div style="display:contents" data-kok="liste1" data-yalniz="fit" data-etiket="Spor Salonları"></div><div style="display:contents" data-kok="detay1" data-yalniz="fit" data-etiket="Salon detayı"></div><div style="display:contents" data-kok="liste2" data-yalniz="fit" data-etiket="Antrenörler"></div><div style="display:contents" data-kok="detay2" data-yalniz="fit" data-etiket="Antrenör profili"></div></div></section>
-<div id="aaListe"></div>
+</section>
+<section id="moduller" role="tabpanel" aria-labelledby="sek-moduller" hidden>
+<p class="aciklama">Fit sitesinde olmayan on bir yeni modül. Her biri kendi ekranıyla; telefonların içi çalışır.</p>
+<div class="mod-iz" id="aaModuller"></div>
+<h2 class="bolum" id="fikirler">On bir modül yan yana</h2>
+<p class="aciklama">Beğendiğin kalır. Numaralar, modülün geçtiği ana sayfalar.</p>
+<div id="aaFikir"></div>
+</section>
 <div id="aaDepo" hidden><div data-kok="menu-uye" data-yalniz="fit"></div><div data-kok="liste1" data-yalniz="fit"></div><div data-kok="detay1" data-yalniz="fit"></div><div data-kok="liste2" data-yalniz="fit"></div><div data-kok="detay2" data-yalniz="fit"></div><div data-kok="fit-egzersiz" data-yalniz="fit"></div><div data-kok="fit-anatomi" data-yalniz="fit"></div><div data-kok="fx-egz-detay" data-yalniz="fit"></div><div data-kok="fx-muzik" data-yalniz="fit"></div></div>
 </main>
-<script src="ana-alternatifler.js?v=20261220"></script>
+<script src="ana-karsilik.js?v=20261220s"></script><script src="ana-alternatifler.js?v=20261220s"></script>
 </body>
 </html>

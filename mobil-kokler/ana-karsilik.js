@@ -1,0 +1,489 @@
+/* Ana sayfa özelliklerinin Fit'teki karşılığı. 20 Aralık 2026'da canlıdaki site ve paneller okunarak çıkarıldı.
+   Kanıt (dosya ve satır): docs/ana-sayfa-karsilik.md */
+window.AA_KARS={
+ "arkadasplan": {
+  "ad": "Arkadaşın bugünkü antrenmanı",
+  "sonuc": "yok",
+  "ister": "ekran+veri",
+  "uye": null,
+  "admin": null,
+  "eksik": "Arkadaş listesi ve arkadaşın planını gösterme izni yok",
+  "modul": null
+ },
+ "toparlanma": {
+  "ad": "Kas toparlanma yüzdesi",
+  "sonuc": "yok",
+  "ister": "ekran+veri",
+  "uye": null,
+  "admin": null,
+  "eksik": "Kas başına toparlanma yüzdesi ve hazır olma süresi hesaplanmıyor",
+  "modul": null
+ },
+ "kart": {
+  "ad": "Günlük öneri kartları",
+  "sonuc": "yok",
+  "ister": "ekran+veri",
+  "uye": null,
+  "admin": null,
+  "eksik": "Günlük öneri üretimi ve kart tercihi kaydı yok",
+  "modul": null
+ },
+ "bosluk": {
+  "ad": "Saat çizelgesi, boş saate antrenman",
+  "sonuc": "yok",
+  "ister": "ekran+veri",
+  "uye": "Hareket Profilim",
+  "admin": null,
+  "eksik": "Saat çizelgesi yok; uygun saat kutuları da kaydedilmiyor",
+  "modul": null
+ },
+ "hikaye": {
+  "ad": "Arkadaş kareleri, ortak kare",
+  "sonuc": "yok",
+  "ister": "ekran+veri",
+  "uye": null,
+  "admin": null,
+  "eksik": "Arkadaş fotoğraf karesi ve ortak kare yok; yalnız paylaşım görseli var",
+  "modul": null
+ },
+ "sure": {
+  "ad": "Seans süresini artırıp azaltma",
+  "sonuc": "yok",
+  "ister": "ekran+veri",
+  "uye": null,
+  "admin": null,
+  "eksik": "Süreye göre kısalıp uzayan antrenman yok; oluşturucu süre sormuyor",
+  "modul": null
+ },
+ "muzik": {
+  "ad": "Antrenman müziği",
+  "sonuc": "yok",
+  "ister": "ekran+veri",
+  "uye": null,
+  "admin": null,
+  "eksik": "Müzik bağlantısı ve tempo listesi sitede de admin’de de yok",
+  "modul": null
+ },
+ "pano": {
+  "ad": "Kartları ekleme, taşıma, kaldırma",
+  "sonuc": "yok",
+  "ister": "ekran+veri",
+  "uye": null,
+  "admin": null,
+  "eksik": "Kart ekleme, taşıma, kaldırma ve düzen kaydı yok",
+  "modul": null
+ },
+ "enerjisaat": {
+  "ad": "Saatlik enerji, en iyi saat",
+  "sonuc": "yok",
+  "ister": "ekran+veri",
+  "uye": null,
+  "admin": null,
+  "eksik": "Saatlik enerji tahmini ve en iyi saat hesabı yok",
+  "modul": null
+ },
+ "sevilen": {
+  "ad": "Haftanın sevilen salonları",
+  "sonuc": "yok",
+  "ister": "ekran+veri",
+  "uye": null,
+  "admin": null,
+  "eksik": "Haftanın salonu ve kaç kişinin gittiği bilgisi yok",
+  "modul": "Spor Salonları"
+ },
+ "kisalt": {
+  "ad": "Antrenmanı 20 dakikaya indirme",
+  "sonuc": "kismi",
+  "ister": "ekran+veri",
+  "uye": "Ana sayfa, Hesabım",
+  "admin": null,
+  "eksik": "Hafifletilmiş gün yalnız örnek kart; süre seçimi ve kısaltılmış liste yok",
+  "modul": "Programlarım"
+ },
+ "saat": {
+  "ad": "Bugünün saatini değiştirme",
+  "sonuc": "kismi",
+  "ister": "ekran+veri",
+  "uye": "Programlarım",
+  "admin": null,
+  "eksik": "Saat bütün program için; yalnız bugünün saati ayrıca değişmiyor",
+  "modul": "Programlarım"
+ },
+ "nasil": {
+  "ad": "“Bugün nasılsın” ile ağırlık ayarı",
+  "sonuc": "kismi",
+  "ister": "veri",
+  "uye": "Ana sayfa, Hesabım",
+  "admin": null,
+  "eksik": "Soru var; yanıt saklanmıyor, antrenmanın set ve ağırlığı değişmiyor",
+  "modul": "Ana sayfa"
+ },
+ "hazirlik": {
+  "ad": "100 üzerinden hazırlık puanı",
+  "sonuc": "kismi",
+  "ister": "ekran+veri",
+  "uye": "Hesabım",
+  "admin": null,
+  "eksik": "Yalnız üç örnek gün hâli var; puan, uyku ve nabız hesabı yok",
+  "modul": null
+ },
+ "birlikte": {
+  "ad": "Arkadaşla birlikte başlama, hatırlatma",
+  "sonuc": "kismi",
+  "ister": "ekran+veri",
+  "uye": "Challenge, Antrenman ekranı",
+  "admin": null,
+  "eksik": "Kurma ekranı örnek; davet, haber ve hatırlatma gerçekten gitmiyor",
+  "modul": "Challenge"
+ },
+ "gorev": {
+  "ad": "Arkadaşla haftalık görev",
+  "sonuc": "kismi",
+  "ister": "ekran+veri",
+  "uye": "Challenge Merkezi",
+  "admin": "Challenge",
+  "eksik": "Arkadaş challenge’ı örnek; iki kişinin ortak haftalık toplamı yok",
+  "modul": "Challenge"
+ },
+ "seri": {
+  "ad": "Gün serisi, dinlenme bozmaz",
+  "sonuc": "kismi",
+  "ister": "veri",
+  "uye": "Ana sayfa, İlerlemem",
+  "admin": null,
+  "eksik": "Seri sayılıyor ama dinlenme günü bozuyor; üst sayaç en uzun seriyi gösteriyor",
+  "modul": "Rozetlerim ve puan"
+ },
+ "hareket": {
+  "ad": "Hareket detayı ve videosu",
+  "sonuc": "kismi",
+  "ister": "veri",
+  "uye": "Egzersizler, Egzersiz detayı",
+  "admin": "Egzersizler",
+  "eksik": "Detay ve liste var; video yok, sitede yalnız 25 hareket",
+  "modul": "Egzersizler"
+ },
+ "olcum": {
+  "ad": "Ağırlıkların yeniden ölçülmesi",
+  "sonuc": "kismi",
+  "ister": "ekran+veri",
+  "uye": "Program detayı, Antrenman ekranı",
+  "admin": "Programlar",
+  "eksik": "Tekrar ve süre artıyor; ağırlık ölçümü ve otomatik ağırlık artışı yok",
+  "modul": "Programlarım"
+ },
+ "esneme": {
+  "ad": "Dünkü antrenmana göre esneme",
+  "sonuc": "kismi",
+  "ister": "ekran+veri",
+  "uye": "Isınma, Soğuma ve Esneme",
+  "admin": "Egzersizler",
+  "eksik": "Esneme içeriği var; dünkü antrenmana göre seçilmiyor",
+  "modul": "Hareket Rehberi"
+ },
+ "uyku": {
+  "ad": "Günlük uyku ve hatırlatma",
+  "sonuc": "kismi",
+  "ister": "ekran+veri",
+  "uye": "Haftalık Check-in, Bağlı Uygulamalar",
+  "admin": null,
+  "eksik": "Yalnız haftalık check-in’de soruluyor; günlük kayıt ve hatırlatma yok",
+  "modul": "Haftalık Check-in"
+ },
+ "adim": {
+  "ad": "Adım ve yürüyüş",
+  "sonuc": "kismi",
+  "ister": "veri",
+  "uye": "Enerji Defterim",
+  "admin": null,
+  "eksik": "Elle giriliyor; telefondan ve saatten otomatik adım gelmiyor",
+  "modul": "Enerji Defterim"
+ },
+ "ogun": {
+  "ad": "Öğün ve kalori",
+  "sonuc": "kismi",
+  "ister": "veri",
+  "uye": "Enerji Defterim",
+  "admin": null,
+  "eksik": "Harcanan kalori elle aktiviteden; öğünler örnek, Gastro bağlantısı yok",
+  "modul": "Enerji Defterim"
+ },
+ "akis": {
+  "ad": "Arkadaş antrenman akışı, alkış",
+  "sonuc": "kismi",
+  "ister": "ekran+veri",
+  "uye": "Üye profili, Challenge",
+  "admin": null,
+  "eksik": "Alkış ve paylaşılan antrenman örnek; arkadaş akışı ve kaydı yok",
+  "modul": null
+ },
+ "takip": {
+  "ad": "Arkadaş ekleme, takip",
+  "sonuc": "kismi",
+  "ister": "ekran+veri",
+  "uye": "Üye profili",
+  "admin": null,
+  "eksik": "Takip düğmesi var; kaydetmiyor, takip edilenler listesi yok",
+  "modul": null
+ },
+ "siralama": {
+  "ad": "Arkadaş ve salon sıralaması",
+  "sonuc": "kismi",
+  "ister": "ekran+veri",
+  "uye": "Rozetlerim, Challenge",
+  "admin": "Challenge",
+  "eksik": "Liderlik tablosu örnek; arkadaş ve salon içi sıralama yok",
+  "modul": "Challenge"
+ },
+ "kosu": {
+  "ad": "Koşu kaydı, tempo",
+  "sonuc": "kismi",
+  "ister": "ekran+veri",
+  "uye": "Enerji Defterim",
+  "admin": null,
+  "eksik": "Mesafe ve süre elle giriliyor; canlı koşu kaydı ve tempo yok",
+  "modul": "Enerji Defterim"
+ },
+ "oneri": {
+  "ad": "Kişiye göre tek seans önerisi",
+  "sonuc": "kismi",
+  "ister": "ekran+veri",
+  "uye": "Programını Bul, Antrenman Oluşturucu",
+  "admin": "Antrenman Oluşturucu",
+  "eksik": "Program öneriyor; programdan bağımsız kısa tek antrenman önermiyor",
+  "modul": "Programını Bul"
+ },
+ "kaydet": {
+  "ad": "Antrenmanı kaydetme",
+  "sonuc": "kismi",
+  "ister": "ekran+veri",
+  "uye": "Egzersizler, Egzersizlerim",
+  "admin": null,
+  "eksik": "Hareket ve program kaydı var; tek antrenman kaydı yok, favori listesi doğrulanmadı",
+  "modul": "Egzersizler"
+ },
+ "salon": {
+  "ad": "Yakındaki salonlar, açık/kapalı",
+  "sonuc": "kismi",
+  "ister": "veri",
+  "uye": "Spor Salonları",
+  "admin": "Spor Salonları",
+  "eksik": "Liste ve branş çalışıyor; uzaklık ve açık bilgisi sabit, altı örnek salon",
+  "modul": "Spor Salonları"
+ },
+ "yer": {
+  "ad": "Salonda boş saat, yer ayırma",
+  "sonuc": "kismi",
+  "ister": "ekran+veri",
+  "uye": "Salon detayı",
+  "admin": "Deneme Dersi Talepleri",
+  "eksik": "Yalnız deneme dersi isteği var; salona ulaşmıyor, boş yer görünmüyor",
+  "modul": "Spor Salonları"
+ },
+ "salonders": {
+  "ad": "Salon ders programı",
+  "sonuc": "kismi",
+  "ister": "veri",
+  "uye": "Salon detayı",
+  "admin": "Ders Programı",
+  "eksik": "Salon panelinde giriliyor; sitedeki tablo sabit, değişiklik yansımıyor",
+  "modul": "Spor Salonları"
+ },
+ "favori": {
+  "ad": "Salonu favoriye ekleme",
+  "sonuc": "kismi",
+  "ister": "veri",
+  "uye": "Spor Salonları, Salon detayı",
+  "admin": null,
+  "eksik": "Kaydet düğmesi var; kaydetmiyor, favori salon listesi yok",
+  "modul": "Spor Salonları"
+ },
+ "yorum": {
+  "ad": "Arkadaşın salon yorumu",
+  "sonuc": "kismi",
+  "ister": "ekran+veri",
+  "uye": "Salon detayı",
+  "admin": "Değerlendirmeler",
+  "eksik": "Yorum sekmesi boş; yazma formu ve arkadaş yorumu yok",
+  "modul": "Spor Salonları"
+ },
+ "antrenorsaat": {
+  "ad": "Antrenörün boş saati",
+  "sonuc": "kismi",
+  "ister": "veri",
+  "uye": "Antrenör profili",
+  "admin": "Seans ve Randevular",
+  "eksik": "Randevu alınıyor; saatler sabit, antrenörün takvimine bağlı değil",
+  "modul": "Antrenörler"
+ },
+ "bildirim": {
+  "ad": "Bildirim ve antrenman hatırlatması",
+  "sonuc": "kismi",
+  "ister": "veri",
+  "uye": "Bildirimler, Hesap Ayarları",
+  "admin": "Bildirim Şablonları, Push",
+  "eksik": "Merkez var, liste çoğunlukla örnek; antrenman hatırlatması gönderilmiyor",
+  "modul": "Bildirimler"
+ },
+ "hafta": {
+  "ad": "Haftalık antrenman planı",
+  "sonuc": "var",
+  "ister": null,
+  "uye": "Programlarım",
+  "admin": "Programlar",
+  "eksik": null,
+  "modul": "Programlarım"
+ },
+ "seans": {
+  "ad": "Bugünkü antrenman ve set kaydı",
+  "sonuc": "var",
+  "ister": null,
+  "uye": "Antrenman ekranı",
+  "admin": "Programlar",
+  "eksik": null,
+  "modul": "Programlarım"
+ },
+ "takvim": {
+  "ad": "Program takvimi",
+  "sonuc": "var",
+  "ister": null,
+  "uye": "Programlarım",
+  "admin": "Programlar",
+  "eksik": null,
+  "modul": "Programlarım"
+ },
+ "duzenle": {
+  "ad": "Program gün ve saatini düzenleme",
+  "sonuc": "var",
+  "ister": null,
+  "uye": "Programlarım, Program detayı",
+  "admin": null,
+  "eksik": null,
+  "modul": "Programlarım"
+ },
+ "challenge": {
+  "ad": "30 günlük challenge",
+  "sonuc": "var",
+  "ister": null,
+  "uye": "Challenge",
+  "admin": "Challenge",
+  "eksik": null,
+  "modul": "Challenge"
+ },
+ "puan": {
+  "ad": "Puan",
+  "sonuc": "var",
+  "ister": null,
+  "uye": "Rozetlerim",
+  "admin": "Rozetler",
+  "eksik": null,
+  "modul": "Rozetlerim ve puan"
+ },
+ "kasharita": {
+  "ad": "Kas haritası ve kasa göre hareket",
+  "sonuc": "var",
+  "ister": null,
+  "uye": "Anatomi Haritası",
+  "admin": "Anatomi Haritası",
+  "eksik": null,
+  "modul": "Anatomi"
+ },
+ "kashafta": {
+  "ad": "Bu hafta çalışan kaslar",
+  "sonuc": "var",
+  "ister": null,
+  "uye": "İlerlemem",
+  "admin": null,
+  "eksik": null,
+  "modul": "İlerlemem"
+ },
+ "kur": {
+  "ad": "Kendi antrenmanını kurma",
+  "sonuc": "var",
+  "ister": null,
+  "uye": "Antrenman Oluşturucu, Egzersiz detayı",
+  "admin": "Antrenman Oluşturucu",
+  "eksik": null,
+  "modul": "Antrenman Oluşturucu"
+ },
+ "ekipman": {
+  "ad": "Ekipmana göre hareket",
+  "sonuc": "var",
+  "ister": null,
+  "uye": "Egzersizler",
+  "admin": "Egzersizler",
+  "eksik": null,
+  "modul": "Egzersizler"
+ },
+ "program": {
+  "ad": "Program ilerlemesi ve bitiş tarihi",
+  "sonuc": "var",
+  "ister": null,
+  "uye": "Programlarım, Program detayı",
+  "admin": "Programlar",
+  "eksik": null,
+  "modul": "Programlarım"
+ },
+ "su": {
+  "ad": "Su takibi",
+  "sonuc": "var",
+  "ister": null,
+  "uye": "Challenge",
+  "admin": null,
+  "eksik": null,
+  "modul": "Enerji Defterim"
+ },
+ "rota": {
+  "ad": "Koşu ve yürüyüş rotaları",
+  "sonuc": "var",
+  "ister": null,
+  "uye": "Rotalar, Rota detayı",
+  "admin": "Rotalar",
+  "eksik": null,
+  "modul": "Rotalar"
+ },
+ "arama": {
+  "ad": "Hareket, salon ve antrenör arama",
+  "sonuc": "var",
+  "ister": null,
+  "uye": "Arama",
+  "admin": "Arama Yönetimi",
+  "eksik": null,
+  "modul": "Arama"
+ }
+};
+/* Fit hub'ındaki modüller: ad, ikon ve sıra canlıdaki fit-site/dadafit-hub-v1.html menüsünden. git: ana sayfada o modülü açan düğmeler. */
+window.AA_MOD=[
+ {"ad": "Egzersizler", "ikon": "fa-dumbbell", "yer": "Hareket", "git": ["panel:hareketler", "panel:hareket", "git:fx-egz-detay"]},
+ {"ad": "Antrenman Oluşturucu", "ikon": "fa-wand-magic-sparkles", "yer": "Hareket", "git": ["panel:olusturucu"]},
+ {"ad": "Hareket Rehberi", "ikon": "fa-book-open", "yer": "Hareket", "git": ["panel:rehber"]},
+ {"ad": "Hareket Sözlüğü", "ikon": "fa-spell-check", "yer": "Hareket", "git": ["panel:sozluk"]},
+ {"ad": "Anatomi", "ikon": "fa-person-rays", "yer": "Hareket", "git": ["git:fit-anatomi"]},
+ {"ad": "Tüm Programlar", "ikon": "fa-clipboard-list", "yer": "Programlar", "git": ["panel:programlar"]},
+ {"ad": "Programını Bul", "ikon": "fa-wand-magic-sparkles", "yer": "Programlar", "git": ["panel:programbul"]},
+ {"ad": "Fit Testleri", "ikon": "fa-clipboard-check", "yer": "Programlar", "git": ["panel:testler"]},
+ {"ad": "Dönem Programları", "ikon": "fa-calendar-days", "yer": "Programlar", "git": ["panel:donem"]},
+ {"ad": "Challenge", "ikon": "fa-trophy", "yer": "Menü", "git": ["panel:challenge"]},
+ {"ad": "Etkinlikler", "ikon": "fa-calendar-days", "yer": "Menü", "git": ["panel:etkinlik"]},
+ {"ad": "Antrenörler", "ikon": "fa-user-tie", "yer": "Menü", "git": ["git:liste2", "git:detay2", "panel:antrenor"]},
+ {"ad": "Spor Salonları", "ikon": "fa-location-dot", "yer": "Menü", "git": ["git:liste1", "git:detay1", "panel:salon"]},
+ {"ad": "Rotalar", "ikon": "fa-route", "yer": "Ana sayfa bölümü", "git": ["panel:rotalar", "panel:rota"]},
+ {"ad": "Şehir Ligi", "ikon": "fa-city", "yer": "Ana sayfa bölümü", "git": ["panel:sehir"]},
+ {"ad": "Enerji Köprüsü", "ikon": "fa-link", "yer": "Ana sayfa bölümü", "git": ["panel:kopru"]},
+ {"ad": "Programlarım", "ikon": "fa-dumbbell", "yer": "Hesap", "git": ["panel:programlarim", "panel:ayar", "panel:sonra", "panel:seans"]},
+ {"ad": "İlerlemem", "ikon": "fa-chart-line", "yer": "Hesap", "git": ["panel:ilerleme"]},
+ {"ad": "Enerji Defterim", "ikon": "fa-fire-flame-simple", "yer": "Hesap", "git": ["panel:enerji"]},
+ {"ad": "Rozetlerim ve puan", "ikon": "fa-medal", "yer": "Hesap", "git": ["panel:rozet"]}];
+/* Sitede olmayan, ana sayfalarda çizilen yeni fikirler. Karar kullanıcıda; silinmedi. */
+window.AA_FIKIR=[
+ {"ad": "Dönüşüm", "ne": "Başlangıcını, bugününü ve yapay zekânın çizdiği hedef hâlini yan yana gösterir; ne kadar yol aldığını, ne kadar kaldığını ve ne zaman ulaşacağını söyler", "gerek": "Haftalık fotoğraf, ölçü ve hedef kaydı; görsel üreten yapay zekâ; açık izin ve sağlıklı hedef sınırı", "oz": [], "oneri": 1, "ister": "ekran+veri", "adim": [["","1. Başlangıç, bugün, hedef"],["ust","2. Üst üste kıyas"]]},
+ {"ad": "Dönüşüm, fotoğraflı", "ne": "Üye kendi fotoğrafını yükler, yapay zekâ onun hedef hâlini çizer; ikisini yan yana ya da kaydırarak görür", "gerek": "Üyenin fotoğrafı ve açık izni, görsel üreten yapay zekâ, silme hakkı ve sağlıklı hedef sınırı", "oz": [], "oneri": 1, "ister": "ekran+veri", "adim": [["yukle","1. Fotoğrafını ekle"],["","2. Bugün ve hedefin"]], "not": "İkisi de gerçek fotoğraf, yapay zekâ çıktısı değil. Kendi fotoğrafını denemek için kopyalayıp bu sayfada Cmd+V yap ya da Değiştir’e bas; yalnız senin tarayıcında kalır."},
+ {"ad": "Arkadaşlar", "ne": "Arkadaşını takip edersin, bugünkü antrenmanını ve bitirdiklerini görürsün, ortak kare çekersiniz", "gerek": "Arkadaş listesi, izin, paylaşım kaydı", "oz": ["arkadasplan", "takip", "akis", "hikaye"]},
+ {"ad": "Hazırlık puanı", "ne": "Uyku, yük ve nabızdan 100 üzerinden bugünün puanını verir", "gerek": "Uyku ve nabız verisi, hesap kuralı", "oz": ["hazirlik"]},
+ {"ad": "Kas toparlanma", "ne": "Her kasın yüzde kaç dinlendiğini ve ne zaman hazır olacağını söyler", "gerek": "Set kaydından hesap kuralı", "oz": ["toparlanma"]},
+ {"ad": "Günün kartları", "ne": "Her sabah birkaç öneri gelir; geçersin ya da alırsın", "gerek": "Her gün öneri üreten kural", "oz": ["kart"]},
+ {"ad": "Gün çizelgesi", "ne": "Günü saat saat gösterir, boş saate kısa antrenman koyar", "gerek": "Günlük program ve boş saat kaydı", "oz": ["bosluk"]},
+ {"ad": "Süre ayarı", "ne": "Antrenmanı 5 dakika kısaltır ya da uzatır", "gerek": "Süreye göre hareket listesi", "oz": ["sure"]},
+ {"ad": "Antrenman müziği", "ne": "Antrenmana uygun çalma listesi açar", "gerek": "Müzik servisi bağlantısı", "oz": ["muzik"]},
+ {"ad": "Kendi panosu", "ne": "Üye ana sayfa kartlarını ekler, taşır, kaldırır", "gerek": "Kart düzeni kaydı", "oz": ["pano"]},
+ {"ad": "Enerji eğrisi", "ne": "Günün hangi saatinde daha güçlü olduğunu gösterir", "gerek": "Saatlik tahmin kuralı", "oz": ["enerjisaat"]}];
