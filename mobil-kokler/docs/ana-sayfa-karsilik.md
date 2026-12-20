@@ -2,7 +2,7 @@
 
 Kullanıcı sorusu: ana sayfa alternatiflerindeki özelliklerin Fit'te gerçek karşılığı var mı?
 
-50 özellik: 14 var, 26 kısmen var, 10 yok.
+52 özellik: 14 var, 26 kısmen var, 12 yok.
 
 - **Var:** üye tarafında çalışan ekranı ve verinin tutulduğu yer var. Kayıt önizlemede tarayıcıda durur, sunucu yok.
 - **Kısmen:** bir bölümü var, eksiği yazılı.
@@ -10,11 +10,13 @@ Kullanıcı sorusu: ana sayfa alternatiflerindeki özelliklerin Fit'te gerçek k
 - Kanıtlar canlı sürümden (`v3-yayin` dalı); `panel-v3` dalındaki `fit-site` daha eski.
 - `*` olan satırın güveni düşük, tarayıcıda denenmeli.
 
-## Yok (10)
+## Yok (12)
 
 | Özellik | Ne ister | Ne eksik | Veri | Kanıt |
 |---|---|---|---|---|
 | Arkadaşın bugünkü antrenmanı | Yeni ekran ve veri | Arkadaş listesi ve arkadaşın planını gösterme izni yok |  | fit-site/profil-v1.html:3684 takip kaydedilmiyor, arkadaş listesi oluşmuyor<br>fit-site/kullanici-profili-v1.html:67 yalnız bitmiş antrenmanlar, örnek |
+| Dönüşüm, bugün ve önerilen hâlin | Yeni ekran ve veri | Yağ ve kas ölçümü, yapay zekâ servisi, fotoğraf izni ve saklama yok | Kilo: dadaCheckin:fit | fit-site/fit-ilerlemem.html, İlerleme Fotoğraflarım yalnız örnek iki kare<br>fit-site/assets/js/fit-check-in.js:12 yağ ve kas alanı yok |
+| Dönüşüm, 3B figürle | Yeni ekran ve veri | Yağ ve kas ölçümü, hedef kuralı ve üyenin ölçüsüne göre değişen figür yok | Kilo: dadaCheckin:fit | fit-site/fit-ilerlemem.html, İlerleme Fotoğraflarım yalnız örnek iki kare<br>fit-site/assets/js/fit-check-in.js:12 yağ ve kas alanı yok |
 | Kas toparlanma yüzdesi | Yeni ekran ve veri | Kas başına toparlanma yüzdesi ve hazır olma süresi hesaplanmıyor | Hesap yok; ham kaynak olabilir: dm_fit_seans_v1 | fit-site/fit-ilerlemem.html:19616 yalnız test metni<br>fit-site/assets/js/fit-ilerlemem-kayit.js:35 yalnız çalışan set sayısını boyar |
 | Günlük öneri kartları | Yeni ekran ve veri | Günlük öneri üretimi ve kart tercihi kaydı yok |  | fit-site/dadafit-hub-v1.html:909 ana sayfa kartları sabit, kişiye göre üretilmiyor |
 | Saat çizelgesi, boş saate antrenman | Yeni ekran ve veri | Saat çizelgesi yok; uygun saat kutuları da kaydedilmiyor |  | fit-site/fit-hareket-profilim.html:19995 düğme kayıt yapmıyor |
@@ -124,3 +126,43 @@ Silinmedi; hangisinin kalacağına kullanıcı karar verecek.
 | Antrenman müziği | Antrenmana uygun çalma listesi açar | Müzik servisi bağlantısı |
 | Kendi panosu | Üye ana sayfa kartlarını ekler, taşır, kaldırır | Kart düzeni kaydı |
 | Enerji eğrisi | Günün hangi saatinde daha güçlü olduğunu gösterir | Saatlik tahmin kuralı |
+
+## Modüller neyle besleniyor, ne eklenmeli?
+
+Hazır: ekranı ve kaydı çalışıyor (önizlemede kayıt tarayıcıda durur, sunucu yok). Bağlanacak: ekranı var, veri örnek ya da kaydedilmiyor.
+
+| Modül | Beslendiği modüller | Eklenmesi gerekenler | Zorluk |
+|---|---|---|---|
+| Dönüşüm, fotoğraflı | Haftalık Check-in (hazır): Kilo ve üç açıdan fotoğraf<br>Programlarım (hazır): Haftada kaç gün çalıştığı, bitiş tarihi<br>İlerlemem (bağlanacak): Ölçümler, hedefler, ilerleme fotoğrafları<br>Enerji Defterim (bağlanacak): Günlük protein; öğünler şimdilik örnek<br>Veri ve İzinlerim (bağlanacak): Ölçüm izni ve veri silme<br>Antrenör paneli (bağlanacak): Danışanın Ölçümler sekmesi<br>DadaDiet, diyetisyen paneli (bağlanacak): Check-in’de yağ oranı | Üyenin girebileceği yağ oranı ve kas kütlesi alanları<br>Antrenör paneline ölçüm girişi; salon panelinde ölçüm bölümü hiç yok<br>Hedef hâlini hazırlayan yapay zekâ servisi; maliyeti kontrol edilecek<br>Fotoğrafı saklama, ayrı açık izin ve silme; İlerlemem bugün fotoğrafı yüklemiyor, cihazda bırakıyor<br>Sağlıklı hedef sınırı; kuralı uzman onaylamalı<br>Karşılaştırma için paylaşım görseli | Zor: Yapay zekâ servisi ve fotoğraf izni gerekiyor |
+| Dönüşüm | Haftalık Check-in (hazır): Haftalık kilo<br>Programlarım (hazır): Haftada kaç gün çalıştığı, bitiş tarihi<br>İlerlemem (bağlanacak): Ölçümler ve hedefler<br>Enerji Defterim (bağlanacak): Günlük protein; öğünler şimdilik örnek<br>Antrenör paneli (bağlanacak): Danışanın Ölçümler sekmesi | Üyenin girebileceği yağ oranı ve kas kütlesi alanları<br>Antrenör paneline ölçüm girişi<br>Amaca göre hedef değer öneren kural ya da yapay zekâ<br>Üyenin ölçüsüne göre değişen 3B figür; kadın figürü de çizilecek<br>Sağlıklı hedef sınırı; kuralı uzman onaylamalı | Orta: Fotoğraf yok; ölçüm girişi ve hedef kuralı yetiyor |
+| Arkadaşlar | Programlarım (hazır): Bugünkü antrenman, saati ve bitirilenler<br>Enerji Defterim (hazır): Elle girilen koşu ve yürüyüş<br>Challenge (bağlanacak): Arkadaşla yarış ve davet ekranı<br>Üye profili (bağlanacak): Takip et düğmesi; şimdilik kaydetmiyor<br>Bildirimler (bağlanacak): Alkış ve katılma haberi | Arkadaş listesi, istek ve engelleme<br>“Antrenmanımı kim görsün” izni<br>Akış, alkış ve birlikte katılma kaydı<br>Ortak kare için fotoğraf yükleme<br>Yönetim panelinde fotoğraf şikâyeti ve denetimi | Zor: Takip sistemi ve içerik denetimi sıfırdan kurulacak |
+| Hazırlık puanı | Haftalık Check-in (hazır): Uyku saati ve enerji notu, haftada bir<br>Programlarım (hazır): Son 7 günün set kaydı<br>Ana sayfa, Bugün nasılsın (bağlanacak): Günlük uyku ve his sorusu; yanıt saklanmıyor<br>Bağlı Uygulamalar (bağlanacak): Uyku ve nabız izni; cihazdan veri gelmiyor | Günlük uyku kaydı<br>Apple Health ve Health Connect bağlantısı<br>100 üzerinden puan kuralı; site bugün yalnız hafif, normal, güçlü gün diyor<br>Kas toparlanma hesabı (5. modül) | Zor: Uyku ve nabız için cihaz bağlantısı gerekiyor |
+| Kas toparlanma | Programlarım (hazır): Yapılan set, tekrar ve ağırlık<br>İlerlemem (hazır): Son 7 ve 30 günde çalışan kaslar<br>Anatomi (hazır): Kas haritası ve kasa göre hareket<br>Egzersizler (hazır): Hareketin ana kas grubu | Kas başına dinlenme süresi kuralı; antrenör onaylamalı<br>Hareketlerin yardımcı kasları; 25 hareketin hepsinde var mı kontrol edilecek | Kolay: Verisi hazır, yalnız hesap kuralı eksik |
+| Günün kartları | Programlarım (hazır): Bugünkü antrenman<br>Programını Bul (hazır): Üyenin hedefi ve tercihleri<br>Hareket Rehberi (hazır): Esneme ve toparlanma içeriği<br>Challenge (hazır): 30 günlük görev ve kaçıncı günde olduğu<br>Spor Salonları (bağlanacak): Yakındaki salonlar; uzaklık şimdilik sabit<br>Etkinlikler (bağlanacak): Etkinlik önerisi; salonun girdiği etkinlik siteye düşmüyor<br>Enerji Defterim (bağlanacak): Beslenme kartı; öğünler şimdilik örnek | Her sabah öneri seçen kural<br>Al, geç ve kart tercihi kaydı<br>Sabah bildirimi gönderimi<br>Uyku kartı için günlük uyku kaydı | Orta: İçerik hazır, günlük seçim kuralı yok |
+| Gün çizelgesi | Programlarım (hazır): Antrenman günü ve saati<br>Hareket Rehberi (hazır): Boşluğa konacak kısa hareketler<br>Hareket Profilim (bağlanacak): Uygun saat kutuları; kaydedilmiyor<br>Enerji Defterim (bağlanacak): Kahvaltı ve öğün; şimdilik örnek | Saat saat gün kaydı<br>İş ve boş saatleri girme ya da telefon takvimine bağlanma<br>Boş süreye göre kısa hareket seçen kural<br>Uyku ve uyanma saati kaydı | Orta: Günün saatleri hiçbir yerde tutulmuyor |
+| Süre ayarı | Programlarım (hazır): Bugünkü antrenmanın hareketleri ve setleri<br>Antrenman ekranı (hazır): Set sayma ve dinlenme<br>Egzersizler (hazır): Hareket bilgisi | Ana ve yardımcı hareket işareti; programı hazırlayan girer<br>Süreye göre hareket ve set seçen kural<br>Kısalan antrenmanın antrenman ekranına ve kayda geçmesi | Kolay: Antrenman hazır, yalnız kısaltma kuralı eksik |
+| Antrenman müziği | Programlarım (hazır): Antrenmanın türü: kuvvet, koşu, esneme<br>Antrenman ekranı (hazır): Set ve dinlenme anı; sesi kısmak için | Spotify ya da Apple Music bağlantısı ve üye girişi<br>Lisans ve maliyet kontrol edilecek<br>Bölüme göre tempo ve çalma listesi; yönetim panelinden girilir | Zor: Dış müzik servisiyle anlaşma gerekiyor |
+| Kendi panosu | Programlarım (hazır): Bugünkü antrenman ve hafta<br>Rozetlerim (hazır): Gün serisi; dinlenme günü şimdilik seriyi bozuyor<br>Challenge (hazır): Su takibi burada çalışıyor<br>Enerji Defterim (bağlanacak): Kalori; öğünler şimdilik örnek<br>Spor Salonları (bağlanacak): Yakındaki salon; uzaklık şimdilik sabit | Kart sırasını ve kapatılan kartları saklama<br>Düzenin üyenin bütün cihazlarında aynı olması<br>İlk düzene dönme | Kolay: Kartların çoğu hazır, yalnız düzen kaydı eksik |
+| Enerji eğrisi | Programlarım (hazır): Son antrenman ve saati<br>Haftalık Check-in (hazır): Enerji notu, haftada bir<br>Enerji Defterim (bağlanacak): Son öğün; şimdilik örnek<br>Bağlı Uygulamalar (bağlanacak): Uyku izni; cihazdan veri gelmiyor | Günlük uyku kaydı<br>Saatlik enerji kuralı; bilimsel dayanağı kontrol edilecek<br>Üyenin gün içinde nasıl hissettiğini girmesi | Zor: Saatlik veri yok, dayanağı araştırılmalı |
+
+### Birden çok modülün beklediği parçalar
+
+| Parça | Modüller |
+|---|---|
+| Yağ oranı ve kas kütlesi ölçümü | Dönüşüm, fotoğraflı, Dönüşüm |
+| Öğün kaydının gerçekten çalışması (Enerji Defterim) | Dönüşüm, fotoğraflı, Dönüşüm, Günün kartları, Gün çizelgesi, Kendi panosu, Enerji eğrisi |
+| Günlük uyku kaydı | Hazırlık puanı, Günün kartları, Gün çizelgesi, Enerji eğrisi |
+| Fotoğraf saklama, izin ve silme | Dönüşüm, fotoğraflı, Arkadaşlar |
+| Apple Health ve Health Connect bağlantısı | Hazırlık puanı, Enerji eğrisi |
+| Bildirim gönderimi | Arkadaşlar, Günün kartları |
+
+### Kanıtlar (canlı sürüm)
+
+- Check-in’de kilo, beş ölçü, uyku, enerji ve üç fotoğraf; yağ ve kas yok: fit-site/assets/js/fit-check-in.js:12, 225. Antrenöre ulaşıyor: docs/v3/akis-uye.md:178.
+- İlerlemem ölçüm ve fotoğraf kaydı bağlı değil: docs/v3/akis-uye.md:62, 257, 264. Fotoğraf cihazda kalır, yüklenmez: fit-site/fit-ilerlemem.html, İlerleme Fotoğraflarım.
+- Kas kütlesi yalnız bir örnek danışanda, giriş düğmesi yok: fit-antrenor-v3/danisan/danisan.html, Ölçümler.
+- Yağ oranı diyetisyen panelinin örnek check-in verisinde: diet-diyetisyen-v3/danisan/check-in-veri.js:2.
+- Salon panelinde “Vücut analizi” yalnız olanak etiketi: fit-isletme-v3/salon/olanaklar.html:32.
+- Kilo ve ölçüm, üye açmadıkça antrenöre görünmez: fit-site/fit-planim-veri-izin-v1.html.
+- Cihazdan veri gelmiyor: docs/v3/akis-uye.md:161. Salonun girdiği etkinlik siteye düşmüyor: docs/v3/akis-salon.md:200.
+- Zorluk notları tahmini değerlendirmedir; yazılım ekibi onaylamalı.
