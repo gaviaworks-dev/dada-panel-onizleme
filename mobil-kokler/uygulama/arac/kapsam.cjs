@@ -12,7 +12,7 @@ const kay=[['Dada Diet uygulaması',oku(path.join(P,'dadadiet-mobil-app/design/p
  ['Dada Gastro uygulaması',oku(path.join(P,'dadagastro-mobil-prototip/v3-app/uygulama'),x=>x.endsWith('.html')).map(x=>x.replace('.html','')),x=>GASTRO[x]],
  ['Dada Gourmet uygulaması',oku(path.join(P,'dadagourmet-mobil-app/lib/features'),()=>true),x=>GOURMET[x]],
  ['Dada Fit sitesi',oku(path.join(P,'dada-panel-onizleme-v3-yayin/fit-site'),x=>x.endsWith('.html')).map(x=>x.replace('.html','')),x=>FIT[x.replace(/-v1$/,'')]]];
-(async()=>{const pw=require('/Users/gaviaworks/Developer/Projects/cader/node_modules/playwright'),b=await pw.chromium.launch(),p=await b.newPage();await p.goto('file://'+K+'/fit-uygulama.html#/bugun');await p.waitForTimeout(400);
+(async()=>{const pw=require(require('path').resolve(__dirname,'../../../../cader/node_modules/playwright')),b=await pw.chromium.launch(),p=await b.newPage();await p.goto('file://'+K+'/fit-uygulama.html#/bugun');await p.waitForTimeout(400);
 const E=await p.evaluate(()=>Object.values(DF.ekranlar).map(t=>({id:t.id,ad:t.ad,grup:t.grup,h:(t.haller||[]).map(x=>x.ad)})));await b.close();const var_=new Set(E.map(x=>x.id)),plan=JSON.parse(fs.readFileSync(path.join(__dirname,'rotalar.json'))).flat(),eksik=[];
 let md=`# Dada Fit uygulaması: ekran listesi\n\n${E.length} ekran, ayrıca ${E.reduce((t,x)=>t+x.h.length,0)} ayrı hâl. Bu dosyayı \`uygulama/arac/kapsam.cjs\` yazar.\n`;
 for(const g of [...new Set(E.map(x=>x.grup))]){md+=`\n## ${g}\n\n| Ekran | Adres | Ayrı hâlleri |\n|---|---|---|\n`;for(const x of E.filter(y=>y.grup===g))md+=`| ${x.ad} | ${x.id} | ${x.h.join(', ')||'–'} |\n`;}

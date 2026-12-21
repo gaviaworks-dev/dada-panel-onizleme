@@ -1,7 +1,7 @@
 /* Ekran listesi sayfası: node uygulama/arac/liste.cjs <sonuç klasörü> <hedef liste.html>
    Sonuç klasöründe dene.cjs / gez.cjs çıktıları beklenir: son-390.txt, son-360.txt, son-wk.txt, gez-hepsi.txt.
    Ekran adları uygulamanın kendisinden okunur; sonuç dosyasında adı geçmeyen ekran "denenmedi" yazar. */
-const pw=require('/Users/gaviaworks/Developer/Projects/cader/node_modules/playwright'),fs=require('fs'),path=require('path');
+const pw=require(require('path').resolve(__dirname,'../../../../cader/node_modules/playwright')),fs=require('fs'),path=require('path');
 const [D,H]=process.argv.slice(2),K=path.resolve(__dirname,'../..'),es=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const DEN=[['son-390.txt','390×844'],['son-360.txt','360×640'],['son-wk.txt','iPhone motoru'],['gez-hepsi.txt','Düğmeler']];
 const oku=f=>{const o={};for(const l of fs.readFileSync(path.join(D,f),'utf8').split('\n')){const m=/^(geçti|KALDI) (\S+) · /.exec(l);if(!m)continue;const id=m[2].split(/[/?]/)[0];o[id]=o[id]||[0,0];o[id][m[1]==='geçti'?0:1]++;}return o;};

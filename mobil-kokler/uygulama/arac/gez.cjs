@@ -2,7 +2,7 @@
    Her ekranın ve hâlinin HER düğmesine gerçek tarayıcıda basar; açılan pencerenin düğmelerine de basar.
    KALDI: basınca hiçbir şey olmuyor, olmayan ekrana gidiyor, üstü kapalı, JS hatası ya da "yakında" yazısı.
    Sonda, uygulamanın içinden hiç ulaşılamayan ekranları yazar. */
-const pw=require('/Users/gaviaworks/Developer/Projects/cader/node_modules/playwright'),fs=require('fs'),path=require('path'),http=require('http');
+const pw=require(require('path').resolve(__dirname,'../../../../cader/node_modules/playwright')),fs=require('fs'),path=require('path'),http=require('http');
 const A=process.argv.slice(2),al=k=>{const i=A.indexOf('--'+k);return i<0?'':A[i+1];},hedef=A[0]&&A[0][0]!=='-'?A[0]:'hepsi';
 const kok=path.resolve(__dirname,'../..'),depo=path.dirname(kok),TUR={html:'text/html',js:'text/javascript',css:'text/css',svg:'image/svg+xml'};
 const sun=http.createServer((q,r)=>{const f=path.join(depo,decodeURIComponent(q.url.split('?')[0]));if(!f.startsWith(depo)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':TUR[f.split('.').pop()]||'application/octet-stream'});fs.createReadStream(f).pipe(r);});

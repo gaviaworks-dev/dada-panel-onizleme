@@ -1,57 +1,8 @@
-/* =====================================================================
-   DADAFIT — ANATOMİ / KAS HARİTASI VERİSİ                (H2 · 6. oturum)
-   ---------------------------------------------------------------------
-   KAYNAK — TEK KAYNAK, UYDURMA YOK
-   Frédéric Delavier, "Krachttraining — Een anatomische benadering"
-   (özgün adı: Guide des mouvements de musculation, © 1998 Éditions Vigot;
-   Hollandaca baskı © 2001 Forte Uitgevers, ISBN 90 5877 061 3).
-   Yerel dosya: ~/Desktop/Dada Fit Sources/Muscle.pdf — 136 sayfa, metin
-   katmanı YOK (Acrobat Image Conversion ile taranmış), bu yüzden veri
-   sayfa rasterleri GÖZLE okunarak çıkarıldı.
 
-   Gözle incelenen sayfalar (PDF sayfa no · kitap sayfa no):
-     s.1   kapak
-     s.4   TAM ARKA PLATE — Latince etiketli yüzeysel arka anatomi
-     s.5   TAM ÖN PLATE  — Latince etiketli yüzeysel ön anatomi
-     s.6   künye · s.7 içindekiler (III) · s.8 önsöz (IV)
-     s.9   (kitap 1)  bölüm 1 açılışı — kol plate'i
-     s.11  (kitap 3)  concentration curl — M. BRACHIALIS iskelet ineti
-     s.31  (kitap 23) bölüm 2 açılışı — omuz ön/arka derin plate
-     s.46  (kitap 38) upright row — trapezius superior/medialis/inferior +
-                      deltoideus anterior/medialis/posterior ayrımı
-     s.49  (kitap 41) bölüm 3 açılışı — göğüs
-     s.63  (kitap 55) dumbell pullover — SEROTUS/scapula fiksatörleri ineti
-                      (levator scapulae · rhomboideus minor/major ·
-                       pectoralis minor · serratus anterior)
-     s.65  (kitap 57) bölüm 4 açılışı — sırt derin plate
-     s.79  (kitap 71) deadlift — yüzeysel + DERİN arka plate (rotator
-                      manşet: supraspinatus · infraspinatus · teres minor ·
-                      subscapularis; erector spinae: iliocostalis ·
-                      spinalis) — ayrıca kadın figür referansı
-     s.86  (kitap 78) bölüm 5 açılışı — bacak ön/arka derin plate
-     s.106 (kitap 98) bölüm 6 açılışı — kalça yan + arka plate
-     s.116 (kitap 108) bölüm 7 açılışı — karın
-     s.117 (kitap 109) OPPERVLAKKIGE / DIEPE BUIKSPIEREN — yüzeysel ve
-                      derin karın plate'leri
-     s.120 (kitap 112) crunches — ön gövde plate'i + karın enine kesiti
-                      (erector spinae · quadratus lumborum · transversus)
-     s.126 (kitap 118) reverse crunches — kalça/bacak arka zincir
-
-   TELİF SINIRI: PDF'in ANATOMİK VERİSİ kullanıldı. Kitabın çizimleri,
-   düzeni ve metni kopyalanmadı; `assets/svg/govde-*.svg` DadaFit'in kendi
-   çizimidir. MuscleWiki'nin görseli/videosu/metni kullanılmadı.
-
-   DÜRÜSTLÜK NOTU: plate'ler kökeni/yapışmayı KEMİK ETİKETİYLE gösteriyor
-   (ör. "Radius", "Tuberositas tibiae", "Symphysis pubica"). Plate'in
-   adlandırmadığı bir tutunma noktası varsa alanda açıkça
-   "PDF plate'i … adlandırmıyor" yazıyor — sahte veri yazılmadı.
-   ===================================================================== */
 (function (global) {
   'use strict';
 
-  /* Ekipman etiketleri H1'in sözlük LİSTE sayfasına bağlanır.
-     `sozluk-detay-v1.html?slug=` UYDURULMAZ — terim slug'ları H1'in
-     branch'inde, birleştirmeden önce bilinmiyor. */
+  
   var SOZLUK = 'sozluk-v1.html';
 
   var GORUNEN = {
@@ -60,7 +11,7 @@
   };
   var KASLAR = {
 
-    /* ==================== ÖN GÖRÜNÜM ==================== */
+    
 
     'boyun': {
       ad: 'Boyun (Baş çevirici)',
@@ -74,7 +25,6 @@
       hareketler: ['dambil-kurek', 'plank'],
       ekipman: ['Dambıl', 'Mat', 'Ekipmansız'],
       guvenlik: 'Boyun kasları yük kaldırmak için değil, başı taşımak için tasarlanmıştır. Kürek çekerken ya da plank\'ta çeneyi öne uzatıp boynu geriye kırma; kulak–omuz hizasını koru. Ağırlıkla doğrudan boyun çalıştırmak prototip kapsamı dışıdır.',
-      kaynak: 'PDF s. 5 · 31 · 46 · 65'
     },
 
     'trapez-ust': {
@@ -89,7 +39,6 @@
       hareketler: ['dambil-omuz-press', 'dambil-kurek', 'bant-cekme'],
       ekipman: ['Dambıl', 'Direnç bandı'],
       guvenlik: 'Masa başı hayatında üst trapez zaten kısalmış ve aşırı çalışıyor olur. Omuz pres ve kürek çekmede omuzları kulağa doğru kaldırıp asma; kürek kemiklerini önce aşağı-geri yerleştir, sonra çek.',
-      kaynak: 'PDF s. 4 · 31 · 46 · 65'
     },
 
     'deltoid-on': {
@@ -104,7 +53,6 @@
       hareketler: ['dambil-omuz-press', 'sinav', 'plank'],
       ekipman: ['Dambıl', 'Direnç bandı', 'Ekipmansız'],
       guvenlik: 'Ön deltoid itme hareketlerinde zaten çok iş alır; arka lif ihmal edilirse omuz öne yuvarlanır. Presi ense arkasına indirme, dirseği gövdeden 90°\'den fazla açma.',
-      kaynak: 'PDF s. 5 · 31 · 46'
     },
 
     'deltoid-yan': {
@@ -119,7 +67,6 @@
       hareketler: ['dambil-omuz-press', 'bant-yana-acma'],
       ekipman: ['Dambıl', 'Direnç bandı'],
       guvenlik: 'Yana açarken kolu omuz hizasının belirgin üstüne çıkarmak ve baş parmağı aşağı çevirmek sıkışma yaratır. Hafif yükle, dirsek hafif bükülü, başparmak yukarı bakacak şekilde çalış.',
-      kaynak: 'PDF s. 5 · 31 · 46'
     },
 
     'gogus': {
@@ -134,7 +81,6 @@
       hareketler: ['sinav', 'dambil-omuz-press'],
       ekipman: ['Ekipmansız', 'Dambıl', 'Mat'],
       guvenlik: 'Şınavda göğsü çok derine indirip omuz başını öne kaydırmak kapsül ve rotator manşeti zorlar. Kürek kemiklerini geride tut, dirsekleri gövdeye 45° civarında yaklaştır — 90°\'lik "T" duruşu omuza yüklenir.',
-      kaynak: 'PDF s. 5 · 31 · 49 · 63 · 120'
     },
 
     'gogus-ust': {
@@ -149,7 +95,6 @@
       hareketler: ['sinav', 'dambil-omuz-press'],
       ekipman: ['Ekipmansız', 'Dambıl', 'Mat'],
       guvenlik: 'Üst göğsü hedefleyen eğik itişlerde eğim açısını abartma; 45°\'nin üstünde yük göğüsten çıkıp ön deltoide geçer ve omuz önü zorlanır. Şınavda ayakları yükseltip aynı etkiyi ararken belin çökmesine izin verme.',
-      kaynak: 'PDF s. 5 · 31'
     },
 
     'serratus': {
@@ -164,7 +109,6 @@
       hareketler: ['sinav', 'plank'],
       ekipman: ['Ekipmansız', 'Mat'],
       guvenlik: 'Plank ve şınavda kürek kemiklerinin sırtta "kanat" gibi kalkması serratus\'un devrede olmadığını gösterir. Kolları yere itip göğsü hafif yukarı ittir; bel çökmesin.',
-      kaynak: 'PDF s. 5 · 55 (PDF s. 63) · 79 · 120'
     },
 
     'biceps': {
@@ -179,7 +123,6 @@
       hareketler: ['dambil-biceps', 'dambil-kurek', 'bant-cekme'],
       ekipman: ['Dambıl', 'Direnç bandı'],
       guvenlik: 'Curl\'de gövdeyi sallayıp beli hiperekstansiyona sokmak biceps\'ten yükü alır, bele verir. Dirseği gövde yanında sabitle, yükü indirirken tam gerilmeye zorlanmadan kontrollü bırak.',
-      kaynak: 'PDF s. 1 (kitap 1) · 3 (PDF s. 11) · 5 · 55 (PDF s. 63)'
     },
 
     'brachioradialis': {
@@ -194,7 +137,6 @@
       hareketler: ['ters-sinav', 'bant-cekme'],
       ekipman: ['Direnç bandı', 'Ekipmansız'],
       guvenlik: 'Ön kol kasları küçük ve hızlı yorulur; ağır tutuş gerektiren hareketlerde bileği geriye kırmadan nötr tut. Dirsek dış tarafında yanıcı ağrı (tenisçi dirseği) varsa tutuş çalışmasını artırma, dinlendir ve uzmana danış.',
-      kaynak: 'PDF s. 4 · 5'
     },
 
     'on-kol-fleksor': {
@@ -209,7 +151,6 @@
       hareketler: ['dambil-biceps', 'kettlebell-swing', 'dambil-kurek'],
       ekipman: ['Dambıl', 'Kettlebell', 'Direnç bandı'],
       guvenlik: 'Bileği aşırı bükerek ağırlık taşımak iç dirsek tendonunu zorlar. Bileği ön kolla aynı hizada nötr tut; kavrama tükendiğinde seti uzatma.',
-      kaynak: 'PDF s. 4 · 5 · 3 (PDF s. 11)'
     },
 
     'karin-duz': {
@@ -224,7 +165,6 @@
       hareketler: ['plank', 'dead-bug', 'kopru'],
       ekipman: ['Mat', 'Ekipmansız'],
       guvenlik: 'Bel şikâyeti olanlarda karın çalışırken kalçanın sabitlenmesi şart, çünkü bel kası (psoas) beli içe çukurlaştırıp omur sorunlarına yol açabilir. Karnı gererek değil, kısa mesafede kontrollü çalış; boyun elle çekilmez.',
-      kaynak: 'PDF s. 5 · 108 (PDF s. 116) · 109 (PDF s. 117) · 112 (PDF s. 120)'
     },
 
     'karin-yan': {
@@ -239,7 +179,6 @@
       hareketler: ['plank', 'dead-bug', 'kettlebell-swing'],
       ekipman: ['Mat', 'Kettlebell', 'Ekipmansız'],
       guvenlik: 'Elde ağırlıkla yana eğilme hareketleri beli sıkıştırabilir. Dönme hareketlerini bel omurundan değil, göğüs omurundan üret; leğen kemiği sabit kalsın.',
-      kaynak: 'PDF s. 4 · 109 (PDF s. 117) · 112 (PDF s. 120)'
     },
 
     'kalca-fleksor': {
@@ -254,7 +193,6 @@
       hareketler: ['dead-bug', 'hamle', 'plank'],
       ekipman: ['Mat', 'Ekipmansız'],
       guvenlik: 'Bel ağrısı olanlarda psoas beli içe çukurlaştırır. Uzun oturan biri için kısalmış olması beklenir — mekik yerine dead bug gibi bel nötr kalan hareketleri tercih et.',
-      kaynak: 'PDF s. 78 (PDF s. 86) · 109 (PDF s. 117) · 118 (PDF s. 126)'
     },
 
     'quadriceps': {
@@ -269,7 +207,6 @@
       hareketler: ['goblet-squat', 'hamle'],
       ekipman: ['Dambıl', 'Kettlebell', 'Ekipmansız'],
       guvenlik: 'Çömelmede dizin içe düşmesi (valgus) diz kapağı hizasını bozar. Ayak tabanının üç noktasına bas, dizi ayak orta parmağı yönünde tut; topuğu yerden kesme.',
-      kaynak: 'PDF s. 5 · 78 (PDF s. 86) · 98 (PDF s. 106) · 112 (PDF s. 120)'
     },
 
     'adduktor': {
@@ -284,7 +221,6 @@
       hareketler: ['goblet-squat', 'hamle', 'kopru'],
       ekipman: ['Dambıl', 'Kettlebell', 'Mat'],
       guvenlik: 'Soğuk kasla geniş açıklıkta yana açılma iç uyluk zorlanmasının en sık nedenidir. Geniş duruşlu çömelmede açıklığı kalçanın izin verdiği kadar tut; ısınmadan derin esnetme yapma.',
-      kaynak: 'PDF s. 5 · 78 (PDF s. 86) · 98 (PDF s. 106)'
     },
 
     'tibialis-on': {
@@ -299,7 +235,6 @@
       hareketler: ['hamle', 'goblet-squat'],
       ekipman: ['Ekipmansız', 'Dambıl'],
       guvenlik: 'Ön baldır ağrısı ("shin splint") çoğunlukla ani mesafe artışından gelir. Yürüyüş/koşu hacmini haftada belirgin sıçramalarla değil kademeli artır; çömelmede topuk yükseltmeye ihtiyaç duyuyorsan bilek hareketliliğini ayrıca çalış.',
-      kaynak: 'PDF s. 5 · 78 (PDF s. 86) · 112 (PDF s. 120) · 118 (PDF s. 126)'
     },
 
     'tensor-fasya-lata': {
@@ -314,10 +249,9 @@
       hareketler: ['hamle', 'goblet-squat', 'kopru'],
       ekipman: ['Dambıl', 'Mat', 'Ekipmansız'],
       guvenlik: 'Kısalmış TFL, dizin dış yanında iliotibial bant ağrısına katkı verir. Kalça yan çalışmasını yalnız bu kasa bırakma — gluteus medius\'u da hedefleyen tek bacak hareketleri dengeyi kurar.',
-      kaynak: 'PDF s. 5 · 78 (PDF s. 86) · 98 (PDF s. 106) · 118 (PDF s. 126)'
     },
 
-    /* ==================== ARKA GÖRÜNÜM ==================== */
+    
 
     'trapez-orta-alt': {
       ad: 'Orta ve Alt Trapez',
@@ -331,7 +265,6 @@
       hareketler: ['dambil-kurek', 'bant-cekme', 'bant-yana-acma'],
       ekipman: ['Dambıl', 'Direnç bandı'],
       guvenlik: 'Kürek çekerken hareketi yalnız kolla yapıp kürek kemiklerini hareketsiz bırakmak orta trapezi devre dışı bırakır. Çekişi kürek kemiklerini geri-aşağı kaydırarak başlat, omuzları kulağa doğru kaldırma.',
-      kaynak: 'PDF s. 4 · 23 (PDF s. 31) · 38 (PDF s. 46) · 57 (PDF s. 65)'
     },
 
     'latissimus': {
@@ -346,7 +279,6 @@
       hareketler: ['dambil-kurek', 'bant-cekme'],
       ekipman: ['Dambıl', 'Direnç bandı'],
       guvenlik: 'Tek kol kürek çekerken gövdeyi çekiş yönünde döndürmek beli burar. Gövdeyi sabit tut, hareketi omuz ekleminden üret; ağırlığı sırt yerine bel ile kaldırma.',
-      kaynak: 'PDF s. 4 · 23 (PDF s. 31) · 55 (PDF s. 63) · 57 (PDF s. 65) · 71 (PDF s. 79)'
     },
 
     'romboid': {
@@ -361,7 +293,6 @@
       hareketler: ['bant-cekme', 'dambil-kurek', 'bant-yana-acma'],
       ekipman: ['Direnç bandı', 'Dambıl'],
       guvenlik: 'Romboidler yorulduğunda üst trapez işi devralır ve omuzlar kulağa yaklaşır. Yükü hafifletip kürek kemiklerini AŞAĞI-geri kaydırmayı koru; iki kürek arasını "sıkma" hissi hedefin.',
-      kaynak: 'PDF s. 23 (PDF s. 31) · 38 (PDF s. 46) · 55 (PDF s. 63) · 71 (PDF s. 79)'
     },
 
     'deltoid-arka': {
@@ -376,7 +307,6 @@
       hareketler: ['bant-yana-acma', 'bant-cekme', 'dambil-kurek'],
       ekipman: ['Direnç bandı', 'Dambıl'],
       guvenlik: 'Öne eğilip yana açma hareketlerinde beli yuvarlamak yükü bele taşır. Kalçadan menteşe yap, sırtı düz tut; hafif yükle çalış, hız yerine kontrol.',
-      kaynak: 'PDF s. 4 · 23 (PDF s. 31) · 38 (PDF s. 46)'
     },
 
     'rotator-manset': {
@@ -391,7 +321,6 @@
       hareketler: ['bant-yana-acma', 'bant-cekme', 'plank'],
       ekipman: ['Direnç bandı', 'Mat'],
       guvenlik: 'Bu kaslar ağır yükle değil, düşük yük–yüksek kontrolle çalışır. Omuz ağrısı varken baş üstü itme ve ense arkası hareketlerden kaçın; bant ile dışa döndürme çalışmasını ısınmaya koy.',
-      kaynak: 'PDF s. 4 · 23 (PDF s. 31) · 38 (PDF s. 46) · 71 (PDF s. 79)'
     },
 
     'teres-major': {
@@ -406,7 +335,6 @@
       hareketler: ['dambil-kurek', 'bant-cekme'],
       ekipman: ['Dambıl', 'Direnç bandı'],
       guvenlik: 'Koltuk altı bölgesi çekme hareketlerinde kolayca gerilir. Çekişte omzu kulaktan uzak tut; hareketin sonunda kolu aşırı arkaya zorlayıp omuz ön kapsülünü açma.',
-      kaynak: 'PDF s. 4 · 23 (PDF s. 31) · 38 (PDF s. 46) · 55 (PDF s. 63) · 57 (PDF s. 65)'
     },
 
     'triceps': {
@@ -421,7 +349,6 @@
       hareketler: ['sinav', 'dambil-omuz-press'],
       ekipman: ['Ekipmansız', 'Dambıl', 'Mat'],
       guvenlik: 'Dirseği kilitlenene kadar zorla itmek eklem yüzeyine yükler. Şınavda dirsekleri gövdeye yakın tut; ağırlığı başın arkasına indiren hareketlerde dirseği sabitle, omzu sallama.',
-      kaynak: 'PDF s. 1 (kitap 1) · 4 · 23 (PDF s. 31) · 38 (PDF s. 46) · 57 (PDF s. 65)'
     },
 
     'on-kol-ekstansor': {
@@ -436,7 +363,6 @@
       hareketler: ['dambil-kurek', 'kettlebell-swing', 'bant-cekme'],
       ekipman: ['Dambıl', 'Kettlebell', 'Direnç bandı'],
       guvenlik: 'Dış dirsek ağrısı ("tenisçi dirseği") bu grubun ortak başlangıç tendonundan gelir. Ağırlığı kavrarken bileği geriye kırma; ağrı varsa ters kavrama (avuç içi yukarı) çalışmalarını azalt.',
-      kaynak: 'PDF s. 4 · 5 · 3 (PDF s. 11) · 55 (PDF s. 63)'
     },
 
     'erector-spinae': {
@@ -451,7 +377,6 @@
       hareketler: ['kettlebell-swing', 'kopru', 'plank', 'dead-bug'],
       ekipman: ['Kettlebell', 'Mat', 'Ekipmansız'],
       guvenlik: 'Ağır yükte nefesi göğüste tut, karnı ger, bel bölgesindeki kasları kasarak omurgayı düzleştir; bu üçü bel fıtığı riskini azaltır. Yuvarlak belle ağırlık kaldırma; salınım hareketlerini kalçadan üret, belden değil.',
-      kaynak: 'PDF s. 4 · 57 (PDF s. 65) · 71 (PDF s. 79) · 112 (PDF s. 120)'
     },
 
     'gluteus-maximus': {
@@ -466,7 +391,6 @@
       hareketler: ['kopru', 'goblet-squat', 'hamle', 'kettlebell-swing'],
       ekipman: ['Mat', 'Dambıl', 'Kettlebell'],
       guvenlik: 'Köprü ve kalça itişinde hareketi belden hiperekstansiyonla bitirmek yaygın hatadır. Kaburgaları aşağıda tut, karnı hafif ger, hareketi kalçayı sıkarak bitir — bel değil kalça yükselsin.',
-      kaynak: 'PDF s. 4 · 71 (PDF s. 79) · 98 (PDF s. 106) · 118 (PDF s. 126)'
     },
 
     'gluteus-medius': {
@@ -481,7 +405,6 @@
       hareketler: ['hamle', 'kopru', 'goblet-squat'],
       ekipman: ['Mat', 'Direnç bandı', 'Dambıl'],
       guvenlik: 'Tek bacak hareketlerinde kalçanın yana açılıp gövdenin karşı tarafa yatması bu kasın yetişemediğini gösterir. Hamlede leğen kemiğini yere paralel tut; adımı kısaltıp kontrolü koru.',
-      kaynak: 'PDF s. 4 · 78 (PDF s. 86) · 98 (PDF s. 106) · 118 (PDF s. 126)'
     },
 
     'hamstring': {
@@ -496,7 +419,6 @@
       hareketler: ['kettlebell-swing', 'kopru', 'hamle'],
       ekipman: ['Kettlebell', 'Mat', 'Ekipmansız'],
       guvenlik: 'Hamstring zorlanması en sık, kas soğukken veya yorgunken hızlı gerilme anında olur. Salınım hareketlerinde dizi kilitleme, hafif bükülü tut; ısınmadan maksimum açıklıkta öne eğilme yapma.',
-      kaynak: 'PDF s. 4 · 78 (PDF s. 86) · 71 (PDF s. 79) · 118 (PDF s. 126)'
     },
 
     'gastrocnemius': {
@@ -511,7 +433,6 @@
       hareketler: ['hamle', 'goblet-squat'],
       ekipman: ['Ekipmansız', 'Dambıl'],
       guvenlik: 'Aşil tendonu ani hızlanma ve zıplamalarda risk altındadır. Baldır çalışmasında son noktada zıplayarak sekme; hareketi kontrollü indir, tam açıklıkta zorlamadan çalış.',
-      kaynak: 'PDF s. 4 · 5 · 78 (PDF s. 86) · 118 (PDF s. 126)'
     },
 
     'soleus': {
@@ -526,11 +447,10 @@
       hareketler: ['hamle', 'goblet-squat'],
       ekipman: ['Ekipmansız', 'Dambıl'],
       guvenlik: 'Soleus kısalığı bilek hareketliliğini kısıtlar ve çömelmede topuğun yerden kalkmasına yol açar. Dizi bükerek yapılan baldır esnetmesini rutine ekle; ağrı varsa açıklığı zorlama.',
-      kaynak: 'PDF s. 4 · 5 · 78 (PDF s. 86) · 118 (PDF s. 126)'
     }
   };
 
-  /* ---- hareket sözlüğü: kart başlıkları egzersiz kütüphanesinden ---- */
+  
   var HAREKETLER = {
     'goblet-squat':     { ad:'Goblet Squat',           alt:'Alt vücut · Kuvvet',        ekipman:'Dambıl / Kettlebell', sure:'~8 dk', ikon:'fa-solid fa-dumbbell' },
     'plank':            { ad:'Plank (Şınav Duruşu)',   alt:'Core · İzometrik',          ekipman:'Ekipmansız',          sure:'~5 dk', ikon:'fa-solid fa-person' },
@@ -540,26 +460,14 @@
     'dead-bug':         { ad:'Dead Bug (Ölü Böcek)',   alt:'Core · Kontrol',            ekipman:'Ekipmansız',          sure:'~5 dk', ikon:'fa-solid fa-bug' },
     'kettlebell-swing': { ad:'Kettlebell Swing',       alt:'Tüm vücut · Güç',           ekipman:'Kettlebell',          sure:'~9 dk', ikon:'fa-solid fa-kitchen-set' },
     'kopru':            { ad:'Köprü (Glute Bridge)',   alt:'Alt vücut · Aktivasyon',    ekipman:'Ekipmansız',          sure:'~5 dk', ikon:'fa-solid fa-bridge' },
-    /* HAREKET ADLARI · 7. oturum hizalaması — KANONİK KAYNAK
-       `egzersiz-kutuphane-v1.html`'in kart `data-name` değerleridir: kartların
-       kataloğu 12 hareketin hepsini kapsar ve kullanıcının gezdiği yer orasıdır.
-       Bu tabloda "Bant ile Çekme" / "Bant ile Yana Açma" yazıyordu; kütüphane
-       "Bant Çekme (Band Row)" / "Bant Yana Açma" diyor — köprü etiketi vardığı
-       kartla aynı şeyi söylesin diye kütüphaneye çekildi. Aynı ilke K40'ın
-       kas adları için kurduğu ilkedir.
-       BİLİNEN AÇIK (bu turdan DEĞİL): `goblet-squat` kütüphane kartında
-       "Squat (Çömelme)", `egzersiz-detay-v1.html`'in VERI tablosunda
-       "Goblet Squat". İki kaynak birbirini tutmuyor; burada varış sayfasının
-       adı korundu. Ayrıca 12 slug'ın 4'ü (bant-cekme · bant-yana-acma ·
-       dambil-biceps · dambil-omuz-press) detay VERI'sinde yok, o sayfa
-       goblet-squat'a düşüyor. İkisi de devir notunda açık kalem. */
+    
     'bant-cekme':       { ad:'Bant Çekme (Band Row)',         alt:'Sırt · Direnç',             ekipman:'Direnç bandı',        sure:'~6 dk', ikon:'fa-solid fa-grip-lines' },
     'bant-yana-acma':   { ad:'Bant Yana Açma',     alt:'Omuz · Direnç',             ekipman:'Direnç bandı',        sure:'~5 dk', ikon:'fa-solid fa-arrows-left-right' },
     'dambil-biceps':    { ad:'Dambıl Biceps Curl',     alt:'Kol · Kuvvet',              ekipman:'Dambıl',              sure:'~6 dk', ikon:'fa-solid fa-dumbbell' },
     'dambil-omuz-press':{ ad:'Dambıl Omuz Press',      alt:'Omuz · Kuvvet',             ekipman:'Dambıl',              sure:'~7 dk', ikon:'fa-solid fa-dumbbell' }
   };
 
-  /* ---- görünüm dosyaları: cinsiyet × ön/arka ---- */
+  
   var HARITALAR = {
     'erkek-on':   'assets/svg/govde-erkek-on.svg',
     'erkek-arka': 'assets/svg/govde-erkek-arka.svg',
@@ -572,7 +480,7 @@
     hareketler: HAREKETLER,
     haritalar: HARITALAR,
     sozlukHref: SOZLUK,
-    /* stat şeridi ve testler bu sayımı kullanır — elle yazılmaz */
+    
     sayim: function () {
       var slug, on = 0, arka = 0, n = 0;
       for (slug in KASLAR) {
@@ -580,9 +488,7 @@
         n++;
         if (KASLAR[slug].gorunum === 'on') on++; else arka++;
       }
-      /* 2026-12-11 · canlı sayfayla (dadafit.com.tr/hareket/anatomi) eşitlendi: "ön/arka görünüm kası"
-         artık o görünümde ÇİZİLEN kas sayısıdır (gövde SVG'lerindeki ayrı data-kas sayısı: 18 / 18),
-         kasın birincil görünümüne göre bölünmüş 16 / 15 değil. Liste SVG'lerden okundu, elle sayı yazılmadı. */
+      
       on = GORUNEN.on.length; arka = GORUNEN.arka.length;
       return { toplam: n, on: on, arka: arka };
     }

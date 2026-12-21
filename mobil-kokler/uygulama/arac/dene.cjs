@@ -1,7 +1,7 @@
 /* Ekran denetimi: node uygulama/arac/dene.cjs <dosya|hepsi> [--foto klasör] [--motor webkit] [--boy 360x640] [--yalniz id,id]
    Her ekranı ve hâlini açar; JS hatası, olmayan rota/eylem, yatay taşma, 44 px'ten küçük dokunma alanı,
    13 px'ten küçük yazı ve açılmayan görsel arar; --foto verilirse kare ve toplu görüntü bırakır. */
-const pw=require('/Users/gaviaworks/Developer/Projects/cader/node_modules/playwright'),fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
+const pw=require(require('path').resolve(__dirname,'../../../../cader/node_modules/playwright')),fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const A=process.argv.slice(2),al=k=>{const i=A.indexOf('--'+k);return i<0?'':A[i+1];},hedef=A[0]||'hepsi',foto=al('foto'),[w,h]=(al('boy')||'390x844').split('x').map(Number),yal=al('yalniz')&&al('yalniz').split(',');
 const http=require('http'),kok=path.resolve(__dirname,'../..'),depo=path.dirname(kok),TUR={html:'text/html',js:'text/javascript',css:'text/css',svg:'image/svg+xml',webp:'image/webp',png:'image/png',jpg:'image/jpeg',mp4:'video/mp4'};
 /* Logo maskeleri file:// altında çizilmez; bu yüzden küçük bir yerel sunucu açılır, iş bitince kapanır. */
