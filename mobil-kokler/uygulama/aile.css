@@ -1,0 +1,99 @@
+/* Aile uyumu: ortak parçaların ölçüsü Dada Diyet ve Dada Gourmet uygulamalarından ölçüldü (21.12.2026).
+   Üst çubuk 68 · kenar boşluğu 20 · yüzen alt düğme · sade ayar satırı · küçük anahtar (köşe kuralımız gereği köşeli). En son yüklenir. */
+.df-ekran .aa-ust{height:112px;padding:44px 16px 0 20px;gap:4px}
+.df-ekran .aa-ust>button{flex:0 0 auto;min-width:44px}
+.df-ekran .aa-ust>[data-e=geri]{margin-left:0}
+.df-ekran .ms-ust b{font-size:16px;font-weight:700}
+.df-ekran .aa-ic{padding-left:20px;padding-right:20px}
+.df-ekran :is(.aa-ic,.an-ic) :is(.serit,.aa-yatay){margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+.df-ekran h3.bas{font-size:20px;font-weight:700}
+.df-ekran :is(.hs-bas,.hs-ybas) h2{font-size:24px;font-weight:700}
+/* Yüzen alt düğme: çerçeve ve gölge ::after'da, arkasındaki yazıyı ::before soldurur */
+.df-altcubuk{left:19px;right:19px;bottom:26px;padding:6px;border:0;background:none}
+.df-altcubuk::before{content:"";position:absolute;z-index:-2;left:-20px;right:-20px;top:-18px;bottom:-28px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 38%);pointer-events:none}
+.df-altcubuk::after{content:"";position:absolute;z-index:-1;inset:0;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px rgba(33,30,22,.10);background:#fff}
+.df-altcubuk>:not(.btn):first-child{padding-left:10px}
+.df-app .df-altcubuk{padding:6px}
+@media (max-width:760px){.df-app .df-altcubuk{bottom:calc(14px + env(safe-area-inset-bottom))}}
+.aa button.btn{font-size:15px}
+/* Ayar satırı: renkli kutu yerine sade simge, başlık normal kalınlıkta */
+.df-ekran .aa-liste>.aa-satir>.aa-ik{width:24px;height:44px;background:none;border:0!important;color:var(--slate);font-size:18px}
+.df-ekran .aa-liste>.aa-satir>.yazi>b{font-size:15px;font-weight:500}
+.df-ekran .aa-satir small,.df-ekran .df-bilgi small{font-size:13px}
+.df-ekran .aa-liste>.aa-satir{min-height:62px}
+/* Bildirimde ve seçilen satırda vurgu kalır */
+.e-bildirimler .aa-liste>.aa-satir>.aa-ik{width:44px;background:var(--m-tint);color:var(--m-derin);font-size:17px}
+.df-ekran .df-secenek.on>.yazi>b{font-weight:700!important}
+/* Anahtar */
+.df-ekran .df-anahtar .top{width:42px;height:25px;border-radius:8px;background:#BDB9B2}
+.df-ekran .df-anahtar .top::after{left:2.5px;top:2.5px;width:20px;height:20px;border-radius:6px}
+.df-ekran .df-anahtar.on .top{background:var(--m)}.df-ekran .df-anahtar.on .top::after{transform:translateX(17px)}
+/* Sekme kutusu */
+.df-ekran .aa-ic .seg{background:#ECEAE7}.aa .aa-ic .seg button{font-weight:700}
+/* Konu kartları (Görüş Bildir) */
+.df-ekran .hs-konu{grid-template-columns:repeat(3,1fr)!important}.df-ekran .hs-konu button{position:relative;grid-column:auto;min-height:111px;flex-direction:column;justify-content:flex-end;padding:14px 6px;font-size:13px}.df-ekran .hs-konu button>.aa-ik{width:40px;height:40px}.df-ekran .hs-konu button>.aa-ik i{font-size:16px}
+.hs-konu .yv{position:absolute;right:8px;top:8px;width:21px;height:21px;border-radius:50%;border:1.5px solid #B9B4AC;background:#fff}.hs-konu .on .yv{border-color:var(--m);box-shadow:inset 0 0 0 4px #fff;background:var(--m)}
+/* Kilit: fotoğraf üstte, düğmeler altta */
+.df-ekran .hs-kilit{background:#fff;text-align:left}.df-ekran .hs-kilit :is(.foto,.hs-kort){bottom:238px;border-radius:0 0 28px 28px}.df-ekran .hs-kilit .hs-kort{border-bottom:4px solid var(--m);background:linear-gradient(180deg,rgba(17,14,10,.35),rgba(17,14,10,.05) 40%,rgba(17,14,10,.82))}
+.df-ekran .hs-kilit .orta2{left:20px;right:20px;top:auto;bottom:264px;transform:none}.df-ekran .hs-kilit h2{font-size:30px;font-weight:700}.df-ekran .hs-kilit p{font-size:15px}
+.df-ekran .hs-kilit:not(.basarisiz):not(.kilitli) .yuz{display:none}.df-ekran .hs-kilit .yuz{margin:0 0 14px;width:64px;height:64px}.df-ekran .hs-kilit .yuz i:first-child{font-size:64px}.df-ekran .hs-kilit .yuz i:last-child{font-size:24px}
+.aa .hs-kilit .btn.metin{color:var(--m-derin)}
+@media(max-height:700px){.df-ekran .hs-kilit :is(.foto,.hs-kort){bottom:226px}}
+/* Ülke kodu */
+.df-girdi .df-ulke{display:flex;align-items:center;gap:7px;height:50px;min-width:92px;margin-left:-14px;padding:0 10px 0 14px;border-right:1px solid #E4E0DA;font-size:15px}.df-ulke b{font-weight:500}.df-ulke span{font-size:19px}.df-ulke i{font-size:11px;color:var(--slate)}
+/* Etiket, uyarı kutusu, bağlantılar */
+.df-ekran .hs-alan>span{font-size:14px;font-weight:500;color:var(--slate)}
+.df-ekran .hs-uyari{align-items:flex-start}.df-ekran .hs-uyari>i{width:32px;height:32px;flex:0 0 32px;margin:0;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.df-ekran .hs-uyari.kirmizi b{color:var(--ink)}.df-ekran .hs-uyari.kirmizi p{color:var(--ink)}.df-ekran .hs-uyari p{font-size:13.5px}
+.df-ekran .il-bust b{font-size:15px;font-weight:500}.df-ekran p.il-bacik{font-size:13.5px;margin-top:-4px}
+.hs-ics{display:flex!important;align-items:center;width:100%;min-height:44px;font-size:14.5px;color:var(--m-derin)}.hs-icin{margin-bottom:10px}
+/* Fotoğraflı sayfada düğmelerin koyu zemini; başlık fotoğrafın içindeyse üst çubukta yinelenmez */
+.df-ekran .aa-ust:is(.df-saydam,.df-logo:not(.acik)):not(.kaydi)>button{background:rgba(33,30,22,.42);backdrop-filter:blur(6px)}
+.df-ekran .aa-ust:is(.df-saydam,.df-logo:not(.acik)):not(.kaydi){gap:8px}
+:is(.e-pro,.e-hakkimizda) .aa-ust.df-saydam:not(.kaydi)>b{visibility:hidden}
+/* Pro ve Profil: alt köşesi yuvarlak, marka çizgili fotoğraf (Diyet ve Gourmet) */
+:is(.e-pro,.e-profil,.e-profil-misafir) .aa-hero{border-radius:0 0 28px 28px;border-bottom:4px solid var(--m)}
+:is(.e-profil,.e-profil-misafir) .aa-hero+.aa-ic{background:none;border-radius:0}.e-pro .aa-hero+.aa-ic{margin-top:0;border-radius:0}
+/* Üst çubuğa bağlı yerler */
+.df-ekran .yl-ust{top:112px}.e-programlarim .yl .yl-hafta{top:178px}
+.df-ekran .te-sek{top:112px;left:20px;right:20px}
+@media(max-width:380px){.e-haftam .hp-hafta{gap:2px;margin-left:-6px;margin-right:-6px}.e-haftam .aa-foto-kart .pr-ay{margin-left:-6px;margin-right:-6px}}
+:is(.e-giris,.e-kayit) .bag{font-weight:500!important}
+/* Fotoğraf üstündeki yazı ve düğmeler de sayfayla aynı hizada: 20 */
+.df-ekran :is(.ms-yz,.dn-yol,.dn-mod,.df-alt,.hp-hafta,.hp-yz,.vh-har,.ms-orta,.ms-sec,.te-kon,.gk-ilerle,.ak-yz,.mp-yz,.bil,.yk-ara,.yk-tur){left:20px;right:20px}
+.df-ekran .dn-bas,.df-ekran .te-yz{left:20px}
+.df-ekran:not(.kaydi) .ust-dugmeler{top:56px;left:20px;right:20px}
+.df-ekran .hs-pkart{background:none}
+
+/* Etiketler hiçbir ekranda alt satıra inmez: tek satır, yana kayar */
+.df-ekran :is(.serit.eg-sar,.hs-sar,.il-sar,.kf-sar,.pr-sar){display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;margin-left:-20px;margin-right:-20px;padding:0 20px 2px;scroll-padding:0 20px}
+.df-ekran :is(.serit,.hs-sar,.il-sar,.kf-sar,.pr-sar)::-webkit-scrollbar{display:none}
+.df-ekran :is(.eg-sar,.st-rpe,.hs-sar,.il-sar,.kf-sar,.pr-sar)>*{flex:0 0 auto}
+.df-ekran .kas-cip{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.df-ekran .kas-cip::-webkit-scrollbar{display:none}.df-ekran .kas-cip>*{flex:0 0 auto}
+
+/* Fotoğraf üstü yazı: her görselde okunur (en az 4,5:1). Küçük kartta alt yarı koyu, kapakta yazının olduğu yer koyu */
+.df-ekran .aa-fk::before{background:linear-gradient(180deg,rgba(17,14,10,.12) 0,rgba(17,14,10,.34) 34%,rgba(17,14,10,.8) 60%,rgba(17,14,10,.95) 100%)}
+.df-ekran .aa-fk>.yz{text-shadow:0 1px 3px rgba(17,14,10,.55)}
+/* Koyu kapağın üstündeki kart zeminden ayrılsın */
+.df-ekran .aa-hero .aa-fk::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.df-ekran .aa-foto-kart::before{background:linear-gradient(180deg,rgba(17,14,10,.58),rgba(17,14,10,.7) 45%,rgba(17,14,10,.92))}
+.df-ekran.tur-foto .aa-hero>.kaplama{background:linear-gradient(180deg,rgba(17,14,10,.74) 0,rgba(17,14,10,.4) 90px,rgba(17,14,10,.36) 34%,rgba(17,14,10,.74) 58%,rgba(17,14,10,.93) 92%)}
+.df-ekran:is(.e-bugun,.e-bugun-misafir) .an-hero>.kaplama{background:radial-gradient(circle 150px at 50% 205px,rgba(17,14,10,.5),rgba(17,14,10,.4) 55%,transparent),linear-gradient(180deg,rgba(17,14,10,.64),rgba(17,14,10,.4) 42%,rgba(17,14,10,.84) 88%)}
+.df-ekran .aa-hero.ee-hero>.kaplama{background:linear-gradient(180deg,rgba(8,24,38,.74),rgba(8,24,38,.66) 45%,rgba(8,24,38,.78))}
+.df-ekran .ls-hero .kaplama,.df-ekran .tr-hero .kaplama{background:linear-gradient(180deg,rgba(17,14,10,.62),rgba(17,14,10,.4) 34%,rgba(17,14,10,.78) 62%,rgba(17,14,10,.92))}
+.df-ekran .hs-tanit::before{background:linear-gradient(180deg,rgba(0,28,42,.5),rgba(0,28,42,.8) 45%,rgba(0,28,42,.94))}
+.df-ekran .ev-video:not(.yok)::before{background:linear-gradient(180deg,rgba(17,14,10,.14) 30%,rgba(17,14,10,.88))}
+.df-ekran .mp-k.gen .golge{background:linear-gradient(180deg,rgba(17,14,10,.68),rgba(17,14,10,.42) 34%,rgba(17,14,10,.9))}
+.df-ekran .aa-hero:has(>.hs-mbas)>.kaplama{background:linear-gradient(180deg,rgba(17,14,10,.6),rgba(17,14,10,.58) 40%,rgba(17,14,10,.9) 90%)}
+.df-ekran .hs-tele:not(.koyu) .ekr::before{background:linear-gradient(180deg,rgba(17,14,10,.5),rgba(17,14,10,.56))}
+.df-ekran .paylas-video .sk{text-shadow:0 1px 4px rgba(17,14,10,.8)}
+.df-ekran .an-hero :is(b,span,small,h2){text-shadow:0 1px 8px rgba(17,14,10,.45)}
+.e-enerji-egrisi .ee-hero .ee-ort{background:linear-gradient(180deg,rgba(5,30,46,.74),rgba(5,30,46,.6) 45%,rgba(5,30,46,.82))}
+.df-ekran .paylas-video>div::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(17,14,10,.85))}.df-ekran .paylas-video .sk{z-index:1}
+/* Anatomi: açıklamanın altından başlayıp kart şeridinin arkasında koyulaşan zemin */
+.e-anatomi .vh-hero>.vh-renk::after{content:"";position:absolute;left:0;right:0;bottom:0;height:240px;background:linear-gradient(180deg,rgba(3,24,38,0) 0,rgba(3,24,38,.3) 80px,rgba(3,24,38,.52) 160px,rgba(3,24,38,.6) 100%)}
+.df-ekran.e-anatomi .aa-hero .aa-fk::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+/* Bütün metinler iki yana yaslı (Gastro uygulaması DgText kuralı); sınıfları e-metin.js verir */
+.df-ekran .mt-y{text-align:justify!important;text-align-last:start!important;text-wrap:wrap!important;word-break:normal;hyphens:manual}
+.df-ekran .mt-y.mt-o{text-align-last:center!important}.df-ekran .mt-y.mt-s{text-align-last:end!important}
+.df-ekran strong.mt-b{display:inline!important;font-weight:700!important;font-size:inherit!important;line-height:inherit!important;letter-spacing:inherit!important;margin:0!important;color:var(--ink)}.df-ekran :is(.aa-hero,.aa-foto-kart,.aa-fk,[class*=hero]) strong.mt-b{color:inherit}

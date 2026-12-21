@@ -312,6 +312,7 @@ document.addEventListener('click',e=>{const k=e.target.closest('[data-anatomi]')
   if(b){const kas=b.dataset.kas;k.querySelectorAll('.an-bolge.secili').forEach(x=>x.classList.remove('secili'));b.classList.add('secili');const sh=tl.querySelector('.ah-sheet');if(sh&&anPanel(kas))sh.innerHTML=anPanel(kas);return;}
   const d=e.target.closest('.ah-seg span');if(!d)return;d.parentNode.querySelectorAll('span').forEach(x=>x.classList.toggle('on',x===d));
   const sv=sah.querySelector('svg');const yon=d.dataset.yon||sv.dataset.yon, model=d.dataset.model||sv.dataset.model;sah.innerHTML=harita(model,yon);});
+window.DADA_KOK={K,bas,kaydirma}; /* fit-uygulama.html kök ekranları buradan alır */
 document.addEventListener('DOMContentLoaded',()=>{
   hepsi();
   document.querySelectorAll('[data-tekrar]').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.tekrar);
